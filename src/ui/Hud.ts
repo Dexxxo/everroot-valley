@@ -4,6 +4,7 @@ import { t } from '../core/i18n';
 import type { LightingPhase } from '../data/types';
 import type { StatId } from '../systems/CharacterStats';
 import { evaluateQuest } from '../systems/QuestSystem';
+import { itemIcon } from './ItemGrid';
 import { h } from './dom';
 
 export type HudButton = 'inventory' | 'journal' | 'map' | 'build' | 'menu';
@@ -91,6 +92,9 @@ export class Hud {
     this.refreshQuests();
   }
 
+  private weatherKey = '';
+  private weatherEl: HTMLElement | null = null;
+
   private bar(id: StatId): HTMLElement {
     const fill = h('div', { class: 'fill' });
     const text = h('div', { class: 'value' });
@@ -103,7 +107,22 @@ export class Hud {
   update(phase: LightingPhase): void {
     const s = this.game.session!;
     const cal = s.calendar;
-    this.dateEl.textContent = `${t(`season.${cal.season}`)}, ${cal.day}`;
+    const dateText = `${t(`season.${cal.season}`)}, ${cal.day}`;
+    const kind = s.systems.weatherToday;
+    const wdef = s.systems.weather.definition(kind);
+    if (this.weatherKey !== kind) {
+      this.weatherKey = kind;
+      const icon = h('span', { class: 'hud-weather', title: wdef?.label ?? '', 'aria-label': wdef?.label ?? '' });
+      const assets = this.game.assets;
+      if (assets.has('ui.icon.weather')) {
+        const n = assets.entry('ui.icon.weather').frames;
+        icon.style.backgroundImage = `url(${assets.url('ui.icon.weather')})`;
+        icon.style.backgroundSize = `${n * 100}% 100%`;
+        icon.style.backgroundPosition = `${((wdef?.icon ?? 0) / Math.max(1, n - 1)) * 100}% 0`;
+      }
+      this.weatherEl = icon;
+    }
+    this.dateEl.replaceChildren(h('span', { text: dateText }), ...(this.weatherEl ? [this.weatherEl] : []));
     this.timeEl.textContent = `${t(`weekday.short.${cal.weekday}`)}, ${formatClock(s.clock.displayMinute)}`;
     this.goldEl.textContent = s.gold.toLocaleString('ru-RU');
     this.sunEl.dataset.phase = phase;
@@ -154,7 +173,7 @@ export class Hud {
     const items = this.questCollapsed
       ? []
       : quests.map((q) => {
-          const v = evaluateQuest(q, (k) => world.getFlag(k));
+          const v = evaluateQuest(q, (k) => world.getFlag(k), sys.check);
           return h(
             'div',
             { class: 'hud-quest' },
@@ -179,7 +198,6 @@ export class Hud {
 
   renderToolbar(): void {
     const s = this.game.session!;
-    const assets = this.game.assets;
     const slots = s.inventory.slots.slice(0, 12);
     this.toolbar.replaceChildren(
       ...slots.map((slot, i) => {
@@ -195,10 +213,21 @@ export class Hud {
             onclick: () => this.onSelectSlot(i),
           },
           h('span', { class: 'key', text: key }),
-          item && assets.has(item.icon) ? h('img', { src: assets.url(item.icon), alt: item.name }) : null,
-          slot && slot.quantity > 1 ? h('span', { class: 'qty', text: String(slot.quantity) }) : null,
+          ...itemIcon(this.game, slot),
+          item?.use?.farm === 'water' ? this.waterGauge() : null,
         );
       }),
+    );
+  }
+
+  /** Запас воды в лейке — тонкая полоска на ячейке. */
+  private waterGauge(): HTMLElement {
+    const can = this.game.session!.systems.farming.can;
+    const pct = can.capacity ? (can.water / can.capacity) * 100 : 0;
+    return h(
+      'span',
+      { class: `water-gauge${can.water === 0 ? ' empty' : ''}`, title: `Вода: ${can.water}/${can.capacity}` },
+      h('i', { style: `width:${pct}%` }),
     );
   }
 

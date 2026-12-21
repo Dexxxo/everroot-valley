@@ -1,4 +1,4 @@
-import { Container, Graphics, Sprite, type Texture } from 'pixi.js';
+import { Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js';
 import type { Game, Scene } from '../Game';
 import { EntityManager, worldCollider, type Entity } from '../core/EntityManager';
 import { t } from '../core/i18n';
@@ -16,6 +16,11 @@ import { Hud, type HudButton } from '../ui/Hud';
 import { TouchControls } from '../ui/TouchControls';
 import { VNPresenter } from '../ui/VNPresenter';
 import { openChest, openDebug, openInventory, openJournal, type DebugAction } from '../ui/WorldPanels';
+import { openLetter, openShipping, openShop, showShippingReport } from '../ui/FarmPanels';
+import { FarmLayer } from '../world/FarmLayer';
+import { NpcController } from '../world/NpcController';
+import { FarmActionController } from '../world/FarmActions';
+import type { DayReport } from '../core/SessionSystems';
 import { h, sleep } from '../ui/dom';
 import { galleryPanel, openModal, settingsPanel } from '../ui/panels';
 import { BuildMode } from '../world/BuildMode';
@@ -64,6 +69,12 @@ export class WorldScene implements Scene {
   private readonly worldLayer = new Container();
   private readonly tinted = new Container();
   private readonly objectLayer = new Container();
+  private farmLayer!: FarmLayer;
+  private npcs!: NpcController;
+  private farm!: FarmActionController;
+  /** Действие сцены, отложенное до конца диалога (открыть лавку). */
+  private pendingAction: { action: string; args?: Record<string, unknown> } | null = null;
+
   private readonly overlayLayer = new Container();
   private readonly debugLayer = new Graphics();
   private tileRenderer!: TileMapRenderer;
@@ -150,13 +161,15 @@ export class WorldScene implements Scene {
     this.furniture = new FurnitureLayer(game.assets, this.sys.building, this.objectLayer);
     this.lights = new LightLayer(game.assets);
     this.fx = new FxLayer(game.assets);
+    this.farmLayer = new FarmLayer(game.assets, this.sys.farming, this.objectLayer, () => this.map?.tileset.assetId ?? 'tiles.farm');
+    this.npcs = new NpcController(game.assets, this.sys.npcs, this.objectLayer, game.content.character.movement);
 
     const hero = game.content.hero(s.profile.hero);
     const outfit = hero.outfits.find((o) => o.id === s.profile.outfit) ?? hero.outfits[0];
     const layers = [hero.baseSprite, ...outfit.spriteLayers];
     const fxIds = game.assets.idsWhere((e) => e.id.startsWith('fx.') || e.id.startsWith('light.'));
     const toolOverlays = game.content.items.map((i) => i.use?.overlay).filter(Boolean) as string[];
-    await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds()]);
+    await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', 'weather.rain', 'weather.cloud_shadow', `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
 
     this.worldLayer.addChild(this.tinted, this.lights.root, this.overlayLayer);
     this.overlayLayer.addChild(this.debugLayer);
@@ -168,6 +181,7 @@ export class WorldScene implements Scene {
     this.player.anim.onEvent((ev) => {
       if (ev === 'footstep_left' || ev === 'footstep_right') this.onFootstep();
     });
+    this.farm = new FarmActionController(this.farmHost());
     this.shadow = new Sprite(game.assets.texture('fx.shadow'));
     this.shadow.anchor.set(0.5);
     this.shadow.alpha = 0.6;
@@ -267,7 +281,7 @@ export class WorldScene implements Scene {
     this.rooms.rebuild(map);
 
     this.tinted.removeChildren();
-    this.tinted.addChild(this.tileRenderer.below, this.rooms.root, this.tileRenderer.aboveRoom, this.objectLayer, this.fx.root, this.tileRenderer.above);
+    this.tinted.addChild(this.tileRenderer.below, this.farmLayer.soilRoot, this.rooms.root, this.tileRenderer.aboveRoom, this.objectLayer, this.fx.root, this.tileRenderer.above);
     this.objectLayer.removeChildren();
     this.objectLayer.addChild(this.player.view!, this.shadow);
 
@@ -283,6 +297,11 @@ export class WorldScene implements Scene {
     }
     this.furniture.rebuild(mapId, this.collisions);
     this.nav.invalidate();
+    this.farmLayer.rebuild(mapId);
+    this.npcs.sync(mapId, this.collisions);
+    this.refreshMailbox();
+    this.session.world.setFlag(`area.visited.${mapId}`, true);
+    this.sys.updateQuests();
 
     // Окружение: вода для бликов, кроны для падающих листьев.
     this.waterTiles = [];
@@ -297,7 +316,207 @@ export class WorldScene implements Scene {
     void game.audio.playMusic(map.music ?? null);
   }
 
+  // ---------- Этап 03: огород, жители, торговля ----------
+
+  /** Имена тайлов в клетке (земля и декорации). */
+  private tileNames(x: number, y: number): string[] {
+    const map = this.map;
+    if (x < 0 || y < 0 || x >= map.width || y >= map.height) return [];
+    const i = y * map.width + x;
+    const out: string[] = [];
+    for (const l of map.layers) {
+      if (l.pass === 'hidden' || l.collision || l.navigation) continue;
+      const t = l.data[i];
+      if (t >= 0) out.push(map.tileset.tiles.get(t)?.name ?? '?');
+    }
+    return out;
+  }
+
+  private farmHost() {
+    const cfg = this.game.content.farming;
+    const tillable = new Set(cfg.tillableTiles);
+    const water = new Set(cfg.waterTiles);
+    return {
+      session: this.session,
+      player: this.player,
+      mapId: () => this.map.id,
+      terrain: {
+        tillable: (_m: string, x: number, y: number) => {
+          const names = this.tileNames(x, y);
+          return names.length > 0 && names.every((n) => tillable.has(n));
+        },
+        blocked: (_m: string, x: number, y: number) =>
+          this.collisions.isSolidTile(x, y) || this.collisions.isBlockedIgnoring({ x: x * 16 + 2, y: y * 16 + 2, w: 12, h: 12 }, new Set(['player'])),
+      },
+      isWater: (x: number, y: number) => this.tileNames(x, y).some((n) => water.has(n)),
+      walkTo: (p: Point, onArrive: () => void) => {
+        const path = this.nav.findPath({ x: this.player.motor.x, y: this.player.motor.y }, p);
+        if (!path) return false;
+        this.startAuto(path, onArrive);
+        return true;
+      },
+      canStand: (p: Point) => this.nav.canStand(p),
+      toast: (text: string) => this.game.toast(text),
+      sfx: (id: string) => void this.game.audio.playSfx(id),
+      fx: (asset: string, x: number, y: number, opts?: { life?: number }) => this.fx.spawn(asset, x, y, { life: opts?.life ?? 0.45 }),
+      soilChanged: (c: { x: number; y: number }) => this.farmLayer.refreshAround(c.x, c.y),
+      popItem: (itemId: string, quality: number) => this.popItem(itemId, quality),
+      wobble: (c: { x: number; y: number }) => this.farmLayer.wobble(c.x, c.y),
+      refreshHud: () => {
+        this.hud.renderToolbar();
+        this.hud.updateStats();
+        this.hud.refreshQuests();
+      },
+    };
+  }
+
+  /** Иконка полученного предмета поднимается над головой и тает. */
+  private popItem(itemId: string, quality: number): void {
+    const item = this.game.content.item(itemId);
+    if (!item) return;
+    const sp = new Sprite(this.game.assets.texture(item.icon));
+    sp.anchor.set(0.5, 1);
+    const m = this.player.motor;
+    sp.position.set(m.x, m.y - 34);
+    this.overlayLayer.addChild(sp);
+    if (quality > 0) {
+      const q = new Sprite(this.game.assets.frames('ui.quality')[quality] ?? this.game.assets.texture('ui.quality'));
+      q.anchor.set(0, 1);
+      q.position.set(2, 0);
+      sp.addChild(q);
+    }
+    let t = 0;
+    const tick = () => {
+      t += 1 / 60;
+      sp.y = m.y - 34 - Math.min(10, t * 30);
+      sp.alpha = t < 0.7 ? 1 : Math.max(0, 1 - (t - 0.7) / 0.4);
+      if (t >= 1.1) {
+        this.game.app.ticker.remove(tick);
+        sp.destroy({ children: true });
+      }
+    };
+    this.game.app.ticker.add(tick);
+  }
+
+  /** Клетка мира под указателем. */
+  private cellAt(p: Point): { x: number; y: number } {
+    return { x: Math.floor(p.x / 16), y: Math.floor(p.y / 16) };
+  }
+
+  /** Созревшие растения и жители — тоже объекты взаимодействия. */
+  private stage3Interactables(): Interactable[] {
+    const list: Interactable[] = [];
+    const farming = this.sys.farming;
+    for (const { x, y, cell } of farming.cellsOn(this.map.id)) {
+      if (!cell.crop || !farming.isRipe(cell.crop)) continue;
+      const area = { x: x * 16 + 3, y: y * 16 + 4, w: 10, h: 10 };
+      list.push({
+        key: `crop:${x},${y}`,
+        prompt: `Собрать: ${farming.crop(cell.crop.cropId)?.name ?? ''}`,
+        area,
+        bounds: { x: x * 16, y: y * 16 - 8, w: 16, h: 24 },
+        approaches: [
+          { x: x * 16 + 8, y: (y + 1) * 16 + 10 },
+          { x: x * 16 + 8, y: (y - 1) * 16 + 12 },
+          { x: (x - 1) * 16 + 8, y: y * 16 + 12 },
+          { x: (x + 1) * 16 + 8, y: y * 16 + 12 },
+        ],
+        ignore: new Set(),
+        run: () => this.farm.harvest({ x, y }),
+      });
+    }
+    for (const { id, character } of this.npcs.list) {
+      const def = this.sys.npcs.definition(id)!;
+      const m = character.motor;
+      list.push({
+        key: `npc:${id}`,
+        prompt: `Поговорить: ${def.name}`,
+        area: { x: m.x - 6, y: m.y - 10, w: 12, h: 12 },
+        bounds: { x: m.x - 9, y: m.y - 34, w: 18, h: 36 },
+        approaches: [
+          { x: m.x, y: m.y + 14 },
+          { x: m.x - 14, y: m.y },
+          { x: m.x + 14, y: m.y },
+          { x: m.x, y: m.y - 14 },
+        ],
+        // Через прилавок разговаривать можно.
+        ignore: new Set(this.entities.byMap(this.map.id).filter((e) => e.def.tags?.includes('counter')).map((e) => e.id)),
+        run: () => this.talkTo(id),
+      });
+    }
+    return list;
+  }
+
+  /** Разговор с жителем: время стоит, NPC поворачивается к игроку. */
+  private async talkTo(id: string): Promise<void> {
+    const def = this.sys.npcs.definition(id);
+    if (!def) return;
+    const s = this.session;
+    const today = s.calendar.totalDays;
+    const shop = this.sys.shops.all().find((x) => x.keeper === id);
+    s.extraVars = {
+      npc: {
+        talkedToday: s.world.getFlag(`${id}.lastTalkDay`) === today,
+        atCounter: !!shop && this.keeperPresent(shop.id),
+      },
+    };
+    this.npcs.setTalking(id, true, { x: this.player.motor.x, y: this.player.motor.y });
+    try {
+      await this.runDialogue(def.dialogue);
+    } finally {
+      this.npcs.setTalking(id, false);
+      s.extraVars = {};
+      s.world.setFlag(`${id}.lastTalkDay`, today);
+      this.sys.updateQuests();
+      this.hud.refreshQuests();
+    }
+  }
+
+  private keeperPresent(shopId: string): boolean {
+    const shop = this.sys.shops.get(shopId);
+    if (!shop) return false;
+    if (!shop.keeper) return true;
+    return this.sys.npcs.isAt(shop.keeper, shop.keeperNode ?? '');
+  }
+
+  private openShopPanel(shopId: string): void {
+    const s = this.session;
+    if (!this.sys.shops.isOpenAt(shopId, s.clock.displayMinute, s.calendar.weekday)) {
+      void this.runDialogue('dialogue.shop.closed');
+      return;
+    }
+    if (!this.keeperPresent(shopId)) {
+      void this.runDialogue('dialogue.shop.keeper_away');
+      return;
+    }
+    this.openPanel((close) => openShop(this.game, shopId, () => this.keeperPresent(shopId), close, () => this.hud.renderToolbar()));
+  }
+
+  private async readMail(): Promise<boolean> {
+    const letter = this.sys.unreadMail()[0];
+    if (!letter) return false;
+    void this.game.audio.playSfx('sfx.mailbox');
+    await new Promise<void>((resolve) => this.openPanel((close) => openLetter(this.game, letter, close), resolve));
+    this.sys.readMail(letter.id);
+    this.refreshMailbox();
+    this.hud.refreshQuests();
+    return true;
+  }
+
+  /** Флажок почтового ящика: поднят, если есть непрочитанные письма. */
+  private refreshMailbox(): void {
+    const unread = this.sys.unreadMail().length > 0;
+    for (const e of this.entities.byMap(this.map.id)) {
+      if (!e.def.tags?.includes('mail')) continue;
+      const view = this.entityViews.get(e.id) as Sprite | undefined;
+      const frames = this.game.assets.frames(e.def.sprite);
+      if (view && frames.length > 1) view.texture = frames[unread ? 1 : 0];
+    }
+  }
+
   private unloadMap(): void {
+    this.farmLayer.clear();
+    this.npcs.clear();
     this.furniture.destroy(this.collisions);
     this.fx.clear();
     this.lights.clear();
@@ -444,6 +663,12 @@ export class WorldScene implements Scene {
     } else this.player.intent = manual;
     this.player.fixedUpdate(dt);
     s.clock.update(dt * 1000);
+    // Жители: расписание идёт вместе с часами; на карте игрока — настоящее движение.
+    for (const ev of this.sys.npcs.update(dt, s.clock.displayMinute)) {
+      if (ev.type === 'door' && this.sys.npcs.state(ev.id)?.map === this.map.id) void this.game.audio.playSfx('sfx.door');
+    }
+    this.npcs.fixedUpdate(dt, this.nav, this.map.id, this.collisions);
+    this.npcs.sync(this.map.id, this.collisions);
 
     this.checkZones();
 
@@ -539,6 +764,7 @@ export class WorldScene implements Scene {
         });
       }
     }
+    list.push(...this.stage3Interactables());
     return list;
   }
 
@@ -659,8 +885,36 @@ export class WorldScene implements Scene {
   private async runEntity(e: Entity): Promise<void> {
     const def = e.def.interaction;
     if (!def) return;
+    if (def.hours) {
+      const m = this.session.clock.displayMinute;
+      const [oh, om] = def.hours.open.split(':').map(Number);
+      const [ch, cm] = def.hours.close.split(':').map(Number);
+      if (m < oh * 60 + om || m >= ch * 60 + cm) {
+        await this.runDialogue(def.hours.closedScript);
+        return;
+      }
+    }
     if (def.transition) {
       await this.transition(def.transition.map, def.transition.spawn);
+      return;
+    }
+    if (def.action === 'open_shipping') {
+      await this.player.playAction({ clip: 'interact' });
+      this.openPanel((close) => openShipping(this.game, close, () => this.hud.renderToolbar()));
+      return;
+    }
+    if (def.action === 'open_shop') {
+      // У прилавка говорим с продавцом: в разговоре есть «Покажи товары».
+      const shopId = def.args?.shop ?? '';
+      const shop = this.sys.shops.get(shopId);
+      if (shop?.keeper && this.keeperPresent(shopId) && this.sys.shops.isOpenAt(shopId, this.session.clock.displayMinute, this.session.calendar.weekday)) await this.talkTo(shop.keeper);
+      else this.openShopPanel(shopId);
+      return;
+    }
+    if (def.action === 'read_mail') {
+      await this.player.playAction({ clip: 'interact' });
+      if (await this.readMail()) return;
+      if (def.script) await this.runDialogue(def.script);
       return;
     }
     await this.player.playAction({ clip: 'interact' });
@@ -761,6 +1015,10 @@ export class WorldScene implements Scene {
       return;
     }
     const sys = this.sys;
+    if (FarmActionController.kindOf(item)) {
+      await this.farm.use(item, this.session.inventory.selected);
+      return;
+    }
     if (use.type === 'consume') {
       await this.player.playAction({
         clip: use.clip,
@@ -907,6 +1165,10 @@ export class WorldScene implements Scene {
       return;
     }
     const item = this.selectedItem();
+    if (e.pointerType === 'mouse' && e.button === 0 && FarmActionController.kindOf(item)) {
+      void this.farm.use(item!, this.session.inventory.selected, this.cellAt(p));
+      return;
+    }
     if (e.pointerType === 'mouse' && e.button === 0 && item?.use) {
       const dx = p.x - this.player.motor.x;
       const dy = p.y - this.player.motor.y;
@@ -935,8 +1197,14 @@ export class WorldScene implements Scene {
     this.hud.setVisible(false);
     this.touch.el.hidden = true;
     try {
-      const ctx = s.scriptContext(async (action) => {
+      const ctx = s.scriptContext(async (action, args) => {
         if (action === 'sleep') this.pendingSleep = true;
+        else if (action === 'openShop') this.pendingAction = { action, args };
+        else if (action === 'takeItem') {
+          const a = args as { item: string; qty: number };
+          if (!s.inventory.remove(a.item, a.qty)) console.warn('[World] takeItem: не хватает предметов', a);
+          this.hud.renderToolbar();
+        }
       });
       await this.runner.run(scriptId, new VNPresenter(this.game, 'dialogue', ctx.vars), ctx);
     } catch (err) {
@@ -951,6 +1219,9 @@ export class WorldScene implements Scene {
       this.actionBuffer.clear();
       this.interactCooldownUntil = this.time + 0.25;
     }
+    const pending = this.pendingAction;
+    this.pendingAction = null;
+    if (pending?.action === 'openShop') this.openShopPanel(String(pending.args?.shop ?? ''));
     if (this.pendingSleep && scriptId !== 'dialogue.bed.sleep') {
       this.pendingSleep = false;
       await this.endDay('sleep');
@@ -958,6 +1229,53 @@ export class WorldScene implements Scene {
   }
 
   // ---------- Смена дня ----------
+
+  private lastReport: DayReport | null = null;
+
+  /** Утро: отчёт о продажах, погода, письма — коротко и без лишних окон. */
+  private async morningNotes(report: DayReport | null): Promise<void> {
+    if (!report) return;
+    if (report.sales && report.sales.total > 0) {
+      void this.game.audio.playSfx('sfx.coins');
+      await showShippingReport(this.game, report.sales);
+      this.hud.updateStats();
+    }
+    const w = this.sys.weather.definition(report.weather);
+    if (report.rained > 0) this.game.toast(`${w?.label ?? 'Дождь'}: грядки политы`);
+    else if (w && report.weather !== 'sunny') this.game.toast(w.label);
+    if (report.letters.length) this.game.toast('В почтовом ящике письмо');
+    if (report.withered > 0) this.game.toast('Новый сезон: часть растений увяла');
+  }
+
+  // ---------- Погода ----------
+
+  private weatherSprite: TilingSprite | null = null;
+  private weatherTime = 0;
+
+  private updateWeather(dt: number): void {
+    const kind = this.sys.weatherToday;
+    const def = this.sys.weather.definition(kind);
+    const rain = this.sys.weather.isRain(kind) && !this.map.indoor;
+    if (!rain) {
+      if (this.weatherSprite) this.weatherSprite.visible = false;
+      return;
+    }
+    if (!this.weatherSprite) {
+      const frames = this.game.assets.frames(def?.effects[0] ?? 'weather.rain');
+      this.weatherSprite = new TilingSprite({ texture: frames[0], width: 64, height: 64 });
+      this.weatherSprite.alpha = 0.55;
+      this.root.addChild(this.weatherSprite);
+    }
+    const ws = this.weatherSprite;
+    ws.visible = true;
+    ws.width = this.game.deviceWidth;
+    ws.height = this.game.deviceHeight;
+    ws.tileScale.set(this.scale);
+    this.weatherTime += dt;
+    const frames = this.game.assets.frames('weather.rain');
+    ws.texture = frames[Math.floor(this.weatherTime * 10) % frames.length];
+    ws.tilePosition.set((-this.camera.renderX * this.scale) % (64 * this.scale), (-this.camera.renderY * this.scale + this.weatherTime * 220) % (64 * this.scale));
+  }
 
   /** Завершение дня: сон или 02:00. Календарь продвигается ровно один раз. */
   async endDay(reason: 'sleep' | 'exhausted'): Promise<void> {
@@ -975,14 +1293,8 @@ export class WorldScene implements Scene {
       this.player.state.force('transition');
       this.cancelAuto();
       await this.game.fade('black', 700);
-      s.calendar.advanceDay();
-      s.clock.startNewDay();
-      // Сон восстанавливает силы; если упасть от усталости — только половину энергии.
-      sys.stats.fill('health');
-      sys.stats.fill('mana');
-      if (reason === 'sleep') sys.stats.fill('energy');
-      else sys.stats.set('energy', Math.max(sys.stats.get('energy'), sys.stats.max('energy') / 2));
-      sys.reservations.releaseActor('player');
+      // Единый процесс завершения дня: продажи, рост, календарь, погода, полив, силы, задания.
+      const report = sys.endDay(reason);
       this.player.clearPose();
       if (this.map.id !== HOME_MAP) {
         this.unloadMap();
@@ -1002,8 +1314,13 @@ export class WorldScene implements Scene {
           this.entityViews.set(id, this.createEntityView(e));
         }
       }
-      sys.evaluateUnlocks();
+      this.farmLayer.rebuild(this.map.id);
+      this.npcs.clear();
+      this.npcs.sync(this.map.id, this.collisions);
+      this.refreshMailbox();
+      this.lastReport = report;
       this.hud.update(this.lighting.phaseAt(s.clock.displayMinute));
+      this.hud.refreshQuests();
       const card = h('div', { class: 'day-card', text: t('day.newDay', { season: t(`season.${s.calendar.season}`), day: s.calendar.day }) });
       document.body.append(card);
       requestAnimationFrame(() => card.classList.add('on'));
@@ -1013,6 +1330,7 @@ export class WorldScene implements Scene {
       setTimeout(() => card.remove(), 600);
       this.camera.centerOn(this.player.motor.x, this.player.motor.y);
       await this.game.fade('clear', 700);
+      await this.morningNotes(this.lastReport);
     } finally {
       s.clock.resume('transition');
       this.player.state.finish();
@@ -1288,7 +1606,10 @@ export class WorldScene implements Scene {
     if (!this.camera) return;
     const s = this.session;
     this.player.render(alpha);
+    this.npcs.render(alpha);
     const p = this.player.motor.interpolated(alpha);
+    this.farmLayer.update(frameDt, p.x, p.y);
+    this.updateWeather(frameDt);
     this.shadow.position.set(Math.round(p.x), Math.round(p.y));
     this.shadow.zIndex = p.y - 0.2;
 

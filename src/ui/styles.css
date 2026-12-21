@@ -1805,3 +1805,128 @@ body.touch .touch-controls {
   position: absolute;
   inset: 20vh 10vw auto;
 }
+
+/* ---------- Этап 03: огород, торговля, отчёты ---------- */
+
+.hud-weather {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  vertical-align: -3px;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+}
+
+.hud-slot { position: relative; }
+.hud-slot .quality {
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  width: 9px;
+  height: 9px;
+  clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 78%, 20% 100%, 30% 60%, 0 38%, 38% 35%);
+  filter: drop-shadow(0 0 1px #3a2310);
+}
+.hud-slot .quality.q1 { background: #e8eef4; }
+.hud-slot .quality.q2 { background: #f2c14a; }
+.hud-slot .quality.q3 { background: #b98af0; box-shadow: 0 0 4px #e0c8ff; }
+
+.water-gauge {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(40, 26, 14, 0.55);
+  overflow: hidden;
+}
+.water-gauge i { display: block; height: 100%; background: #5fb0e8; }
+.water-gauge.empty { background: rgba(160, 50, 30, 0.7); }
+
+.inv-grid .hud-slot.hotbar { box-shadow: inset 0 -2px 0 rgba(210, 160, 80, 0.45); }
+.inv-detail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; min-height: 40px; }
+.inv-detail .inv-info { flex: 1 1 260px; }
+.inv-item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.inv-grid .hud-slot { touch-action: none; user-select: none; }
+
+.ship-total, .shop-gold {
+  margin-top: 8px;
+  text-align: right;
+  font-size: 1.05rem;
+}
+
+.shop .shop-hours { margin: -4px 0 8px; opacity: 0.75; font-size: 0.9rem; }
+.shop-list { display: flex; flex-direction: column; gap: 6px; max-height: 52vh; overflow: auto; }
+.shop-row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 244, 220, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(120, 80, 40, 0.25);
+}
+.shop-row img { width: 32px; height: 32px; image-rendering: pixelated; }
+.shop-name { display: flex; flex-direction: column; }
+.shop-name small { opacity: 0.8; }
+.shop-name small.warn { color: #a3401f; opacity: 1; }
+.shop-price { font-weight: 700; white-space: nowrap; }
+.shop-stepper { display: flex; align-items: center; gap: 4px; }
+.shop-qty { width: 3.2em; text-align: center; }
+.btn.tiny { min-width: 28px; padding: 2px 6px; }
+
+.panel.has-art {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-color: transparent;
+}
+
+.report { max-width: 480px; }
+.report-lead { margin: 0 0 10px; font-style: italic; opacity: 0.85; }
+.report-list { display: flex; flex-direction: column; gap: 4px; }
+.report-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto 4em;
+  gap: 8px;
+  align-items: center;
+  border-bottom: 1px dashed rgba(120, 80, 40, 0.35);
+  padding: 3px 0;
+}
+.report-row img { width: 24px; height: 24px; image-rendering: pixelated; }
+.report-sum { text-align: right; }
+.report-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 1.2rem;
+  border-top: 2px solid rgba(120, 80, 40, 0.5);
+  padding-top: 6px;
+}
+
+.letter { max-width: 520px; }
+.letter-from { font-style: italic; opacity: 0.8; margin: -4px 0 8px; }
+.letter-body p { margin: 0 0 8px; line-height: 1.45; }
+
+@media (max-width: 640px) {
+  .shop-row { grid-template-columns: 28px 1fr auto; }
+  .shop-row .shop-stepper, .shop-row > .btn { grid-column: span 1; }
+}
+
+/* Окна не выходят за экран телефона: прокрутка внутри панели. */
+.modal-layer .panel.modal {
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+body.touch .item-transfer .inv-caption { font-size: 0.85rem; }

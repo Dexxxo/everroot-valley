@@ -267,6 +267,79 @@
         "wave",
         "dance"
       ]
+    },
+    {
+      "id": "humanoid_farm_32x48",
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 8,
+      "rows": 8,
+      "pivot": [
+        16,
+        44
+      ],
+      "description": "Дополнительный лист фермерских действий (этап 03): посадка и сбор, тот же кадр 32×48 и точка (16,44). Подключается вместо клипа interact, когда готов.",
+      "planned": [],
+      "animations": {
+        "plant": {
+          "rows": {
+            "down": 0,
+            "left": 1,
+            "right": 2,
+            "up": 3
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 12,
+          "loop": false,
+          "interruptible": false,
+          "events": [
+            {
+              "frame": 3,
+              "name": "item_attach"
+            },
+            {
+              "frame": 5,
+              "name": "action_complete"
+            }
+          ]
+        },
+        "harvest": {
+          "rows": {
+            "down": 4,
+            "left": 5,
+            "right": 6,
+            "up": 7
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 12,
+          "loop": false,
+          "interruptible": false,
+          "events": [
+            {
+              "frame": 3,
+              "name": "item_attach"
+            },
+            {
+              "frame": 5,
+              "name": "action_complete"
+            }
+          ]
+        }
+      }
     }
   ],
   "assets": [
@@ -4509,6 +4582,56 @@
       "stage": 3,
       "placeholder": {
         "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "hero.male.farm_actions",
+      "category": "heroes",
+      "path": "assets/characters/heroes/male/male_farm_actions.png",
+      "width": 256,
+      "height": 384,
+      "format": "png",
+      "transparent": true,
+      "frames": 64,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Фермерские действия (герой): лист 256×384, 8 строк × 8 столбцов, кадр 32×48, ноги в (16,44). Строки 0–3 — посадка (вниз, влево, вправо, вверх), 4–7 — сбор урожая. По 6 кадров, позы — ANIMATION_SPEC.md, раздел 4. Пока листа нет, игра использует клип interact.",
+      "priority": "P2",
+      "stage": 3,
+      "layout": "humanoid_farm_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#4f6f8f"
+      }
+    },
+    {
+      "id": "hero.female.farm_actions",
+      "category": "heroes",
+      "path": "assets/characters/heroes/female/female_farm_actions.png",
+      "width": 256,
+      "height": 384,
+      "format": "png",
+      "transparent": true,
+      "frames": 64,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Фермерские действия (героиня): лист 256×384, 8 строк × 8 столбцов, кадр 32×48, ноги в (16,44). Строки 0–3 — посадка (вниз, влево, вправо, вверх), 4–7 — сбор урожая. По 6 кадров, позы — ANIMATION_SPEC.md, раздел 4. Пока листа нет, игра использует клип interact.",
+      "priority": "P2",
+      "stage": 3,
+      "layout": "humanoid_farm_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#4f6f8f"
       }
     }
   ]

@@ -159,6 +159,44 @@ for (const sf of data('surfaces.json').surfaces) {
   if (sf.particle) needAsset(sf.particle, `surface ${sf.id}`);
 }
 
+// ---------- Этап 03: огород, экономика, жители, задания, почта ----------
+const itemsById = new Map(data('items.json').items.map((i) => [i.id, i]));
+const needItem = (id, where) => itemsById.has(id) || err(`${where}: нет предмета ${id}`);
+const farming = data(index.stage3.farming);
+for (const c of farming.crops) {
+  needItem(c.seedItem, c.id);
+  needItem(c.harvestItem, c.id);
+  needAsset(c.sprite, c.id);
+  const frames = manifest.assets.find((a) => a.id === c.sprite)?.frames ?? 0;
+  for (const st of c.stages) if (st.frame >= frames) err(`${c.id}: кадр стадии ${st.id} (${st.frame}) вне ленты ${c.sprite} (${frames})`);
+  if (c.ripeFrame >= frames) err(`${c.id}: кадр зрелости вне ленты`);
+  if (itemsById.get(c.seedItem)?.use?.type !== 'seed') err(`${c.seedItem}: у семян нет use.type = seed`);
+}
+for (const f of farming.fertilizers) needItem(f.item, f.id);
+const economy = data(index.stage3.economy);
+const unlockIds = new Set(data('unlocks.json').unlocks.map((u) => u.id));
+const npcs = data(index.stage3.npcs).npcs;
+for (const shop of economy.shops) {
+  for (const st of shop.stock) {
+    needItem(st.item, shop.id);
+    if (st.requires && !unlockIds.has(st.requires)) err(`${shop.id}: нет открытия ${st.requires}`);
+  }
+  if (shop.keeper && !npcs.some((n) => n.id === shop.keeper)) err(`${shop.id}: нет NPC ${shop.keeper}`);
+}
+const mapIds = new Set(Object.keys(index.maps));
+for (const n of npcs) {
+  needAsset(n.sprite, n.id);
+  if (!scriptIds.has(n.dialogue)) err(`${n.id}: нет сценария ${n.dialogue}`);
+  for (const [k, node] of Object.entries(n.nodes)) if (!mapIds.has(node.map)) err(`${n.id}: узел ${k} на неизвестной карте ${node.map}`);
+}
+const questIds = new Set(data('quests.json').quests.map((q) => q.id));
+for (const q of data('quests.json').quests) {
+  for (const nx of q.next ?? []) if (!questIds.has(nx)) err(`${q.id}: следующее задание ${nx} не найдено`);
+  for (const [id] of q.rewards?.items ?? []) needItem(id, q.id);
+}
+for (const id of index.newGame.quests ?? []) if (!questIds.has(id)) err(`newGame.quests: нет задания ${id}`);
+for (const l of data(index.stage3.mail).letters) if (!l.text || !l.title) err(`${l.id}: письмо без текста`);
+
 // Локализация: ключи сезонов и дней недели
 const ru = data('locale/ru.json');
 for (const k of ['season.spring', 'season.summer', 'season.autumn', 'season.winter', ...Array.from({ length: 7 }, (_, i) => `weekday.short.${i}`)])

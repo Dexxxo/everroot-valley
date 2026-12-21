@@ -192,6 +192,30 @@
       "path": "audio/sfx/effect_gain.ogg",
       "kind": "sfx",
       "purpose": "Получение эффекта"
+    },
+    {
+      "id": "sfx.hoe",
+      "path": "audio/sfx/hoe.ogg",
+      "kind": "sfx",
+      "purpose": "Мотыга входит в землю: глухой мягкий удар"
+    },
+    {
+      "id": "sfx.plant",
+      "path": "audio/sfx/plant.ogg",
+      "kind": "sfx",
+      "purpose": "Семена в лунку: лёгкий шорох земли"
+    },
+    {
+      "id": "sfx.harvest",
+      "path": "audio/sfx/harvest.ogg",
+      "kind": "sfx",
+      "purpose": "Сбор урожая: сочный «чпок» и шелест ботвы"
+    },
+    {
+      "id": "sfx.coins",
+      "path": "audio/sfx/coins.ogg",
+      "kind": "sfx",
+      "purpose": "Монеты: короткий приятный звон"
     }
   ]
 }
