@@ -1930,3 +1930,7 @@ body.touch .touch-controls {
   overscroll-behavior: contain;
 }
 body.touch .item-transfer .inv-caption { font-size: 0.85rem; }
+
+/* Рамка диалога ChatGPT (48 px): табличка с именем — над рамкой, не поверх текста. */
+.has--art-dialogue .vn-box:not(.narration) { padding-top: 8px; }
+.has--art-dialogue .vn-box:not(.narration) .vn-name { top: -72px; left: -16px; }
