@@ -5,6 +5,8 @@
  * класс has--art-* на <html> включает border-image с оригинальной графикой.
  */
 :root {
+  /* Запрет автоматического тёмного режима браузера: он перекрашивал пергамент в тёмный. */
+  color-scheme: only light;
   --parch: #f5d0ac;
   --parch-light: #f9dcbb;
   --parch-mid: #f1c7a0;
