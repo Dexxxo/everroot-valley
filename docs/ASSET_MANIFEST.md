@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 9 из 149.** Отсутствуют: P0 — 60, P1 — 50, P2 — 25, P3 — 5.
+**Готово файлов: 26 из 149.** Отсутствуют: P0 — 60, P1 — 43, P2 — 15, P3 — 5.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -181,31 +181,31 @@
 
 | ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `tool.hoe` | tool_hoe.png | `public/assets/tools/tool_hoe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: мотыга. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | заглушка |
-| `tool.watering_can` | tool_watering_can.png | `public/assets/tools/tool_watering_can.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: лейка. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | заглушка |
-| `tool.axe` | tool_axe.png | `public/assets/tools/tool_axe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: топор. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | заглушка |
-| `tool.pickaxe` | tool_pickaxe.png | `public/assets/tools/tool_pickaxe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: кирка. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | заглушка |
-| `tool.scythe` | tool_scythe.png | `public/assets/tools/tool_scythe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: коса. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | заглушка |
-| `tool.axe.overlay` | axe_overlay.png | `public/assets/tools/overlay/axe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (axe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | заглушка |
-| `tool.pickaxe.overlay` | pickaxe_overlay.png | `public/assets/tools/overlay/pickaxe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (pickaxe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | заглушка |
-| `tool.scythe.overlay` | scythe_overlay.png | `public/assets/tools/overlay/scythe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (scythe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | заглушка |
-| `tool.hoe.overlay` | hoe_overlay.png | `public/assets/tools/overlay/hoe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (hoe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | заглушка |
-| `tool.watering_can.overlay` | watering_can_overlay.png | `public/assets/tools/overlay/watering_can_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (watering_can): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов water, остальное прозрачно. | P1 | 2 | заглушка |
+| `tool.hoe` | tool_hoe.png | `public/assets/tools/tool_hoe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: мотыга. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | готово |
+| `tool.watering_can` | tool_watering_can.png | `public/assets/tools/tool_watering_can.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: лейка. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | готово |
+| `tool.axe` | tool_axe.png | `public/assets/tools/tool_axe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: топор. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | готово |
+| `tool.pickaxe` | tool_pickaxe.png | `public/assets/tools/tool_pickaxe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: кирка. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | готово |
+| `tool.scythe` | tool_scythe.png | `public/assets/tools/tool_scythe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: коса. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | готово |
+| `tool.axe.overlay` | axe_overlay.png | `public/assets/tools/overlay/axe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (axe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | готово |
+| `tool.pickaxe.overlay` | pickaxe_overlay.png | `public/assets/tools/overlay/pickaxe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (pickaxe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | готово |
+| `tool.scythe.overlay` | scythe_overlay.png | `public/assets/tools/overlay/scythe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (scythe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | готово |
+| `tool.hoe.overlay` | hoe_overlay.png | `public/assets/tools/overlay/hoe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (hoe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | готово |
+| `tool.watering_can.overlay` | watering_can_overlay.png | `public/assets/tools/overlay/watering_can_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (watering_can): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов water, остальное прозрачно. | P1 | 2 | готово |
 
 ## Предметы и декор
 
 | ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `item.parsnip_seeds` | item_parsnip_seeds.png | `public/assets/items/item_parsnip_seeds.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: семена пастернака. | P2 | 2 | заглушка |
-| `item.parsnip` | item_parsnip.png | `public/assets/items/item_parsnip.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: пастернак. | P2 | 2 | заглушка |
-| `item.wood` | item_wood.png | `public/assets/items/item_wood.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: древесина. | P2 | 2 | заглушка |
-| `item.stone` | item_stone.png | `public/assets/items/item_stone.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: камень. | P2 | 2 | заглушка |
-| `item.fiber` | item_fiber.png | `public/assets/items/item_fiber.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: волокно. | P2 | 2 | заглушка |
+| `item.parsnip_seeds` | item_parsnip_seeds.png | `public/assets/items/item_parsnip_seeds.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: семена пастернака. | P2 | 2 | готово |
+| `item.parsnip` | item_parsnip.png | `public/assets/items/item_parsnip.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: пастернак. | P2 | 2 | готово |
+| `item.wood` | item_wood.png | `public/assets/items/item_wood.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: древесина. | P2 | 2 | готово |
+| `item.stone` | item_stone.png | `public/assets/items/item_stone.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: камень. | P2 | 2 | готово |
+| `item.fiber` | item_fiber.png | `public/assets/items/item_fiber.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: волокно. | P2 | 2 | готово |
 | `decor.flower_vase` | flower_vase.png | `public/assets/decor/flower_vase.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Ваза с цветами. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | заглушка |
 | `decor.book_stack` | book_stack.png | `public/assets/decor/book_stack.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Стопка книг. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | заглушка |
 | `decor.candle` | candle.png | `public/assets/decor/candle.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Свеча. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | заглушка |
-| `fx.tool.impact` | tool_impact.png | `public/assets/fx/tool_impact.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Щепки/крошка камня при ударе инструментом. 4 кадр(ов) 16×16. | P1 | 2 | заглушка |
-| `fx.water.pour` | water_pour.png | `public/assets/fx/water_pour.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Струя воды из лейки. 4 кадр(ов) 16×16. | P1 | 2 | заглушка |
+| `fx.tool.impact` | tool_impact.png | `public/assets/fx/tool_impact.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Щепки/крошка камня при ударе инструментом. 4 кадр(ов) 16×16. | P1 | 2 | готово |
+| `fx.water.pour` | water_pour.png | `public/assets/fx/water_pour.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Струя воды из лейки. 4 кадр(ов) 16×16. | P1 | 2 | готово |
 | `item.food_berry_tea` | item_food_berry_tea.png | `public/assets/items/item_food_berry_tea.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: Ягодный чай. | P1 | 2 | заглушка |
 | `item.blueprint` | item_blueprint.png | `public/assets/items/item_blueprint.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: Чертёж. | P1 | 2 | заглушка |
 
