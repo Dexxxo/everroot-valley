@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 5 из 149.** Отсутствуют: P0 — 64, P1 — 50, P2 — 25, P3 — 5.
+**Готово файлов: 9 из 149.** Отсутствуют: P0 — 60, P1 — 50, P2 — 25, P3 — 5.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -70,9 +70,9 @@
 
 | ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `hero.male.base` | male_base.png | `public/assets/characters/heroes/male/male_base.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Главный герой, мужской образ: лист анимаций, кадр 32×48, видимое тело ≈16×32, ноги в точке (16, 44). Одежда по умолчанию. Раскладка humanoid_32x48 (строки — см. таблицу раскладки). | P0 | 1 | заглушка |
+| `hero.male.base` | male_base.png | `public/assets/characters/heroes/male/male_base.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Главный герой, мужской образ: лист анимаций, кадр 32×48, видимое тело ≈16×32, ноги в точке (16, 44). Одежда по умолчанию. Раскладка humanoid_32x48 (строки — см. таблицу раскладки). | P0 | 1 | готово |
 | `hero.male.layer.farmwear` | male_layer_farmwear.png | `public/assets/characters/heroes/male/male_layer_farmwear.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Пример сменного слоя одежды (мужской образ): рабочий комбинезон поверх базы, та же раскладка. Проверка системы смены одежды. | P2 | 2 | заглушка |
-| `hero.female.base` | female_base.png | `public/assets/characters/heroes/female/female_base.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Главный герой, женский образ: лист анимаций, кадр 32×48, видимое тело ≈16×32, ноги в точке (16, 44). Одежда по умолчанию. Раскладка humanoid_32x48 (строки — см. таблицу раскладки). | P0 | 1 | заглушка |
+| `hero.female.base` | female_base.png | `public/assets/characters/heroes/female/female_base.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Главный герой, женский образ: лист анимаций, кадр 32×48, видимое тело ≈16×32, ноги в точке (16, 44). Одежда по умолчанию. Раскладка humanoid_32x48 (строки — см. таблицу раскладки). | P0 | 1 | готово |
 | `hero.female.layer.farmwear` | female_layer_farmwear.png | `public/assets/characters/heroes/female/female_layer_farmwear.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Пример сменного слоя одежды (женский образ): рабочий комбинезон поверх базы, та же раскладка. Проверка системы смены одежды. | P2 | 2 | заглушка |
 
 ## NPC
@@ -85,8 +85,8 @@
 
 | ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `hero.male.portrait.default.neutral` | male_default_neutral.png | `public/assets/portraits/heroes/male/male_default_neutral.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: neutral. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | заглушка |
-| `hero.female.portrait.default.neutral` | female_default_neutral.png | `public/assets/portraits/heroes/female/female_default_neutral.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: neutral. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | заглушка |
+| `hero.male.portrait.default.neutral` | male_default_neutral.png | `public/assets/portraits/heroes/male/male_default_neutral.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: neutral. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | готово |
+| `hero.female.portrait.default.neutral` | female_default_neutral.png | `public/assets/portraits/heroes/female/female_default_neutral.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: neutral. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | готово |
 | `npc.village_head.portrait.default.neutral` | village_head_default_neutral.png | `public/assets/portraits/npc/village_head/village_head_default_neutral.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет старосты, эмоция: neutral. Нужен во вступительной сцене. | P0 | 1 | заглушка |
 | `hero.male.portrait.hud` | male_hud.png | `public/assets/portraits/heroes/male/male_hud.png` | 128×128 | PNG (linear) | да | 1 | 128×128 | центр (64, 64) | — | Портрет героя для HUD (голова и плечи) в круглой рамке. Пока отсутствует — используется обрезка полноразмерного портрета. | P1 | 2 | заглушка |
 | `hero.female.portrait.hud` | female_hud.png | `public/assets/portraits/heroes/female/female_hud.png` | 128×128 | PNG (linear) | да | 1 | 128×128 | центр (64, 64) | — | Портрет героя для HUD (голова и плечи) в круглой рамке. Пока отсутствует — используется обрезка полноразмерного портрета. | P1 | 2 | заглушка |
