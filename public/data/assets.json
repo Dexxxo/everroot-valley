@@ -3910,6 +3910,606 @@
       "placeholder": {
         "color": "#6f9a4a"
       }
+    },
+    {
+      "id": "crop.turnip",
+      "category": "vegetation",
+      "path": "assets/crops/turnip.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Репа: 6 кадров 16×16 в ряд — семена, всход, молодое растение, развитое растение, зрелый урожай (корнеплод виден над землёй), увядшее. Низ кадра = низ клетки грядки, растение по центру.",
+      "priority": "P0",
+      "stage": 3,
+      "placeholder": {
+        "color": "#7fae4a"
+      }
+    },
+    {
+      "id": "crop.radish",
+      "category": "vegetation",
+      "path": "assets/crops/radish.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Редис: 6 кадров 16×16 в ряд — семена, всход, молодое растение, развитое растение, зрелый урожай (красный корнеплод), увядшее. Формат как у crop.parsnip, плюс кадр увядания.",
+      "priority": "P0",
+      "stage": 3,
+      "placeholder": {
+        "color": "#b8504a"
+      }
+    },
+    {
+      "id": "crop.peas",
+      "category": "vegetation",
+      "path": "assets/crops/peas.png",
+      "width": 112,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 7,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Горох на опоре-шпалере: 7 кадров 16×32 — семена, всход, молодое растение, развитое растение, цветение, зрелые стручки, увядшее. После сбора растение возвращается к кадру «молодое растение» и плодоносит снова.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#6fae5a"
+      }
+    },
+    {
+      "id": "item.seeds_turnip",
+      "category": "items",
+      "path": "assets/items/item_seeds_turnip.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: семена репы (бумажный пакетик с рисунком репы). 16×16, контур как у остальных иконок.",
+      "priority": "P0",
+      "stage": 3,
+      "placeholder": {
+        "color": "#d8c090"
+      }
+    },
+    {
+      "id": "item.turnip",
+      "category": "items",
+      "path": "assets/items/item_turnip.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: репа (бело-фиолетовый корнеплод с ботвой). 16×16, контур как у остальных иконок.",
+      "priority": "P0",
+      "stage": 3,
+      "placeholder": {
+        "color": "#c8a0c8"
+      }
+    },
+    {
+      "id": "item.seeds_radish",
+      "category": "items",
+      "path": "assets/items/item_seeds_radish.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: семена редиса (пакетик с рисунком редиса). 16×16, контур как у остальных иконок.",
+      "priority": "P0",
+      "stage": 3,
+      "placeholder": {
+        "color": "#d8b090"
+      }
+    },
+    {
+      "id": "item.radish",
+      "category": "items",
+      "path": "assets/items/item_radish.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: редис (красный корнеплод с ботвой). 16×16, контур как у остальных иконок.",
+      "priority": "P0",
+      "stage": 3,
+      "placeholder": {
+        "color": "#c84a4a"
+      }
+    },
+    {
+      "id": "item.seeds_peas",
+      "category": "items",
+      "path": "assets/items/item_seeds_peas.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: семена гороха (пакетик с рисунком стручка). 16×16, контур как у остальных иконок.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#c8d090"
+      }
+    },
+    {
+      "id": "item.peas",
+      "category": "items",
+      "path": "assets/items/item_peas.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: горох (зелёные стручки). 16×16, контур как у остальных иконок.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#6aa84a"
+      }
+    },
+    {
+      "id": "item.fertilizer_basic",
+      "category": "items",
+      "path": "assets/items/item_fertilizer_basic.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: простое удобрение (холщовый мешочек). 16×16, контур как у остальных иконок.",
+      "priority": "P2",
+      "stage": 3,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "tiles.soil",
+      "category": "tiles",
+      "path": "assets/tiles/soil_autotile.png",
+      "width": 128,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 32,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Вспаханная земля, автотайлы: две сетки 4×4 по 16×16. Столбцы 0–3 — сухая земля, столбцы 4–7 — политая (темнее, влажный блеск). Номер варианта = маска соседей N=1, E=2, S=4, W=8; столбец = маска % 4, строка = маска ÷ 4. Вариант 0 — одиночная клетка со всех сторон закруглена, 15 — середина сплошной грядки без краёв. Край — там, где нет соседа: мягкий бортик земли к траве. Рисуется поверх травы, поэтому края прозрачные.",
+      "priority": "P0",
+      "stage": 3,
+      "placeholder": {
+        "color": "#7a5232"
+      }
+    },
+    {
+      "id": "fx.soil",
+      "category": "fx",
+      "path": "assets/fx/soil_clods.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Комья земли от удара мотыги: 4 кадра 16×16, разлёт вверх и в стороны и падение. Небольшие, без пыльного облака.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#7a5232"
+      }
+    },
+    {
+      "id": "ui.quality",
+      "category": "ui",
+      "path": "assets/ui/quality_marks.png",
+      "width": 32,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 8,
+      "frameHeight": 8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Метка качества в углу иконки предмета: 4 кадра 8×8 — обычное (пусто/прозрачно), хорошее (серебряная звезда), отличное (золотая), исключительное (фиолетовая сияющая).",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#e0c060"
+      }
+    },
+    {
+      "id": "ui.panel.shipping_report",
+      "category": "ui",
+      "path": "assets/ui/panel_shipping_report.png",
+      "width": 480,
+      "height": 360,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 480,
+      "frameHeight": 360,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "linear",
+      "purpose": "Фон отчёта о продажах после сна: пергаментный лист с декоративной рамкой из колосьев и монет, свободное поле под список (рамка ≤ 40 px по краям). Показывается поверх затемнённого экрана утром.",
+      "priority": "P2",
+      "stage": 3,
+      "placeholder": {
+        "color": "#e8d4a8"
+      }
+    },
+    {
+      "id": "ui.panel.trade",
+      "category": "ui",
+      "path": "assets/ui/panel_trade.png",
+      "width": 560,
+      "height": 380,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 560,
+      "frameHeight": 380,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "linear",
+      "purpose": "Фон окна торговли в лавке: пергамент с деревянной планкой-вывеской сверху (место под название лавки), слева поле под товары, справа под сумку. Рамка ≤ 40 px.",
+      "priority": "P2",
+      "stage": 3,
+      "placeholder": {
+        "color": "#e8d4a8"
+      }
+    },
+    {
+      "id": "building.shop",
+      "category": "buildings",
+      "path": "assets/buildings/shop_seeds.png",
+      "width": 96,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Семенная лавка Томаса в Эвервуде: одноэтажный дом с витриной, вывеской с ростком и навесом над дверью, ящики с рассадой у входа. Дверь по центру нижнего края. Основание 6×3 тайла, крыша выше.",
+      "priority": "P0",
+      "stage": 3,
+      "placeholder": {
+        "color": "#b0703a"
+      }
+    },
+    {
+      "id": "building.house_thomas",
+      "category": "buildings",
+      "path": "assets/buildings/house_thomas.png",
+      "width": 80,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 80,
+      "frameHeight": 96,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Дом Томаса в Эвервуде: аккуратный жилой дом, дверь по центру нижнего края. Стиль как у building.house_old, но ухоженный.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#a0603a"
+      }
+    },
+    {
+      "id": "building.house_village_a",
+      "category": "buildings",
+      "path": "assets/buildings/house_village_a.png",
+      "width": 80,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 80,
+      "frameHeight": 96,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Пустующий дом поселения (будущий житель): заколоченные окна, табличка «Сдаётся». Дверь по центру нижнего края.",
+      "priority": "P2",
+      "stage": 3,
+      "placeholder": {
+        "color": "#90603a"
+      }
+    },
+    {
+      "id": "building.house_village_b",
+      "category": "buildings",
+      "path": "assets/buildings/house_village_b.png",
+      "width": 96,
+      "height": 80,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 80,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Будущая постройка Эвервуда: строительные леса, доски, мешки — дом ещё строится.",
+      "priority": "P2",
+      "stage": 3,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "building.shop_counter",
+      "category": "furniture",
+      "path": "assets/furniture/shop_counter.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Прилавок лавки (вид спереди): деревянная стойка с весами и корзиной семян. Продавец стоит за ним, сверху.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#8a5a32"
+      }
+    },
+    {
+      "id": "building.shop_shelf",
+      "category": "furniture",
+      "path": "assets/furniture/shop_shelf.png",
+      "width": 32,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Стеллаж лавки с мешочками семян, горшками рассады и инструментами, у стены.",
+      "priority": "P2",
+      "stage": 3,
+      "placeholder": {
+        "color": "#8a5a32"
+      }
+    },
+    {
+      "id": "npc.thomas.base",
+      "category": "npc",
+      "path": "assets/characters/npc/thomas/thomas_base.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Томас, владелец семенной лавки (43 года, практичный и спокойный): лист анимаций 32×48, раскладка humanoid_32x48. Короткие тёмные волосы с проседью, аккуратная борода, фартук лавочника поверх рубашки, закатанные рукава. Нужны строки idle и walk (0–7), interact (12–15).",
+      "priority": "P0",
+      "stage": 3,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.thomas.portrait.default.neutral",
+      "category": "portraits",
+      "path": "assets/portraits/npc/thomas/thomas_default_neutral.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет Томаса для диалогов: спокойное. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P0",
+      "stage": 3,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.thomas.portrait.default.happy",
+      "category": "emotions",
+      "path": "assets/portraits/npc/thomas/thomas_default_happy.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет Томаса для диалогов: доброжелательная улыбка. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.thomas.portrait.default.thoughtful",
+      "category": "emotions",
+      "path": "assets/portraits/npc/thomas/thomas_default_thoughtful.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет Томаса для диалогов: задумчивое, рука у бороды. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.thomas.portrait.default.surprised",
+      "category": "emotions",
+      "path": "assets/portraits/npc/thomas/thomas_default_surprised.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет Томаса для диалогов: удивлённое. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
     }
   ]
 }

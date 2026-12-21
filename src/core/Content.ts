@@ -18,6 +18,11 @@ import type { SurfaceCatalog } from '../systems/EnvironmentSystem';
 import { ScriptLibrary } from '../systems/CutsceneSystem';
 import type { CalendarState } from './CalendarSystem';
 
+import type { FarmingConfig } from '../systems/FarmingSystem';
+import type { EconomyConfig } from '../systems/EconomySystem';
+import type { WeatherDefinition } from '../systems/WeatherSystem';
+import type { NpcDefinitionData } from '../systems/NpcScheduler';
+
 /**
  * База игрового контента. Всё загружается из public/data — код не содержит
  * ни персонажей, ни карт, ни текстов. Индекс файлов — public/data/content.json.
@@ -33,10 +38,23 @@ export interface ContentIndex {
     gold: number;
     calendar: CalendarState;
     inventory?: [string, number][];
+    /** Вместимость сумки новой игры (старые сохранения сохраняют свою). */
+    inventorySize?: number;
     quests?: string[];
   };
   scripts_daily: { exhausted: string };
   stage2: Record<'furniture' | 'effects' | 'skills' | 'spells' | 'unlocks' | 'quests', string>;
+  stage3: Record<'farming' | 'economy' | 'weather' | 'npcs' | 'mail', string>;
+}
+
+export interface LetterDefinition {
+  id: string;
+  from: string;
+  title: string;
+  text: string;
+  availableWhen?: unknown;
+  /** Флаг, который ставится при прочтении. */
+  setsFlag?: string;
 }
 
 export interface MenuConfig {
@@ -68,6 +86,11 @@ export class ContentDatabase {
   items: ItemDefinition[] = [];
   cast: CastMember[] = [];
   lighting!: LightingConfig;
+  farming!: FarmingConfig;
+  economy!: EconomyConfig;
+  weather: WeatherDefinition[] = [];
+  npcs: NpcDefinitionData[] = [];
+  letters: LetterDefinition[] = [];
   menu!: MenuConfig;
   credits!: CreditsData;
   character!: CharacterConfig;
@@ -128,6 +151,19 @@ export class ContentDatabase {
     this.unlocks = unlocks.unlocks;
     this.quests = quests.quests;
     this.surfaces = surfaces;
+    const s3 = index.stage3;
+    const [farming, economy, weather, npcs, mail] = await Promise.all([
+      this.json<FarmingConfig>(s3.farming),
+      this.json<EconomyConfig>(s3.economy),
+      this.json<{ weather: WeatherDefinition[] }>(s3.weather),
+      this.json<{ npcs: NpcDefinitionData[] }>(s3.npcs),
+      this.json<{ letters: LetterDefinition[] }>(s3.mail),
+    ]);
+    this.farming = farming;
+    this.economy = economy;
+    this.weather = weather.weather;
+    this.npcs = npcs.npcs;
+    this.letters = mail.letters;
     const bundles = await Promise.all(index.scripts.map((p) => this.json<ScriptBundle>(p)));
     for (const b of bundles) this.scripts.add(b.scripts);
   }

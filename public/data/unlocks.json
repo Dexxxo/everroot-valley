@@ -127,6 +127,57 @@
       "conditions": {
         "blueprint": "blueprint.sofa_two"
       }
+    },
+    {
+      "id": "unlock.crop.peas",
+      "name": "Семена гороха",
+      "notify": "В лавке Томаса появились семена гороха.",
+      "conditions": {
+        "any": [
+          {
+            "skill": {
+              "id": "farming",
+              "level": 1
+            }
+          },
+          {
+            "flag": "npc.thomas.peas_offered"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unlock.fertilizer_basic",
+      "name": "Простое удобрение",
+      "notify": "Фермерство 2: Томас теперь продаёт простое удобрение.",
+      "conditions": {
+        "skill": {
+          "id": "farming",
+          "level": 2
+        }
+      }
+    },
+    {
+      "id": "unlock.blueprint.chest",
+      "name": "Чертёж сундука",
+      "notify": "Фермерство 3: в лавке Томаса можно купить сундук.",
+      "conditions": {
+        "skill": {
+          "id": "farming",
+          "level": 3
+        }
+      }
+    },
+    {
+      "id": "unlock.tool_upgrades",
+      "name": "Улучшение инструментов",
+      "notify": "Фермерство 4: говорят, в Эвервуд скоро приедет кузнец — он сможет улучшить инструменты.",
+      "conditions": {
+        "skill": {
+          "id": "farming",
+          "level": 4
+        }
+      }
     }
   ]
 }

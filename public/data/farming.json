@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "farmMaps": [
+    "map.farm"
+  ],
+  "outdoorMaps": [
+    "map.farm",
+    "map.settlement"
+  ],
+  "tillableTiles": [
+    "grass_a",
+    "grass_b",
+    "grass_c",
+    "grass_overgrown",
+    "tall_grass",
+    "dirt",
+    "clover",
+    "flowers_yellow",
+    "flowers_white",
+    "flowers_pink",
+    "flowers_blue",
+    "grass_shadow",
+    "tilled_soil",
+    "tilled_watered"
+  ],
+  "waterTiles": [
+    "water_deep",
+    "water_shallow",
+    "lily_pads"
+  ],
+  "tools": {
+    "hoe": {
+      "energy": 2
+    },
+    "wateringCan": {
+      "energy": 1,
+      "capacity": 40
+    }
+  },
+  "xp": {
+    "firstPlantOfCrop": 10
+  },
+  "quality": {
+    "good": {
+      "base": 0.02,
+      "perLevel": 0.03
+    },
+    "excellent": {
+      "fromLevel": 3,
+      "perLevel": 0.02
+    },
+    "exceptional": {
+      "fromLevel": 6,
+      "perLevel": 0.01
+    }
+  },
+  "fertilizers": [
+    {
+      "id": "fertilizer.basic",
+      "item": "item.fertilizer_basic",
+      "qualityBonus": 0.1
+    }
+  ],
+  "crops": [
+    {
+      "id": "crop.turnip",
+      "name": "Репа",
+      "seedItem": "item.seeds_turnip",
+      "harvestItem": "item.turnip",
+      "seasons": [
+        "spring"
+      ],
+      "sprite": "crop.turnip",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 1,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 8
+    },
+    {
+      "id": "crop.radish",
+      "name": "Редис",
+      "seedItem": "item.seeds_radish",
+      "harvestItem": "item.radish",
+      "seasons": [
+        "spring"
+      ],
+      "sprite": "crop.radish",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 12
+    },
+    {
+      "id": "crop.peas",
+      "name": "Горох",
+      "seedItem": "item.seeds_peas",
+      "harvestItem": "item.peas",
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "sprite": "crop.peas",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 1,
+          "frame": 3
+        },
+        {
+          "id": "flower",
+          "days": 1,
+          "frame": 4
+        }
+      ],
+      "ripeFrame": 5,
+      "witheredFrame": 6,
+      "regrowDays": 3,
+      "harvestXp": 6
+    }
+  ],
+  "animationFallbacks": {
+    "plant": "interact",
+    "harvest": "interact"
+  }
+}

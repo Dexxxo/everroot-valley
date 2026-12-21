@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "npcs": [
+    {
+      "id": "npc.thomas",
+      "name": "Томас",
+      "age": 43,
+      "profession": "Владелец семенной лавки",
+      "traits": [
+        "практичный",
+        "спокойный",
+        "ценит честность",
+        "надёжный"
+      ],
+      "sprite": "npc.thomas.base",
+      "speed": 40,
+      "startNode": "home",
+      "dialogue": "dialogue.thomas.talk",
+      "nodes": {
+        "home": {
+          "map": "map.settlement",
+          "x": 544,
+          "y": 236,
+          "hidden": true
+        },
+        "home_door": {
+          "map": "map.settlement",
+          "x": 544,
+          "y": 254,
+          "facing": "down"
+        },
+        "shop_door_out": {
+          "map": "map.settlement",
+          "x": 352,
+          "y": 270,
+          "facing": "up"
+        },
+        "shop_door_in": {
+          "map": "map.shop",
+          "x": 112,
+          "y": 134,
+          "facing": "up"
+        },
+        "counter": {
+          "map": "map.shop",
+          "x": 112,
+          "y": 78,
+          "facing": "down"
+        }
+      },
+      "links": [
+        [
+          "home",
+          "home_door",
+          "door"
+        ],
+        [
+          "home_door",
+          "shop_door_out",
+          "walk"
+        ],
+        [
+          "shop_door_out",
+          "shop_door_in",
+          "door"
+        ],
+        [
+          "shop_door_in",
+          "counter",
+          "walk"
+        ]
+      ],
+      "schedule": [
+        {
+          "at": "00:00",
+          "node": "home",
+          "activity": "rest"
+        },
+        {
+          "at": "08:30",
+          "node": "counter",
+          "activity": "work"
+        },
+        {
+          "at": "18:00",
+          "node": "home",
+          "activity": "rest"
+        }
+      ]
+    }
+  ]
+}

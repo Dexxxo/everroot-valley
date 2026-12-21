@@ -12,7 +12,7 @@ import type { ReputationState } from './ReputationSystem';
  * в тестах — память). Формат версионируется: при изменении структуры добавьте миграцию
  * в MIGRATIONS, и старые сохранения продолжат загружаться.
  */
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 export interface PlayerProfile {
   name: string;
@@ -222,6 +222,28 @@ export const MIGRATIONS: Record<number, Migration> = {
       magic: d.ext?.magic ?? { cooldowns: {} },
       building: d.ext?.building ?? { placed: [], rooms: {}, seededMaps: [], nextUid: 1 },
       quests: d.ext?.quests ?? { active: ['quest.settle_in'] },
+    },
+  }),
+  /**
+   * 2 → 3 (этап 03): качество предметов, грядки, ящик продажи, погода, NPC, почта.
+   * Ячейки без качества получают «обычное». Стартовые семена, деньги и мебель
+   * повторно НЕ выдаются: новые системы просто начинают с пустого состояния.
+   * Задание «Первые грядки» добавляется к активным, чтобы старая игра тоже его получила.
+   */
+  2: (d) => ({
+    ...d,
+    version: 3,
+    inventory: {
+      ...d.inventory,
+      slots: (d.inventory?.slots ?? []).map((s: any) => (s ? { ...s, quality: s.quality ?? 0 } : null)),
+    },
+    ext: {
+      ...(d.ext ?? {}),
+      quests: {
+        ...(d.ext?.quests ?? {}),
+        active: [...new Set([...(d.ext?.quests?.active ?? []), 'quest.first_field'])],
+      },
+      day: d.ext?.day ?? { lastEnded: Math.max(0, (d.calendar ? ((d.calendar.year - 1) * 4 * 28 + ['spring', 'summer', 'autumn', 'winter'].indexOf(d.calendar.season) * 28 + d.calendar.day) : 1) - 1) },
     },
   }),
 };

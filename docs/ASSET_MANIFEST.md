@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 110 из 153.** Отсутствуют: P0 — 12, P1 — 25, P2 — 6, P3 — 0.
+**Готово файлов: 110 из 179.** Отсутствуют: P0 — 22, P1 — 35, P2 — 12, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -65,6 +65,9 @@
 | `ui.icon.effects` | icon_effects.png | `public/assets/ui/icon_effects.png` | 144×16 | PNG (nearest) | да | 9 | 16×16 | левый верх (0, 0) | — | Иконки временных эффектов 16×16: скорость, удача, инструменты, экономия энергии, защита, здоровье, мана, магическая сила, качество. | P1 | 2 | заглушка |
 | `ui.build.cell` | build_cell.png | `public/assets/ui/build_cell.png` | 32×16 | PNG (nearest) | да | 2 | 16×16 | левый верх (0, 0) | — | Клетка строительной сетки 16×16: можно (зелёная), нельзя (красная). | P1 | 2 | заглушка |
 | `ui.build.toolbar_icons` | build_toolbar_icons.png | `public/assets/ui/build_toolbar_icons.png` | 192×32 | PNG (linear) | да | 6 | 32×32 | левый верх (0, 0) | — | Иконки режима строительства 32×32: разместить, переместить, повернуть, убрать, пол, обои. | P1 | 2 | заглушка |
+| `ui.quality` | quality_marks.png | `public/assets/ui/quality_marks.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Метка качества в углу иконки предмета: 4 кадра 8×8 — обычное (пусто/прозрачно), хорошее (серебряная звезда), отличное (золотая), исключительное (фиолетовая сияющая). | P1 | 3 | заглушка |
+| `ui.panel.shipping_report` | panel_shipping_report.png | `public/assets/ui/panel_shipping_report.png` | 480×360 | PNG (linear) | да | 1 | 480×360 | центр (240, 180) | — | Фон отчёта о продажах после сна: пергаментный лист с декоративной рамкой из колосьев и монет, свободное поле под список (рамка ≤ 40 px по краям). Показывается поверх затемнённого экрана утром. | P2 | 3 | заглушка |
+| `ui.panel.trade` | panel_trade.png | `public/assets/ui/panel_trade.png` | 560×380 | PNG (linear) | да | 1 | 560×380 | центр (280, 190) | — | Фон окна торговли в лавке: пергамент с деревянной планкой-вывеской сверху (место под название лавки), слева поле под товары, справа под сумку. Рамка ≤ 40 px. | P2 | 3 | заглушка |
 
 ## Главные герои
 
@@ -80,6 +83,7 @@
 | ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `npc.village_head.base` | village_head_base.png | `public/assets/characters/npc/village_head/village_head_base.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Староста поселения (черновое имя Ольден): лист анимаций 32×48, раскладка humanoid_32x48 — общий стандарт с героями. | P1 | 3 | готово |
+| `npc.thomas.base` | thomas_base.png | `public/assets/characters/npc/thomas/thomas_base.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Томас, владелец семенной лавки (43 года, практичный и спокойный): лист анимаций 32×48, раскладка humanoid_32x48. Короткие тёмные волосы с проседью, аккуратная борода, фартук лавочника поверх рубашки, закатанные рукава. Нужны строки idle и walk (0–7), interact (12–15). | P0 | 3 | заглушка |
 
 ## Портреты
 
@@ -90,6 +94,7 @@
 | `npc.village_head.portrait.default.neutral` | village_head_default_neutral.png | `public/assets/portraits/npc/village_head/village_head_default_neutral.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет старосты, эмоция: neutral. Нужен во вступительной сцене. | P0 | 1 | готово |
 | `hero.male.portrait.hud` | male_hud.png | `public/assets/portraits/heroes/male/male_hud.png` | 128×128 | PNG (linear) | да | 1 | 128×128 | центр (64, 64) | — | Портрет героя для HUD (голова и плечи) в круглой рамке. Пока отсутствует — используется обрезка полноразмерного портрета. | P1 | 2 | заглушка |
 | `hero.female.portrait.hud` | female_hud.png | `public/assets/portraits/heroes/female/female_hud.png` | 128×128 | PNG (linear) | да | 1 | 128×128 | центр (64, 64) | — | Портрет героя для HUD (голова и плечи) в круглой рамке. Пока отсутствует — используется обрезка полноразмерного портрета. | P1 | 2 | заглушка |
+| `npc.thomas.portrait.default.neutral` | thomas_default_neutral.png | `public/assets/portraits/npc/thomas/thomas_default_neutral.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет Томаса для диалогов: спокойное. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена. | P0 | 3 | заглушка |
 
 ## Эмоции
 
@@ -111,6 +116,9 @@
 | `npc.village_head.portrait.default.thoughtful` | village_head_default_thoughtful.png | `public/assets/portraits/npc/village_head/village_head_default_thoughtful.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет старосты, эмоция: thoughtful. Нужен во вступительной сцене. | P0 | 1 | готово |
 | `npc.village_head.portrait.default.surprised` | village_head_default_surprised.png | `public/assets/portraits/npc/village_head/village_head_default_surprised.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет старосты, эмоция: surprised. Нужен во вступительной сцене. | P0 | 1 | готово |
 | `ui.emote_bubbles` | emote_bubbles.png | `public/assets/emotions/emote_bubbles.png` | 128×16 | PNG (nearest) | да | 8 | 16×16 | низ по центру (8, 16) | — | Пузыри эмоций над персонажами в мире: 8 кадров 16×16 (радость, сердце, удивление, вопрос, злость, грусть, многоточие, нота). | P1 | 1 | заглушка |
+| `npc.thomas.portrait.default.happy` | thomas_default_happy.png | `public/assets/portraits/npc/thomas/thomas_default_happy.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет Томаса для диалогов: доброжелательная улыбка. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена. | P1 | 3 | заглушка |
+| `npc.thomas.portrait.default.thoughtful` | thomas_default_thoughtful.png | `public/assets/portraits/npc/thomas/thomas_default_thoughtful.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет Томаса для диалогов: задумчивое, рука у бороды. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена. | P1 | 3 | заглушка |
+| `npc.thomas.portrait.default.surprised` | thomas_default_surprised.png | `public/assets/portraits/npc/thomas/thomas_default_surprised.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет Томаса для диалогов: удивлённое. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена. | P1 | 3 | заглушка |
 
 ## Кат-сцены
 
@@ -136,6 +144,7 @@
 | `wall.plaster_cream` | wall_plaster_cream.png | `public/assets/tiles/walls/wall_plaster_cream.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | левый верх (0, 0) | — | Обои «Светлая штукатурка»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали. | P0 | 2 | готово |
 | `wall.wood_panel` | wall_wood_panel.png | `public/assets/tiles/walls/wall_wood_panel.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | левый верх (0, 0) | — | Обои «Деревянные панели»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали. | P1 | 2 | готово |
 | `wall.floral` | wall_floral.png | `public/assets/tiles/walls/wall_floral.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | левый верх (0, 0) | — | Обои «Обои с цветами»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали. | P1 | 2 | готово |
+| `tiles.soil` | soil_autotile.png | `public/assets/tiles/soil_autotile.png` | 128×64 | PNG (nearest) | да | 32 | 16×16 | левый верх (0, 0) | — | Вспаханная земля, автотайлы: две сетки 4×4 по 16×16. Столбцы 0–3 — сухая земля, столбцы 4–7 — политая (темнее, влажный блеск). Номер варианта = маска соседей N=1, E=2, S=4, W=8; столбец = маска % 4, строка = маска ÷ 4. Вариант 0 — одиночная клетка со всех сторон закруглена, 15 — середина сплошной грядки без краёв. Край — там, где нет соседа: мягкий бортик земли к траве. Рисуется поверх травы, поэтому края прозрачные. | P0 | 3 | заглушка |
 
 ## Здания и мебель
 
@@ -161,6 +170,10 @@
 | `furniture.door_wood.down` | door_wood_down.png | `public/assets/furniture/door_wood_down.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | down | Мебель «Деревянная дверь», ориентация down: в стене, вид спереди; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | готово |
 | `furniture.door_wood.left` | door_wood_left.png | `public/assets/furniture/door_wood_left.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | left | Мебель «Деревянная дверь», ориентация left: в боковой стене; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | готово |
 | `furniture.sofa_two.down` | sofa_two_down.png | `public/assets/furniture/sofa_two_down.png` | 48×32 | PNG (nearest) | да | 1 | 48×32 | низ по центру (24, 32) | down | Мебель «Диван на двоих (модель данных, этап 3)», ориентация down: два независимых места. Кадр 48×32, точка привязки — низ по центру занимаемой площади. | P2 | 2 | готово |
+| `building.shop` | shop_seeds.png | `public/assets/buildings/shop_seeds.png` | 96×96 | PNG (nearest) | да | 1 | 96×96 | низ по центру (48, 96) | — | Семенная лавка Томаса в Эвервуде: одноэтажный дом с витриной, вывеской с ростком и навесом над дверью, ящики с рассадой у входа. Дверь по центру нижнего края. Основание 6×3 тайла, крыша выше. | P0 | 3 | заглушка |
+| `building.house_thomas` | house_thomas.png | `public/assets/buildings/house_thomas.png` | 80×96 | PNG (nearest) | да | 1 | 80×96 | низ по центру (40, 96) | — | Дом Томаса в Эвервуде: аккуратный жилой дом, дверь по центру нижнего края. Стиль как у building.house_old, но ухоженный. | P1 | 3 | заглушка |
+| `building.house_village_a` | house_village_a.png | `public/assets/buildings/house_village_a.png` | 80×96 | PNG (nearest) | да | 1 | 80×96 | низ по центру (40, 96) | — | Пустующий дом поселения (будущий житель): заколоченные окна, табличка «Сдаётся». Дверь по центру нижнего края. | P2 | 3 | заглушка |
+| `building.house_village_b` | house_village_b.png | `public/assets/buildings/house_village_b.png` | 96×80 | PNG (nearest) | да | 1 | 96×80 | низ по центру (48, 80) | — | Будущая постройка Эвервуда: строительные леса, доски, мешки — дом ещё строится. | P2 | 3 | заглушка |
 
 ## Растительность и природные объекты
 
@@ -180,6 +193,9 @@
 | `crop.strawberry` | strawberry.png | `public/assets/crops/strawberry.png` | 80×16 | PNG (nearest) | да | 5 | 16×16 | низ по центру (8, 16) | — | Клубника: 5 кадров роста (семена, всход, молодое растение, развитое растение/цветение, зрелый урожай). Графика подготовлена для будущей реализации земледелия; игровой контент ещё не подключён. | P1 | 2 | готово |
 | `crop.tomato` | tomato.png | `public/assets/crops/tomato.png` | 80×16 | PNG (nearest) | да | 5 | 16×16 | низ по центру (8, 16) | — | Томат: 5 кадров роста (семена, всход, молодое растение, развитое растение/цветение, зрелый урожай). Графика подготовлена для будущей реализации земледелия; игровой контент ещё не подключён. | P1 | 2 | готово |
 | `crop.pumpkin` | pumpkin.png | `public/assets/crops/pumpkin.png` | 80×16 | PNG (nearest) | да | 5 | 16×16 | низ по центру (8, 16) | — | Тыква: 5 кадров роста (семена, всход, молодое растение, развитое растение/цветение, зрелый урожай). Графика подготовлена для будущей реализации земледелия; игровой контент ещё не подключён. | P1 | 2 | готово |
+| `crop.turnip` | turnip.png | `public/assets/crops/turnip.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Репа: 6 кадров 16×16 в ряд — семена, всход, молодое растение, развитое растение, зрелый урожай (корнеплод виден над землёй), увядшее. Низ кадра = низ клетки грядки, растение по центру. | P0 | 3 | заглушка |
+| `crop.radish` | radish.png | `public/assets/crops/radish.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Редис: 6 кадров 16×16 в ряд — семена, всход, молодое растение, развитое растение, зрелый урожай (красный корнеплод), увядшее. Формат как у crop.parsnip, плюс кадр увядания. | P0 | 3 | заглушка |
+| `crop.peas` | peas.png | `public/assets/crops/peas.png` | 112×32 | PNG (nearest) | да | 7 | 16×32 | низ по центру (8, 32) | — | Горох на опоре-шпалере: 7 кадров 16×32 — семена, всход, молодое растение, развитое растение, цветение, зрелые стручки, увядшее. После сбора растение возвращается к кадру «молодое растение» и плодоносит снова. | P1 | 3 | заглушка |
 
 ## Инструменты
 
@@ -212,6 +228,13 @@
 | `fx.water.pour` | water_pour.png | `public/assets/fx/water_pour.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Струя воды из лейки. 4 кадр(ов) 16×16. | P1 | 2 | готово |
 | `item.food_berry_tea` | item_food_berry_tea.png | `public/assets/items/item_food_berry_tea.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: Ягодный чай. | P1 | 2 | заглушка |
 | `item.blueprint` | item_blueprint.png | `public/assets/items/item_blueprint.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: Чертёж. | P1 | 2 | заглушка |
+| `item.seeds_turnip` | item_seeds_turnip.png | `public/assets/items/item_seeds_turnip.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: семена репы (бумажный пакетик с рисунком репы). 16×16, контур как у остальных иконок. | P0 | 3 | заглушка |
+| `item.turnip` | item_turnip.png | `public/assets/items/item_turnip.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: репа (бело-фиолетовый корнеплод с ботвой). 16×16, контур как у остальных иконок. | P0 | 3 | заглушка |
+| `item.seeds_radish` | item_seeds_radish.png | `public/assets/items/item_seeds_radish.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: семена редиса (пакетик с рисунком редиса). 16×16, контур как у остальных иконок. | P0 | 3 | заглушка |
+| `item.radish` | item_radish.png | `public/assets/items/item_radish.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: редис (красный корнеплод с ботвой). 16×16, контур как у остальных иконок. | P0 | 3 | заглушка |
+| `item.seeds_peas` | item_seeds_peas.png | `public/assets/items/item_seeds_peas.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: семена гороха (пакетик с рисунком стручка). 16×16, контур как у остальных иконок. | P1 | 3 | заглушка |
+| `item.peas` | item_peas.png | `public/assets/items/item_peas.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: горох (зелёные стручки). 16×16, контур как у остальных иконок. | P1 | 3 | заглушка |
+| `item.fertilizer_basic` | item_fertilizer_basic.png | `public/assets/items/item_fertilizer_basic.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: простое удобрение (холщовый мешочек). 16×16, контур как у остальных иконок. | P2 | 3 | заглушка |
 
 ## Освещение и магические эффекты
 

@@ -229,6 +229,13 @@ export function evaluateCondition(c: Condition, ctx: ScriptContext): boolean {
     const value = lookup(ctx.vars, c.var);
     if (c.in) return c.in.includes(value);
     if (c.equals !== undefined) return value === c.equals;
+    if (c.gte !== undefined || c.lt !== undefined) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return false;
+      if (c.gte !== undefined && n < c.gte) return false;
+      if (c.lt !== undefined && n >= c.lt) return false;
+      return true;
+    }
     return Boolean(value);
   }
   if ('relationship' in c) {

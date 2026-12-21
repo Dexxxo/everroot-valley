@@ -412,13 +412,13 @@ describe('Совместимость сохранений и документа�
     };
     await storage.set('save:auto', v1);
     const loaded = (await new SaveSystem(storage).load('auto'))!;
-    expect(SAVE_VERSION).toBe(2);
-    expect(loaded.version).toBe(2);
+    expect(SAVE_VERSION).toBeGreaterThanOrEqual(2);
+    expect(loaded.version).toBe(SAVE_VERSION); // цепочка миграций 1 → 2 → 3
     expect(loaded.player.x).toBe(264);
     expect(loaded.world.entities['farm:weeds_001'].removed).toBe(true);
     expect((loaded.ext as any).stats.values.energy).toBe(100);
     expect((loaded.ext as any).building.placed).toEqual([]);
-    expect((loaded.ext as any).quests.active).toEqual(['quest.settle_in']);
+    expect((loaded.ext as any).quests.active).toEqual(['quest.settle_in', 'quest.first_field']);
   });
 
   it('docs/ASSET_MANIFEST.md соответствует assets.json', () => {

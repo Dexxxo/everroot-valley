@@ -14,6 +14,20 @@
           "surprised": "npc.village_head.portrait.default.surprised"
         }
       }
+    },
+    {
+      "id": "npc.thomas",
+      "name": "Томас",
+      "nameColor": "#5a4a1e",
+      "defaultOutfit": "default",
+      "portraits": {
+        "default": {
+          "neutral": "npc.thomas.portrait.default.neutral",
+          "happy": "npc.thomas.portrait.default.happy",
+          "thoughtful": "npc.thomas.portrait.default.thoughtful",
+          "surprised": "npc.thomas.portrait.default.surprised"
+        }
+      }
     }
   ]
 }

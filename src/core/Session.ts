@@ -61,7 +61,12 @@ export class GameSession {
     s.mapId = ng.map;
     s.pendingSpawn = ng.spawn;
     s.gold = ng.gold;
-    for (const [id, qty] of ng.inventory ?? []) s.inventory.add(id, qty);
+    const size = ng.inventorySize ?? 36;
+    s.inventory.size = size;
+    s.inventory.slots = new Array(size).fill(null);
+    for (const [id, qty] of ng.inventory ?? []) {
+      if (s.inventory.add(id, qty) > 0) throw new Error(`Стартовый набор не помещается в сумку: ${id}`);
+    }
     s.systems = new SessionSystems(s, content);
     return s;
   }
@@ -113,6 +118,22 @@ export class GameSession {
     };
   }
 
+  /** Дополнительные переменные сценариев от сцены (npc.atCounter, npc.talkedToday…). */
+  extraVars: Record<string, unknown> = {};
+
+  /** inv.item.wood → количество (для условий диалогов). */
+  private inventoryVars(): Record<string, unknown> {
+    const out: Record<string, any> = {};
+    for (const sl of this.inventory.slots) {
+      if (!sl) continue;
+      const parts = sl.itemId.split('.');
+      let o = out;
+      for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]] ??= {};
+      o[parts[parts.length - 1]] = (o[parts[parts.length - 1]] ?? 0) + sl.quantity;
+    }
+    return out;
+  }
+
   /** Переменные для сценариев: {player.name}, {player.farmName}, условия по сезону и т. п. */
   scriptVars(): Record<string, unknown> {
     const heroKey = heroKeyOf(this.profile.hero);
@@ -128,6 +149,9 @@ export class GameSession {
       },
       calendar: { ...this.calendar.serialize(), weekday: this.calendar.weekday, totalDays: this.calendar.totalDays },
       time: { minute: this.clock.displayMinute },
+      season: this.calendar.season,
+      inv: this.inventoryVars(),
+      ...this.extraVars,
     };
   }
 

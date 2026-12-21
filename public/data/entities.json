@@ -39,9 +39,9 @@
         "h": 13
       },
       "interaction": {
-        "script": "dialogue.shipping_bin.intro",
-        "prompt": "Осмотреть",
-        "range": 22
+        "prompt": "Ящик продажи",
+        "range": 22,
+        "action": "open_shipping"
       },
       "tags": [
         "container",
@@ -59,9 +59,10 @@
         "h": 5
       },
       "interaction": {
-        "script": "dialogue.mailbox.empty",
         "prompt": "Проверить почту",
-        "range": 20
+        "range": 20,
+        "action": "read_mail",
+        "script": "dialogue.mailbox.empty"
       },
       "tags": [
         "mail"
@@ -219,6 +220,165 @@
       "tags": [
         "debris",
         "choppable"
+      ]
+    },
+    {
+      "id": "entity.shop_seeds",
+      "name": "Семенная лавка",
+      "sprite": "building.shop",
+      "collider": {
+        "x": -46,
+        "y": -44,
+        "w": 92,
+        "h": 42
+      },
+      "interaction": {
+        "prompt": "Войти в лавку",
+        "range": 20,
+        "offset": [
+          0,
+          4
+        ],
+        "transition": {
+          "map": "map.shop",
+          "spawn": "spawn.entry"
+        },
+        "hours": {
+          "open": "09:00",
+          "close": "18:00",
+          "closedScript": "dialogue.shop.closed"
+        }
+      },
+      "tags": [
+        "building",
+        "shop"
+      ]
+    },
+    {
+      "id": "entity.house_thomas",
+      "name": "Дом Томаса",
+      "sprite": "building.house_thomas",
+      "collider": {
+        "x": -40,
+        "y": -46,
+        "w": 80,
+        "h": 44
+      },
+      "interaction": {
+        "prompt": "Постучать",
+        "range": 20,
+        "offset": [
+          0,
+          4
+        ],
+        "script": "dialogue.thomas.house"
+      },
+      "tags": [
+        "building"
+      ]
+    },
+    {
+      "id": "entity.house_village_a",
+      "name": "Пустующий дом",
+      "sprite": "building.house_village_a",
+      "collider": {
+        "x": -40,
+        "y": -46,
+        "w": 80,
+        "h": 44
+      },
+      "interaction": {
+        "prompt": "Осмотреть",
+        "range": 20,
+        "offset": [
+          0,
+          4
+        ],
+        "script": "dialogue.settlement.empty_house"
+      },
+      "tags": [
+        "building",
+        "future"
+      ]
+    },
+    {
+      "id": "entity.house_village_b",
+      "name": "Стройка",
+      "sprite": "building.house_village_b",
+      "collider": {
+        "x": -46,
+        "y": -36,
+        "w": 92,
+        "h": 34
+      },
+      "interaction": {
+        "prompt": "Осмотреть",
+        "range": 20,
+        "script": "dialogue.settlement.construction"
+      },
+      "tags": [
+        "building",
+        "future"
+      ]
+    },
+    {
+      "id": "entity.signpost_farm",
+      "name": "Указатель",
+      "sprite": "building.signpost",
+      "collider": {
+        "x": -3,
+        "y": -4,
+        "w": 6,
+        "h": 4
+      },
+      "interaction": {
+        "prompt": "Прочитать",
+        "range": 18,
+        "script": "dialogue.settlement.sign"
+      },
+      "tags": [
+        "sign"
+      ]
+    },
+    {
+      "id": "entity.shop_counter",
+      "name": "Прилавок",
+      "sprite": "building.shop_counter",
+      "collider": {
+        "x": -24,
+        "y": -14,
+        "w": 48,
+        "h": 12
+      },
+      "interaction": {
+        "prompt": "Торговать",
+        "range": 20,
+        "offset": [
+          0,
+          2
+        ],
+        "action": "open_shop",
+        "args": {
+          "shop": "shop.seeds"
+        }
+      },
+      "tags": [
+        "shop",
+        "counter"
+      ]
+    },
+    {
+      "id": "entity.shop_shelf",
+      "name": "Стеллаж",
+      "sprite": "building.shop_shelf",
+      "collider": {
+        "x": -15,
+        "y": -12,
+        "w": 30,
+        "h": 10
+      },
+      "tags": [
+        "furniture"
       ]
     }
   ]

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.2.0",
   "type": "module",
-  "description": "Everroot Valley — фермерская RPG с социальной симуляцией и сюжетными сценами",
+  "description": "Everroot Valley \u2014 \u0444\u0435\u0440\u043c\u0435\u0440\u0441\u043a\u0430\u044f RPG \u0441 \u0441\u043e\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0439 \u0441\u0438\u043c\u0443\u043b\u044f\u0446\u0438\u0435\u0439 \u0438 \u0441\u044e\u0436\u0435\u0442\u043d\u044b\u043c\u0438 \u0441\u0446\u0435\u043d\u0430\u043c\u0438",
   "scripts": {
     "dev": "vite",
     "build": "npm run validate && tsc --noEmit && vite build",
@@ -14,7 +14,8 @@
     "map:farm": "node tools/generate-farm-map.mjs",
     "manifest": "node tools/build-asset-manifest.mjs && node tools/build-asset-requests.mjs",
     "validate": "node tools/validate-content.mjs",
-    "map:interior": "node tools/generate-interior-map.mjs"
+    "map:interior": "node tools/generate-interior-map.mjs",
+    "map:settlement": "node tools/generate-settlement-maps.mjs"
   },
   "dependencies": {
     "@fontsource/alegreya": "^5.3.1",

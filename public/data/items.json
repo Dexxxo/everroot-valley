@@ -4,7 +4,7 @@
     {
       "id": "item.parsnip_seeds",
       "name": "Семена пастернака",
-      "description": "Весенняя культура. Созревает за 4 дня.",
+      "description": "Весенняя культура. Созревает за 4 дня. (культура появится на следующих этапах)",
       "icon": "item.parsnip_seeds",
       "category": "seed",
       "maxStack": 999,
@@ -13,7 +13,7 @@
     {
       "id": "item.parsnip",
       "name": "Пастернак",
-      "description": "Сладкий корнеплод долины.",
+      "description": "Сладкий корнеплод долины. (культура появится на следующих этапах)",
       "icon": "item.parsnip",
       "category": "crop",
       "maxStack": 999,
@@ -49,7 +49,7 @@
     {
       "id": "item.tool.hoe",
       "name": "Мотыга",
-      "description": "Рыхлит землю.",
+      "description": "Рыхлит землю под грядки. Расход энергии — только за новую грядку.",
       "icon": "tool.hoe",
       "category": "tool",
       "maxStack": 1,
@@ -59,15 +59,14 @@
         "clip": "tool_swing",
         "energy": 2,
         "targets": [],
-        "skill": "farming",
-        "xp": 1,
-        "overlay": "tool.hoe.overlay"
+        "overlay": "tool.hoe.overlay",
+        "farm": "hoe"
       }
     },
     {
       "id": "item.tool.watering_can",
       "name": "Лейка",
-      "description": "Поливает посевы.",
+      "description": "Поливает грядки. Наберите воды у пруда.",
       "icon": "tool.watering_can",
       "category": "tool",
       "maxStack": 1,
@@ -77,9 +76,8 @@
         "clip": "water",
         "energy": 1,
         "targets": [],
-        "skill": "farming",
-        "xp": 1,
-        "overlay": "tool.watering_can.overlay"
+        "overlay": "tool.watering_can.overlay",
+        "farm": "water"
       }
     },
     {
@@ -283,6 +281,95 @@
           "energy": 25
         },
         "effect": "effect.swift_step"
+      }
+    },
+    {
+      "id": "item.seeds_turnip",
+      "name": "Семена репы",
+      "description": "Весна. Созревает за 4 политых дня.",
+      "icon": "item.seeds_turnip",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 10,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.turnip",
+      "name": "Репа",
+      "description": "Простая и надёжная, как сама весна.",
+      "icon": "item.turnip",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 40,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_radish",
+      "name": "Семена редиса",
+      "description": "Весна. Созревает за 5 политых дней.",
+      "icon": "item.seeds_radish",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 15,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.radish",
+      "name": "Редис",
+      "description": "Хрустящий и чуть острый.",
+      "icon": "item.radish",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 65,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_peas",
+      "name": "Семена гороха",
+      "description": "Весна и лето. Первый урожай через 7 политых дней, затем каждые 3.",
+      "icon": "item.seeds_peas",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 25,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.peas",
+      "name": "Горох",
+      "description": "Сладкие стручки. Растение плодоносит снова.",
+      "icon": "item.peas",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 40,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.fertilizer_basic",
+      "name": "Простое удобрение",
+      "description": "Внесите во вскопанную землю до посадки: повышает шанс хорошего урожая.",
+      "icon": "item.fertilizer_basic",
+      "category": "misc",
+      "maxStack": 999,
+      "basePrice": 5,
+      "use": {
+        "type": "fertilizer",
+        "clip": "plant",
+        "fertilizer": "fertilizer.basic"
       }
     }
   ]

@@ -167,6 +167,12 @@ export interface InteractionDefinition {
   range?: number;
   /** Смещение точки взаимодействия от точки привязки. */
   offset?: [number, number];
+  /** Действие сцены: open_shipping, open_shop, read_mail. */
+  action?: string;
+  /** Аргументы действия (id магазина и т. п.). */
+  args?: Record<string, string>;
+  /** Часы работы двери/магазина ЧЧ:ММ–ЧЧ:ММ; вне часов — сценарий closedScript. */
+  hours?: { open: string; close: string; closedScript: string };
 }
 
 export interface EntityDefinition {
@@ -208,7 +214,7 @@ export type Direction = FacingDirection;
 
 export type Condition =
   | { flag: string; equals?: unknown; exists?: boolean }
-  | { var: string; equals?: unknown; in?: unknown[] }
+  | { var: string; equals?: unknown; in?: unknown[]; gte?: number; lt?: number }
   | { relationship: { from?: string; to: string; stat: RelationshipStat; gte?: number; lte?: number } }
   | { all: Condition[] }
   | { any: Condition[] }
@@ -288,7 +294,7 @@ export type RelationshipStat = 'trust' | 'respect' | 'affection' | 'resentment';
 // ---------- Предметы ----------
 
 export interface ItemUse {
-  type: 'tool' | 'consume';
+  type: 'tool' | 'consume' | 'seed' | 'fertilizer';
   /** Клип анимации персонажа. */
   clip: string;
   /** Расход энергии за использование (обычное движение энергию не тратит). */
@@ -303,6 +309,10 @@ export interface ItemUse {
   yield?: Record<string, [string, number]>;
   restore?: Partial<Record<'health' | 'energy' | 'mana', number>>;
   effect?: string;
+  /** Фермерский инструмент: обработка земли или полив (FarmActionController). */
+  farm?: 'hoe' | 'water';
+  /** Удобрение (use.type = fertilizer). */
+  fertilizer?: string;
 }
 
 export interface ItemDefinition {
@@ -317,6 +327,8 @@ export interface ItemDefinition {
   use?: ItemUse;
   furniture?: string;
   decor?: string;
+  /** false — нельзя продать (сюжетные, памятные предметы). */
+  sellable?: boolean;
 }
 
 // ---------- Освещение ----------

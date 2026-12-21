@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "scripts": [
+    {
+      "id": "dialogue.shop.closed",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "На двери табличка: «Семенная лавка. Открыто с 9:00 до 18:00». Внутри темно."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.shop.keeper_away",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "За прилавком никого. Похоже, Томас ещё не пришёл."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.thomas.house",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Дом Томаса. Над крыльцом сушатся пучки трав. Стучать в чужой дом без приглашения как-то неловко."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.settlement.empty_house",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Окна заколочены. На двери табличка: «Сдаётся. Спросить у старосты»."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.settlement.construction",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Здесь кто-то строится: доски сложены аккуратно, мешки с известью укрыты от дождя. Хозяев пока не видно."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.settlement.sign",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Указатель: «Эвервуд». Стрелка на запад: «Старая ферма»."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.thomas.talk",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "neutral"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.thomas.met"
+          },
+          "goto": "known"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Новый хозяин старой фермы? Я Томас. Держу семенную лавку."
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Скажу сразу: торговаться не люблю, обманывать тоже. Семена у меня честные — что написано на пакете, то и вырастет."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Приятно познакомиться. Я {player.name}.",
+              "effects": [
+                {
+                  "relationship": {
+                    "to": "npc.thomas",
+                    "stat": "trust",
+                    "delta": 3
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Честность — это редкость. Буду заходить.",
+              "effects": [
+                {
+                  "relationship": {
+                    "to": "npc.thomas",
+                    "stat": "trust",
+                    "delta": 5
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Репа взойдёт за четыре дня, если не забывать поливать. Начните с неё.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "npc.thomas.met",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "met_player",
+                "summary": "Познакомился с новым хозяином старой фермы.",
+                "importance": 2,
+                "valence": 1,
+                "tags": [
+                  "first_meeting"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "known"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "npc.talkedToday"
+          },
+          "goto": "menu"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "time.minute",
+            "lt": 720
+          },
+          "goto": "morning"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "time.minute",
+            "lt": 1020
+          },
+          "goto": "day"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Вечер уже. Работу надо заканчивать вовремя — завтра будет новая."
+        },
+        {
+          "op": "goto",
+          "label": "greeted"
+        },
+        {
+          "op": "label",
+          "name": "morning"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Доброе утро, {player.name}. Земля с утра мягкая — самое время копать."
+        },
+        {
+          "op": "goto",
+          "label": "greeted"
+        },
+        {
+          "op": "label",
+          "name": "day"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "А, {player.name}. Как ферма?"
+        },
+        {
+          "op": "label",
+          "name": "greeted"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "relationship": {
+                "to": "npc.thomas",
+                "stat": "trust",
+                "delta": 1
+              }
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "flag": "farm.harvested_any"
+              },
+              {
+                "not": {
+                  "flag": "npc.thomas.saw_harvest"
+                }
+              }
+            ]
+          },
+          "goto": "harvest"
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "harvest"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.thomas",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Слышал, у вас первый урожай? Вот это дело. Первый урожай с новой земли — его запоминают."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "npc.thomas.saw_harvest",
+              "value": true
+            },
+            {
+              "relationship": {
+                "to": "npc.thomas",
+                "stat": "trust",
+                "delta": 3
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "player_first_harvest",
+                "summary": "Новый фермер собрал первый урожай.",
+                "importance": 2,
+                "valence": 2,
+                "tags": [
+                  "farming"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "emotion",
+          "character": "npc.thomas",
+          "emotion": "neutral"
+        },
+        {
+          "op": "label",
+          "name": "menu"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Покажи товары.",
+              "condition": {
+                "var": "npc.atCounter"
+              },
+              "effects": [
+                {
+                  "action": "openShop",
+                  "args": {
+                    "shop": "shop.seeds"
+                  }
+                }
+              ],
+              "goto": "bye_quiet"
+            },
+            {
+              "text": "Вот древесина для полки.",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "quest.started.quest.thomas_shelf"
+                  },
+                  {
+                    "not": {
+                      "flag": "quest.thomas_shelf.delivered"
+                    }
+                  },
+                  {
+                    "var": "inv.item.wood",
+                    "gte": 10
+                  }
+                ]
+              },
+              "goto": "shelf_done"
+            },
+            {
+              "text": "Может, помочь чем-нибудь?",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "quest.started.quest.thomas_shelf"
+                  },
+                  {
+                    "not": {
+                      "flag": "quest.thomas_shelf.delivered"
+                    }
+                  },
+                  {
+                    "not": {
+                      "var": "inv.item.wood",
+                      "gte": 10
+                    }
+                  }
+                ]
+              },
+              "goto": "shelf_ask"
+            },
+            {
+              "text": "Что посоветуешь посадить?",
+              "goto": "advice"
+            },
+            {
+              "text": "До встречи.",
+              "goto": "bye"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "advice"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "season",
+            "equals": "spring"
+          },
+          "goto": "advice_spring"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Смотрите на пакет: там написано, сколько дней растёт культура и в какой сезон. Не успеет до конца сезона — завянет."
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "advice_spring"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Весной — репа и редис. Редис дороже, но растёт на день дольше. И помните: сезон длится 28 дней. Сажать в последнюю неделю — деньги на ветер.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "shelf_ask"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Полка для рассады треснула. Принесите десяток древесины — заплачу честно.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "shelf_done"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "action": "takeItem",
+              "args": {
+                "item": "item.wood",
+                "qty": 10
+              }
+            },
+            {
+              "set": "quest.thomas_shelf.delivered",
+              "value": true
+            },
+            {
+              "relationship": {
+                "to": "npc.thomas",
+                "stat": "trust",
+                "delta": 5
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "player_helped",
+                "summary": "Новый фермер принёс древесину для полки.",
+                "importance": 2,
+                "valence": 2,
+                "tags": [
+                  "help"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "emotion",
+          "character": "npc.thomas",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Ровно десять, и сухая. С вами приятно иметь дело."
+        },
+        {
+          "op": "goto",
+          "label": "bye"
+        },
+        {
+          "op": "label",
+          "name": "bye"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Удачи с грядками."
+        },
+        {
+          "op": "label",
+          "name": "bye_quiet"
+        },
+        {
+          "op": "hide",
+          "character": "npc.thomas"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    }
+  ]
+}

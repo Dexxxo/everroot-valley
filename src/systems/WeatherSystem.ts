@@ -11,6 +11,10 @@ export interface WeatherDefinition {
   effects: string[];
   /** Множитель освещения поверх суточного цикла. */
   lightTint?: string;
+  /** Кадр иконки ui.icon.weather. */
+  icon?: number;
+  /** Поливает грядки под открытым небом. */
+  watersCrops?: boolean;
 }
 
 /** Детерминированный прогноз: одинаковый день + seed дают одинаковую погоду (для сохранений и тестов). */
@@ -26,4 +30,44 @@ export function forecastWeather(totalDay: number, season: string, seed: number, 
     if (roll < acc) return d.id;
   }
   return defs[defs.length - 1].id;
+}
+
+/**
+ * Погода по дням (этап 03): прогноз детерминирован по seed мира и номеру дня,
+ * поэтому перезагрузка не меняет погоду. На первом этапе — ясно, облачно, дождь.
+ */
+export interface WeatherState {
+  seed: number;
+}
+
+export class WeatherSystem {
+  seed = 1;
+
+  constructor(readonly defs: WeatherDefinition[]) {}
+
+  forecast(totalDay: number, season: string): WeatherKind {
+    // Первый день игры всегда ясный — посадить и полить первые семена.
+    if (totalDay <= 1) return 'sunny';
+    return forecastWeather(totalDay, season, this.seed, this.defs);
+  }
+
+  definition(kind: WeatherKind): WeatherDefinition | undefined {
+    return this.defs.find((d) => d.id === kind);
+  }
+
+  isRain(kind: WeatherKind): boolean {
+    return kind === 'rain' || kind === 'storm';
+  }
+
+  serialize(): WeatherState {
+    return { seed: this.seed };
+  }
+
+  deserialize(s: WeatherState): void {
+    this.seed = s.seed >>> 0 || 1;
+  }
+
+  reset(seed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0): void {
+    this.seed = seed || 1;
+  }
 }

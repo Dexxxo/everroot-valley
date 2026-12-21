@@ -43,6 +43,220 @@
           }
         }
       ]
+    },
+    {
+      "id": "quest.first_field",
+      "title": "Первые грядки",
+      "description": "Вскопайте землю мотыгой, посадите семена репы и полейте их. Воду можно набрать в пруду.",
+      "objectives": [
+        {
+          "id": "till",
+          "text": "Вскопать грядки",
+          "progress": {
+            "flag": "farm.tilled",
+            "target": 6
+          }
+        },
+        {
+          "id": "plant",
+          "text": "Посадить семена",
+          "progress": {
+            "flag": "farm.planted",
+            "target": 5
+          }
+        },
+        {
+          "id": "water",
+          "text": "Полить посевы",
+          "progress": {
+            "flag": "farm.watered",
+            "target": 5
+          }
+        }
+      ],
+      "rewards": {
+        "xp": [
+          {
+            "skill": "farming",
+            "amount": 15
+          }
+        ]
+      },
+      "next": [
+        "quest.first_harvest"
+      ]
+    },
+    {
+      "id": "quest.first_harvest",
+      "title": "Первый урожай",
+      "description": "Поливайте посевы каждый день — через несколько дней репа созреет. Пропущенный полив только задержит рост.",
+      "objectives": [
+        {
+          "id": "harvest",
+          "text": "Собрать урожай",
+          "progress": {
+            "flag": "farm.harvested",
+            "target": 1
+          }
+        }
+      ],
+      "rewards": {
+        "xp": [
+          {
+            "skill": "farming",
+            "amount": 20
+          }
+        ]
+      },
+      "next": [
+        "quest.first_sale"
+      ]
+    },
+    {
+      "id": "quest.first_sale",
+      "title": "Первая выручка",
+      "description": "Положите урожай в ящик продажи у дома. Деньги придут утром.",
+      "objectives": [
+        {
+          "id": "sell",
+          "text": "Продать продукцию",
+          "condition": {
+            "flag": "economy.sold_any"
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 50
+      }
+    },
+    {
+      "id": "quest.visit_shop",
+      "title": "Знакомство с Эвервудом",
+      "description": "Дорога на восток от фермы ведёт в Эвервуд. Семенная лавка Томаса открыта с 9:00 до 18:00.",
+      "availableWhen": {
+        "any": [
+          {
+            "minDay": 2
+          },
+          {
+            "flag": "area.visited.map.settlement"
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "visit",
+          "text": "Зайти в семенную лавку",
+          "condition": {
+            "flag": "area.visited.map.shop"
+          }
+        },
+        {
+          "id": "meet",
+          "text": "Познакомиться с Томасом",
+          "condition": {
+            "flag": "npc.thomas.met"
+          }
+        }
+      ],
+      "rewards": {
+        "items": [
+          [
+            "item.seeds_radish",
+            5
+          ]
+        ],
+        "xp": [
+          {
+            "skill": "farming",
+            "amount": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.thomas_shelf",
+      "title": "Полка для лавки",
+      "giver": "npc.thomas",
+      "description": "Томасу нужна древесина, чтобы починить полку для рассады. Нарубите веток и пней топором.",
+      "availableWhen": {
+        "all": [
+          {
+            "minDay": 3
+          },
+          {
+            "flag": "npc.thomas.met"
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "wood",
+          "text": "Собрать 10 древесины",
+          "check": {
+            "any": [
+              {
+                "item": {
+                  "id": "item.wood",
+                  "qty": 10
+                }
+              },
+              {
+                "flag": "quest.thomas_shelf.delivered"
+              }
+            ]
+          }
+        },
+        {
+          "id": "deliver",
+          "text": "Отнести древесину Томасу",
+          "condition": {
+            "flag": "quest.thomas_shelf.delivered"
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 120,
+        "xp": [
+          {
+            "skill": "foraging",
+            "amount": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.thomas_peas",
+      "title": "Горох от Томаса",
+      "giver": "npc.thomas",
+      "description": "Томас привёз семена гороха. Горох плодоносит снова и снова, если его поливать.",
+      "availableWhen": {
+        "flag": "npc.thomas.peas_offered"
+      },
+      "objectives": [
+        {
+          "id": "buy",
+          "text": "Купить семена гороха",
+          "condition": {
+            "flag": "shop.bought.item.seeds_peas"
+          }
+        },
+        {
+          "id": "plant",
+          "text": "Посадить горох",
+          "condition": {
+            "flag": "farm.planted.crop.peas"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": [
+          {
+            "skill": "farming",
+            "amount": 20
+          }
+        ]
+      }
     }
   ]
 }

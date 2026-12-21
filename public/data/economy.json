@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "qualities": [
+    {
+      "id": 0,
+      "name": "Обычное",
+      "priceMultiplier": 1
+    },
+    {
+      "id": 1,
+      "name": "Хорошее",
+      "priceMultiplier": 1.25
+    },
+    {
+      "id": 2,
+      "name": "Отличное",
+      "priceMultiplier": 1.5
+    },
+    {
+      "id": 3,
+      "name": "Исключительное",
+      "priceMultiplier": 2
+    }
+  ],
+  "unsellableCategories": [
+    "tool",
+    "quest"
+  ],
+  "shippingSlots": 36,
+  "shops": [
+    {
+      "id": "shop.seeds",
+      "name": "Семенная лавка Томаса",
+      "keeper": "npc.thomas",
+      "keeperNode": "counter",
+      "hours": {
+        "open": "09:00",
+        "close": "18:00"
+      },
+      "stock": [
+        {
+          "item": "item.seeds_turnip",
+          "price": 20
+        },
+        {
+          "item": "item.seeds_radish",
+          "price": 30
+        },
+        {
+          "item": "item.seeds_peas",
+          "price": 50,
+          "requires": "unlock.crop.peas"
+        },
+        {
+          "item": "item.fertilizer_basic",
+          "price": 15,
+          "requires": "unlock.fertilizer_basic"
+        },
+        {
+          "item": "item.furniture.chest_wood",
+          "price": 120,
+          "requires": "unlock.blueprint.chest"
+        }
+      ]
+    }
+  ]
+}

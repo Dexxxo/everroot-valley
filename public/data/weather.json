@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "weather": [
+    {
+      "id": "sunny",
+      "effects": [],
+      "icon": 0,
+      "label": "Ясно",
+      "chance": {
+        "spring": 0.55,
+        "summer": 0.65,
+        "autumn": 0.45,
+        "winter": 0.5
+      }
+    },
+    {
+      "id": "cloudy",
+      "effects": [
+        "weather.cloud_shadow"
+      ],
+      "icon": 1,
+      "label": "Облачно",
+      "chance": {
+        "spring": 0.25,
+        "summer": 0.2,
+        "autumn": 0.3,
+        "winter": 0.4
+      }
+    },
+    {
+      "id": "rain",
+      "effects": [
+        "weather.rain"
+      ],
+      "icon": 2,
+      "watersCrops": true,
+      "label": "Дождь",
+      "chance": {
+        "spring": 0.2,
+        "summer": 0.15,
+        "autumn": 0.25,
+        "winter": 0.1
+      }
+    }
+  ]
+}

@@ -5,7 +5,13 @@ import { StatsSystem, StatusEffectSystem, type StatsState, type StatusEffectsSta
 import { MagicSystem, SpellRegistry, type MagicState } from '../systems/MagicSystem';
 import { SkillSystem, UnlockSystem, type SkillsState, type UnlockFacts, type UnlocksState } from '../systems/ProgressionSystem';
 import { ReservationSystem } from '../systems/ReservationSystem';
-import { evaluateQuest } from '../systems/QuestSystem';
+import { QuestTracker, type QuestDataDefinition, type QuestTrackerState } from '../systems/QuestSystem';
+import { FarmingSystem, type DayGrowthReport, type FarmingState } from '../systems/FarmingSystem';
+import { PriceList, ShippingBin, ShopSystem, type EconomyState, type ShippingRecord } from '../systems/EconomySystem';
+import { WeatherSystem, type WeatherKind, type WeatherState } from '../systems/WeatherSystem';
+import { NpcScheduler, type NpcState } from '../systems/NpcScheduler';
+import type { LetterDefinition } from './Content';
+import { addTo } from '../systems/InventorySystem';
 import { evaluateCondition } from '../systems/CutsceneSystem';
 import type { Condition } from '../data/types';
 import { PLAYER_ID } from '../systems/RelationshipSystem';
@@ -24,7 +30,17 @@ export class SessionSystems {
   readonly magic: MagicSystem;
   readonly building: BuildingSystem;
   readonly reservations = new ReservationSystem();
-  activeQuests: string[] = [];
+  readonly farming: FarmingSystem;
+  readonly prices: PriceList;
+  readonly shipping: ShippingBin;
+  readonly shops: ShopSystem;
+  readonly weather: WeatherSystem;
+  readonly npcs: NpcScheduler;
+  readonly quests: QuestTracker;
+  /** Почта: доставленные и прочитанные письма. */
+  mail = { delivered: [] as string[], read: [] as string[] };
+  /** Последний завершённый день (сквозной номер) — защита от повторной обработки. */
+  day = { lastEnded: 0 };
   /** Сообщения для интерфейса (открытия, повышение уровня). */
   onNotify: (text: string) => void = () => {};
 
@@ -38,6 +54,14 @@ export class SessionSystems {
     this.unlocks = new UnlockSystem(content.unlocks);
     this.spells = new SpellRegistry(content.spells.spells, content.spells.schools);
     this.building = new BuildingSystem(content.furniture);
+    const lookup = (id: string) => content.item(id);
+    this.farming = new FarmingSystem(content.farming);
+    this.prices = new PriceList(content.economy, lookup);
+    this.shipping = new ShippingBin(lookup, this.prices, content.economy.shippingSlots);
+    this.shops = new ShopSystem(content.economy.shops, lookup);
+    this.weather = new WeatherSystem(content.weather);
+    this.npcs = new NpcScheduler(content.npcs);
+    this.quests = new QuestTracker(content.quests);
 
     // Универсальные обработчики эффектов заклинаний.
     this.spells.registerHandler('apply_status', (e) => void this.effects.apply(String(e.status), `spell`));
@@ -70,14 +94,140 @@ export class SessionSystems {
     hook<UnlocksState>('unlocks', () => this.unlocks.serialize(), (d) => this.unlocks.deserialize(d), () => this.unlocks.reset());
     hook<MagicState>('magic', () => this.magic.serialize(), (d) => this.magic.deserialize(d), () => this.magic.reset());
     hook<BuildingState>('building', () => this.building.serialize(), (d) => this.building.deserialize(d), () => this.building.reset());
-    hook<{ active: string[] }>(
+    hook<QuestTrackerState>(
       'quests',
-      () => ({ active: [...this.activeQuests] }),
-      (d) => (this.activeQuests = [...(d.active ?? [])]),
-      () => (this.activeQuests = [...(content.index.newGame.quests ?? [])]),
+      () => this.quests.serialize(),
+      (d) => this.quests.deserialize(d),
+      () => this.quests.reset(content.index.newGame.quests ?? []),
     );
+    hook<FarmingState>('farming', () => this.farming.serialize(), (d) => this.farming.deserialize(d), () => this.farming.reset());
+    hook<EconomyState>('economy', () => this.shipping.serialize(), (d) => this.shipping.deserialize(d), () => this.shipping.reset());
+    hook<WeatherState>('weather', () => this.weather.serialize(), (d) => this.weather.deserialize(d), () => this.weather.reset());
+    hook<NpcState[]>('npcs', () => this.npcs.serialize(), (d) => this.npcs.deserialize(d), () => this.npcs.startDay(session.clock.displayMinute));
+    hook<{ delivered: string[]; read: string[] }>(
+      'mail',
+      () => ({ delivered: [...this.mail.delivered], read: [...this.mail.read] }),
+      (d) => (this.mail = { delivered: [...(d.delivered ?? [])], read: [...(d.read ?? [])] }),
+      () => (this.mail = { delivered: [], read: [] }),
+    );
+    hook<{ lastEnded: number }>('day', () => ({ ...this.day }), (d) => (this.day = { lastEnded: d.lastEnded ?? 0 }), () => (this.day = { lastEnded: 0 }));
   }
 
+  /** Совместимость с интерфейсом этапа 02. */
+  get activeQuests(): string[] {
+    return this.quests.active;
+  }
+
+  get weatherToday(): WeatherKind {
+    return this.weather.forecast(this.session.calendar.totalDays, this.session.calendar.season);
+  }
+
+  /** Проверка условия на языке открытий (задания, письма, товары). */
+  check = (c: unknown): boolean => this.unlocks.check(c as never, this.facts());
+
+  /** Увеличить счётчик-флаг мира (прогресс заданий). */
+  bump(flag: string, by = 1): void {
+    const w = this.session.world;
+    w.setFlag(flag, Number(w.getFlag(flag) ?? 0) + by);
+  }
+
+  /** Выдать награду задания: всё или ничего (иначе ждём места в сумке). */
+  private giveReward(def: QuestDataDefinition): boolean {
+    const r = def.rewards;
+    if (!r) return true;
+    const inv = this.session.inventory;
+    const probe = inv.slots.map((x) => (x ? { ...x } : null));
+    for (const [id, qty] of r.items ?? []) if (addTo(probe, inv.lookup, id, qty) > 0) return false;
+    for (const [id, qty] of r.items ?? []) inv.add(id, qty);
+    if (r.gold) this.session.gold += r.gold;
+    for (const x of r.xp ?? []) if (this.skills.has(x.skill)) this.skills.addXp(x.skill, x.amount);
+    for (const f of r.flags ?? []) this.session.world.setFlag(f, true);
+    return true;
+  }
+
+  /** Задания и письма: проверить прогресс, выдать награды, открыть новые. */
+  updateQuests(): void {
+    const res = this.quests.update({ flag: (k) => this.session.world.getFlag(k), check: this.check, today: this.session.calendar.totalDays, reward: (d) => this.giveReward(d) });
+    for (const d of res.started) {
+      this.session.world.setFlag(`quest.started.${d.id}`, true);
+      this.onNotify(`Новое задание: ${d.title}`);
+    }
+    for (const d of res.completed) {
+      this.session.world.setFlag(`quest.done.${d.id}`, true);
+      this.onNotify(`Задание выполнено: ${d.title}`);
+    }
+    if (res.completed.length) this.evaluateUnlocks();
+  }
+
+  /** Доставить письма, условия которых выполнены. Возвращает новые. */
+  deliverMail(): LetterDefinition[] {
+    const out: LetterDefinition[] = [];
+    for (const l of this.content.letters) {
+      if (this.mail.delivered.includes(l.id)) continue;
+      if (l.availableWhen && !this.check(l.availableWhen)) continue;
+      this.mail.delivered.push(l.id);
+      out.push(l);
+    }
+    return out;
+  }
+
+  unreadMail(): LetterDefinition[] {
+    return this.content.letters.filter((l) => this.mail.delivered.includes(l.id) && !this.mail.read.includes(l.id));
+  }
+
+  readMail(id: string): void {
+    if (this.mail.read.includes(id)) return;
+    this.mail.read.push(id);
+    const l = this.content.letters.find((x) => x.id === id);
+    if (l?.setsFlag) this.session.world.setFlag(l.setsFlag, true);
+    this.evaluateUnlocks();
+    this.updateQuests();
+  }
+
+  /**
+   * Единый процесс завершения дня (этап 03, раздел 25). Порядок:
+   * продажи → рост → календарь и сезон → погода → высыхание → утренний дождь →
+   * восстановление → задания, открытия, почта, жители. Повторный вызов за тот же
+   * день возвращает null и ничего не меняет (рост, деньги, награды, календарь).
+   */
+  endDay(reason: 'sleep' | 'exhausted'): DayReport | null {
+    const s = this.session;
+    const ended = s.calendar.totalDays;
+    if (this.day.lastEnded >= ended) return null;
+    this.day.lastEnded = ended;
+    const fromSeason = s.calendar.season;
+    // Продажи.
+    const sales = this.shipping.settle(ended);
+    if (sales && sales.total > 0) {
+      s.gold += sales.total;
+      s.world.setFlag('economy.sold_any', true);
+      this.bump('economy.sold_count', sales.items.reduce((n, l) => n + l.quantity, 0));
+    }
+    // Рост с учётом полива.
+    const growth = this.farming.growDay();
+    // Календарь и сезон.
+    s.calendar.advanceDay();
+    s.clock.startNewDay();
+    const seasonChanged = s.calendar.season !== fromSeason;
+    const withered = seasonChanged ? this.farming.applySeason(s.calendar.season) : 0;
+    // Погода нового дня, высыхание, утренний дождь.
+    const weather = this.weatherToday;
+    this.farming.dryAll();
+    const rained = this.weather.isRain(weather) ? this.farming.rainWater() : 0;
+    // Восстановление сил (усталость — только половина энергии).
+    this.stats.fill('health');
+    this.stats.fill('mana');
+    if (reason === 'sleep') this.stats.fill('energy');
+    else this.stats.set('energy', Math.max(this.stats.get('energy'), this.stats.max('energy') / 2));
+    this.reservations.releaseActor('player');
+    // Жители просыпаются дома.
+    this.npcs.startDay(s.clock.displayMinute);
+    // Задания, открытия, почта.
+    this.evaluateUnlocks();
+    const letters = this.deliverMail();
+    this.updateQuests();
+    return { endedDay: ended, sales, growth, seasonChanged, withered, weather, rained, letters };
+  }
   facts(): UnlockFacts {
     const s = this.session;
     return {
@@ -85,10 +235,7 @@ export class SessionSystems {
       totalDays: s.calendar.totalDays,
       season: s.calendar.season,
       skillLevel: (id) => (this.skills.has(id) ? this.skills.level(id) : 0),
-      questCompleted: (id) => {
-        const q = this.content.quests.find((x) => x.id === id);
-        return !!q && evaluateQuest(q, (k) => s.world.getFlag(k)).done;
-      },
+      questCompleted: (id) => this.quests.isCompleted(id),
       relationship: (from, to, stat) => s.relationships.peek(from, to === 'player' ? PLAYER_ID : to)?.stats[stat as 'trust'] ?? 0,
       reputation: (c) => s.reputation.get(c),
       itemCount: (id) => s.inventory.count(id),
@@ -100,4 +247,15 @@ export class SessionSystems {
   }
 
   hasUnlock = (id: string): boolean => this.unlocks.has(id);
+}
+
+export interface DayReport {
+  endedDay: number;
+  sales: ShippingRecord | null;
+  growth: DayGrowthReport;
+  seasonChanged: boolean;
+  withered: number;
+  weather: WeatherKind;
+  rained: number;
+  letters: LetterDefinition[];
 }
