@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "default": "grass",
+  "surfaces": [
+    { "id": "grass", "footstep": "sfx.footstep_grass" },
+    { "id": "tall_grass", "footstep": "sfx.footstep_grass", "particle": "fx.grass_rustle", "particleChance": 0.8 },
+    { "id": "dirt", "footstep": "sfx.footstep_dirt", "particle": "fx.dust", "particleChance": 0.3 },
+    { "id": "stone", "footstep": "sfx.footstep_path" },
+    { "id": "sand", "footstep": "sfx.footstep_sand", "particle": "fx.dust", "particleChance": 0.2 },
+    { "id": "wood", "footstep": "sfx.footstep_wood" },
+    { "id": "mud", "footstep": "sfx.footstep_dirt", "particle": "fx.splash", "particleChance": 0.5 },
+    { "id": "water", "footstep": "sfx.footstep_dirt", "particle": "fx.splash", "particleChance": 0.9 },
+    { "id": "snow", "footstep": "sfx.footstep_dirt", "particle": "fx.footprint_snow", "particleChance": 1 },
+    { "id": "none" }
+  ],
+  "ambient": {
+    "leafFall": { "asset": "fx.leaf_fall", "perMinute": 4, "seasons": ["spring", "autumn"] },
+    "waterSparkle": { "asset": "fx.water_sparkle", "perMinute": 10 }
+  }
+}

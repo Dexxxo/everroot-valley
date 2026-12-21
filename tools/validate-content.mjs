@@ -1,0 +1,174 @@
+#!/usr/bin/env node
+/**
+ * Проверка игровых данных перед сборкой: уникальность id, ссылки между файлами,
+ * наличие ассетов в манифесте, корректность сценариев. Запускается в npm run build.
+ *
+ *   npm run validate
+ */
+import { readFileSync, existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const data = (p) => JSON.parse(readFileSync(resolve(root, 'public/data', p), 'utf8'));
+const errors = [];
+const warn = [];
+const err = (m) => errors.push(m);
+
+const manifest = data('assets.json');
+const assetIds = new Set();
+for (const a of manifest.assets) {
+  if (assetIds.has(a.id)) err(`Повторный id ассета: ${a.id}`);
+  assetIds.add(a.id);
+  if (a.layout && !manifest.layouts.some((l) => l.id === a.layout)) err(`${a.id}: неизвестная раскладка ${a.layout}`);
+  if (a.frames > 1 && Math.floor(a.width / a.frameWidth) * Math.floor(a.height / a.frameHeight) < a.frames)
+    err(`${a.id}: ${a.frames} кадров не помещаются в ${a.width}×${a.height} при кадре ${a.frameWidth}×${a.frameHeight}`);
+  if (!existsSync(resolve(root, 'public', a.path))) warn.push(a.id);
+}
+for (const l of manifest.layouts) {
+  for (const [name, clip] of Object.entries(l.animations)) {
+    for (const row of Object.values(clip.rows)) if (row >= l.rows) err(`Раскладка ${l.id}: клип ${name} ссылается на строку ${row} ≥ ${l.rows}`);
+    for (const col of clip.frames) if (col >= l.columns) err(`Раскладка ${l.id}: клип ${name} — столбец ${col} ≥ ${l.columns}`);
+    for (const ev of clip.events ?? []) if (ev.frame >= clip.frames.length) err(`Раскладка ${l.id}: событие ${ev.name} вне клипа ${name}`);
+  }
+}
+const needAsset = (id, where) => {
+  if (!assetIds.has(id)) err(`${where}: ассет ${id} не описан в assets.json`);
+};
+
+const index = data('content.json');
+const entities = data('entities.json').entities;
+const entityIds = new Set();
+for (const e of entities) {
+  if (entityIds.has(e.id)) err(`Повторный id сущности: ${e.id}`);
+  entityIds.add(e.id);
+  needAsset(e.sprite, e.id);
+}
+
+const heroes = data('heroes.json');
+for (const hd of heroes.heroes) {
+  needAsset(hd.baseSprite, hd.id);
+  needAsset(hd.emoteSheet, hd.id);
+  for (const o of hd.outfits) {
+    o.spriteLayers.forEach((l) => needAsset(l, `${hd.id}/${o.id}`));
+    Object.values(o.portraits).forEach((p) => needAsset(p, `${hd.id}/${o.id}`));
+  }
+}
+for (const c of data('cast.json').cast) for (const set of Object.values(c.portraits)) Object.values(set).forEach((p) => needAsset(p, c.id));
+for (const i of data('items.json').items) needAsset(i.icon, i.id);
+const menu = data('menu.json');
+menu.layers.forEach((l) => needAsset(l.asset, 'menu.json'));
+if (menu.particles) needAsset(menu.particles.asset, 'menu.json');
+
+// Сценарии
+const scriptIds = new Set();
+const castIds = new Set(['player', ...data('cast.json').cast.map((c) => c.id)]);
+const audio = new Set(data('audio.json').tracks.map((t) => t.id));
+const heroKeys = ['male', 'female'];
+for (const file of index.scripts) {
+  for (const s of data(file).scripts) {
+    if (scriptIds.has(s.id)) err(`Повторный id сценария: ${s.id}`);
+    scriptIds.add(s.id);
+    const labels = new Set(s.steps.filter((x) => x.op === 'label').map((x) => x.name));
+    s.steps.forEach((st, i) => {
+      const where = `${s.id} шаг ${i}`;
+      if (st.op === 'background' || st.op === 'illustration') {
+        const ids = st.asset.includes('{player.heroKey}') ? heroKeys.map((k) => st.asset.replace('{player.heroKey}', k)) : [st.asset];
+        ids.forEach((id) => needAsset(id, where));
+      }
+      if ((st.op === 'music' && st.asset) || st.op === 'sfx') if (!audio.has(st.asset)) err(`${where}: звук ${st.asset} не описан в audio.json`);
+      if ((st.op === 'show' || st.op === 'say' || st.op === 'emotion' || st.op === 'hide') && !castIds.has(st.character))
+        err(`${where}: персонаж ${st.character} не найден в cast.json`);
+      if (st.op === 'goto' && !labels.has(st.label)) err(`${where}: нет метки ${st.label}`);
+      if (st.op === 'if' && (!labels.has(st.goto) || (st.else && !labels.has(st.else)))) err(`${where}: нет метки перехода`);
+      if (st.op === 'choice') st.options.forEach((o) => o.goto && !labels.has(o.goto) && err(`${where}: нет метки ${o.goto}`));
+    });
+    if (s.gallery) needAsset(s.gallery.thumbnail, s.id);
+  }
+}
+for (const e of entities) if (e.interaction?.script && !scriptIds.has(e.interaction.script)) err(`${e.id}: сценарий ${e.interaction.script} не найден`);
+for (const e of entities) if (e.interaction?.transition && !index.maps[e.interaction.transition.map]) err(`${e.id}: переход на незарегистрированную карту ${e.interaction.transition.map}`);
+if (!scriptIds.has(index.newGame.introScript)) err('content.json: нет вступительного сценария');
+
+// Карты
+const furnIdsEarly = new Set(data('furniture.json').furniture.map((f) => f.id));
+const instanceIds = new Set();
+for (const [mapId, path] of Object.entries(index.maps)) {
+  const map = data(path);
+  const idProp = map.properties?.find((p) => p.name === 'id')?.value;
+  if (idProp !== mapId) err(`${path}: свойство id (${idProp}) не совпадает с ключом ${mapId}`);
+  for (const layer of map.layers) {
+    if (layer.type === 'objectgroup' && ['objects', 'entities', 'vegetation'].includes(layer.name.toLowerCase())) {
+      for (const o of layer.objects) {
+        if (instanceIds.has(o.name)) err(`${mapId}: повторный id объекта ${o.name}`);
+        instanceIds.add(o.name);
+        const ent = o.properties?.find((p) => p.name === 'entity')?.value ?? o.type;
+        if (!entityIds.has(ent)) err(`${mapId}: объект ${o.name} ссылается на неизвестную сущность ${ent}`);
+      }
+    }
+    if (layer.type === 'objectgroup' && layer.name.toLowerCase() === 'furniture') {
+      for (const o of layer.objects) {
+        const f = o.properties?.find((p) => p.name === 'furniture')?.value;
+        if (!furnIdsEarly.has(f)) err(`${mapId}: мебель ${o.name} — неизвестный тип ${f}`);
+      }
+    }
+    if (layer.type === 'objectgroup' && layer.name.toLowerCase() === 'zones') {
+      for (const z of layer.objects) {
+        const tgt = z.properties?.find((p) => p.name === 'target')?.value;
+        if (z.type === 'exit' && tgt && !index.maps[tgt] && !z.properties?.some((p) => p.name === 'script')) err(`${mapId}: выход ${z.name} ведёт на незарегистрированную карту без сценария`);
+        const script = z.properties?.find((p) => p.name === 'script')?.value;
+        if (script && !scriptIds.has(script)) err(`${mapId}: зона ${z.name} ссылается на неизвестный сценарий ${script}`);
+      }
+    }
+  }
+  const zones = map.layers.find((l) => l.name.toLowerCase() === 'zones')?.objects ?? [];
+  if (mapId === index.newGame.map && !zones.some((z) => z.name === index.newGame.spawn)) err(`${mapId}: нет точки ${index.newGame.spawn}`);
+}
+
+// Этап 02: мебель, эффекты, заклинания, предметы
+const furniture = data('furniture.json');
+const furnIds = new Set();
+for (const f of furniture.furniture) {
+  furnIds.add(f.id);
+  if (!data('items.json').items.some((i) => i.id === f.itemId)) err(`${f.id}: нет предмета ${f.itemId}`);
+  for (const [dir, o] of Object.entries(f.orientations)) {
+    needAsset(o.sprite, `${f.id}/${dir}`);
+    for (const s of o.slots ?? []) if (!manifest.layouts[0].animations[s.animation]) err(`${f.id}/${dir}: анимация ${s.animation} не описана в раскладке`);
+  }
+}
+for (const d of furniture.decor) needAsset(d.sprite, d.id);
+for (const st of [...furniture.floors, ...furniture.wallpapers]) needAsset(st.asset, st.id);
+const effectIds = new Set(data('status_effects.json').effects.map((e) => e.id));
+for (const e of data('status_effects.json').effects) needAsset(e.icon[0], e.id);
+for (const i of data('items.json').items) {
+  if (i.use?.effect && !effectIds.has(i.use.effect)) err(`${i.id}: неизвестный эффект ${i.use.effect}`);
+  if (i.use?.overlay) needAsset(i.use.overlay, i.id);
+  if (i.furniture && !furnIds.has(i.furniture)) err(`${i.id}: неизвестная мебель ${i.furniture}`);
+}
+const spells = data('spells.json');
+for (const sp of spells.spells) {
+  if (!spells.schools.some((sc) => sc.id === sp.school)) err(`${sp.id}: неизвестная школа ${sp.school}`);
+  needAsset(sp.vfx, sp.id);
+  if (!audio.has(sp.sfx)) err(`${sp.id}: звук ${sp.sfx} не описан`);
+  if (!data('unlocks.json').unlocks.some((u) => u.id === sp.unlock)) err(`${sp.id}: нет открытия ${sp.unlock}`);
+  for (const e of sp.effects) if (e.handler === 'apply_status' && !effectIds.has(e.status)) err(`${sp.id}: неизвестный эффект ${e.status}`);
+}
+for (const [id] of index.newGame.inventory ?? []) if (!data('items.json').items.some((i) => i.id === id)) err(`newGame.inventory: нет предмета ${id}`);
+for (const sf of data('surfaces.json').surfaces) {
+  if (sf.footstep && !audio.has(sf.footstep)) err(`surfaces: нет звука ${sf.footstep}`);
+  if (sf.particle) needAsset(sf.particle, `surface ${sf.id}`);
+}
+
+// Локализация: ключи сезонов и дней недели
+const ru = data('locale/ru.json');
+for (const k of ['season.spring', 'season.summer', 'season.autumn', 'season.winter', ...Array.from({ length: 7 }, (_, i) => `weekday.short.${i}`)])
+  if (!ru[k]) err(`locale/ru.json: нет ключа ${k}`);
+
+if (errors.length) {
+  console.error(`Проверка данных: ${errors.length} ошибок`);
+  errors.forEach((e) => console.error('  ✗ ' + e));
+  process.exit(1);
+}
+console.log(
+  `Проверка данных: OK (ассетов ${assetIds.size}, из них файлов нет: ${warn.length} — используются заглушки; сущностей ${entityIds.size}, сценариев ${scriptIds.size}, объектов на картах ${instanceIds.size})`,
+);

@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "scripts": [
+    {
+      "id": "cutscene.intro",
+      "mode": "cutscene",
+      "title": "Прибытие в долину",
+      "draft": true,
+      "gallery": {
+        "thumbnail": "cutscene.intro.thumb",
+        "title": "Прибытие в долину"
+      },
+      "steps": [
+        {
+          "op": "fade",
+          "to": "black",
+          "duration": 0
+        },
+        {
+          "op": "music",
+          "asset": "music.intro",
+          "fade": 2500
+        },
+        {
+          "op": "background",
+          "asset": "cutscene.intro.bg.road",
+          "transition": "cut"
+        },
+        {
+          "op": "sfx",
+          "asset": "sfx.cart"
+        },
+        {
+          "op": "fade",
+          "to": "clear",
+          "duration": 1600
+        },
+        {
+          "op": "narrate",
+          "text": "Дорога петляла между холмами весь день. К вечеру лес расступился, и внизу показалась долина."
+        },
+        {
+          "op": "illustration",
+          "asset": "cutscene.intro.cg.arrival.{player.heroKey}",
+          "transition": "dissolve",
+          "duration": 1400
+        },
+        {
+          "op": "narrate",
+          "text": "Everroot Valley. Место, которое ты знал только по письму — и по старой фотографии на дне дорожной сумки."
+        },
+        {
+          "op": "narrate",
+          "text": "Крыши поселения, дым над трубами, цветущие сады. Где-то там — твоя земля."
+        },
+        {
+          "op": "hideIllustration",
+          "transition": "dissolve",
+          "duration": 1000
+        },
+        {
+          "op": "background",
+          "asset": "cutscene.intro.bg.farm_gate",
+          "transition": "fade",
+          "duration": 1200
+        },
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "right",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "А вот и вы! {player.name}, верно? Я Ольден, староста поселения. Это я писал вам."
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "emotion": "neutral",
+          "text": "Ферма стояла пустой одиннадцать лет. Земля здесь упрямая, но благодарная — если не сдаваться."
+        },
+        {
+          "op": "show",
+          "character": "player",
+          "slot": "left",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "choice",
+          "prompt": "Что ответить старосте?",
+          "options": [
+            {
+              "text": "Я давно {g:мечтал|мечтала} о своей земле.",
+              "effects": [
+                {
+                  "set": "intro.motivation",
+                  "value": "dream"
+                },
+                {
+                  "relationship": {
+                    "to": "npc.village_head",
+                    "stat": "affection",
+                    "delta": 5
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.village_head",
+                    "type": "first_impression",
+                    "summary": "{player.name} {g:сказал|сказала}, что давно {g:мечтал|мечтала} о своей земле.",
+                    "importance": 0.6,
+                    "valence": 0.5,
+                    "tags": [
+                      "intro",
+                      "motivation"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Мне нужно было начать всё заново.",
+              "effects": [
+                {
+                  "set": "intro.motivation",
+                  "value": "fresh_start"
+                },
+                {
+                  "relationship": {
+                    "to": "npc.village_head",
+                    "stat": "trust",
+                    "delta": 5
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.village_head",
+                    "type": "first_impression",
+                    "summary": "{player.name} {g:приехал|приехала}, чтобы начать жизнь заново.",
+                    "importance": 0.6,
+                    "valence": 0.3,
+                    "tags": [
+                      "intro",
+                      "motivation"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Говорят, в здешнем пруду отличный клёв?",
+              "condition": {
+                "var": "player.favoriteActivity",
+                "equals": "fishing"
+              },
+              "effects": [
+                {
+                  "set": "intro.motivation",
+                  "value": "fishing"
+                },
+                {
+                  "relationship": {
+                    "to": "npc.village_head",
+                    "stat": "affection",
+                    "delta": 3
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Хочу познакомиться со всеми, кто здесь живёт.",
+              "condition": {
+                "var": "player.favoriteActivity",
+                "equals": "socializing"
+              },
+              "effects": [
+                {
+                  "set": "intro.motivation",
+                  "value": "community"
+                },
+                {
+                  "relationship": {
+                    "to": "npc.village_head",
+                    "stat": "respect",
+                    "delta": 4
+                  }
+                },
+                {
+                  "reputation": {
+                    "community": "community.everroot",
+                    "delta": 2
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Посмотрим, что здесь можно построить своими руками.",
+              "condition": {
+                "var": "player.favoriteActivity",
+                "in": [
+                  "crafting",
+                  "farming"
+                ]
+              },
+              "effects": [
+                {
+                  "set": "intro.motivation",
+                  "value": "builder"
+                },
+                {
+                  "relationship": {
+                    "to": "npc.village_head",
+                    "stat": "respect",
+                    "delta": 5
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "emotion",
+          "character": "player",
+          "emotion": "neutral"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "intro.motivation",
+            "equals": "fishing"
+          },
+          "goto": "fishing"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "emotion": "thoughtful",
+          "text": "Хорошая причина. Долина помнит тех, кто приходит с честными намерениями."
+        },
+        {
+          "op": "goto",
+          "label": "keys"
+        },
+        {
+          "op": "label",
+          "name": "fishing"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "emotion": "surprised",
+          "text": "Пруд за домом? Лучше места на всю долину нет. Только не говорите об этом нашему рыбаку — обидится."
+        },
+        {
+          "op": "label",
+          "name": "keys"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "emotion": "happy",
+          "text": "Ключ под камнем у крыльца. «{player.farmName}»… звучит. Так и запишу в книгу поселения."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "farm.registered",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "emotion": "neutral",
+          "text": "Почтовый ящик у дома, ящик для продажи — рядом. Как обживётесь, загляните в поселение: дорога на восток."
+        },
+        {
+          "op": "hide",
+          "character": "npc.village_head"
+        },
+        {
+          "op": "hide",
+          "character": "player"
+        },
+        {
+          "op": "narrate",
+          "text": "Первая ночь в старом доме прошла незаметно. Наутро долина встретила тебя птичьим гомоном."
+        },
+        {
+          "op": "unlockGallery"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "intro.completed",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "music",
+          "asset": null,
+          "fade": 1500
+        },
+        {
+          "op": "fade",
+          "to": "black",
+          "duration": 1200
+        },
+        {
+          "op": "end"
+        }
+      ]
+    }
+  ]
+}

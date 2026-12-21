@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "unlocks": [
+    {
+      "id": "unlock.build_mode",
+      "name": "Обустройство дома",
+      "notify": "Открыт режим строительства (B или кнопка с молотком).",
+      "conditions": {
+        "flag": "house.entered"
+      }
+    },
+    {
+      "id": "unlock.magic",
+      "name": "Пробуждение магии",
+      "notify": "Вы чувствуете в себе магию. Открыта шкала маны.",
+      "conditions": {
+        "flag": "story.magic_awakened"
+      }
+    },
+    {
+      "id": "unlock.spell.glow",
+      "name": "Заклинание «Светлячок»",
+      "conditions": {
+        "unlocked": "unlock.magic"
+      }
+    },
+    {
+      "id": "unlock.spell.verdant_breath",
+      "name": "Заклинание «Дыхание рощи»",
+      "conditions": {
+        "all": [
+          {
+            "unlocked": "unlock.magic"
+          },
+          {
+            "skill": {
+              "id": "nature_magic",
+              "level": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unlock.spell.rune_sight",
+      "name": "Заклинание «Зрение рун»",
+      "conditions": {
+        "all": [
+          {
+            "unlocked": "unlock.magic"
+          },
+          {
+            "area": "area.old_ruins"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unlock.floor.stone_slate",
+      "name": "Каменная плитка",
+      "notify": "Новое покрытие пола: каменная плитка.",
+      "conditions": {
+        "minDay": 3
+      }
+    },
+    {
+      "id": "unlock.wall.floral",
+      "name": "Обои с цветами",
+      "conditions": {
+        "season": "summer"
+      }
+    },
+    {
+      "id": "unlock.build.outdoor",
+      "name": "Строительство на участке",
+      "conditions": {
+        "skill": {
+          "id": "building",
+          "level": 3
+        }
+      }
+    },
+    {
+      "id": "unlock.shop.furniture",
+      "name": "Мебельная лавка",
+      "conditions": {
+        "any": [
+          {
+            "relationship": {
+              "to": "npc.village_head",
+              "stat": "affection",
+              "gte": 20
+            }
+          },
+          {
+            "reputation": {
+              "community": "community.everroot",
+              "gte": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unlock.recipe.berry_tea",
+      "name": "Рецепт ягодного чая",
+      "conditions": {
+        "all": [
+          {
+            "skill": {
+              "id": "cooking",
+              "level": 1
+            }
+          },
+          {
+            "item": {
+              "id": "item.fiber",
+              "qty": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unlock.blueprint.sofa",
+      "name": "Чертёж дивана",
+      "conditions": {
+        "blueprint": "blueprint.sofa_two"
+      }
+    }
+  ]
+}

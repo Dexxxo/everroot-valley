@@ -1,0 +1,265 @@
+{
+  "type": "tileset",
+  "name": "interior_tileset",
+  "tilewidth": 16,
+  "tileheight": 16,
+  "columns": 16,
+  "tilecount": 64,
+  "image": "../../assets/tiles/interior_tileset.png",
+  "imagewidth": 256,
+  "imageheight": 64,
+  "margin": 0,
+  "spacing": 0,
+  "properties": [
+    {
+      "name": "assetId",
+      "type": "string",
+      "value": "tiles.interior"
+    }
+  ],
+  "tiles": [
+    {
+      "id": 0,
+      "type": "void",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "void"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "stubColor",
+          "type": "string",
+          "value": "#1d130d"
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "type": "wall_top",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall_top"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "stubColor",
+          "type": "string",
+          "value": "#5a3a2a"
+        },
+        {
+          "name": "stubPattern",
+          "type": "string",
+          "value": "solid-edge"
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "wall_face",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall_face"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "stubColor",
+          "type": "string",
+          "value": "#c8a888"
+        },
+        {
+          "name": "stubPattern",
+          "type": "string",
+          "value": "stripes-v"
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "floor_base",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "floor_base"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "stubColor",
+          "type": "string",
+          "value": "#a8784a"
+        },
+        {
+          "name": "stubPattern",
+          "type": "string",
+          "value": "stripes-h"
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "value": "wood"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "door_mat",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "door_mat"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "stubColor",
+          "type": "string",
+          "value": "#7a5a3a"
+        },
+        {
+          "name": "stubPattern",
+          "type": "string",
+          "value": "dots"
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "value": "wood"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "window",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "window"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "stubColor",
+          "type": "string",
+          "value": "#8ab0c8"
+        },
+        {
+          "name": "stubPattern",
+          "type": "string",
+          "value": "bricks"
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "wall_side",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "wall_side"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "stubColor",
+          "type": "string",
+          "value": "#5a3a2a"
+        },
+        {
+          "name": "stubPattern",
+          "type": "string",
+          "value": "solid-edge"
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "threshold",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "value": "threshold"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "stubColor",
+          "type": "string",
+          "value": "#9a6a3a"
+        },
+        {
+          "name": "stubPattern",
+          "type": "string",
+          "value": "stripes-h"
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "value": "wood"
+        }
+      ]
+    }
+  ]
+}

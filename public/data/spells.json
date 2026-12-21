@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "schools": [
+    {
+      "id": "nature",
+      "name": "Магия природы",
+      "description": "Растения, плодородие, магические культуры, отдельные фермерские действия.",
+      "skill": "nature_magic"
+    },
+    {
+      "id": "alchemy",
+      "name": "Алхимия",
+      "description": "Зелья, временные усиления, восстановление, редкие ингредиенты.",
+      "skill": "alchemy"
+    },
+    {
+      "id": "ancient",
+      "name": "Древняя магия",
+      "description": "Руны, древние сооружения, скрытые территории, загадки.",
+      "skill": "ancient_magic"
+    },
+    {
+      "id": "household",
+      "name": "Бытовая магия",
+      "description": "Зачарование предметов, магический свет, улучшение хозяйства, поздняя автоматизация.",
+      "skill": "household_magic"
+    }
+  ],
+  "spells": [
+    {
+      "id": "spell.household.glow",
+      "name": "Светлячок",
+      "description": "Тестовое небоевое заклинание: зажигает мягкий свет вокруг героя на 3 игровых часа.",
+      "school": "household",
+      "requiredLevel": 0,
+      "manaCost": 15,
+      "cooldown": 30,
+      "target": "self",
+      "range": 0,
+      "conditions": [],
+      "animation": "cast_magic",
+      "sfx": "sfx.spell_glow",
+      "vfx": "fx.spell.cast_ring",
+      "effects": [
+        {
+          "handler": "apply_status",
+          "status": "effect.glow"
+        },
+        {
+          "handler": "skill_xp",
+          "skill": "household_magic",
+          "amount": 5
+        }
+      ],
+      "unlock": "unlock.spell.glow"
+    },
+    {
+      "id": "spell.nature.verdant_breath",
+      "name": "Дыхание рощи",
+      "description": "(Запланировано) Восстанавливает плодородие участка.",
+      "school": "nature",
+      "requiredLevel": 2,
+      "manaCost": 25,
+      "cooldown": 120,
+      "target": "tile",
+      "range": 32,
+      "conditions": [
+        {
+          "flag": "farm.has_soil"
+        }
+      ],
+      "animation": "cast_magic",
+      "sfx": "sfx.spell_nature",
+      "vfx": "fx.spell.cast_ring",
+      "effects": [
+        {
+          "handler": "restore_soil",
+          "radius": 1
+        }
+      ],
+      "unlock": "unlock.spell.verdant_breath",
+      "status": "planned"
+    },
+    {
+      "id": "spell.ancient.rune_sight",
+      "name": "Зрение рун",
+      "description": "(Запланировано) Проявляет скрытые руны поблизости.",
+      "school": "ancient",
+      "requiredLevel": 1,
+      "manaCost": 20,
+      "cooldown": 60,
+      "target": "area",
+      "range": 96,
+      "conditions": [],
+      "animation": "cast_magic",
+      "sfx": "sfx.spell_ancient",
+      "vfx": "fx.spell.cast_ring",
+      "effects": [
+        {
+          "handler": "reveal",
+          "tag": "rune"
+        }
+      ],
+      "unlock": "unlock.spell.rune_sight",
+      "status": "planned"
+    }
+  ]
+}

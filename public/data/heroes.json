@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "heroes": [
+    {
+      "id": "hero.male",
+      "label": "Мужской образ",
+      "description": "Взрослый герой. Образ влияет только на внешность — все возможности игры одинаковы.",
+      "baseSprite": "hero.male.base",
+      "defaultOutfit": "default",
+      "emoteSheet": "ui.emote_bubbles",
+      "outfits": [
+        {
+          "id": "default",
+          "name": "Дорожная одежда",
+          "spriteLayers": [],
+          "portraits": {
+            "neutral": "hero.male.portrait.default.neutral",
+            "happy": "hero.male.portrait.default.happy",
+            "sad": "hero.male.portrait.default.sad",
+            "surprised": "hero.male.portrait.default.surprised",
+            "angry": "hero.male.portrait.default.angry",
+            "thoughtful": "hero.male.portrait.default.thoughtful",
+            "embarrassed": "hero.male.portrait.default.embarrassed"
+          }
+        },
+        {
+          "id": "farmwear",
+          "name": "Рабочая одежда (этап 2)",
+          "spriteLayers": [
+            "hero.male.layer.farmwear"
+          ],
+          "portraits": {
+            "neutral": "hero.male.portrait.default.neutral",
+            "happy": "hero.male.portrait.default.happy",
+            "sad": "hero.male.portrait.default.sad",
+            "surprised": "hero.male.portrait.default.surprised",
+            "angry": "hero.male.portrait.default.angry",
+            "thoughtful": "hero.male.portrait.default.thoughtful",
+            "embarrassed": "hero.male.portrait.default.embarrassed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hero.female",
+      "label": "Женский образ",
+      "description": "Взрослая героиня. Образ влияет только на внешность — все возможности игры одинаковы.",
+      "baseSprite": "hero.female.base",
+      "defaultOutfit": "default",
+      "emoteSheet": "ui.emote_bubbles",
+      "outfits": [
+        {
+          "id": "default",
+          "name": "Дорожная одежда",
+          "spriteLayers": [],
+          "portraits": {
+            "neutral": "hero.female.portrait.default.neutral",
+            "happy": "hero.female.portrait.default.happy",
+            "sad": "hero.female.portrait.default.sad",
+            "surprised": "hero.female.portrait.default.surprised",
+            "angry": "hero.female.portrait.default.angry",
+            "thoughtful": "hero.female.portrait.default.thoughtful",
+            "embarrassed": "hero.female.portrait.default.embarrassed"
+          }
+        },
+        {
+          "id": "farmwear",
+          "name": "Рабочая одежда (этап 2)",
+          "spriteLayers": [
+            "hero.female.layer.farmwear"
+          ],
+          "portraits": {
+            "neutral": "hero.female.portrait.default.neutral",
+            "happy": "hero.female.portrait.default.happy",
+            "sad": "hero.female.portrait.default.sad",
+            "surprised": "hero.female.portrait.default.surprised",
+            "angry": "hero.female.portrait.default.angry",
+            "thoughtful": "hero.female.portrait.default.thoughtful",
+            "embarrassed": "hero.female.portrait.default.embarrassed"
+          }
+        }
+      ]
+    }
+  ],
+  "favoriteActivities": [
+    {
+      "id": "farming",
+      "label": "Земледелие",
+      "description": "Земля, семена и первый урожай."
+    },
+    {
+      "id": "fishing",
+      "label": "Рыбалка",
+      "description": "Тихие утра у воды."
+    },
+    {
+      "id": "crafting",
+      "label": "Ремёсла",
+      "description": "Дерево, камень и умелые руки."
+    },
+    {
+      "id": "cooking",
+      "label": "Кулинария",
+      "description": "Тёплая кухня и рецепты долины."
+    },
+    {
+      "id": "exploring",
+      "label": "Исследование",
+      "description": "Тропы, руины и тайны леса."
+    },
+    {
+      "id": "socializing",
+      "label": "Общение",
+      "description": "Люди долины и их истории."
+    }
+  ],
+  "limits": {
+    "nameMaxLength": 16,
+    "farmNameMaxLength": 20
+  }
+}

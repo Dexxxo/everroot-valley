@@ -1,0 +1,27 @@
+import type { AssetManager } from '../core/AssetManager';
+
+/**
+ * Оригинальные рамки интерфейса (9-slice PNG) подключаются через CSS border-image.
+ * Пока файлов нет, интерфейс рисуется CSS-приближением палитры эталона (см. ART_BIBLE.md).
+ */
+const UI_ART: Record<string, { cssVar: string; slice: number }> = {
+  'ui.panel.parchment': { cssVar: '--art-panel', slice: 32 },
+  'ui.frame.wood_bronze': { cssVar: '--art-frame', slice: 32 },
+  'ui.dialogue.box': { cssVar: '--art-dialogue', slice: 48 },
+  'ui.dialogue.nameplate': { cssVar: '--art-nameplate', slice: 32 },
+  'ui.button.wood': { cssVar: '--art-button', slice: 24 },
+  'ui.hud.clock_panel': { cssVar: '--art-clock', slice: 24 },
+};
+
+export async function applyUiArt(assets: AssetManager): Promise<void> {
+  const ids = Object.keys(UI_ART).filter((id) => assets.has(id));
+  await assets.load(ids);
+  const root = document.documentElement;
+  for (const id of ids) {
+    if (!assets.isFinal(id)) continue;
+    const { cssVar, slice } = UI_ART[id];
+    root.style.setProperty(cssVar, `url("${assets.url(id)}")`);
+    root.style.setProperty(`${cssVar}-slice`, String(slice));
+    root.classList.add(`has${cssVar}`);
+  }
+}

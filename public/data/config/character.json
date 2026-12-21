@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "movement": {
+    "walkSpeed": 64,
+    "altSpeedMultiplier": 1.5,
+    "altMode": "run",
+    "collider": { "w": 10, "h": 6 },
+    "cornerAssist": 5,
+    "autoMoveArriveRadius": 1.5
+  },
+  "interaction": {
+    "reach": 14,
+    "actionBufferSize": 2,
+    "actionBufferMs": 350
+  },
+  "stats": {
+    "health": { "max": 100, "start": 100 },
+    "energy": { "max": 100, "start": 100 },
+    "mana": { "max": 100, "start": 100, "hiddenUntilUnlock": "unlock.magic" }
+  },
+  "camera": {
+    "smoothing": 14,
+    "lookAhead": 6,
+    "targetShortSide": 360
+  },
+  "loop": {
+    "fixedStep": 0.016666666666666666,
+    "maxStepsPerFrame": 5
+  }
+}

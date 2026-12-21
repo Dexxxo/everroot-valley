@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "effects": [
+    {
+      "id": "effect.swift_step",
+      "name": "Лёгкий шаг",
+      "description": "Скорость передвижения +20%.",
+      "icon": [
+        "ui.icon.effects",
+        0
+      ],
+      "duration": 120,
+      "stacking": "refresh",
+      "modifiers": [
+        {
+          "stat": "speed",
+          "op": "mul",
+          "value": 1.2
+        }
+      ]
+    },
+    {
+      "id": "effect.lucky",
+      "name": "Удача",
+      "description": "Удача +1.",
+      "icon": [
+        "ui.icon.effects",
+        1
+      ],
+      "duration": 360,
+      "stacking": "refresh",
+      "modifiers": [
+        {
+          "stat": "luck",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "effect.sharp_tools",
+      "name": "Острый инструмент",
+      "description": "Эффективность инструментов +25%.",
+      "icon": [
+        "ui.icon.effects",
+        2
+      ],
+      "duration": 240,
+      "stacking": "max",
+      "modifiers": [
+        {
+          "stat": "toolEfficiency",
+          "op": "add",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "id": "effect.energy_saver",
+      "name": "Бережливость",
+      "description": "Расход энергии −50%.",
+      "icon": [
+        "ui.icon.effects",
+        3
+      ],
+      "duration": 240,
+      "stacking": "refresh",
+      "modifiers": [
+        {
+          "stat": "energyCost",
+          "op": "mul",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "effect.protection",
+      "name": "Защита",
+      "description": "Защита +2.",
+      "icon": [
+        "ui.icon.effects",
+        4
+      ],
+      "duration": 240,
+      "stacking": "stack",
+      "maxStacks": 3,
+      "modifiers": [
+        {
+          "stat": "defense",
+          "op": "add",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "effect.regeneration",
+      "name": "Восстановление",
+      "description": "+10 здоровья в час.",
+      "icon": [
+        "ui.icon.effects",
+        5
+      ],
+      "duration": 180,
+      "stacking": "refresh",
+      "modifiers": [
+        {
+          "stat": "healthRegen",
+          "op": "add",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "effect.mana_flow",
+      "name": "Поток маны",
+      "description": "+10 маны в час.",
+      "icon": [
+        "ui.icon.effects",
+        6
+      ],
+      "duration": 180,
+      "stacking": "refresh",
+      "modifiers": [
+        {
+          "stat": "manaRegen",
+          "op": "add",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "effect.arcane_focus",
+      "name": "Сосредоточение",
+      "description": "Магическая сила +25%.",
+      "icon": [
+        "ui.icon.effects",
+        7
+      ],
+      "duration": 120,
+      "stacking": "max",
+      "modifiers": [
+        {
+          "stat": "magicPower",
+          "op": "add",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "id": "effect.fine_harvest",
+      "name": "Добрый урожай",
+      "description": "Качество добываемых ресурсов +1.",
+      "icon": [
+        "ui.icon.effects",
+        8
+      ],
+      "duration": 360,
+      "stacking": "ignore",
+      "modifiers": [
+        {
+          "stat": "resourceQuality",
+          "op": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "effect.glow",
+      "name": "Светлячок",
+      "description": "Мягкий свет вокруг героя.",
+      "icon": [
+        "ui.icon.effects",
+        7
+      ],
+      "duration": 180,
+      "stacking": "refresh",
+      "modifiers": [
+        {
+          "stat": "lightRadius",
+          "op": "add",
+          "value": 48
+        }
+      ]
+    }
+  ]
+}

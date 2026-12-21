@@ -1,0 +1,857 @@
+{
+  "version": 1,
+  "floors": [
+    {
+      "id": "floor.wood_oak",
+      "name": "Дубовые доски",
+      "asset": "floor.wood_oak",
+      "unlock": null
+    },
+    {
+      "id": "floor.woven_rug",
+      "name": "Плетёный пол",
+      "asset": "floor.woven_rug",
+      "unlock": null
+    },
+    {
+      "id": "floor.stone_slate",
+      "name": "Каменная плитка",
+      "asset": "floor.stone_slate",
+      "unlock": "unlock.floor.stone_slate"
+    }
+  ],
+  "wallpapers": [
+    {
+      "id": "wall.plaster_cream",
+      "name": "Светлая штукатурка",
+      "asset": "wall.plaster_cream",
+      "unlock": null
+    },
+    {
+      "id": "wall.wood_panel",
+      "name": "Деревянные панели",
+      "asset": "wall.wood_panel",
+      "unlock": null
+    },
+    {
+      "id": "wall.floral",
+      "name": "Обои с цветами",
+      "asset": "wall.floral",
+      "unlock": "unlock.wall.floral"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "furniture.bed_simple",
+      "name": "Простая кровать",
+      "category": "bed",
+      "itemId": "item.furniture.bed_simple",
+      "price": 400,
+      "sources": [
+        "buy",
+        "craft",
+        "blueprint",
+        "gift"
+      ],
+      "placement": {
+        "where": [
+          "indoor"
+        ]
+      },
+      "function": {
+        "type": "bed"
+      },
+      "orientations": {
+        "down": {
+          "sprite": "furniture.bed_simple.down",
+          "footprint": {
+            "w": 2,
+            "h": 3
+          },
+          "collider": {
+            "x": 1,
+            "y": 6,
+            "w": 30,
+            "h": 41
+          },
+          "slots": [
+            {
+              "id": "sleep",
+              "action": "sleep",
+              "approaches": [
+                [
+                  40,
+                  30
+                ],
+                [
+                  -8,
+                  30
+                ],
+                [
+                  16,
+                  56
+                ]
+              ],
+              "position": [
+                16,
+                28
+              ],
+              "facing": "down",
+              "animation": "sleep"
+            }
+          ]
+        },
+        "left": {
+          "sprite": "furniture.bed_simple.left",
+          "footprint": {
+            "w": 3,
+            "h": 2
+          },
+          "collider": {
+            "x": 1,
+            "y": 4,
+            "w": 46,
+            "h": 27
+          },
+          "slots": [
+            {
+              "id": "sleep",
+              "action": "sleep",
+              "approaches": [
+                [
+                  24,
+                  40
+                ],
+                [
+                  24,
+                  -8
+                ],
+                [
+                  56,
+                  20
+                ]
+              ],
+              "position": [
+                22,
+                20
+              ],
+              "facing": "left",
+              "animation": "sleep"
+            }
+          ]
+        },
+        "right": {
+          "sprite": "furniture.bed_simple.right",
+          "footprint": {
+            "w": 3,
+            "h": 2
+          },
+          "collider": {
+            "x": 1,
+            "y": 4,
+            "w": 46,
+            "h": 27
+          },
+          "slots": [
+            {
+              "id": "sleep",
+              "action": "sleep",
+              "approaches": [
+                [
+                  24,
+                  40
+                ],
+                [
+                  24,
+                  -8
+                ],
+                [
+                  -8,
+                  20
+                ]
+              ],
+              "position": [
+                26,
+                20
+              ],
+              "facing": "right",
+              "animation": "sleep"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "furniture.chair_wood",
+      "name": "Деревянный стул",
+      "category": "seat",
+      "itemId": "item.furniture.chair_wood",
+      "price": 80,
+      "sources": [
+        "buy",
+        "craft"
+      ],
+      "placement": {
+        "where": [
+          "indoor",
+          "outdoor"
+        ]
+      },
+      "function": {
+        "type": "seat"
+      },
+      "orientations": {
+        "down": {
+          "sprite": "furniture.chair_wood.down",
+          "footprint": {
+            "w": 1,
+            "h": 1
+          },
+          "collider": {
+            "x": 3,
+            "y": 4,
+            "w": 10,
+            "h": 11
+          },
+          "slots": [
+            {
+              "id": "seat",
+              "action": "sit",
+              "approaches": [
+                [
+                  8,
+                  26
+                ],
+                [
+                  -8,
+                  12
+                ],
+                [
+                  24,
+                  12
+                ]
+              ],
+              "position": [
+                8,
+                13
+              ],
+              "facing": "down",
+              "animation": "sit"
+            }
+          ]
+        },
+        "up": {
+          "sprite": "furniture.chair_wood.up",
+          "footprint": {
+            "w": 1,
+            "h": 1
+          },
+          "collider": {
+            "x": 3,
+            "y": 4,
+            "w": 10,
+            "h": 11
+          },
+          "slots": [
+            {
+              "id": "seat",
+              "action": "sit",
+              "approaches": [
+                [
+                  8,
+                  -8
+                ],
+                [
+                  -8,
+                  12
+                ],
+                [
+                  24,
+                  12
+                ]
+              ],
+              "position": [
+                8,
+                11
+              ],
+              "facing": "up",
+              "animation": "sit"
+            }
+          ]
+        },
+        "left": {
+          "sprite": "furniture.chair_wood.left",
+          "footprint": {
+            "w": 1,
+            "h": 1
+          },
+          "collider": {
+            "x": 3,
+            "y": 4,
+            "w": 10,
+            "h": 11
+          },
+          "slots": [
+            {
+              "id": "seat",
+              "action": "sit",
+              "approaches": [
+                [
+                  -8,
+                  12
+                ],
+                [
+                  8,
+                  26
+                ],
+                [
+                  8,
+                  -8
+                ]
+              ],
+              "position": [
+                7,
+                13
+              ],
+              "facing": "left",
+              "animation": "sit"
+            }
+          ]
+        },
+        "right": {
+          "sprite": "furniture.chair_wood.right",
+          "footprint": {
+            "w": 1,
+            "h": 1
+          },
+          "collider": {
+            "x": 3,
+            "y": 4,
+            "w": 10,
+            "h": 11
+          },
+          "slots": [
+            {
+              "id": "seat",
+              "action": "sit",
+              "approaches": [
+                [
+                  24,
+                  12
+                ],
+                [
+                  8,
+                  26
+                ],
+                [
+                  8,
+                  -8
+                ]
+              ],
+              "position": [
+                9,
+                13
+              ],
+              "facing": "right",
+              "animation": "sit"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "furniture.table_small",
+      "name": "Небольшой стол",
+      "category": "table",
+      "itemId": "item.furniture.table_small",
+      "price": 150,
+      "sources": [
+        "buy",
+        "craft"
+      ],
+      "placement": {
+        "where": [
+          "indoor",
+          "outdoor"
+        ]
+      },
+      "function": {
+        "type": "table"
+      },
+      "orientations": {
+        "down": {
+          "sprite": "furniture.table_small.down",
+          "footprint": {
+            "w": 2,
+            "h": 2
+          },
+          "collider": {
+            "x": 1,
+            "y": 8,
+            "w": 30,
+            "h": 22
+          },
+          "surfaces": [
+            {
+              "id": "left",
+              "offset": [
+                9,
+                14
+              ],
+              "accepts": [
+                "decor_small"
+              ]
+            },
+            {
+              "id": "right",
+              "offset": [
+                23,
+                14
+              ],
+              "accepts": [
+                "decor_small"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "use",
+              "action": "inspect",
+              "approaches": [
+                [
+                  16,
+                  40
+                ],
+                [
+                  -8,
+                  20
+                ],
+                [
+                  40,
+                  20
+                ]
+              ],
+              "facing": "up",
+              "animation": "interact"
+            }
+          ]
+        },
+        "right": {
+          "sprite": "furniture.table_small.right",
+          "footprint": {
+            "w": 2,
+            "h": 2
+          },
+          "collider": {
+            "x": 4,
+            "y": 4,
+            "w": 24,
+            "h": 26
+          },
+          "surfaces": [
+            {
+              "id": "top",
+              "offset": [
+                16,
+                10
+              ],
+              "accepts": [
+                "decor_small"
+              ]
+            },
+            {
+              "id": "bottom",
+              "offset": [
+                16,
+                24
+              ],
+              "accepts": [
+                "decor_small"
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "id": "use",
+              "action": "inspect",
+              "approaches": [
+                [
+                  -8,
+                  20
+                ],
+                [
+                  40,
+                  20
+                ],
+                [
+                  16,
+                  40
+                ]
+              ],
+              "facing": "right",
+              "animation": "interact"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "furniture.chest_wood",
+      "name": "Деревянный сундук",
+      "category": "storage",
+      "itemId": "item.furniture.chest_wood",
+      "price": 120,
+      "sources": [
+        "buy",
+        "craft"
+      ],
+      "placement": {
+        "where": [
+          "indoor",
+          "outdoor"
+        ]
+      },
+      "function": {
+        "type": "storage",
+        "capacity": 18
+      },
+      "orientations": {
+        "down": {
+          "sprite": "furniture.chest_wood.down",
+          "footprint": {
+            "w": 1,
+            "h": 1
+          },
+          "collider": {
+            "x": 1,
+            "y": 3,
+            "w": 14,
+            "h": 12
+          },
+          "slots": [
+            {
+              "id": "open",
+              "action": "open_storage",
+              "approaches": [
+                [
+                  8,
+                  26
+                ],
+                [
+                  -8,
+                  10
+                ],
+                [
+                  24,
+                  10
+                ]
+              ],
+              "facing": "up",
+              "animation": "interact"
+            }
+          ]
+        },
+        "left": {
+          "sprite": "furniture.chest_wood.left",
+          "footprint": {
+            "w": 1,
+            "h": 1
+          },
+          "collider": {
+            "x": 2,
+            "y": 3,
+            "w": 12,
+            "h": 12
+          },
+          "slots": [
+            {
+              "id": "open",
+              "action": "open_storage",
+              "approaches": [
+                [
+                  -8,
+                  10
+                ],
+                [
+                  8,
+                  26
+                ]
+              ],
+              "facing": "right",
+              "animation": "interact"
+            }
+          ]
+        },
+        "right": {
+          "sprite": "furniture.chest_wood.right",
+          "footprint": {
+            "w": 1,
+            "h": 1
+          },
+          "collider": {
+            "x": 2,
+            "y": 3,
+            "w": 12,
+            "h": 12
+          },
+          "slots": [
+            {
+              "id": "open",
+              "action": "open_storage",
+              "approaches": [
+                [
+                  24,
+                  10
+                ],
+                [
+                  8,
+                  26
+                ]
+              ],
+              "facing": "left",
+              "animation": "interact"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "furniture.lamp_floor",
+      "name": "Напольный светильник",
+      "category": "light",
+      "itemId": "item.furniture.lamp_floor",
+      "price": 90,
+      "sources": [
+        "buy",
+        "craft"
+      ],
+      "placement": {
+        "where": [
+          "indoor",
+          "outdoor"
+        ]
+      },
+      "function": {
+        "type": "light",
+        "defaultOn": true,
+        "light": {
+          "asset": "light.lantern",
+          "radius": 56,
+          "offset": [
+            8,
+            -18
+          ],
+          "color": "#ffd9a0"
+        }
+      },
+      "orientations": {
+        "down": {
+          "sprite": "furniture.lamp_floor.down",
+          "footprint": {
+            "w": 1,
+            "h": 1
+          },
+          "collider": {
+            "x": 4,
+            "y": 6,
+            "w": 8,
+            "h": 9
+          },
+          "slots": [
+            {
+              "id": "switch",
+              "action": "toggle_light",
+              "approaches": [
+                [
+                  8,
+                  26
+                ],
+                [
+                  -8,
+                  10
+                ],
+                [
+                  24,
+                  10
+                ]
+              ],
+              "facing": "up",
+              "animation": "interact"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "furniture.door_wood",
+      "name": "Деревянная дверь",
+      "category": "door",
+      "itemId": "item.furniture.door_wood",
+      "price": 110,
+      "sources": [
+        "buy",
+        "craft"
+      ],
+      "placement": {
+        "where": [
+          "indoor"
+        ]
+      },
+      "function": {
+        "type": "door",
+        "defaultOpen": false
+      },
+      "orientations": {
+        "down": {
+          "sprite": "furniture.door_wood.down",
+          "footprint": {
+            "w": 1,
+            "h": 1
+          },
+          "collider": {
+            "x": 0,
+            "y": 8,
+            "w": 16,
+            "h": 8
+          },
+          "slots": [
+            {
+              "id": "handle",
+              "action": "toggle_door",
+              "approaches": [
+                [
+                  8,
+                  26
+                ],
+                [
+                  8,
+                  -10
+                ]
+              ],
+              "facing": "up",
+              "animation": "interact"
+            }
+          ]
+        },
+        "left": {
+          "sprite": "furniture.door_wood.left",
+          "footprint": {
+            "w": 1,
+            "h": 1
+          },
+          "collider": {
+            "x": 4,
+            "y": 0,
+            "w": 8,
+            "h": 16
+          },
+          "slots": [
+            {
+              "id": "handle",
+              "action": "toggle_door",
+              "approaches": [
+                [
+                  -10,
+                  8
+                ],
+                [
+                  26,
+                  8
+                ]
+              ],
+              "facing": "right",
+              "animation": "interact"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "furniture.sofa_two",
+      "name": "Диван на двоих",
+      "category": "seat",
+      "itemId": "item.furniture.sofa_two",
+      "price": 300,
+      "sources": [
+        "buy"
+      ],
+      "placement": {
+        "where": [
+          "indoor"
+        ]
+      },
+      "function": {
+        "type": "seat"
+      },
+      "orientations": {
+        "down": {
+          "sprite": "furniture.sofa_two.down",
+          "footprint": {
+            "w": 3,
+            "h": 1
+          },
+          "collider": {
+            "x": 1,
+            "y": 3,
+            "w": 46,
+            "h": 12
+          },
+          "slots": [
+            {
+              "id": "seat_left",
+              "action": "sit",
+              "approaches": [
+                [
+                  12,
+                  26
+                ]
+              ],
+              "position": [
+                12,
+                12
+              ],
+              "facing": "down",
+              "animation": "sit"
+            },
+            {
+              "id": "seat_right",
+              "action": "sit",
+              "approaches": [
+                [
+                  36,
+                  26
+                ]
+              ],
+              "position": [
+                36,
+                12
+              ],
+              "facing": "down",
+              "animation": "sit"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "decor": [
+    {
+      "id": "decor.flower_vase",
+      "itemId": "item.decor.flower_vase",
+      "sprite": "decor.flower_vase",
+      "size": "decor_small"
+    },
+    {
+      "id": "decor.book_stack",
+      "itemId": "item.decor.book_stack",
+      "sprite": "decor.book_stack",
+      "size": "decor_small"
+    },
+    {
+      "id": "decor.candle",
+      "itemId": "item.decor.candle",
+      "sprite": "decor.candle",
+      "size": "decor_small"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "scripts": [
+    {
+      "id": "dialogue.mailbox.empty",
+      "mode": "dialogue",
+      "draft": true,
+      "steps": [
+        {
+          "op": "sfx",
+          "asset": "sfx.mailbox"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "farm.mailbox.checked"
+          },
+          "goto": "again"
+        },
+        {
+          "op": "narrate",
+          "text": "Почтовый ящик пуст. Внутри только сухой лист и паутина — писем здесь не было очень давно."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "farm.mailbox.checked",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "again"
+        },
+        {
+          "op": "narrate",
+          "text": "Пока пусто."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.shipping_bin.intro",
+      "mode": "dialogue",
+      "draft": true,
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Ящик для продажи. Всё, что положишь сюда, к утру заберут торговцы поселения."
+        },
+        {
+          "op": "narrate",
+          "text": "(Продажа урожая появится на следующем этапе.)"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.exit.sign",
+      "mode": "dialogue",
+      "draft": true,
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Указатель: «Поселение Эверрут — на восток». Ниже кто-то вырезал ножом маленькое сердечко."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.exit.locked",
+      "mode": "dialogue",
+      "draft": true,
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Дорога уходит на восток, к поселению."
+        },
+        {
+          "op": "narrate",
+          "text": "(Поселение откроется на следующем этапе разработки.)"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.day.exhausted",
+      "mode": "dialogue",
+      "draft": true,
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Глаза слипаются… Ты едва добираешься до кровати и проваливаешься в сон."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.bed.sleep",
+      "mode": "dialogue",
+      "draft": true,
+      "steps": [
+        {
+          "op": "choice",
+          "prompt": "Кровать. Лечь спать и закончить день?",
+          "options": [
+            {
+              "text": "Лечь спать",
+              "effects": [
+                {
+                  "action": "sleep"
+                }
+              ]
+            },
+            {
+              "text": "Ещё не время"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dialogue.table.inspect",
+      "mode": "dialogue",
+      "draft": true,
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Крепкий стол. На него можно поставить вазу или книги в режиме строительства."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.exit.locked_condition",
+      "mode": "dialogue",
+      "draft": true,
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Сюда пока не пройти."
+        }
+      ]
+    }
+  ]
+}

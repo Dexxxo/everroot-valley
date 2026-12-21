@@ -1,0 +1,370 @@
+# ASSET_MANIFEST — графические материалы Everroot Valley
+
+> Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
+
+**Готово файлов: 0 из 149.** Отсутствуют: P0 — 69, P1 — 50, P2 — 25, P3 — 5.
+Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
+Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
+
+## Общие требования
+
+- Формат PNG (8 бит на канал, sRGB). Прозрачность — альфа-канал, без «ореолов» по краям.
+- Пиксель-арт (фильтр **nearest**): без сглаживания, без полупрозрачных пикселей по контуру, целые пиксели. Базовый тайл — **16×16**.
+- Рисованные портреты и иллюстрации (фильтр **linear**): размеры как в таблице, можно рисовать крупнее с сохранением пропорций.
+- **Персонажи (стандарт этапа 02):** кадр **32×48**, видимое тело ≈ **16×32**, точка привязки — **ноги, пиксель (16, 44)** каждого кадра. Одинаково для героев и NPC. Кадр может быть больше только у особых анимаций — с тем же масштабом и точкой у ног.
+- Ленты кадров идут слева направо, затем сверху вниз. Размер кадра — в колонке «Кадр».
+- Мебель: **отдельный рисунок на каждую ориентацию** (не поворот пикселей). Точка привязки — низ по центру занимаемой площади.
+- Приоритет: P0 — нужен для текущей сборки, P1 — желательно в ближайшее время, P2 — следующий этап, P3 — позже.
+- Эталоны стиля: `docs/art/reference_concept.png` и `docs/art/reference_gameplay.png`. Подробно — в ART_BIBLE.md.
+
+## Главное меню
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `menu.layer.sky` | menu_sky.png | `public/assets/menu/menu_sky.png` | 640×360 | PNG (nearest) | нет | 1 | 640×360 | левый верх (0, 0) | — | Небо главного меню: золотистый закат, задний план параллакса (глубина 0). | P0 | 1 | заглушка |
+| `menu.layer.clouds` | menu_clouds.png | `public/assets/menu/menu_clouds.png` | 1280×360 | PNG (nearest) | да | 1 | 1280×360 | левый верх (0, 0) | — | Облака; бесшовные по горизонтали (ширина ×2) для медленного дрейфа. | P0 | 1 | заглушка |
+| `menu.layer.mountains` | menu_mountains.png | `public/assets/menu/menu_mountains.png` | 640×360 | PNG (nearest) | да | 1 | 640×360 | левый верх (0, 0) | — | Дальние горы и холмы в дымке. | P0 | 1 | заглушка |
+| `menu.layer.forest_far` | menu_forest_far.png | `public/assets/menu/menu_forest_far.png` | 640×360 | PNG (nearest) | да | 1 | 640×360 | левый верх (0, 0) | — | Дальний лес и цветущие кроны на склонах. | P0 | 1 | заглушка |
+| `menu.layer.valley` | menu_valley.png | `public/assets/menu/menu_valley.png` | 640×360 | PNG (nearest) | да | 1 | 640×360 | левый верх (0, 0) | — | Долина: деревянные дома поселения, поля, каменные дорожки. | P0 | 1 | заглушка |
+| `menu.layer.water` | menu_water.png | `public/assets/menu/menu_water.png` | 640×360 | PNG (nearest) | да | 1 | 640×360 | левый верх (0, 0) | — | Река/пруд с бликами (отдельный слой для анимации воды). | P0 | 1 | заглушка |
+| `menu.layer.foliage_front` | menu_foliage_front.png | `public/assets/menu/menu_foliage_front.png` | 640×360 | PNG (nearest) | да | 1 | 640×360 | левый верх (0, 0) | — | Передний план: ветви цветущего дерева и трава по краям кадра (покачивание). | P0 | 1 | заглушка |
+| `menu.particle.petal` | particle_petal.png | `public/assets/menu/particle_petal.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Лепесток для частиц: 4 кадра вращения 8×8. | P1 | 1 | заглушка |
+| `menu.particle.leaf` | particle_leaf.png | `public/assets/menu/particle_leaf.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Листок для частиц: 4 кадра 8×8. | P2 | 1 | заглушка |
+| `menu.logo` | logo_everroot_valley.png | `public/assets/menu/logo_everroot_valley.png` | 1200×360 | PNG (linear) | да | 1 | 1200×360 | центр (600, 180) | — | Логотип «Everroot Valley» (рисованный, с растительным орнаментом). Пока отсутствует, используется текстовый заголовок. | P1 | 1 | заглушка |
+
+## Интерфейс
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ui.panel.parchment` | panel_parchment.png | `public/assets/ui/panel_parchment.png` | 96×96 | PNG (linear) | да | 1 | 96×96 | левый верх (0, 0) | — | Пергаментная панель, 9-slice (поля 32 px). Фон всех окон. | P0 | 1 | заглушка |
+| `ui.frame.wood_bronze` | frame_wood_bronze.png | `public/assets/ui/frame_wood_bronze.png` | 96×96 | PNG (linear) | да | 1 | 96×96 | левый верх (0, 0) | — | Деревянная рамка с бронзовыми уголками, 9-slice (поля 32 px). Обрамление панелей. | P0 | 1 | заглушка |
+| `ui.button.wood` | button_wood.png | `public/assets/ui/button_wood.png` | 192×144 | PNG (linear) | да | 3 | 192×48 | левый верх (0, 0) | — | Кнопка меню: 3 кадра по вертикали (обычная, наведение, нажатие) 192×48, 3-slice по горизонтали (поля 24 px). | P0 | 1 | заглушка |
+| `ui.dialogue.box` | dialogue_box.png | `public/assets/ui/dialogue_box.png` | 1200×260 | PNG (linear) | да | 1 | 1200×260 | левый верх (0, 0) | — | Окно диалога: пергамент в деревянной рамке с бронзой и лозой, 9-slice (поля 48 px). | P0 | 1 | заглушка |
+| `ui.dialogue.nameplate` | dialogue_nameplate.png | `public/assets/ui/dialogue_nameplate.png` | 320×64 | PNG (linear) | да | 1 | 320×64 | левый верх (0, 0) | — | Табличка с именем говорящего, 3-slice (поля 32 px). | P0 | 1 | заглушка |
+| `ui.dialogue.advance` | dialogue_advance.png | `public/assets/ui/dialogue_advance.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Индикатор «далее»: 4 кадра 16×16 (покачивание). | P1 | 1 | заглушка |
+| `ui.choice.button` | choice_button.png | `public/assets/ui/choice_button.png` | 640×144 | PNG (linear) | да | 3 | 640×48 | левый верх (0, 0) | — | Вариант ответа: 3 кадра 640×48 (обычный, наведение, нажатие). | P1 | 1 | заглушка |
+| `ui.hud.clock_panel` | hud_clock_panel.png | `public/assets/ui/hud_clock_panel.png` | 240×120 | PNG (linear) | да | 1 | 240×120 | (240, 0) | — | Панель даты и времени в правом верхнем углу (дерево, бронза, циферблат). | P0 | 1 | заглушка |
+| `ui.hud.slot` | hud_slot.png | `public/assets/ui/hud_slot.png` | 48×96 | PNG (linear) | да | 2 | 48×48 | левый верх (0, 0) | — | Ячейка панели быстрого доступа: 2 кадра 48×48 (обычная, выбранная). | P0 | 1 | заглушка |
+| `ui.icon.season` | icon_season.png | `public/assets/ui/icon_season.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Иконки сезонов: 4 кадра 16×16 (весна, лето, осень, зима). | P0 | 1 | заглушка |
+| `ui.icon.weather` | icon_weather.png | `public/assets/ui/icon_weather.png` | 112×16 | PNG (nearest) | да | 7 | 16×16 | центр (8, 8) | — | Иконки погоды: 7 кадров 16×16 (ясно, облачно, дождь, гроза, ветер, снег, цветение). | P1 | 1 | заглушка |
+| `ui.icon.coin` | icon_coin.png | `public/assets/ui/icon_coin.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка монет. | P1 | 1 | заглушка |
+| `ui.icon.interact` | icon_interact.png | `public/assets/ui/icon_interact.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | низ по центру (8, 16) | — | Подсказка взаимодействия над объектом: 4 кадра 16×16. | P1 | 1 | заглушка |
+| `ui.ornament.divider` | ornament_divider.png | `public/assets/ui/ornament_divider.png` | 512×48 | PNG (linear) | да | 1 | 512×48 | центр (256, 24) | — | Растительный орнамент-разделитель для меню и заголовков. | P1 | 1 | заглушка |
+| `ui.ornament.corner` | ornament_corner.png | `public/assets/ui/ornament_corner.png` | 128×128 | PNG (linear) | да | 1 | 128×128 | левый верх (0, 0) | — | Угловой орнамент (лоза с листьями и цветами) для крупных панелей; отражается для других углов. | P2 | 1 | заглушка |
+| `ui.touch.joystick_base` | touch_joystick_base.png | `public/assets/ui/touch_joystick_base.png` | 160×160 | PNG (linear) | да | 1 | 160×160 | центр (80, 80) | — | Основание экранного джойстика. | P2 | 1 | заглушка |
+| `ui.touch.joystick_knob` | touch_joystick_knob.png | `public/assets/ui/touch_joystick_knob.png` | 72×72 | PNG (linear) | да | 1 | 72×72 | центр (36, 36) | — | Ручка экранного джойстика. | P2 | 1 | заглушка |
+| `ui.touch.button` | touch_button.png | `public/assets/ui/touch_button.png` | 192×96 | PNG (linear) | да | 2 | 96×96 | центр (48, 48) | — | Экранная кнопка действия: 2 кадра 96×96 (обычная, нажатая). | P2 | 1 | заглушка |
+| `ui.loading.background` | loading_background.png | `public/assets/ui/loading_background.png` | 1920×1080 | PNG (linear) | нет | 1 | 1920×1080 | левый верх (0, 0) | — | Фон экрана загрузки. | P3 | 1 | заглушка |
+| `ui.hud.portrait_frame` | hud_portrait_frame.png | `public/assets/ui/hud_portrait_frame.png` | 112×112 | PNG (linear) | да | 1 | 112×112 | левый верх (0, 0) | — | Круглая бронзовая рамка портрета героя (слева внизу на ПК, слева вверху на телефоне). | P0 | 2 | заглушка |
+| `ui.hud.stat_bar` | hud_stat_bar.png | `public/assets/ui/hud_stat_bar.png` | 220×28 | PNG (linear) | да | 1 | 220×28 | левый верх (0, 0) | — | Рамка шкалы характеристики (дерево, бронза), 3-slice по горизонтали. | P0 | 2 | заглушка |
+| `ui.icon.stat` | icon_stat.png | `public/assets/ui/icon_stat.png` | 48×16 | PNG (nearest) | да | 3 | 16×16 | левый верх (0, 0) | — | Иконки характеристик 16×16: сердце (здоровье), молния (энергия), кристалл (мана). | P0 | 2 | заглушка |
+| `ui.hud.menu_buttons` | hud_menu_buttons.png | `public/assets/ui/hud_menu_buttons.png` | 240×48 | PNG (linear) | да | 5 | 48×48 | левый верх (0, 0) | — | Кнопки правой колонки 48×48: сумка, дневник, карта, строительство, настройки. | P0 | 2 | заглушка |
+| `ui.hud.minimap_frame` | hud_minimap_frame.png | `public/assets/ui/hud_minimap_frame.png` | 192×192 | PNG (linear) | да | 1 | 192×192 | левый верх (0, 0) | — | Резная рамка миникарты (справа внизу). | P1 | 2 | заглушка |
+| `ui.hud.logo_small` | hud_logo_small.png | `public/assets/ui/hud_logo_small.png` | 240×80 | PNG (linear) | да | 1 | 240×80 | левый верх (0, 0) | — | Малый логотип на игровом экране (слева вверху). | P1 | 2 | заглушка |
+| `ui.quest.check` | quest_check.png | `public/assets/ui/quest_check.png` | 32×16 | PNG (nearest) | да | 2 | 16×16 | левый верх (0, 0) | — | Отметка задания: пусто / выполнено (16×16). | P1 | 2 | заглушка |
+| `ui.icon.effects` | icon_effects.png | `public/assets/ui/icon_effects.png` | 144×16 | PNG (nearest) | да | 9 | 16×16 | левый верх (0, 0) | — | Иконки временных эффектов 16×16: скорость, удача, инструменты, экономия энергии, защита, здоровье, мана, магическая сила, качество. | P1 | 2 | заглушка |
+| `ui.build.cell` | build_cell.png | `public/assets/ui/build_cell.png` | 32×16 | PNG (nearest) | да | 2 | 16×16 | левый верх (0, 0) | — | Клетка строительной сетки 16×16: можно (зелёная), нельзя (красная). | P1 | 2 | заглушка |
+| `ui.build.toolbar_icons` | build_toolbar_icons.png | `public/assets/ui/build_toolbar_icons.png` | 192×32 | PNG (linear) | да | 6 | 32×32 | левый верх (0, 0) | — | Иконки режима строительства 32×32: разместить, переместить, повернуть, убрать, пол, обои. | P1 | 2 | заглушка |
+
+## Главные герои
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `hero.male.base` | male_base.png | `public/assets/characters/heroes/male/male_base.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Главный герой, мужской образ: лист анимаций, кадр 32×48, видимое тело ≈16×32, ноги в точке (16, 44). Одежда по умолчанию. Раскладка humanoid_32x48 (строки — см. таблицу раскладки). | P0 | 1 | заглушка |
+| `hero.male.layer.farmwear` | male_layer_farmwear.png | `public/assets/characters/heroes/male/male_layer_farmwear.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Пример сменного слоя одежды (мужской образ): рабочий комбинезон поверх базы, та же раскладка. Проверка системы смены одежды. | P2 | 2 | заглушка |
+| `hero.female.base` | female_base.png | `public/assets/characters/heroes/female/female_base.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Главный герой, женский образ: лист анимаций, кадр 32×48, видимое тело ≈16×32, ноги в точке (16, 44). Одежда по умолчанию. Раскладка humanoid_32x48 (строки — см. таблицу раскладки). | P0 | 1 | заглушка |
+| `hero.female.layer.farmwear` | female_layer_farmwear.png | `public/assets/characters/heroes/female/female_layer_farmwear.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Пример сменного слоя одежды (женский образ): рабочий комбинезон поверх базы, та же раскладка. Проверка системы смены одежды. | P2 | 2 | заглушка |
+
+## NPC
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `npc.village_head.base` | village_head_base.png | `public/assets/characters/npc/village_head/village_head_base.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Староста поселения (черновое имя Ольден): лист анимаций 32×48, раскладка humanoid_32x48 — общий стандарт с героями. | P1 | 3 | заглушка |
+
+## Портреты
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `hero.male.portrait.default.neutral` | male_default_neutral.png | `public/assets/portraits/heroes/male/male_default_neutral.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: neutral. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | заглушка |
+| `hero.female.portrait.default.neutral` | female_default_neutral.png | `public/assets/portraits/heroes/female/female_default_neutral.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: neutral. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | заглушка |
+| `npc.village_head.portrait.default.neutral` | village_head_default_neutral.png | `public/assets/portraits/npc/village_head/village_head_default_neutral.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет старосты, эмоция: neutral. Нужен во вступительной сцене. | P0 | 1 | заглушка |
+| `hero.male.portrait.hud` | male_hud.png | `public/assets/portraits/heroes/male/male_hud.png` | 128×128 | PNG (linear) | да | 1 | 128×128 | центр (64, 64) | — | Портрет героя для HUD (голова и плечи) в круглой рамке. Пока отсутствует — используется обрезка полноразмерного портрета. | P1 | 2 | заглушка |
+| `hero.female.portrait.hud` | female_hud.png | `public/assets/portraits/heroes/female/female_hud.png` | 128×128 | PNG (linear) | да | 1 | 128×128 | центр (64, 64) | — | Портрет героя для HUD (голова и плечи) в круглой рамке. Пока отсутствует — используется обрезка полноразмерного портрета. | P1 | 2 | заглушка |
+
+## Эмоции
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `hero.male.portrait.default.happy` | male_default_happy.png | `public/assets/portraits/heroes/male/male_default_happy.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: happy. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | заглушка |
+| `hero.male.portrait.default.sad` | male_default_sad.png | `public/assets/portraits/heroes/male/male_default_sad.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: sad. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P1 | 1 | заглушка |
+| `hero.male.portrait.default.surprised` | male_default_surprised.png | `public/assets/portraits/heroes/male/male_default_surprised.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: surprised. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | заглушка |
+| `hero.male.portrait.default.angry` | male_default_angry.png | `public/assets/portraits/heroes/male/male_default_angry.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: angry. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P1 | 1 | заглушка |
+| `hero.male.portrait.default.thoughtful` | male_default_thoughtful.png | `public/assets/portraits/heroes/male/male_default_thoughtful.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: thoughtful. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | заглушка |
+| `hero.male.portrait.default.embarrassed` | male_default_embarrassed.png | `public/assets/portraits/heroes/male/male_default_embarrassed.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: embarrassed. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P1 | 1 | заглушка |
+| `hero.female.portrait.default.happy` | female_default_happy.png | `public/assets/portraits/heroes/female/female_default_happy.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: happy. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | заглушка |
+| `hero.female.portrait.default.sad` | female_default_sad.png | `public/assets/portraits/heroes/female/female_default_sad.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: sad. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P1 | 1 | заглушка |
+| `hero.female.portrait.default.surprised` | female_default_surprised.png | `public/assets/portraits/heroes/female/female_default_surprised.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: surprised. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | заглушка |
+| `hero.female.portrait.default.angry` | female_default_angry.png | `public/assets/portraits/heroes/female/female_default_angry.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: angry. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P1 | 1 | заглушка |
+| `hero.female.portrait.default.thoughtful` | female_default_thoughtful.png | `public/assets/portraits/heroes/female/female_default_thoughtful.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: thoughtful. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P0 | 1 | заглушка |
+| `hero.female.portrait.default.embarrassed` | female_default_embarrassed.png | `public/assets/portraits/heroes/female/female_default_embarrassed.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: embarrassed. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон. | P1 | 1 | заглушка |
+| `npc.village_head.portrait.default.happy` | village_head_default_happy.png | `public/assets/portraits/npc/village_head/village_head_default_happy.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет старосты, эмоция: happy. Нужен во вступительной сцене. | P0 | 1 | заглушка |
+| `npc.village_head.portrait.default.thoughtful` | village_head_default_thoughtful.png | `public/assets/portraits/npc/village_head/village_head_default_thoughtful.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет старосты, эмоция: thoughtful. Нужен во вступительной сцене. | P0 | 1 | заглушка |
+| `npc.village_head.portrait.default.surprised` | village_head_default_surprised.png | `public/assets/portraits/npc/village_head/village_head_default_surprised.png` | 1024×1536 | PNG (linear) | да | 1 | 1024×1536 | низ по центру (512, 1536) | — | Портрет старосты, эмоция: surprised. Нужен во вступительной сцене. | P0 | 1 | заглушка |
+| `ui.emote_bubbles` | emote_bubbles.png | `public/assets/emotions/emote_bubbles.png` | 128×16 | PNG (nearest) | да | 8 | 16×16 | низ по центру (8, 16) | — | Пузыри эмоций над персонажами в мире: 8 кадров 16×16 (радость, сердце, удивление, вопрос, злость, грусть, многоточие, нота). | P1 | 1 | заглушка |
+
+## Кат-сцены
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `cutscene.intro.bg.road` | bg_road_to_valley.png | `public/assets/cutscenes/intro/bg_road_to_valley.png` | 1920×1080 | PNG (linear) | нет | 1 | 1920×1080 | левый верх (0, 0) | — | Фон вступления: дорога через холмы, вид на долину в золотистом вечернем свете. | P0 | 1 | заглушка |
+| `cutscene.intro.bg.farm_gate` | bg_farm_gate.png | `public/assets/cutscenes/intro/bg_farm_gate.png` | 1920×1080 | PNG (linear) | нет | 1 | 1920×1080 | левый верх (0, 0) | — | Фон вступления: заросшие ворота старой фермы, деревянный дом вдали, закат. | P0 | 1 | заглушка |
+| `cutscene.intro.cg.arrival.male` | cg_arrival_male.png | `public/assets/cutscenes/intro/cg_arrival_male.png` | 1920×1080 | PNG (linear) | нет | 1 | 1920×1080 | левый верх (0, 0) | — | Полноэкранная иллюстрация: герой (мужской образ) впервые видит долину с холма. Кинематографический кадр. | P0 | 1 | заглушка |
+| `cutscene.intro.cg.arrival.female` | cg_arrival_female.png | `public/assets/cutscenes/intro/cg_arrival_female.png` | 1920×1080 | PNG (linear) | нет | 1 | 1920×1080 | левый верх (0, 0) | — | Полноэкранная иллюстрация: герой (женский образ) впервые видит долину с холма. Кинематографический кадр. | P0 | 1 | заглушка |
+| `cutscene.intro.thumb` | thumb_intro.png | `public/assets/cutscenes/intro/thumb_intro.png` | 320×180 | PNG (linear) | нет | 1 | 320×180 | левый верх (0, 0) | — | Миниатюра вступления для галереи кат-сцен. | P2 | 1 | заглушка |
+| `cutscene.morning.bg.bedroom` | bg_bedroom_morning.png | `public/assets/cutscenes/common/bg_bedroom_morning.png` | 1920×1080 | PNG (linear) | нет | 1 | 1920×1080 | левый верх (0, 0) | — | Фон «утро в доме»: интерьер старого дома, утренний свет из окна (для экрана нового дня). | P2 | 2 | заглушка |
+
+## Тайлы, полы и стены
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `tiles.farm` | farm_tileset.png | `public/assets/tiles/farm_tileset.png` | 256×128 | PNG (nearest) | да | 128 | 16×16 | левый верх (0, 0) | — | Тайлсет фермы 16×16: 16 столбцов × 8 строк. Назначение каждого тайла — в таблице раскладки ниже (номер = позиция в сетке). | P0 | 1 | заглушка |
+| `tiles.water_anim` | water_anim.png | `public/assets/tiles/water_anim.png` | 64×32 | PNG (nearest) | да | 8 | 16×16 | левый верх (0, 0) | — | Анимация воды: 4 кадра для глубокой (строка 0) и мелкой (строка 1) воды, 16×16. | P2 | 2 | заглушка |
+| `tiles.interior` | interior_tileset.png | `public/assets/tiles/interior_tileset.png` | 256×64 | PNG (nearest) | да | 64 | 16×16 | левый верх (0, 0) | — | Тайлсет интерьера 16×16: стены, плинтус, проёмы, пустота за стенами (см. таблицу раскладки). | P0 | 2 | заглушка |
+| `floor.wood_oak` | floor_wood_oak.png | `public/assets/tiles/floors/floor_wood_oak.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | левый верх (0, 0) | — | Напольное покрытие «Дубовые доски»: бесшовная плитка 32×32 (повторяется по комнате). | P0 | 2 | заглушка |
+| `floor.stone_slate` | floor_stone_slate.png | `public/assets/tiles/floors/floor_stone_slate.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | левый верх (0, 0) | — | Напольное покрытие «Каменная плитка»: бесшовная плитка 32×32 (повторяется по комнате). | P1 | 2 | заглушка |
+| `floor.woven_rug` | floor_woven_rug.png | `public/assets/tiles/floors/floor_woven_rug.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | левый верх (0, 0) | — | Напольное покрытие «Плетёный пол»: бесшовная плитка 32×32 (повторяется по комнате). | P1 | 2 | заглушка |
+| `wall.plaster_cream` | wall_plaster_cream.png | `public/assets/tiles/walls/wall_plaster_cream.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | левый верх (0, 0) | — | Обои «Светлая штукатурка»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали. | P0 | 2 | заглушка |
+| `wall.wood_panel` | wall_wood_panel.png | `public/assets/tiles/walls/wall_wood_panel.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | левый верх (0, 0) | — | Обои «Деревянные панели»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали. | P1 | 2 | заглушка |
+| `wall.floral` | wall_floral.png | `public/assets/tiles/walls/wall_floral.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | левый верх (0, 0) | — | Обои «Обои с цветами»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали. | P1 | 2 | заглушка |
+
+## Здания и мебель
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `building.house_old` | house_old.png | `public/assets/buildings/house_old.png` | 80×96 | PNG (nearest) | да | 1 | 80×96 | низ по центру (40, 96) | — | Старый деревянный дом игрока: 5×6 тайлов, крыльцо с дверью внизу по центру. Точка привязки — низ по центру. | P0 | 1 | заглушка |
+| `building.shipping_bin` | shipping_bin.png | `public/assets/buildings/shipping_bin.png` | 64×32 | PNG (nearest) | да | 2 | 32×32 | низ по центру (16, 32) | — | Ящик продажи продукции: 2 кадра 32×32 (закрыт, открыт). | P0 | 1 | заглушка |
+| `building.mailbox` | mailbox.png | `public/assets/buildings/mailbox.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | — | Почтовый ящик на столбике: 2 кадра 16×32 (пусто, есть письмо — флажок поднят). | P0 | 1 | заглушка |
+| `building.signpost` | signpost.png | `public/assets/buildings/signpost.png` | 16×32 | PNG (nearest) | да | 1 | 16×32 | низ по центру (8, 32) | — | Деревянный указатель у выхода в поселение. | P0 | 1 | заглушка |
+| `furniture.bed_simple.down` | bed_simple_down.png | `public/assets/furniture/bed_simple_down.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | низ по центру (16, 48) | down | Мебель «Простая кровать», ориентация down: изголовье сверху, вид спереди. Кадр 32×48, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.bed_simple.left` | bed_simple_left.png | `public/assets/furniture/bed_simple_left.png` | 48×32 | PNG (nearest) | да | 1 | 48×32 | низ по центру (24, 32) | left | Мебель «Простая кровать», ориентация left: изголовье справа, вид сбоку. Кадр 48×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.bed_simple.right` | bed_simple_right.png | `public/assets/furniture/bed_simple_right.png` | 48×32 | PNG (nearest) | да | 1 | 48×32 | низ по центру (24, 32) | right | Мебель «Простая кровать», ориентация right: изголовье слева, вид сбоку. Кадр 48×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.chair_wood.down` | chair_wood_down.png | `public/assets/furniture/chair_wood_down.png` | 16×32 | PNG (nearest) | да | 1 | 16×32 | низ по центру (8, 32) | down | Мебель «Деревянный стул», ориентация down: спинкой к стене, сиденье к камере. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.chair_wood.up` | chair_wood_up.png | `public/assets/furniture/chair_wood_up.png` | 16×32 | PNG (nearest) | да | 1 | 16×32 | низ по центру (8, 32) | up | Мебель «Деревянный стул», ориентация up: спинкой к камере. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.chair_wood.left` | chair_wood_left.png | `public/assets/furniture/chair_wood_left.png` | 16×32 | PNG (nearest) | да | 1 | 16×32 | низ по центру (8, 32) | left | Мебель «Деревянный стул», ориентация left: смотрит влево. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.chair_wood.right` | chair_wood_right.png | `public/assets/furniture/chair_wood_right.png` | 16×32 | PNG (nearest) | да | 1 | 16×32 | низ по центру (8, 32) | right | Мебель «Деревянный стул», ориентация right: смотрит вправо. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.table_small.down` | table_small_down.png | `public/assets/furniture/table_small_down.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | низ по центру (16, 32) | down | Мебель «Небольшой стол», ориентация down: длинной стороной к камере. Кадр 32×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.table_small.right` | table_small_right.png | `public/assets/furniture/table_small_right.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | низ по центру (16, 32) | right | Мебель «Небольшой стол», ориентация right: повёрнут на 90°: отдельный рисунок, не поворот пикселей. Кадр 32×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.chest_wood.down` | chest_wood_down.png | `public/assets/furniture/chest_wood_down.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | down | Мебель «Деревянный сундук», ориентация down: кадры: закрыт, открыт. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.chest_wood.left` | chest_wood_left.png | `public/assets/furniture/chest_wood_left.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | left | Мебель «Деревянный сундук», ориентация left: боком, кадры: закрыт, открыт. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.chest_wood.right` | chest_wood_right.png | `public/assets/furniture/chest_wood_right.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | right | Мебель «Деревянный сундук», ориентация right: боком, кадры: закрыт, открыт. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.lamp_floor.down` | lamp_floor_down.png | `public/assets/furniture/lamp_floor_down.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | down | Мебель «Напольный светильник», ориентация down: кадры: выключен, включён. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.door_wood.down` | door_wood_down.png | `public/assets/furniture/door_wood_down.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | down | Мебель «Деревянная дверь», ориентация down: в стене, вид спереди; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.door_wood.left` | door_wood_left.png | `public/assets/furniture/door_wood_left.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | left | Мебель «Деревянная дверь», ориентация left: в боковой стене; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.sofa_two.down` | sofa_two_down.png | `public/assets/furniture/sofa_two_down.png` | 48×32 | PNG (nearest) | да | 1 | 48×32 | низ по центру (24, 32) | down | Мебель «Диван на двоих (модель данных, этап 3)», ориентация down: два независимых места. Кадр 48×32, точка привязки — низ по центру занимаемой площади. | P2 | 2 | заглушка |
+
+## Растительность и природные объекты
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `veg.tree_oak` | tree_oak.png | `public/assets/vegetation/tree_oak.png` | 192×64 | PNG (nearest) | да | 4 | 48×64 | низ по центру (24, 64) | — | Дуб: 4 кадра 48×64 по сезонам (весна, лето, осень, зима). Ствол внизу по центру. | P0 | 1 | заглушка |
+| `veg.tree_blossom` | tree_blossom.png | `public/assets/vegetation/tree_blossom.png` | 192×64 | PNG (nearest) | да | 4 | 48×64 | низ по центру (24, 64) | — | Цветущее дерево (яблоня/вишня): 4 кадра 48×64 по сезонам; весной — в цвету. | P0 | 1 | заглушка |
+| `veg.tree_pine` | tree_pine.png | `public/assets/vegetation/tree_pine.png` | 128×64 | PNG (nearest) | да | 4 | 32×64 | низ по центру (16, 64) | — | Сосна: 4 кадра 32×64 по сезонам. | P0 | 1 | заглушка |
+| `veg.bush` | bush.png | `public/assets/vegetation/bush.png` | 128×32 | PNG (nearest) | да | 4 | 32×32 | низ по центру (16, 32) | — | Куст: 4 кадра 32×32 по сезонам. | P0 | 1 | заглушка |
+| `veg.weeds` | weeds.png | `public/assets/vegetation/weeds.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | низ по центру (8, 16) | — | Сорняки на заросшем участке: 4 кадра 16×16 по сезонам. | P0 | 1 | заглушка |
+| `veg.stump` | stump.png | `public/assets/vegetation/stump.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | низ по центру (16, 32) | — | Пень (1 кадр). | P0 | 1 | заглушка |
+| `nature.rock_small` | rock_small.png | `public/assets/vegetation/rock_small.png` | 32×16 | PNG (nearest) | да | 2 | 16×16 | низ по центру (8, 16) | — | Небольшой камень: 2 варианта 16×16. | P0 | 1 | заглушка |
+| `nature.rock_large` | rock_large.png | `public/assets/vegetation/rock_large.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | низ по центру (16, 32) | — | Крупный валун 32×32. | P0 | 1 | заглушка |
+| `nature.twig` | twig.png | `public/assets/vegetation/twig.png` | 32×16 | PNG (nearest) | да | 2 | 16×16 | низ по центру (8, 16) | — | Ветки: 2 варианта 16×16. | P0 | 1 | заглушка |
+| `fx.grass_rustle` | grass_rustle.png | `public/assets/fx/grass_rustle.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Шевеление высокой травы, когда сквозь неё проходят. 4 кадр(ов) 16×16. | P1 | 2 | заглушка |
+
+## Инструменты
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `tool.hoe` | tool_hoe.png | `public/assets/tools/tool_hoe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: мотыга. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | заглушка |
+| `tool.watering_can` | tool_watering_can.png | `public/assets/tools/tool_watering_can.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: лейка. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | заглушка |
+| `tool.axe` | tool_axe.png | `public/assets/tools/tool_axe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: топор. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | заглушка |
+| `tool.pickaxe` | tool_pickaxe.png | `public/assets/tools/tool_pickaxe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: кирка. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | заглушка |
+| `tool.scythe` | tool_scythe.png | `public/assets/tools/tool_scythe.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка инструмента: коса. Анимация использования — отдельный лист на этапе 2. | P2 | 2 | заглушка |
+| `tool.axe.overlay` | axe_overlay.png | `public/assets/tools/overlay/axe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (axe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | заглушка |
+| `tool.pickaxe.overlay` | pickaxe_overlay.png | `public/assets/tools/overlay/pickaxe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (pickaxe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | заглушка |
+| `tool.scythe.overlay` | scythe_overlay.png | `public/assets/tools/overlay/scythe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (scythe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | заглушка |
+| `tool.hoe.overlay` | hoe_overlay.png | `public/assets/tools/overlay/hoe_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (hoe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно. | P1 | 2 | заглушка |
+| `tool.watering_can.overlay` | watering_can_overlay.png | `public/assets/tools/overlay/watering_can_overlay.png` | 256×1632 | PNG (nearest) | да | 272 | 32×48 | ноги (16, 44) | — | Инструмент в руках (watering_can): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов water, остальное прозрачно. | P1 | 2 | заглушка |
+
+## Предметы и декор
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `item.parsnip_seeds` | item_parsnip_seeds.png | `public/assets/items/item_parsnip_seeds.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: семена пастернака. | P2 | 2 | заглушка |
+| `item.parsnip` | item_parsnip.png | `public/assets/items/item_parsnip.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: пастернак. | P2 | 2 | заглушка |
+| `item.wood` | item_wood.png | `public/assets/items/item_wood.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: древесина. | P2 | 2 | заглушка |
+| `item.stone` | item_stone.png | `public/assets/items/item_stone.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: камень. | P2 | 2 | заглушка |
+| `item.fiber` | item_fiber.png | `public/assets/items/item_fiber.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: волокно. | P2 | 2 | заглушка |
+| `decor.flower_vase` | flower_vase.png | `public/assets/decor/flower_vase.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Ваза с цветами. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | заглушка |
+| `decor.book_stack` | book_stack.png | `public/assets/decor/book_stack.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Стопка книг. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | заглушка |
+| `decor.candle` | candle.png | `public/assets/decor/candle.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Свеча. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | заглушка |
+| `fx.tool.impact` | tool_impact.png | `public/assets/fx/tool_impact.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Щепки/крошка камня при ударе инструментом. 4 кадр(ов) 16×16. | P1 | 2 | заглушка |
+| `fx.water.pour` | water_pour.png | `public/assets/fx/water_pour.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Струя воды из лейки. 4 кадр(ов) 16×16. | P1 | 2 | заглушка |
+| `item.food_berry_tea` | item_food_berry_tea.png | `public/assets/items/item_food_berry_tea.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: Ягодный чай. | P1 | 2 | заглушка |
+| `item.blueprint` | item_blueprint.png | `public/assets/items/item_blueprint.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: Чертёж. | P1 | 2 | заглушка |
+
+## Освещение и магические эффекты
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `light.window_glow` | window_glow.png | `public/assets/lighting/window_glow.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | центр (16, 16) | — | Мягкий тёплый свет окна ночью (аддитивное смешивание). | P2 | 2 | заглушка |
+| `light.lantern` | lantern_glow.png | `public/assets/lighting/lantern_glow.png` | 64×64 | PNG (nearest) | да | 1 | 64×64 | центр (32, 32) | — | Ореол фонаря/костра (аддитивный). | P2 | 2 | заглушка |
+| `light.vignette` | vignette.png | `public/assets/lighting/vignette.png` | 640×360 | PNG (linear) | да | 1 | 640×360 | левый верх (0, 0) | — | Мягкая виньетка по краям экрана (вечер и ночь). | P3 | 2 | заглушка |
+| `light.sun_rays` | sun_rays.png | `public/assets/lighting/sun_rays.png` | 640×360 | PNG (linear) | да | 1 | 640×360 | левый верх (0, 0) | — | Золотистые лучи утром и на закате (поверх мира, аддитивно). | P3 | 2 | заглушка |
+| `fx.shadow` | shadow.png | `public/assets/fx/shadow.png` | 16×6 | PNG (nearest) | да | 1 | 16×6 | центр (8, 3) | — | Мягкая тень под персонажем/объектом (полупрозрачная). 1 кадр(ов) 16×6. | P1 | 2 | заглушка |
+| `fx.spell.glow_orb` | spell_glow_orb.png | `public/assets/fx/spell_glow_orb.png` | 256×32 | PNG (nearest) | да | 8 | 32×32 | центр (16, 16) | — | Магия: светящаяся сфера «Светлячок» (бытовая магия). 8 кадр(ов) 32×32. | P1 | 2 | заглушка |
+| `fx.spell.cast_ring` | spell_cast_ring.png | `public/assets/fx/spell_cast_ring.png` | 384×48 | PNG (nearest) | да | 8 | 48×48 | центр (24, 24) | — | Магия: кольцо сотворения у ног во время каста. 8 кадр(ов) 48×48. | P1 | 2 | заглушка |
+
+## Погода и частицы окружения
+
+| ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `weather.rain` | rain.png | `public/assets/weather/rain.png` | 256×64 | PNG (nearest) | да | 4 | 64×64 | левый верх (0, 0) | — | Капли дождя: 4 кадра 64×64 (повторяемая текстура). | P2 | 2 | заглушка |
+| `weather.petals_wind` | petals_wind.png | `public/assets/weather/petals_wind.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Лепестки на ветру (погода «цветение»): 4 кадра 8×8. | P2 | 2 | заглушка |
+| `weather.cloud_shadow` | cloud_shadow.png | `public/assets/weather/cloud_shadow.png` | 256×128 | PNG (linear) | да | 1 | 256×128 | левый верх (0, 0) | — | Тень облака, проплывающая по земле. | P3 | 2 | заглушка |
+| `weather.snow` | snow.png | `public/assets/weather/snow.png` | 256×64 | PNG (nearest) | да | 4 | 64×64 | левый верх (0, 0) | — | Снег: 4 кадра 64×64. | P3 | 3 | заглушка |
+| `fx.dust` | dust.png | `public/assets/fx/dust.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Пыль из-под ног на дорожках. 4 кадр(ов) 8×8. | P1 | 2 | заглушка |
+| `fx.splash` | splash.png | `public/assets/fx/splash.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Брызги на влажной поверхности/мелкой воде. 4 кадр(ов) 16×16. | P1 | 2 | заглушка |
+| `fx.leaf_fall` | leaf_fall.png | `public/assets/fx/leaf_fall.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Падающий лист (редкие частицы у деревьев). 4 кадр(ов) 8×8. | P1 | 2 | заглушка |
+| `fx.footprint_snow` | footprint_snow.png | `public/assets/fx/footprint_snow.png` | 16×8 | PNG (nearest) | да | 2 | 8×8 | центр (4, 4) | — | След на снегу (левый, правый). 2 кадр(ов) 8×8. | P1 | 2 | заглушка |
+| `fx.water_sparkle` | water_sparkle.png | `public/assets/fx/water_sparkle.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Блик на воде. 4 кадр(ов) 8×8. | P1 | 2 | заглушка |
+| `fx.status.sparkle` | status_sparkle.png | `public/assets/fx/status_sparkle.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Искры при получении временного эффекта. 4 кадр(ов) 16×16. | P1 | 2 | заглушка |
+
+## Раскладка анимаций `humanoid_32x48`
+
+Общий стандарт персонажей (герои и NPC). Кадр 32×48, видимое тело ≈16×32, ноги в точке (16, 44) каждого кадра. Направления строк: вниз, влево, вправо, вверх. Все слои одежды используют ту же раскладку.
+
+Лист 256×1632 px: 8 столбцов × 34 строк, кадр 32×48, точка у ног (16, 44).
+
+| Клип | Строки (вниз / влево / вправо / вверх) | Столбцы | Скорость | Повтор | События (кадр → событие) |
+|---|---|---|---|---|---|
+| `idle` | 0 / 1 / 2 / 3 | 0, 1, 2, 3 | 4 кадр/с | да | — |
+| `walk` | 4 / 5 / 6 / 7 | 0, 1, 2, 3, 4, 5 | цикл на 36 px пути | да | 1 → `footstep_left`, 4 → `footstep_right` |
+| `run` | 8 / 9 / 10 / 11 | 0, 1, 2, 3, 4, 5 | цикл на 48 px пути | да | 1 → `footstep_left`, 4 → `footstep_right` |
+| `interact` | 12 / 13 / 14 / 15 | 0, 1, 2, 3 | 12 кадр/с | нет | 2 → `item_attach`, 3 → `action_complete` |
+| `tool_swing` | 16 / 17 / 18 / 19 | 0, 1, 2, 3, 4, 5 | 14 кадр/с | нет | 3 → `tool_impact`, 5 → `action_complete` |
+| `water` | 20 / 21 / 22 / 23 | 0, 1, 2, 3, 4, 5 | 12 кадр/с | нет | 3 → `water_release`, 5 → `action_complete` |
+| `sit` | 24 / 25 / 26 / 27 | 0, 1 | 1 кадр/с | да | — |
+| `sleep` | 28 (одна строка) | 0, 1 | 1 кадр/с | да | — |
+| `cast_magic` | 29 / 30 / 31 / 32 | 0, 1, 2, 3, 4, 5, 6, 7 | 12 кадр/с | нет | 5 → `spell_release`, 7 → `action_complete` |
+| `receive_effect` | 33 (одна строка) | 0, 1, 2, 3 | 10 кадр/с | нет | 3 → `action_complete` |
+
+Запланированы (строки добавятся вместе с механиками): `dig`, `plant`, `harvest`, `chop`, `mine`, `fish`, `carry`, `eat`, `read`, `cook`, `craft`, `wave`, `dance`.
+
+## Раскладка тайлсета фермы `tiles.farm`
+
+Сетка 16 столбцов, тайл 16×16. Номер = позиция в сетке (слева направо, сверху вниз). Свободные номера — резерв для автотайлов воды/дорожек и сезонных вариантов.
+
+| № | Столбец, строка | Назначение | Непроходим | Поверхность |
+|---|---|---|---|---|
+| 0 | 0, 0 | grass_a | нет | grass |
+| 1 | 1, 0 | grass_b | нет | grass |
+| 2 | 2, 0 | grass_c | нет | grass |
+| 3 | 3, 0 | grass_overgrown | нет | grass |
+| 4 | 4, 0 | dirt | нет | dirt |
+| 5 | 5, 0 | grass_shadow | нет | grass |
+| 6 | 6, 0 | stone_path_a | нет | stone |
+| 7 | 7, 0 | stone_path_b | нет | stone |
+| 8 | 8, 0 | water_deep | да | water |
+| 9 | 9, 0 | water_shallow | да | water |
+| 10 | 10, 0 | shore_sand | нет | sand |
+| 11 | 11, 0 | tall_grass | нет | tall_grass |
+| 12 | 12, 0 | clover | нет | grass |
+| 13 | 13, 0 | flowers_yellow | нет | grass |
+| 14 | 14, 0 | flowers_pink | нет | grass |
+| 15 | 15, 0 | flowers_white | нет | grass |
+| 16 | 0, 1 | fence_h | да | grass |
+| 17 | 1, 1 | fence_v | да | grass |
+| 18 | 2, 1 | fence_post | да | grass |
+| 19 | 3, 1 | fence_broken | нет | grass |
+| 20 | 4, 1 | forest_dense | да | grass |
+| 21 | 5, 1 | forest_edge | да | grass |
+| 22 | 6, 1 | cliff | да | grass |
+| 23 | 7, 1 | wooden_bridge | нет | wood |
+| 24 | 8, 1 | tilled_soil | нет | dirt |
+| 25 | 9, 1 | tilled_watered | нет | mud |
+| 26 | 10, 1 | flowers_blue | нет | grass |
+| 27 | 11, 1 | pebbles | нет | stone |
+| 28 | 12, 1 | lily_pads | да | grass |
+| 29 | 13, 1 | reeds | да | grass |
+| 30 | 14, 1 | dirt_road | нет | dirt |
+| 31 | 15, 1 | path_edge_grass | нет | dirt |
+
+## Раскладка тайлсета интерьера `tiles.interior`
+
+Сетка 16 столбцов, тайл 16×16. Номер = позиция в сетке (слева направо, сверху вниз). Свободные номера — резерв для автотайлов воды/дорожек и сезонных вариантов.
+
+| № | Столбец, строка | Назначение | Непроходим | Поверхность |
+|---|---|---|---|---|
+| 0 | 0, 0 | void | да | none |
+| 1 | 1, 0 | wall_top | да | none |
+| 2 | 2, 0 | wall_face | да | none |
+| 3 | 3, 0 | floor_base | нет | wood |
+| 4 | 4, 0 | door_mat | нет | wood |
+| 5 | 5, 0 | window | да | none |
+| 6 | 6, 0 | wall_side | да | none |
+| 7 | 7, 0 | threshold | нет | wood |
+
+## Мебель: ориентации, площадь, точки взаимодействия
+
+| Мебель | Ориентация | Спрайт | Площадь (тайлы) | Коллайдер (px от левого верха площади) | Точки взаимодействия | Поверхности |
+|---|---|---|---|---|---|---|
+| Простая кровать | down | `furniture.bed_simple.down` | 2×3 | 1,6 30×41 | sleep (sleep, взгляд down) | — |
+| Простая кровать | left | `furniture.bed_simple.left` | 3×2 | 1,4 46×27 | sleep (sleep, взгляд left) | — |
+| Простая кровать | right | `furniture.bed_simple.right` | 3×2 | 1,4 46×27 | sleep (sleep, взгляд right) | — |
+| Деревянный стул | down | `furniture.chair_wood.down` | 1×1 | 3,4 10×11 | sit (sit, взгляд down) | — |
+| Деревянный стул | up | `furniture.chair_wood.up` | 1×1 | 3,4 10×11 | sit (sit, взгляд up) | — |
+| Деревянный стул | left | `furniture.chair_wood.left` | 1×1 | 3,4 10×11 | sit (sit, взгляд left) | — |
+| Деревянный стул | right | `furniture.chair_wood.right` | 1×1 | 3,4 10×11 | sit (sit, взгляд right) | — |
+| Небольшой стол | down | `furniture.table_small.down` | 2×2 | 1,8 30×22 | inspect (interact, взгляд up) | left, right |
+| Небольшой стол | right | `furniture.table_small.right` | 2×2 | 4,4 24×26 | inspect (interact, взгляд right) | top, bottom |
+| Деревянный сундук | down | `furniture.chest_wood.down` | 1×1 | 1,3 14×12 | open_storage (interact, взгляд up) | — |
+| Деревянный сундук | left | `furniture.chest_wood.left` | 1×1 | 2,3 12×12 | open_storage (interact, взгляд right) | — |
+| Деревянный сундук | right | `furniture.chest_wood.right` | 1×1 | 2,3 12×12 | open_storage (interact, взгляд left) | — |
+| Напольный светильник | down | `furniture.lamp_floor.down` | 1×1 | 4,6 8×9 | toggle_light (interact, взгляд up) | — |
+| Деревянная дверь | down | `furniture.door_wood.down` | 1×1 | 0,8 16×8 | toggle_door (interact, взгляд up) | — |
+| Деревянная дверь | left | `furniture.door_wood.left` | 1×1 | 4,0 8×16 | toggle_door (interact, взгляд right) | — |
+| Диван на двоих | down | `furniture.sofa_two.down` | 3×1 | 1,3 46×12 | sit (sit, взгляд down); sit (sit, взгляд down) | — |
+
+## Звук (необязательно, свободные лицензии)
+
+Звуки не входят в зону ответственности художника; файлы можно подобрать из бесплатных библиотек (CC0) и положить по путям ниже. Без файлов игра работает молча.
+
+| ID | Путь | Тип | Назначение |
+|---|---|---|---|
+| `music.menu` | `public/audio/music/menu_theme.ogg` | music | Тема главного меню: тёплая, акустическая. |
+| `music.intro` | `public/audio/music/intro_arrival.ogg` | music | Вступительная сцена: прибытие в долину. |
+| `music.farm_spring_day` | `public/audio/music/farm_spring_day.ogg` | music | Ферма весной днём. |
+| `music.farm_night` | `public/audio/music/farm_night.ogg` | music | Ферма ночью. |
+| `ambience.farm_day` | `public/audio/ambience/farm_day_birds.ogg` | ambience | Птицы, ветер в листве. |
+| `sfx.ui_click` | `public/audio/sfx/ui_click.ogg` | sfx | Нажатие кнопки. |
+| `sfx.ui_hover` | `public/audio/sfx/ui_hover.ogg` | sfx | Наведение на кнопку. |
+| `sfx.text_advance` | `public/audio/sfx/page_turn.ogg` | sfx | Пролистывание реплики. |
+| `sfx.cart` | `public/audio/sfx/cart_wheels.ogg` | sfx | Скрип телеги во вступлении. |
+| `sfx.door` | `public/audio/sfx/door_wood.ogg` | sfx | Деревянная дверь. |
+| `sfx.mailbox` | `public/audio/sfx/mailbox.ogg` | sfx | Почтовый ящик. |
+| `sfx.save` | `public/audio/sfx/save_chime.ogg` | sfx | Сохранение игры. |
+| `sfx.footstep_grass` | `public/audio/sfx/footstep_grass.ogg` | sfx | Шаг по траве |
+| `sfx.footstep_path` | `public/audio/sfx/footstep_stone.ogg` | sfx | Шаг по камню/дорожке |
+| `sfx.footstep_dirt` | `public/audio/sfx/footstep_dirt.ogg` | sfx | Шаг по земле |
+| `sfx.footstep_wood` | `public/audio/sfx/footstep_wood.ogg` | sfx | Шаг по деревянному полу |
+| `sfx.footstep_sand` | `public/audio/sfx/footstep_sand.ogg` | sfx | Шаг по песку |
+| `sfx.tool_chop` | `public/audio/sfx/tool_chop.ogg` | sfx | Удар топором |
+| `sfx.tool_mine` | `public/audio/sfx/tool_mine.ogg` | sfx | Удар киркой |
+| `sfx.tool_cut` | `public/audio/sfx/tool_cut.ogg` | sfx | Срезание травы |
+| `sfx.water_pour` | `public/audio/sfx/water_pour.ogg` | sfx | Полив |
+| `sfx.chest_open` | `public/audio/sfx/chest_open.ogg` | sfx | Сундук |
+| `sfx.lamp_toggle` | `public/audio/sfx/lamp_toggle.ogg` | sfx | Светильник |
+| `sfx.build_place` | `public/audio/sfx/build_place.ogg` | sfx | Размещение мебели |
+| `sfx.build_error` | `public/audio/sfx/build_error.ogg` | sfx | Нельзя разместить |
+| `sfx.spell_glow` | `public/audio/sfx/spell_glow.ogg` | sfx | Заклинание «Светлячок» |
+| `sfx.spell_nature` | `public/audio/sfx/spell_nature.ogg` | sfx | Магия природы |
+| `sfx.spell_ancient` | `public/audio/sfx/spell_ancient.ogg` | sfx | Древняя магия |
+| `sfx.eat` | `public/audio/sfx/eat_drink.ogg` | sfx | Еда/питьё |
+| `sfx.effect_gain` | `public/audio/sfx/effect_gain.ogg` | sfx | Получение эффекта |

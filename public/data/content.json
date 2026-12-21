@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "scripts": [
+    "cutscenes/intro.json",
+    "dialogues/farm.json"
+  ],
+  "maps": {
+    "map.farm": "maps/farm.tmj",
+    "map.farmhouse": "maps/farmhouse.tmj"
+  },
+  "newGame": {
+    "introScript": "cutscene.intro",
+    "map": "map.farm",
+    "spawn": "spawn.house_door",
+    "gold": 500,
+    "calendar": {
+      "day": 1,
+      "season": "spring",
+      "year": 1
+    },
+    "inventory": [
+      [
+        "item.tool.axe",
+        1
+      ],
+      [
+        "item.tool.pickaxe",
+        1
+      ],
+      [
+        "item.tool.scythe",
+        1
+      ],
+      [
+        "item.tool.watering_can",
+        1
+      ],
+      [
+        "item.tool.hoe",
+        1
+      ],
+      [
+        "item.food_berry_tea",
+        3
+      ],
+      [
+        "item.furniture.chair_wood",
+        2
+      ],
+      [
+        "item.furniture.table_small",
+        1
+      ],
+      [
+        "item.furniture.chest_wood",
+        1
+      ],
+      [
+        "item.furniture.lamp_floor",
+        1
+      ],
+      [
+        "item.furniture.door_wood",
+        1
+      ],
+      [
+        "item.decor.flower_vase",
+        1
+      ],
+      [
+        "item.decor.book_stack",
+        1
+      ]
+    ],
+    "quests": [
+      "quest.settle_in"
+    ]
+  },
+  "scripts_daily": {
+    "exhausted": "dialogue.day.exhausted"
+  },
+  "stage2": {
+    "furniture": "furniture.json",
+    "effects": "status_effects.json",
+    "skills": "skills.json",
+    "spells": "spells.json",
+    "unlocks": "unlocks.json",
+    "quests": "quests.json"
+  }
+}

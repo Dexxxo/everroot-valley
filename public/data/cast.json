@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "cast": [
+    {
+      "id": "npc.village_head",
+      "name": "Ольден",
+      "nameColor": "#7a3e1e",
+      "defaultOutfit": "default",
+      "portraits": {
+        "default": {
+          "neutral": "npc.village_head.portrait.default.neutral",
+          "happy": "npc.village_head.portrait.default.happy",
+          "thoughtful": "npc.village_head.portrait.default.thoughtful",
+          "surprised": "npc.village_head.portrait.default.surprised"
+        }
+      }
+    }
+  ]
+}

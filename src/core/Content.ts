@@ -1,0 +1,154 @@
+import type {
+  CastMember,
+  EntityDefinition,
+  FavoriteActivity,
+  HeroDefinition,
+  HeroVariantId,
+  ItemDefinition,
+  LightingConfig,
+  ScriptBundle,
+} from '../data/types';
+import type { MotorConfig } from '../world/CharacterMotor';
+import type { FurnitureCatalog } from '../systems/BuildingSystem';
+import type { StatusEffectDefinition } from '../systems/CharacterStats';
+import type { SkillDefinition, UnlockDefinition } from '../systems/ProgressionSystem';
+import type { MagicSchool, SpellDefinition } from '../systems/MagicSystem';
+import type { QuestDataDefinition } from '../systems/QuestSystem';
+import type { SurfaceCatalog } from '../systems/EnvironmentSystem';
+import { ScriptLibrary } from '../systems/CutsceneSystem';
+import type { CalendarState } from './CalendarSystem';
+
+/**
+ * База игрового контента. Всё загружается из public/data — код не содержит
+ * ни персонажей, ни карт, ни текстов. Индекс файлов — public/data/content.json.
+ */
+export interface ContentIndex {
+  version: number;
+  scripts: string[];
+  maps: Record<string, string>;
+  newGame: {
+    introScript: string;
+    map: string;
+    spawn: string;
+    gold: number;
+    calendar: CalendarState;
+    inventory?: [string, number][];
+    quests?: string[];
+  };
+  scripts_daily: { exhausted: string };
+  stage2: Record<'furniture' | 'effects' | 'skills' | 'spells' | 'unlocks' | 'quests', string>;
+}
+
+export interface MenuConfig {
+  designWidth: number;
+  designHeight: number;
+  music?: string;
+  layers: { asset: string; depth: number; drift?: number; wrap?: boolean; sway?: number; shimmer?: boolean }[];
+  particles?: { asset: string; count: number; wind: [number, number]; fall: [number, number]; spin: number };
+}
+
+export interface CharacterConfig {
+  movement: MotorConfig;
+  interaction: { reach: number; actionBufferSize: number; actionBufferMs: number };
+  stats: Record<'health' | 'energy' | 'mana', { max: number; start: number; hiddenUntilUnlock?: string }>;
+  camera: { smoothing: number; lookAhead: number; targetShortSide: number };
+  loop: { fixedStep: number; maxStepsPerFrame: number };
+}
+
+export interface CreditsData {
+  sections: { title: string; lines: string[] }[];
+}
+
+export class ContentDatabase {
+  index!: ContentIndex;
+  heroes: HeroDefinition[] = [];
+  activities: FavoriteActivity[] = [];
+  limits = { nameMaxLength: 16, farmNameMaxLength: 20 };
+  entities: EntityDefinition[] = [];
+  items: ItemDefinition[] = [];
+  cast: CastMember[] = [];
+  lighting!: LightingConfig;
+  menu!: MenuConfig;
+  credits!: CreditsData;
+  character!: CharacterConfig;
+  readonly scripts = new ScriptLibrary();
+  furniture!: FurnitureCatalog;
+  statusEffects: StatusEffectDefinition[] = [];
+  skills!: { xpThresholds: number[]; skills: SkillDefinition[] };
+  spells!: { schools: MagicSchool[]; spells: SpellDefinition[] };
+  unlocks: UnlockDefinition[] = [];
+  quests: QuestDataDefinition[] = [];
+  surfaces!: SurfaceCatalog;
+
+  constructor(readonly baseUrl: string) {}
+
+  async json<T>(path: string): Promise<T> {
+    const res = await fetch(`${this.baseUrl}data/${path}`);
+    if (!res.ok) throw new Error(`Не удалось загрузить data/${path}: ${res.status}`);
+    return (await res.json()) as T;
+  }
+
+  async load(): Promise<void> {
+    const [index, heroes, entities, items, cast, lighting, menu, credits, character] = await Promise.all([
+      this.json<ContentIndex>('content.json'),
+      this.json<{ heroes: HeroDefinition[]; favoriteActivities: FavoriteActivity[]; limits: ContentDatabase['limits'] }>('heroes.json'),
+      this.json<{ entities: EntityDefinition[] }>('entities.json'),
+      this.json<{ items: ItemDefinition[] }>('items.json'),
+      this.json<{ cast: CastMember[] }>('cast.json'),
+      this.json<LightingConfig>('lighting.json'),
+      this.json<MenuConfig>('menu.json'),
+      this.json<CreditsData>('credits.json'),
+      this.json<CharacterConfig>('config/character.json'),
+    ]);
+    this.index = index;
+    this.heroes = heroes.heroes;
+    this.activities = heroes.favoriteActivities;
+    this.limits = heroes.limits;
+    this.entities = entities.entities;
+    this.items = items.items;
+    this.cast = cast.cast;
+    this.lighting = lighting;
+    this.menu = menu;
+    this.credits = credits;
+    this.character = character;
+    const st = index.stage2;
+    const [furniture, effects, skills, spells, unlocks, quests, surfaces] = await Promise.all([
+      this.json<FurnitureCatalog>(st.furniture),
+      this.json<{ effects: StatusEffectDefinition[] }>(st.effects),
+      this.json<ContentDatabase['skills']>(st.skills),
+      this.json<ContentDatabase['spells']>(st.spells),
+      this.json<{ unlocks: UnlockDefinition[] }>(st.unlocks),
+      this.json<{ quests: QuestDataDefinition[] }>(st.quests),
+      this.json<SurfaceCatalog>('surfaces.json'),
+    ]);
+    this.furniture = furniture;
+    this.statusEffects = effects.effects;
+    this.skills = skills;
+    this.spells = spells;
+    this.unlocks = unlocks.unlocks;
+    this.quests = quests.quests;
+    this.surfaces = surfaces;
+    const bundles = await Promise.all(index.scripts.map((p) => this.json<ScriptBundle>(p)));
+    for (const b of bundles) this.scripts.add(b.scripts);
+  }
+
+  hero(id: HeroVariantId): HeroDefinition {
+    const h = this.heroes.find((x) => x.id === id);
+    if (!h) throw new Error(`Неизвестный образ героя: ${id}`);
+    return h;
+  }
+
+  item(id: string): ItemDefinition | undefined {
+    return this.items.find((i) => i.id === id);
+  }
+
+  castMember(id: string): CastMember | undefined {
+    return this.cast.find((c) => c.id === id);
+  }
+
+  mapPath(id: string): string {
+    const p = this.index.maps[id];
+    if (!p) throw new Error(`Карта не зарегистрирована в content.json: ${id}`);
+    return `data/${p}`;
+  }
+}

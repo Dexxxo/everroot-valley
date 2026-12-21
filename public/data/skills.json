@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "xpThresholds": [
+    100,
+    380,
+    770,
+    1300,
+    2150,
+    3300,
+    4800,
+    6900,
+    10000,
+    15000
+  ],
+  "skills": [
+    {
+      "id": "farming",
+      "name": "Фермерство"
+    },
+    {
+      "id": "fishing",
+      "name": "Рыбалка"
+    },
+    {
+      "id": "mining",
+      "name": "Горное дело"
+    },
+    {
+      "id": "foraging",
+      "name": "Собирательство"
+    },
+    {
+      "id": "husbandry",
+      "name": "Животноводство"
+    },
+    {
+      "id": "crafting",
+      "name": "Ремесло"
+    },
+    {
+      "id": "cooking",
+      "name": "Кулинария"
+    },
+    {
+      "id": "building",
+      "name": "Строительство"
+    },
+    {
+      "id": "trading",
+      "name": "Торговля"
+    },
+    {
+      "id": "alchemy",
+      "name": "Алхимия"
+    },
+    {
+      "id": "nature_magic",
+      "name": "Магия природы",
+      "hiddenUntil": "unlock.magic"
+    },
+    {
+      "id": "ancient_magic",
+      "name": "Древняя магия",
+      "hiddenUntil": "unlock.magic"
+    },
+    {
+      "id": "household_magic",
+      "name": "Бытовая магия",
+      "hiddenUntil": "unlock.magic"
+    }
+  ]
+}

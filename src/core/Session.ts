@@ -1,0 +1,149 @@
+import { CalendarSystem } from './CalendarSystem';
+import { GameClock } from './GameClock';
+import { WorldState } from './WorldState';
+import type { ContentDatabase } from './Content';
+import type { Direction, HeroVariantId } from '../data/types';
+import { InventorySystem } from '../systems/InventorySystem';
+import { MemorySystem } from '../systems/MemorySystem';
+import { RelationshipSystem } from '../systems/RelationshipSystem';
+import { ReputationSystem } from '../systems/ReputationSystem';
+import type { PlayerProfile, SaveData } from '../systems/SaveSystem';
+import type { ScriptContext } from '../systems/CutsceneSystem';
+import { SessionSystems } from './SessionSystems';
+
+/**
+ * Игровая сессия: всё состояние одной партии. Создаётся при новой игре или загрузке
+ * и полностью сериализуется в SaveData. Системы этапа 02+ регистрируют здесь своё
+ * состояние через saveHooks, не меняя формат остальных частей.
+ */
+export interface SaveHook {
+  key: string;
+  save(): unknown;
+  load(data: unknown): void;
+  /** Значение по умолчанию для старых сохранений, где ключа ещё нет. */
+  reset(): void;
+}
+
+export class GameSession {
+  profile: PlayerProfile;
+  readonly clock: GameClock;
+  readonly calendar = new CalendarSystem();
+  readonly world = new WorldState();
+  readonly inventory: InventorySystem;
+  readonly relationships = new RelationshipSystem();
+  readonly memory = new MemorySystem();
+  readonly reputation = new ReputationSystem();
+  mapId: string;
+  position = { x: 0, y: 0 };
+  facing: Direction = 'down';
+  /** Точка появления, если позиция не задана (новая игра, переход между картами). */
+  pendingSpawn: string | null = null;
+  gold = 0;
+  playTimeMs = 0;
+  readonly hooks = new Map<string, SaveHook>();
+  /** Системы этапа 02 (характеристики, магия, строительство…). */
+  systems!: SessionSystems;
+
+  constructor(
+    readonly content: ContentDatabase,
+    profile: PlayerProfile,
+  ) {
+    this.profile = profile;
+    this.clock = new GameClock();
+    this.inventory = new InventorySystem((id) => content.item(id));
+    this.mapId = content.index.newGame.map;
+  }
+
+  static newGame(content: ContentDatabase, profile: PlayerProfile): GameSession {
+    const s = new GameSession(content, profile);
+    const ng = content.index.newGame;
+    s.calendar.deserialize(ng.calendar);
+    s.mapId = ng.map;
+    s.pendingSpawn = ng.spawn;
+    s.gold = ng.gold;
+    for (const [id, qty] of ng.inventory ?? []) s.inventory.add(id, qty);
+    s.systems = new SessionSystems(s, content);
+    return s;
+  }
+
+  static fromSave(content: ContentDatabase, data: SaveData): GameSession {
+    const { mapId, x, y, facing, gold, ...profile } = data.player;
+    const s = new GameSession(content, profile);
+    s.mapId = mapId;
+    s.position = { x, y };
+    s.facing = facing;
+    s.gold = gold;
+    s.playTimeMs = data.playTimeMs;
+    s.clock.deserialize(data.clock);
+    s.calendar.deserialize(data.calendar);
+    s.world.deserialize(data.world);
+    s.inventory.deserialize(data.inventory);
+    s.relationships.deserialize(data.relationships);
+    s.memory.deserialize(data.memory);
+    s.reputation.deserialize(data.reputation);
+    s.pendingHookData = data.ext ?? {};
+    s.systems = new SessionSystems(s, content);
+    return s;
+  }
+
+  /** Данные расширений из сохранения, ожидающие регистрации своих систем. */
+  private pendingHookData: Record<string, unknown> = {};
+
+  registerHook(hook: SaveHook): void {
+    this.hooks.set(hook.key, hook);
+    if (hook.key in this.pendingHookData) hook.load(this.pendingHookData[hook.key]);
+    else hook.reset();
+  }
+
+  toSave(slot: string): Omit<SaveData, 'version' | 'savedAt'> {
+    const ext: Record<string, unknown> = { ...this.pendingHookData };
+    for (const [key, hook] of this.hooks) ext[key] = hook.save();
+    return {
+      slot,
+      playTimeMs: Math.round(this.playTimeMs),
+      player: { ...this.profile, mapId: this.mapId, x: this.position.x, y: this.position.y, facing: this.facing, gold: this.gold },
+      clock: this.clock.serialize(),
+      calendar: this.calendar.serialize(),
+      world: this.world.serialize(),
+      inventory: this.inventory.serialize(),
+      relationships: this.relationships.serialize(),
+      memory: this.memory.serialize(),
+      reputation: this.reputation.serialize(),
+      ext,
+    };
+  }
+
+  /** Переменные для сценариев: {player.name}, {player.farmName}, условия по сезону и т. п. */
+  scriptVars(): Record<string, unknown> {
+    const heroKey = heroKeyOf(this.profile.hero);
+    return {
+      player: {
+        name: this.profile.name,
+        farmName: this.profile.farmName,
+        favoriteActivity: this.profile.favoriteActivity,
+        hero: this.profile.hero,
+        heroKey,
+        gender: heroKey === 'female' ? 'f' : 'm',
+        gold: this.gold,
+      },
+      calendar: { ...this.calendar.serialize(), weekday: this.calendar.weekday, totalDays: this.calendar.totalDays },
+      time: { minute: this.clock.displayMinute },
+    };
+  }
+
+  scriptContext(onAction?: ScriptContext['onAction']): ScriptContext {
+    return {
+      world: this.world,
+      relationships: this.relationships,
+      memory: this.memory,
+      reputation: this.reputation,
+      vars: this.scriptVars(),
+      today: this.calendar.totalDays,
+      onAction,
+    };
+  }
+}
+
+export function heroKeyOf(id: HeroVariantId): 'male' | 'female' {
+  return id === 'hero.female' ? 'female' : 'male';
+}

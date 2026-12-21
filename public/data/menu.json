@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "designWidth": 640,
+  "designHeight": 360,
+  "music": "music.menu",
+  "layers": [
+    {
+      "asset": "menu.layer.sky",
+      "depth": 0.0
+    },
+    {
+      "asset": "menu.layer.clouds",
+      "depth": 0.05,
+      "drift": -4,
+      "wrap": true
+    },
+    {
+      "asset": "menu.layer.mountains",
+      "depth": 0.12
+    },
+    {
+      "asset": "menu.layer.forest_far",
+      "depth": 0.22,
+      "sway": 0.4
+    },
+    {
+      "asset": "menu.layer.valley",
+      "depth": 0.35
+    },
+    {
+      "asset": "menu.layer.water",
+      "depth": 0.45,
+      "shimmer": true
+    },
+    {
+      "asset": "menu.layer.foliage_front",
+      "depth": 0.8,
+      "sway": 1.2
+    }
+  ],
+  "particles": {
+    "asset": "menu.particle.petal",
+    "count": 26,
+    "wind": [
+      -14,
+      -6
+    ],
+    "fall": [
+      8,
+      18
+    ],
+    "spin": 2.5
+  }
+}

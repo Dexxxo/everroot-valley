@@ -1,0 +1,92 @@
+import { Container, RenderTexture, Sprite, type Renderer } from 'pixi.js';
+import type { AssetManager } from '../core/AssetManager';
+import { paintTilesetPlaceholder } from '../core/PlaceholderFactory';
+import type { TileMapData } from './TileMap';
+
+const CHUNK = 1024;
+
+/**
+ * Отрисовка тайловых слоёв. Статичные слои «запекаются» в текстуры кусками 1024×1024 —
+ * тысячи тайлов превращаются в несколько спрайтов, что держит 60 FPS даже на телефонах.
+ * Слои с drawAbovePlayer рисуются поверх персонажей.
+ */
+export class TileMapRenderer {
+  readonly below = new Container();
+  /** Окна и двери — поверх пола и обоев комнаты. */
+  readonly aboveRoom = new Container();
+  readonly above = new Container();
+  private textures: RenderTexture[] = [];
+
+  constructor(
+    private readonly renderer: Renderer,
+    private readonly assets: AssetManager,
+  ) {}
+
+  /** Заглушка тайлсета строится по цветам из свойств тайлов (stubColor) — карта остаётся читаемой. */
+  static registerTilesetPlaceholder(assets: AssetManager, map: TileMapData): void {
+    const ts = map.tileset;
+    assets.setPlaceholderPainter(ts.assetId, (ctx) =>
+      paintTilesetPlaceholder(
+        ctx,
+        ts.tileSize,
+        ts.columns,
+        [...ts.tiles.values()].map((t) => ({ id: t.id, color: t.stubColor ?? '#808080', pattern: t.stubPattern })),
+      ),
+    );
+  }
+
+  build(map: TileMapData): void {
+    this.destroyContent();
+    const frames = this.assets.frames(map.tileset.assetId);
+    const ts = map.tileSize;
+    const pxW = map.width * ts;
+    const pxH = map.height * ts;
+    for (const layer of map.layers) {
+      if (layer.pass === 'hidden' || !layer.data.some((t) => t >= 0)) continue;
+      const target = layer.pass === 'above' ? this.above : layer.pass === 'aboveRoom' ? this.aboveRoom : this.below;
+      for (let cy = 0; cy < pxH; cy += CHUNK) {
+        for (let cx = 0; cx < pxW; cx += CHUNK) {
+          const w = Math.min(CHUNK, pxW - cx);
+          const hgt = Math.min(CHUNK, pxH - cy);
+          const batch = new Container();
+          let any = false;
+          for (let ty = cy / ts; ty < (cy + hgt) / ts; ty++) {
+            for (let tx = cx / ts; tx < (cx + w) / ts; tx++) {
+              const tile = layer.data[ty * map.width + tx];
+              if (tile < 0 || !frames[tile]) continue;
+              const s = new Sprite(frames[tile]);
+              s.x = tx * ts - cx;
+              s.y = ty * ts - cy;
+              batch.addChild(s);
+              any = true;
+            }
+          }
+          if (!any) {
+            batch.destroy({ children: true });
+            continue;
+          }
+          const rt = RenderTexture.create({ width: w, height: hgt, scaleMode: 'nearest' });
+          this.renderer.render({ container: batch, target: rt, clear: true });
+          batch.destroy({ children: true });
+          const sprite = new Sprite(rt);
+          sprite.position.set(cx, cy);
+          target.addChild(sprite);
+          this.textures.push(rt);
+        }
+      }
+    }
+  }
+
+  private destroyContent(): void {
+    for (const c of [this.below, this.aboveRoom, this.above]) c.removeChildren().forEach((ch) => ch.destroy());
+    this.textures.forEach((t) => t.destroy(true));
+    this.textures = [];
+  }
+
+  destroy(): void {
+    this.destroyContent();
+    this.below.destroy();
+    this.aboveRoom.destroy();
+    this.above.destroy();
+  }
+}

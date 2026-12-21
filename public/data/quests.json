@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "quests": [
+    {
+      "id": "quest.settle_in",
+      "title": "Обжиться на ферме",
+      "description": "Первые шаги в старом доме.",
+      "objectives": [
+        {
+          "id": "enter",
+          "text": "Войти в дом",
+          "condition": {
+            "flag": "house.entered"
+          }
+        },
+        {
+          "id": "place",
+          "text": "Расставить мебель",
+          "condition": {
+            "flag": "build.placed_any"
+          }
+        },
+        {
+          "id": "chest",
+          "text": "Открыть сундук",
+          "condition": {
+            "flag": "furniture.storage_opened"
+          }
+        },
+        {
+          "id": "lamp",
+          "text": "Включить светильник",
+          "condition": {
+            "flag": "furniture.light_toggled"
+          }
+        },
+        {
+          "id": "clear",
+          "text": "Расчистить участок",
+          "progress": {
+            "flag": "debris.cleared",
+            "target": 3
+          }
+        }
+      ]
+    }
+  ]
+}

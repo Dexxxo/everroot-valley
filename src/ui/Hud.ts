@@ -1,0 +1,233 @@
+import type { Game } from '../Game';
+import { formatClock } from '../core/GameClock';
+import { t } from '../core/i18n';
+import type { LightingPhase } from '../data/types';
+import type { StatId } from '../systems/CharacterStats';
+import { evaluateQuest } from '../systems/QuestSystem';
+import { h } from './dom';
+
+export type HudButton = 'inventory' | 'journal' | 'map' | 'build' | 'menu';
+
+/**
+ * Интерфейс мира по эталону игрового экрана (docs/art/reference_gameplay.png):
+ * слева вверху — логотип и задания; справа вверху — дата, время, деньги и столбец кнопок;
+ * слева внизу — портрет и шкалы здоровья/энергии/маны; по центру внизу — панель
+ * инструментов; справа внизу — миникарта.
+ * На сенсорных экранах портрет и шкалы переезжают наверх (низ занят джойстиком и кнопками).
+ */
+export class Hud {
+  readonly el: HTMLElement;
+  private readonly dateEl: HTMLElement;
+  private readonly timeEl: HTMLElement;
+  private readonly goldEl: HTMLElement;
+  private readonly sunEl: HTMLElement;
+  private readonly toolbar: HTMLElement;
+  private readonly promptEl: HTMLElement;
+  private readonly questEl: HTMLElement;
+  private readonly effectsEl: HTMLElement;
+  private readonly bars = new Map<StatId, { row: HTMLElement; fill: HTMLElement; text: HTMLElement }>();
+  readonly minimap: HTMLCanvasElement;
+  private readonly minimapDot: HTMLElement;
+  private readonly minimapWrap: HTMLElement;
+  /** На сенсорных экранах список заданий по умолчанию свёрнут в одну кнопку. */
+  private questCollapsed = document.body.classList.contains('touch');
+
+  constructor(
+    private readonly game: Game,
+    private readonly onButton: (b: HudButton) => void,
+    private readonly onSelectSlot: (i: number) => void,
+  ) {
+    const s = game.session!;
+    this.sunEl = h('div', { class: 'hud-sun' }, h('i'));
+    this.dateEl = h('div', { class: 'hud-box' });
+    this.timeEl = h('div', { class: 'hud-box' });
+    this.goldEl = h('div', { class: 'hud-box hud-gold' });
+    this.toolbar = h('div', { class: 'hud-toolbar', role: 'toolbar', 'aria-label': 'Панель быстрого доступа' });
+    this.promptEl = h('div', { class: 'hud-prompt', hidden: true });
+    this.questEl = h('div', { class: 'hud-quests panel ornate' });
+    this.effectsEl = h('div', { class: 'hud-effects' });
+
+    const portraitId = `${s.profile.hero}.portrait.hud`;
+    const fallbackId = game.content.hero(s.profile.hero).outfits[0].portraits.neutral!;
+    const portraitUrl = game.assets.isFinal(portraitId) ? game.assets.url(portraitId) : game.assets.url(fallbackId);
+    const statsBlock = h(
+      'div',
+      { class: 'hud-stats' },
+      h('div', { class: 'hud-portrait' }, h('img', { src: portraitUrl, alt: s.profile.name })),
+      h('div', { class: 'hud-bars' }, ...(['health', 'energy', 'mana'] as StatId[]).map((id) => this.bar(id)), this.effectsEl),
+    );
+
+    const btn = (b: HudButton, label: string, title: string) =>
+      h('button', { class: `hud-btn hud-btn-${b}`, type: 'button', title, 'aria-label': title, onclick: () => this.onButton(b) }, h('span', { text: label }));
+
+    this.minimap = h('canvas', { class: 'hud-minimap-canvas', width: 160, height: 120 }) as HTMLCanvasElement;
+    this.minimapDot = h('div', { class: 'hud-minimap-dot' });
+    this.minimapWrap = h('div', { class: 'hud-minimap', onclick: () => this.onButton('map') }, h('div', { class: 'hud-minimap-inner' }, this.minimap, this.minimapDot));
+
+    this.el = h(
+      'div',
+      { class: 'hud' },
+      h('div', { class: 'hud-topleft' }, h('div', { class: 'hud-logo', text: t('game.title') }), this.questEl),
+      h(
+        'div',
+        { class: 'hud-topright' },
+        h('div', { class: 'hud-clock', 'aria-live': 'off' }, this.sunEl, this.dateEl, this.timeEl, this.goldEl),
+        h(
+          'div',
+          { class: 'hud-buttons' },
+          btn('inventory', 'Сумка', 'Инвентарь (I)'),
+          btn('journal', 'Дневник', 'Дневник: задания, навыки, эффекты (J)'),
+          btn('map', 'Карта', 'Карта (M)'),
+          btn('build', 'Стройка', 'Режим строительства (B)'),
+          btn('menu', 'Меню', 'Меню и настройки (Esc)'),
+        ),
+      ),
+      statsBlock,
+      this.toolbar,
+      this.promptEl,
+      this.minimapWrap,
+    );
+    this.renderToolbar();
+    this.refreshQuests();
+  }
+
+  private bar(id: StatId): HTMLElement {
+    const fill = h('div', { class: 'fill' });
+    const text = h('div', { class: 'value' });
+    const label = { health: 'Здоровье', energy: 'Энергия', mana: 'Мана' }[id];
+    const row = h('div', { class: `hud-bar hud-bar-${id}`, title: label, role: 'meter', 'aria-label': label }, h('i', { class: 'icon' }), h('div', { class: 'track' }, fill, text));
+    this.bars.set(id, { row, fill, text });
+    return row;
+  }
+
+  update(phase: LightingPhase): void {
+    const s = this.game.session!;
+    const cal = s.calendar;
+    this.dateEl.textContent = `${t(`season.${cal.season}`)}, ${cal.day}`;
+    this.timeEl.textContent = `${t(`weekday.short.${cal.weekday}`)}, ${formatClock(s.clock.displayMinute)}`;
+    this.goldEl.textContent = s.gold.toLocaleString('ru-RU');
+    this.sunEl.dataset.phase = phase;
+    this.updateStats();
+  }
+
+  updateStats(): void {
+    const sys = this.game.session!.systems;
+    for (const [id, b] of this.bars) {
+      const hidden = sys.stats.isHidden(id, sys.hasUnlock);
+      b.row.hidden = hidden;
+      if (hidden) continue;
+      const v = sys.stats.get(id);
+      const max = sys.stats.max(id);
+      b.fill.style.width = `${(v / max) * 100}%`;
+      b.text.textContent = `${Math.round(v)}/${max}`;
+      b.row.setAttribute('aria-valuenow', String(Math.round(v)));
+    }
+    const effects = sys.effects.list;
+    this.effectsEl.replaceChildren(
+      ...effects.map((e) => {
+        const def = sys.effects.definition(e.id)!;
+        const left = Math.max(0, Math.round(e.remaining));
+        return h('span', { class: 'hud-effect', title: `${def.name}: ${def.description} (ещё ${Math.floor(left / 60)} ч ${left % 60} мин)` }, def.name);
+      }),
+    );
+  }
+
+  refreshQuests(): void {
+    const sys = this.game.session!.systems;
+    const world = this.game.session!.world;
+    const quests = this.game.content.quests.filter((q) => sys.activeQuests.includes(q.id));
+    if (!quests.length) {
+      this.questEl.hidden = true;
+      return;
+    }
+    this.questEl.hidden = false;
+    const toggle = h('button', {
+      class: 'hud-quests-toggle',
+      type: 'button',
+      text: 'Задания',
+      'aria-expanded': String(!this.questCollapsed),
+      onclick: () => {
+        this.questCollapsed = !this.questCollapsed;
+        this.refreshQuests();
+      },
+    });
+    const items = this.questCollapsed
+      ? []
+      : quests.map((q) => {
+          const v = evaluateQuest(q, (k) => world.getFlag(k));
+          return h(
+            'div',
+            { class: 'hud-quest' },
+            h('strong', { text: q.title }),
+            h(
+              'ul',
+              {},
+              ...v.objectives.map((o) =>
+                h(
+                  'li',
+                  { class: o.done ? 'done' : '' },
+                  h('i', { class: 'check' }),
+                  h('span', { text: o.text }),
+                  o.count ? h('em', { text: ` (${o.count[0]}/${o.count[1]})` }) : null,
+                ),
+              ),
+            ),
+          );
+        });
+    this.questEl.replaceChildren(toggle, ...items);
+  }
+
+  renderToolbar(): void {
+    const s = this.game.session!;
+    const assets = this.game.assets;
+    const slots = s.inventory.slots.slice(0, 12);
+    this.toolbar.replaceChildren(
+      ...slots.map((slot, i) => {
+        const item = slot ? this.game.content.item(slot.itemId) : undefined;
+        const key = i < 9 ? String(i + 1) : i === 9 ? '0' : i === 10 ? '-' : '=';
+        return h(
+          'button',
+          {
+            class: 'hud-slot',
+            type: 'button',
+            'aria-pressed': String(i === s.inventory.selected),
+            title: item ? `${item.name} — ${item.description}` : '',
+            onclick: () => this.onSelectSlot(i),
+          },
+          h('span', { class: 'key', text: key }),
+          item && assets.has(item.icon) ? h('img', { src: assets.url(item.icon), alt: item.name }) : null,
+          slot && slot.quantity > 1 ? h('span', { class: 'qty', text: String(slot.quantity) }) : null,
+        );
+      }),
+    );
+  }
+
+  setPrompt(text: string | null): void {
+    this.promptEl.hidden = !text;
+    if (text) this.promptEl.textContent = text;
+  }
+
+  /** Положение героя на миникарте (доли 0..1). */
+  setMinimapPlayer(fx: number, fy: number): void {
+    this.minimapDot.style.left = `${fx * 100}%`;
+    this.minimapDot.style.top = `${fy * 100}%`;
+  }
+
+  setMinimapImage(source: HTMLCanvasElement | null, aspect: number): void {
+    const ctx = this.minimap.getContext('2d')!;
+    const w = 160;
+    const hgt = Math.round(w / aspect);
+    this.minimap.width = w;
+    this.minimap.height = hgt;
+    ctx.imageSmoothingEnabled = true;
+    if (source) ctx.drawImage(source, 0, 0, w, hgt);
+  }
+
+  setVisible(visible: boolean): void {
+    this.el.classList.toggle('hud-hidden', !visible);
+  }
+
+  setBuildMode(on: boolean): void {
+    this.el.classList.toggle('hud-build', on);
+  }
+}

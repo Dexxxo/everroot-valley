@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "music.menu",
+      "path": "audio/music/menu_theme.ogg",
+      "kind": "music",
+      "loop": true,
+      "volume": 0.8,
+      "purpose": "Тема главного меню: тёплая, акустическая."
+    },
+    {
+      "id": "music.intro",
+      "path": "audio/music/intro_arrival.ogg",
+      "kind": "music",
+      "loop": true,
+      "volume": 0.8,
+      "purpose": "Вступительная сцена: прибытие в долину."
+    },
+    {
+      "id": "music.farm_spring_day",
+      "path": "audio/music/farm_spring_day.ogg",
+      "kind": "music",
+      "loop": true,
+      "volume": 0.6,
+      "purpose": "Ферма весной днём."
+    },
+    {
+      "id": "music.farm_night",
+      "path": "audio/music/farm_night.ogg",
+      "kind": "music",
+      "loop": true,
+      "volume": 0.5,
+      "purpose": "Ферма ночью."
+    },
+    {
+      "id": "ambience.farm_day",
+      "path": "audio/ambience/farm_day_birds.ogg",
+      "kind": "ambience",
+      "loop": true,
+      "volume": 0.5,
+      "purpose": "Птицы, ветер в листве."
+    },
+    {
+      "id": "sfx.ui_click",
+      "path": "audio/sfx/ui_click.ogg",
+      "kind": "sfx",
+      "purpose": "Нажатие кнопки."
+    },
+    {
+      "id": "sfx.ui_hover",
+      "path": "audio/sfx/ui_hover.ogg",
+      "kind": "sfx",
+      "volume": 0.5,
+      "purpose": "Наведение на кнопку."
+    },
+    {
+      "id": "sfx.text_advance",
+      "path": "audio/sfx/page_turn.ogg",
+      "kind": "sfx",
+      "volume": 0.5,
+      "purpose": "Пролистывание реплики."
+    },
+    {
+      "id": "sfx.cart",
+      "path": "audio/sfx/cart_wheels.ogg",
+      "kind": "sfx",
+      "purpose": "Скрип телеги во вступлении."
+    },
+    {
+      "id": "sfx.door",
+      "path": "audio/sfx/door_wood.ogg",
+      "kind": "sfx",
+      "purpose": "Деревянная дверь."
+    },
+    {
+      "id": "sfx.mailbox",
+      "path": "audio/sfx/mailbox.ogg",
+      "kind": "sfx",
+      "purpose": "Почтовый ящик."
+    },
+    {
+      "id": "sfx.save",
+      "path": "audio/sfx/save_chime.ogg",
+      "kind": "sfx",
+      "purpose": "Сохранение игры."
+    },
+    {
+      "id": "sfx.footstep_grass",
+      "path": "audio/sfx/footstep_grass.ogg",
+      "kind": "sfx",
+      "purpose": "Шаг по траве"
+    },
+    {
+      "id": "sfx.footstep_path",
+      "path": "audio/sfx/footstep_stone.ogg",
+      "kind": "sfx",
+      "purpose": "Шаг по камню/дорожке"
+    },
+    {
+      "id": "sfx.footstep_dirt",
+      "path": "audio/sfx/footstep_dirt.ogg",
+      "kind": "sfx",
+      "purpose": "Шаг по земле"
+    },
+    {
+      "id": "sfx.footstep_wood",
+      "path": "audio/sfx/footstep_wood.ogg",
+      "kind": "sfx",
+      "purpose": "Шаг по деревянному полу"
+    },
+    {
+      "id": "sfx.footstep_sand",
+      "path": "audio/sfx/footstep_sand.ogg",
+      "kind": "sfx",
+      "purpose": "Шаг по песку"
+    },
+    {
+      "id": "sfx.tool_chop",
+      "path": "audio/sfx/tool_chop.ogg",
+      "kind": "sfx",
+      "purpose": "Удар топором"
+    },
+    {
+      "id": "sfx.tool_mine",
+      "path": "audio/sfx/tool_mine.ogg",
+      "kind": "sfx",
+      "purpose": "Удар киркой"
+    },
+    {
+      "id": "sfx.tool_cut",
+      "path": "audio/sfx/tool_cut.ogg",
+      "kind": "sfx",
+      "purpose": "Срезание травы"
+    },
+    {
+      "id": "sfx.water_pour",
+      "path": "audio/sfx/water_pour.ogg",
+      "kind": "sfx",
+      "purpose": "Полив"
+    },
+    {
+      "id": "sfx.chest_open",
+      "path": "audio/sfx/chest_open.ogg",
+      "kind": "sfx",
+      "purpose": "Сундук"
+    },
+    {
+      "id": "sfx.lamp_toggle",
+      "path": "audio/sfx/lamp_toggle.ogg",
+      "kind": "sfx",
+      "purpose": "Светильник"
+    },
+    {
+      "id": "sfx.build_place",
+      "path": "audio/sfx/build_place.ogg",
+      "kind": "sfx",
+      "purpose": "Размещение мебели"
+    },
+    {
+      "id": "sfx.build_error",
+      "path": "audio/sfx/build_error.ogg",
+      "kind": "sfx",
+      "purpose": "Нельзя разместить"
+    },
+    {
+      "id": "sfx.spell_glow",
+      "path": "audio/sfx/spell_glow.ogg",
+      "kind": "sfx",
+      "purpose": "Заклинание «Светлячок»"
+    },
+    {
+      "id": "sfx.spell_nature",
+      "path": "audio/sfx/spell_nature.ogg",
+      "kind": "sfx",
+      "purpose": "Магия природы"
+    },
+    {
+      "id": "sfx.spell_ancient",
+      "path": "audio/sfx/spell_ancient.ogg",
+      "kind": "sfx",
+      "purpose": "Древняя магия"
+    },
+    {
+      "id": "sfx.eat",
+      "path": "audio/sfx/eat_drink.ogg",
+      "kind": "sfx",
+      "purpose": "Еда/питьё"
+    },
+    {
+      "id": "sfx.effect_gain",
+      "path": "audio/sfx/effect_gain.ogg",
+      "kind": "sfx",
+      "purpose": "Получение эффекта"
+    }
+  ]
+}

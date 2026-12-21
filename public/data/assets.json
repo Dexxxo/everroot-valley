@@ -1,0 +1,3823 @@
+{
+  "version": 1,
+  "layouts": [
+    {
+      "id": "humanoid_32x48",
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 8,
+      "rows": 34,
+      "pivot": [
+        16,
+        44
+      ],
+      "description": "Общий стандарт персонажей (герои и NPC). Кадр 32×48, видимое тело ≈16×32, ноги в точке (16, 44) каждого кадра. Направления строк: вниз, влево, вправо, вверх. Все слои одежды используют ту же раскладку.",
+      "animations": {
+        "idle": {
+          "rows": {
+            "down": 0,
+            "left": 1,
+            "right": 2,
+            "up": 3
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 4,
+          "loop": true,
+          "interruptible": true
+        },
+        "walk": {
+          "rows": {
+            "down": 4,
+            "left": 5,
+            "right": 6,
+            "up": 7
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "distancePerCycle": 36,
+          "loop": true,
+          "interruptible": true,
+          "events": [
+            {
+              "frame": 1,
+              "name": "footstep_left"
+            },
+            {
+              "frame": 4,
+              "name": "footstep_right"
+            }
+          ]
+        },
+        "run": {
+          "rows": {
+            "down": 8,
+            "left": 9,
+            "right": 10,
+            "up": 11
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "distancePerCycle": 48,
+          "loop": true,
+          "interruptible": true,
+          "events": [
+            {
+              "frame": 1,
+              "name": "footstep_left"
+            },
+            {
+              "frame": 4,
+              "name": "footstep_right"
+            }
+          ]
+        },
+        "interact": {
+          "rows": {
+            "down": 12,
+            "left": 13,
+            "right": 14,
+            "up": 15
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 12,
+          "loop": false,
+          "interruptible": false,
+          "events": [
+            {
+              "frame": 2,
+              "name": "item_attach"
+            },
+            {
+              "frame": 3,
+              "name": "action_complete"
+            }
+          ]
+        },
+        "tool_swing": {
+          "rows": {
+            "down": 16,
+            "left": 17,
+            "right": 18,
+            "up": 19
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 14,
+          "loop": false,
+          "interruptible": false,
+          "events": [
+            {
+              "frame": 3,
+              "name": "tool_impact"
+            },
+            {
+              "frame": 5,
+              "name": "action_complete"
+            }
+          ]
+        },
+        "water": {
+          "rows": {
+            "down": 20,
+            "left": 21,
+            "right": 22,
+            "up": 23
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 12,
+          "loop": false,
+          "interruptible": false,
+          "events": [
+            {
+              "frame": 3,
+              "name": "water_release"
+            },
+            {
+              "frame": 5,
+              "name": "action_complete"
+            }
+          ]
+        },
+        "sit": {
+          "rows": {
+            "down": 24,
+            "left": 25,
+            "right": 26,
+            "up": 27
+          },
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 1,
+          "loop": true,
+          "interruptible": true
+        },
+        "sleep": {
+          "rows": {
+            "all": 28
+          },
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 1,
+          "loop": true,
+          "interruptible": false
+        },
+        "cast_magic": {
+          "rows": {
+            "down": 29,
+            "left": 30,
+            "right": 31,
+            "up": 32
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 12,
+          "loop": false,
+          "interruptible": false,
+          "events": [
+            {
+              "frame": 5,
+              "name": "spell_release"
+            },
+            {
+              "frame": 7,
+              "name": "action_complete"
+            }
+          ]
+        },
+        "receive_effect": {
+          "rows": {
+            "all": 33
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "loop": false,
+          "interruptible": true,
+          "events": [
+            {
+              "frame": 3,
+              "name": "action_complete"
+            }
+          ]
+        }
+      },
+      "planned": [
+        "dig",
+        "plant",
+        "harvest",
+        "chop",
+        "mine",
+        "fish",
+        "carry",
+        "eat",
+        "read",
+        "cook",
+        "craft",
+        "wave",
+        "dance"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "menu.layer.sky",
+      "category": "menu",
+      "path": "assets/menu/menu_sky.png",
+      "width": 640,
+      "height": 360,
+      "format": "png",
+      "transparent": false,
+      "frames": 1,
+      "frameWidth": 640,
+      "frameHeight": 360,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Небо главного меню: золотистый закат, задний план параллакса (глубина 0).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "gradient",
+        "color": "#e8b47a"
+      }
+    },
+    {
+      "id": "menu.layer.clouds",
+      "category": "menu",
+      "path": "assets/menu/menu_clouds.png",
+      "width": 1280,
+      "height": 360,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1280,
+      "frameHeight": 360,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Облака; бесшовные по горизонтали (ширина ×2) для медленного дрейфа.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "band",
+        "band": [
+          0.06,
+          0.34
+        ],
+        "color": "#f3dcc0"
+      }
+    },
+    {
+      "id": "menu.layer.mountains",
+      "category": "menu",
+      "path": "assets/menu/menu_mountains.png",
+      "width": 640,
+      "height": 360,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 640,
+      "frameHeight": 360,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Дальние горы и холмы в дымке.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "band",
+        "band": [
+          0.32,
+          0.6
+        ],
+        "color": "#9a8aa6"
+      }
+    },
+    {
+      "id": "menu.layer.forest_far",
+      "category": "menu",
+      "path": "assets/menu/menu_forest_far.png",
+      "width": 640,
+      "height": 360,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 640,
+      "frameHeight": 360,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Дальний лес и цветущие кроны на склонах.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "band",
+        "band": [
+          0.5,
+          0.72
+        ],
+        "color": "#5f7f4f"
+      }
+    },
+    {
+      "id": "menu.layer.valley",
+      "category": "menu",
+      "path": "assets/menu/menu_valley.png",
+      "width": 640,
+      "height": 360,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 640,
+      "frameHeight": 360,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Долина: деревянные дома поселения, поля, каменные дорожки.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "band",
+        "band": [
+          0.62,
+          0.86
+        ],
+        "color": "#8a9a56"
+      }
+    },
+    {
+      "id": "menu.layer.water",
+      "category": "menu",
+      "path": "assets/menu/menu_water.png",
+      "width": 640,
+      "height": 360,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 640,
+      "frameHeight": 360,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Река/пруд с бликами (отдельный слой для анимации воды).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "band",
+        "band": [
+          0.8,
+          0.9
+        ],
+        "color": "#6f9ab0"
+      }
+    },
+    {
+      "id": "menu.layer.foliage_front",
+      "category": "menu",
+      "path": "assets/menu/menu_foliage_front.png",
+      "width": 640,
+      "height": 360,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 640,
+      "frameHeight": 360,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Передний план: ветви цветущего дерева и трава по краям кадра (покачивание).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "band",
+        "band": [
+          0.86,
+          1.0
+        ],
+        "color": "#4f6f3a"
+      }
+    },
+    {
+      "id": "menu.particle.petal",
+      "category": "menu",
+      "path": "assets/menu/particle_petal.png",
+      "width": 32,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 8,
+      "frameHeight": 8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Лепесток для частиц: 4 кадра вращения 8×8.",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#f2b8c6"
+      }
+    },
+    {
+      "id": "menu.particle.leaf",
+      "category": "menu",
+      "path": "assets/menu/particle_leaf.png",
+      "width": 32,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 8,
+      "frameHeight": 8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Листок для частиц: 4 кадра 8×8.",
+      "priority": "P2",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8ab060"
+      }
+    },
+    {
+      "id": "menu.logo",
+      "category": "menu",
+      "path": "assets/menu/logo_everroot_valley.png",
+      "width": 1200,
+      "height": 360,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1200,
+      "frameHeight": 360,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "linear",
+      "purpose": "Логотип «Everroot Valley» (рисованный, с растительным орнаментом). Пока отсутствует, используется текстовый заголовок.",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "color": "#c99a5a"
+      }
+    },
+    {
+      "id": "ui.panel.parchment",
+      "category": "ui",
+      "path": "assets/ui/panel_parchment.png",
+      "width": 96,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Пергаментная панель, 9-slice (поля 32 px). Фон всех окон.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#ead7b0"
+      }
+    },
+    {
+      "id": "ui.frame.wood_bronze",
+      "category": "ui",
+      "path": "assets/ui/frame_wood_bronze.png",
+      "width": 96,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Деревянная рамка с бронзовыми уголками, 9-slice (поля 32 px). Обрамление панелей.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#7a4e2c"
+      }
+    },
+    {
+      "id": "ui.button.wood",
+      "category": "ui",
+      "path": "assets/ui/button_wood.png",
+      "width": 192,
+      "height": 144,
+      "format": "png",
+      "transparent": true,
+      "frames": 3,
+      "frameWidth": 192,
+      "frameHeight": 48,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Кнопка меню: 3 кадра по вертикали (обычная, наведение, нажатие) 192×48, 3-slice по горизонтали (поля 24 px).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8a5a34"
+      }
+    },
+    {
+      "id": "ui.dialogue.box",
+      "category": "ui",
+      "path": "assets/ui/dialogue_box.png",
+      "width": 1200,
+      "height": 260,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1200,
+      "frameHeight": 260,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Окно диалога: пергамент в деревянной рамке с бронзой и лозой, 9-slice (поля 48 px).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#ead7b0"
+      }
+    },
+    {
+      "id": "ui.dialogue.nameplate",
+      "category": "ui",
+      "path": "assets/ui/dialogue_nameplate.png",
+      "width": 320,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 320,
+      "frameHeight": 64,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Табличка с именем говорящего, 3-slice (поля 32 px).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#6b4426"
+      }
+    },
+    {
+      "id": "ui.dialogue.advance",
+      "category": "ui",
+      "path": "assets/ui/dialogue_advance.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Индикатор «далее»: 4 кадра 16×16 (покачивание).",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#a8742e"
+      }
+    },
+    {
+      "id": "ui.choice.button",
+      "category": "ui",
+      "path": "assets/ui/choice_button.png",
+      "width": 640,
+      "height": 144,
+      "format": "png",
+      "transparent": true,
+      "frames": 3,
+      "frameWidth": 640,
+      "frameHeight": 48,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Вариант ответа: 3 кадра 640×48 (обычный, наведение, нажатие).",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#c8a46a"
+      }
+    },
+    {
+      "id": "ui.hud.clock_panel",
+      "category": "ui",
+      "path": "assets/ui/hud_clock_panel.png",
+      "width": 240,
+      "height": 120,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 240,
+      "frameHeight": 120,
+      "anchor": [
+        1,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Панель даты и времени в правом верхнем углу (дерево, бронза, циферблат).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#7a4e2c"
+      }
+    },
+    {
+      "id": "ui.hud.slot",
+      "category": "ui",
+      "path": "assets/ui/hud_slot.png",
+      "width": 48,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Ячейка панели быстрого доступа: 2 кадра 48×48 (обычная, выбранная).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8a5a34"
+      }
+    },
+    {
+      "id": "ui.icon.season",
+      "category": "ui",
+      "path": "assets/ui/icon_season.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконки сезонов: 4 кадра 16×16 (весна, лето, осень, зима).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#9ab060"
+      }
+    },
+    {
+      "id": "ui.icon.weather",
+      "category": "ui",
+      "path": "assets/ui/icon_weather.png",
+      "width": 112,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 7,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконки погоды: 7 кадров 16×16 (ясно, облачно, дождь, гроза, ветер, снег, цветение).",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8aa6c0"
+      }
+    },
+    {
+      "id": "ui.icon.coin",
+      "category": "ui",
+      "path": "assets/ui/icon_coin.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка монет.",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "color": "#d8a83a"
+      }
+    },
+    {
+      "id": "ui.icon.interact",
+      "category": "ui",
+      "path": "assets/ui/icon_interact.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Подсказка взаимодействия над объектом: 4 кадра 16×16.",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#f0e0b0"
+      }
+    },
+    {
+      "id": "ui.ornament.divider",
+      "category": "ui",
+      "path": "assets/ui/ornament_divider.png",
+      "width": 512,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 512,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "linear",
+      "purpose": "Растительный орнамент-разделитель для меню и заголовков.",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "color": "#7a8a4a"
+      }
+    },
+    {
+      "id": "ui.ornament.corner",
+      "category": "ui",
+      "path": "assets/ui/ornament_corner.png",
+      "width": 128,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Угловой орнамент (лоза с листьями и цветами) для крупных панелей; отражается для других углов.",
+      "priority": "P2",
+      "stage": 1,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "ui.touch.joystick_base",
+      "category": "ui",
+      "path": "assets/ui/touch_joystick_base.png",
+      "width": 160,
+      "height": 160,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 160,
+      "frameHeight": 160,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "linear",
+      "purpose": "Основание экранного джойстика.",
+      "priority": "P2",
+      "stage": 1,
+      "placeholder": {
+        "color": "#7a4e2c"
+      }
+    },
+    {
+      "id": "ui.touch.joystick_knob",
+      "category": "ui",
+      "path": "assets/ui/touch_joystick_knob.png",
+      "width": 72,
+      "height": 72,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 72,
+      "frameHeight": 72,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "linear",
+      "purpose": "Ручка экранного джойстика.",
+      "priority": "P2",
+      "stage": 1,
+      "placeholder": {
+        "color": "#c8a46a"
+      }
+    },
+    {
+      "id": "ui.touch.button",
+      "category": "ui",
+      "path": "assets/ui/touch_button.png",
+      "width": 192,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "linear",
+      "purpose": "Экранная кнопка действия: 2 кадра 96×96 (обычная, нажатая).",
+      "priority": "P2",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8a5a34"
+      }
+    },
+    {
+      "id": "ui.loading.background",
+      "category": "ui",
+      "path": "assets/ui/loading_background.png",
+      "width": 1920,
+      "height": 1080,
+      "format": "png",
+      "transparent": false,
+      "frames": 1,
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Фон экрана загрузки.",
+      "priority": "P3",
+      "stage": 1,
+      "placeholder": {
+        "kind": "gradient",
+        "color": "#3a2a1c"
+      }
+    },
+    {
+      "id": "hero.male.base",
+      "category": "heroes",
+      "path": "assets/characters/heroes/male/male_base.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Главный герой, мужской образ: лист анимаций, кадр 32×48, видимое тело ≈16×32, ноги в точке (16, 44). Одежда по умолчанию. Раскладка humanoid_32x48 (строки — см. таблицу раскладки).",
+      "priority": "P0",
+      "stage": 1,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#4f6f8f"
+      }
+    },
+    {
+      "id": "hero.male.layer.farmwear",
+      "category": "heroes",
+      "path": "assets/characters/heroes/male/male_layer_farmwear.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Пример сменного слоя одежды (мужской образ): рабочий комбинезон поверх базы, та же раскладка. Проверка системы смены одежды.",
+      "priority": "P2",
+      "stage": 2,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#6a5a3a"
+      }
+    },
+    {
+      "id": "hero.male.portrait.default.neutral",
+      "category": "portraits",
+      "path": "assets/portraits/heroes/male/male_default_neutral.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: neutral. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#4f6f8f"
+      }
+    },
+    {
+      "id": "hero.male.portrait.default.happy",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/male/male_default_happy.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: happy. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#4f6f8f"
+      }
+    },
+    {
+      "id": "hero.male.portrait.default.sad",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/male/male_default_sad.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: sad. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "color": "#4f6f8f"
+      }
+    },
+    {
+      "id": "hero.male.portrait.default.surprised",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/male/male_default_surprised.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: surprised. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#4f6f8f"
+      }
+    },
+    {
+      "id": "hero.male.portrait.default.angry",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/male/male_default_angry.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: angry. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "color": "#4f6f8f"
+      }
+    },
+    {
+      "id": "hero.male.portrait.default.thoughtful",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/male/male_default_thoughtful.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: thoughtful. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#4f6f8f"
+      }
+    },
+    {
+      "id": "hero.male.portrait.default.embarrassed",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/male/male_default_embarrassed.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (мужской образ), одежда по умолчанию, эмоция: embarrassed. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "color": "#4f6f8f"
+      }
+    },
+    {
+      "id": "hero.female.base",
+      "category": "heroes",
+      "path": "assets/characters/heroes/female/female_base.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Главный герой, женский образ: лист анимаций, кадр 32×48, видимое тело ≈16×32, ноги в точке (16, 44). Одежда по умолчанию. Раскладка humanoid_32x48 (строки — см. таблицу раскладки).",
+      "priority": "P0",
+      "stage": 1,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#8f5a4f"
+      }
+    },
+    {
+      "id": "hero.female.layer.farmwear",
+      "category": "heroes",
+      "path": "assets/characters/heroes/female/female_layer_farmwear.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Пример сменного слоя одежды (женский образ): рабочий комбинезон поверх базы, та же раскладка. Проверка системы смены одежды.",
+      "priority": "P2",
+      "stage": 2,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#6a5a3a"
+      }
+    },
+    {
+      "id": "hero.female.portrait.default.neutral",
+      "category": "portraits",
+      "path": "assets/portraits/heroes/female/female_default_neutral.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: neutral. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#8f5a4f"
+      }
+    },
+    {
+      "id": "hero.female.portrait.default.happy",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/female/female_default_happy.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: happy. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#8f5a4f"
+      }
+    },
+    {
+      "id": "hero.female.portrait.default.sad",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/female/female_default_sad.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: sad. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "color": "#8f5a4f"
+      }
+    },
+    {
+      "id": "hero.female.portrait.default.surprised",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/female/female_default_surprised.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: surprised. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#8f5a4f"
+      }
+    },
+    {
+      "id": "hero.female.portrait.default.angry",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/female/female_default_angry.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: angry. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "color": "#8f5a4f"
+      }
+    },
+    {
+      "id": "hero.female.portrait.default.thoughtful",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/female/female_default_thoughtful.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: thoughtful. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#8f5a4f"
+      }
+    },
+    {
+      "id": "hero.female.portrait.default.embarrassed",
+      "category": "emotions",
+      "path": "assets/portraits/heroes/female/female_default_embarrassed.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Полноразмерный рисованный портрет героя (женский образ), одежда по умолчанию, эмоция: embarrassed. Полуреалистичный стиль, по пояс или в полный рост, прозрачный фон.",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "color": "#8f5a4f"
+      }
+    },
+    {
+      "id": "npc.village_head.base",
+      "category": "npc",
+      "path": "assets/characters/npc/village_head/village_head_base.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Староста поселения (черновое имя Ольден): лист анимаций 32×48, раскладка humanoid_32x48 — общий стандарт с героями.",
+      "priority": "P1",
+      "stage": 3,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.village_head.portrait.default.neutral",
+      "category": "portraits",
+      "path": "assets/portraits/npc/village_head/village_head_default_neutral.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет старосты, эмоция: neutral. Нужен во вступительной сцене.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.village_head.portrait.default.happy",
+      "category": "emotions",
+      "path": "assets/portraits/npc/village_head/village_head_default_happy.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет старосты, эмоция: happy. Нужен во вступительной сцене.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.village_head.portrait.default.thoughtful",
+      "category": "emotions",
+      "path": "assets/portraits/npc/village_head/village_head_default_thoughtful.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет старосты, эмоция: thoughtful. Нужен во вступительной сцене.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.village_head.portrait.default.surprised",
+      "category": "emotions",
+      "path": "assets/portraits/npc/village_head/village_head_default_surprised.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет старосты, эмоция: surprised. Нужен во вступительной сцене.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "cutscene.intro.bg.road",
+      "category": "cutscenes",
+      "path": "assets/cutscenes/intro/bg_road_to_valley.png",
+      "width": 1920,
+      "height": 1080,
+      "format": "png",
+      "transparent": false,
+      "frames": 1,
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Фон вступления: дорога через холмы, вид на долину в золотистом вечернем свете.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "gradient",
+        "color": "#d89a5e"
+      }
+    },
+    {
+      "id": "cutscene.intro.bg.farm_gate",
+      "category": "cutscenes",
+      "path": "assets/cutscenes/intro/bg_farm_gate.png",
+      "width": 1920,
+      "height": 1080,
+      "format": "png",
+      "transparent": false,
+      "frames": 1,
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Фон вступления: заросшие ворота старой фермы, деревянный дом вдали, закат.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "gradient",
+        "color": "#b98a5a"
+      }
+    },
+    {
+      "id": "cutscene.intro.cg.arrival.male",
+      "category": "cutscenes",
+      "path": "assets/cutscenes/intro/cg_arrival_male.png",
+      "width": 1920,
+      "height": 1080,
+      "format": "png",
+      "transparent": false,
+      "frames": 1,
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Полноэкранная иллюстрация: герой (мужской образ) впервые видит долину с холма. Кинематографический кадр.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "gradient",
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "cutscene.intro.cg.arrival.female",
+      "category": "cutscenes",
+      "path": "assets/cutscenes/intro/cg_arrival_female.png",
+      "width": 1920,
+      "height": 1080,
+      "format": "png",
+      "transparent": false,
+      "frames": 1,
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Полноэкранная иллюстрация: герой (женский образ) впервые видит долину с холма. Кинематографический кадр.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "gradient",
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "cutscene.intro.thumb",
+      "category": "cutscenes",
+      "path": "assets/cutscenes/intro/thumb_intro.png",
+      "width": 320,
+      "height": 180,
+      "format": "png",
+      "transparent": false,
+      "frames": 1,
+      "frameWidth": 320,
+      "frameHeight": 180,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Миниатюра вступления для галереи кат-сцен.",
+      "priority": "P2",
+      "stage": 1,
+      "placeholder": {
+        "color": "#b98a5a"
+      }
+    },
+    {
+      "id": "cutscene.morning.bg.bedroom",
+      "category": "cutscenes",
+      "path": "assets/cutscenes/common/bg_bedroom_morning.png",
+      "width": 1920,
+      "height": 1080,
+      "format": "png",
+      "transparent": false,
+      "frames": 1,
+      "frameWidth": 1920,
+      "frameHeight": 1080,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Фон «утро в доме»: интерьер старого дома, утренний свет из окна (для экрана нового дня).",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "kind": "gradient",
+        "color": "#c8a070"
+      }
+    },
+    {
+      "id": "tiles.farm",
+      "category": "tiles",
+      "path": "assets/tiles/farm_tileset.png",
+      "width": 256,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 128,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Тайлсет фермы 16×16: 16 столбцов × 8 строк. Назначение каждого тайла — в таблице раскладки ниже (номер = позиция в сетке).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "tileset",
+        "color": "#6f9a4a"
+      }
+    },
+    {
+      "id": "tiles.water_anim",
+      "category": "tiles",
+      "path": "assets/tiles/water_anim.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 8,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Анимация воды: 4 кадра для глубокой (строка 0) и мелкой (строка 1) воды, 16×16.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#4f7f9f"
+      }
+    },
+    {
+      "id": "building.house_old",
+      "category": "buildings",
+      "path": "assets/buildings/house_old.png",
+      "width": 80,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 80,
+      "frameHeight": 96,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Старый деревянный дом игрока: 5×6 тайлов, крыльцо с дверью внизу по центру. Точка привязки — низ по центру.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#8a6040"
+      }
+    },
+    {
+      "id": "building.shipping_bin",
+      "category": "buildings",
+      "path": "assets/buildings/shipping_bin.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ящик продажи продукции: 2 кадра 32×32 (закрыт, открыт).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#9a6a3a"
+      }
+    },
+    {
+      "id": "building.mailbox",
+      "category": "buildings",
+      "path": "assets/buildings/mailbox.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Почтовый ящик на столбике: 2 кадра 16×32 (пусто, есть письмо — флажок поднят).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#7a6a5a"
+      }
+    },
+    {
+      "id": "building.signpost",
+      "category": "buildings",
+      "path": "assets/buildings/signpost.png",
+      "width": 16,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Деревянный указатель у выхода в поселение.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#8a5a34"
+      }
+    },
+    {
+      "id": "veg.tree_oak",
+      "category": "vegetation",
+      "path": "assets/vegetation/tree_oak.png",
+      "width": 192,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Дуб: 4 кадра 48×64 по сезонам (весна, лето, осень, зима). Ствол внизу по центру.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#3f6a32"
+      }
+    },
+    {
+      "id": "veg.tree_blossom",
+      "category": "vegetation",
+      "path": "assets/vegetation/tree_blossom.png",
+      "width": 192,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Цветущее дерево (яблоня/вишня): 4 кадра 48×64 по сезонам; весной — в цвету.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#d89aa8"
+      }
+    },
+    {
+      "id": "veg.tree_pine",
+      "category": "vegetation",
+      "path": "assets/vegetation/tree_pine.png",
+      "width": 128,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Сосна: 4 кадра 32×64 по сезонам.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#2f5a3a"
+      }
+    },
+    {
+      "id": "veg.bush",
+      "category": "vegetation",
+      "path": "assets/vegetation/bush.png",
+      "width": 128,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Куст: 4 кадра 32×32 по сезонам.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#4f7a3a"
+      }
+    },
+    {
+      "id": "veg.weeds",
+      "category": "vegetation",
+      "path": "assets/vegetation/weeds.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Сорняки на заросшем участке: 4 кадра 16×16 по сезонам.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#4c6e2e"
+      }
+    },
+    {
+      "id": "veg.stump",
+      "category": "vegetation",
+      "path": "assets/vegetation/stump.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Пень (1 кадр).",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "box",
+        "color": "#7a5a3a"
+      }
+    },
+    {
+      "id": "nature.rock_small",
+      "category": "vegetation",
+      "path": "assets/vegetation/rock_small.png",
+      "width": 32,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Небольшой камень: 2 варианта 16×16.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8a8478"
+      }
+    },
+    {
+      "id": "nature.rock_large",
+      "category": "vegetation",
+      "path": "assets/vegetation/rock_large.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Крупный валун 32×32.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "color": "#7a7468"
+      }
+    },
+    {
+      "id": "nature.twig",
+      "category": "vegetation",
+      "path": "assets/vegetation/twig.png",
+      "width": 32,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ветки: 2 варианта 16×16.",
+      "priority": "P0",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8a6a44"
+      }
+    },
+    {
+      "id": "tool.hoe",
+      "category": "tools",
+      "path": "assets/tools/tool_hoe.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка инструмента: мотыга. Анимация использования — отдельный лист на этапе 2.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "tool.watering_can",
+      "category": "tools",
+      "path": "assets/tools/tool_watering_can.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка инструмента: лейка. Анимация использования — отдельный лист на этапе 2.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "tool.axe",
+      "category": "tools",
+      "path": "assets/tools/tool_axe.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка инструмента: топор. Анимация использования — отдельный лист на этапе 2.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "tool.pickaxe",
+      "category": "tools",
+      "path": "assets/tools/tool_pickaxe.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка инструмента: кирка. Анимация использования — отдельный лист на этапе 2.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "tool.scythe",
+      "category": "tools",
+      "path": "assets/tools/tool_scythe.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка инструмента: коса. Анимация использования — отдельный лист на этапе 2.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "item.parsnip_seeds",
+      "category": "items",
+      "path": "assets/items/item_parsnip_seeds.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: семена пастернака.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#c8b080"
+      }
+    },
+    {
+      "id": "item.parsnip",
+      "category": "items",
+      "path": "assets/items/item_parsnip.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: пастернак.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#e8d8a0"
+      }
+    },
+    {
+      "id": "item.wood",
+      "category": "items",
+      "path": "assets/items/item_wood.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: древесина.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#8a5a34"
+      }
+    },
+    {
+      "id": "item.stone",
+      "category": "items",
+      "path": "assets/items/item_stone.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: камень.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#8a8478"
+      }
+    },
+    {
+      "id": "item.fiber",
+      "category": "items",
+      "path": "assets/items/item_fiber.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: волокно.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#7a9a4a"
+      }
+    },
+    {
+      "id": "light.window_glow",
+      "category": "lighting",
+      "path": "assets/lighting/window_glow.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Мягкий тёплый свет окна ночью (аддитивное смешивание).",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#f0b860"
+      }
+    },
+    {
+      "id": "light.lantern",
+      "category": "lighting",
+      "path": "assets/lighting/lantern_glow.png",
+      "width": 64,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Ореол фонаря/костра (аддитивный).",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "color": "#f0a050"
+      }
+    },
+    {
+      "id": "light.vignette",
+      "category": "lighting",
+      "path": "assets/lighting/vignette.png",
+      "width": 640,
+      "height": 360,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 640,
+      "frameHeight": 360,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Мягкая виньетка по краям экрана (вечер и ночь).",
+      "priority": "P3",
+      "stage": 2,
+      "placeholder": {
+        "color": "#201830"
+      }
+    },
+    {
+      "id": "light.sun_rays",
+      "category": "lighting",
+      "path": "assets/lighting/sun_rays.png",
+      "width": 640,
+      "height": 360,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 640,
+      "frameHeight": 360,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Золотистые лучи утром и на закате (поверх мира, аддитивно).",
+      "priority": "P3",
+      "stage": 2,
+      "placeholder": {
+        "color": "#f8d890"
+      }
+    },
+    {
+      "id": "weather.rain",
+      "category": "weather",
+      "path": "assets/weather/rain.png",
+      "width": 256,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Капли дождя: 4 кадра 64×64 (повторяемая текстура).",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8aa6c0"
+      }
+    },
+    {
+      "id": "weather.petals_wind",
+      "category": "weather",
+      "path": "assets/weather/petals_wind.png",
+      "width": 32,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 8,
+      "frameHeight": 8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Лепестки на ветру (погода «цветение»): 4 кадра 8×8.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#f2b8c6"
+      }
+    },
+    {
+      "id": "weather.cloud_shadow",
+      "category": "weather",
+      "path": "assets/weather/cloud_shadow.png",
+      "width": 256,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 256,
+      "frameHeight": 128,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Тень облака, проплывающая по земле.",
+      "priority": "P3",
+      "stage": 2,
+      "placeholder": {
+        "color": "#3a4a5a"
+      }
+    },
+    {
+      "id": "weather.snow",
+      "category": "weather",
+      "path": "assets/weather/snow.png",
+      "width": 256,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Снег: 4 кадра 64×64.",
+      "priority": "P3",
+      "stage": 3,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#e0e8f0"
+      }
+    },
+    {
+      "id": "ui.emote_bubbles",
+      "category": "emotions",
+      "path": "assets/emotions/emote_bubbles.png",
+      "width": 128,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 8,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Пузыри эмоций над персонажами в мире: 8 кадров 16×16 (радость, сердце, удивление, вопрос, злость, грусть, многоточие, нота).",
+      "priority": "P1",
+      "stage": 1,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#f0e0c0"
+      }
+    },
+    {
+      "id": "furniture.bed_simple.down",
+      "category": "buildings",
+      "path": "assets/furniture/bed_simple_down.png",
+      "width": 32,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Простая кровать», ориентация down: изголовье сверху, вид спереди. Кадр 32×48, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#a8624a"
+      }
+    },
+    {
+      "id": "furniture.bed_simple.left",
+      "category": "buildings",
+      "path": "assets/furniture/bed_simple_left.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Простая кровать», ориентация left: изголовье справа, вид сбоку. Кадр 48×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#a8624a"
+      }
+    },
+    {
+      "id": "furniture.bed_simple.right",
+      "category": "buildings",
+      "path": "assets/furniture/bed_simple_right.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Простая кровать», ориентация right: изголовье слева, вид сбоку. Кадр 48×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#a8624a"
+      }
+    },
+    {
+      "id": "furniture.chair_wood.down",
+      "category": "buildings",
+      "path": "assets/furniture/chair_wood_down.png",
+      "width": 16,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Деревянный стул», ориентация down: спинкой к стене, сиденье к камере. Кадр 16×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#8a5a34"
+      }
+    },
+    {
+      "id": "furniture.chair_wood.up",
+      "category": "buildings",
+      "path": "assets/furniture/chair_wood_up.png",
+      "width": 16,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Деревянный стул», ориентация up: спинкой к камере. Кадр 16×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#8a5a34"
+      }
+    },
+    {
+      "id": "furniture.chair_wood.left",
+      "category": "buildings",
+      "path": "assets/furniture/chair_wood_left.png",
+      "width": 16,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Деревянный стул», ориентация left: смотрит влево. Кадр 16×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#8a5a34"
+      }
+    },
+    {
+      "id": "furniture.chair_wood.right",
+      "category": "buildings",
+      "path": "assets/furniture/chair_wood_right.png",
+      "width": 16,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Деревянный стул», ориентация right: смотрит вправо. Кадр 16×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#8a5a34"
+      }
+    },
+    {
+      "id": "furniture.table_small.down",
+      "category": "buildings",
+      "path": "assets/furniture/table_small_down.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Небольшой стол», ориентация down: длинной стороной к камере. Кадр 32×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#9a6a3a"
+      }
+    },
+    {
+      "id": "furniture.table_small.right",
+      "category": "buildings",
+      "path": "assets/furniture/table_small_right.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Небольшой стол», ориентация right: повёрнут на 90°: отдельный рисунок, не поворот пикселей. Кадр 32×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#9a6a3a"
+      }
+    },
+    {
+      "id": "furniture.chest_wood.down",
+      "category": "buildings",
+      "path": "assets/furniture/chest_wood_down.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Деревянный сундук», ориентация down: кадры: закрыт, открыт. Кадр 16×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#7a4e2c"
+      }
+    },
+    {
+      "id": "furniture.chest_wood.left",
+      "category": "buildings",
+      "path": "assets/furniture/chest_wood_left.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Деревянный сундук», ориентация left: боком, кадры: закрыт, открыт. Кадр 16×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#7a4e2c"
+      }
+    },
+    {
+      "id": "furniture.chest_wood.right",
+      "category": "buildings",
+      "path": "assets/furniture/chest_wood_right.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Деревянный сундук», ориентация right: боком, кадры: закрыт, открыт. Кадр 16×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#7a4e2c"
+      }
+    },
+    {
+      "id": "furniture.lamp_floor.down",
+      "category": "buildings",
+      "path": "assets/furniture/lamp_floor_down.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Напольный светильник», ориентация down: кадры: выключен, включён. Кадр 16×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#c8a46a"
+      }
+    },
+    {
+      "id": "furniture.door_wood.down",
+      "category": "buildings",
+      "path": "assets/furniture/door_wood_down.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Деревянная дверь», ориентация down: в стене, вид спереди; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#6b4426"
+      }
+    },
+    {
+      "id": "furniture.door_wood.left",
+      "category": "buildings",
+      "path": "assets/furniture/door_wood_left.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Деревянная дверь», ориентация left: в боковой стене; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#6b4426"
+      }
+    },
+    {
+      "id": "furniture.sofa_two.down",
+      "category": "buildings",
+      "path": "assets/furniture/sofa_two_down.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мебель «Диван на двоих (модель данных, этап 3)», ориентация down: два независимых места. Кадр 48×32, точка привязки — низ по центру занимаемой площади.",
+      "priority": "P2",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#8f5a4f"
+      }
+    },
+    {
+      "id": "decor.flower_vase",
+      "category": "items",
+      "path": "assets/decor/flower_vase.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Декор для поверхностей мебели: Ваза с цветами. Ставится в слот поверхности, точка привязки — низ по центру.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#d88aa0"
+      }
+    },
+    {
+      "id": "decor.book_stack",
+      "category": "items",
+      "path": "assets/decor/book_stack.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Декор для поверхностей мебели: Стопка книг. Ставится в слот поверхности, точка привязки — низ по центру.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#7a5a8a"
+      }
+    },
+    {
+      "id": "decor.candle",
+      "category": "items",
+      "path": "assets/decor/candle.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Декор для поверхностей мебели: Свеча. Ставится в слот поверхности, точка привязки — низ по центру.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#f0d890"
+      }
+    },
+    {
+      "id": "tiles.interior",
+      "category": "tiles",
+      "path": "assets/tiles/interior_tileset.png",
+      "width": 256,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 64,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Тайлсет интерьера 16×16: стены, плинтус, проёмы, пустота за стенами (см. таблицу раскладки).",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "tileset",
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "floor.wood_oak",
+      "category": "tiles",
+      "path": "assets/tiles/floors/floor_wood_oak.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Напольное покрытие «Дубовые доски»: бесшовная плитка 32×32 (повторяется по комнате).",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "color": "#a8784a"
+      }
+    },
+    {
+      "id": "floor.stone_slate",
+      "category": "tiles",
+      "path": "assets/tiles/floors/floor_stone_slate.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Напольное покрытие «Каменная плитка»: бесшовная плитка 32×32 (повторяется по комнате).",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#8a8478"
+      }
+    },
+    {
+      "id": "floor.woven_rug",
+      "category": "tiles",
+      "path": "assets/tiles/floors/floor_woven_rug.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Напольное покрытие «Плетёный пол»: бесшовная плитка 32×32 (повторяется по комнате).",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#b8906a"
+      }
+    },
+    {
+      "id": "wall.plaster_cream",
+      "category": "tiles",
+      "path": "assets/tiles/walls/wall_plaster_cream.png",
+      "width": 32,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Обои «Светлая штукатурка»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "color": "#e8d0b0"
+      }
+    },
+    {
+      "id": "wall.wood_panel",
+      "category": "tiles",
+      "path": "assets/tiles/walls/wall_wood_panel.png",
+      "width": 32,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Обои «Деревянные панели»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#8a5a3a"
+      }
+    },
+    {
+      "id": "wall.floral",
+      "category": "tiles",
+      "path": "assets/tiles/walls/wall_floral.png",
+      "width": 32,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Обои «Обои с цветами»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#c8a0a0"
+      }
+    },
+    {
+      "id": "fx.dust",
+      "category": "weather",
+      "path": "assets/fx/dust.png",
+      "width": 32,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 8,
+      "frameHeight": 8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Пыль из-под ног на дорожках. 4 кадр(ов) 8×8.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#c8a878"
+      }
+    },
+    {
+      "id": "fx.splash",
+      "category": "weather",
+      "path": "assets/fx/splash.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Брызги на влажной поверхности/мелкой воде. 4 кадр(ов) 16×16.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#a0c8e0"
+      }
+    },
+    {
+      "id": "fx.grass_rustle",
+      "category": "vegetation",
+      "path": "assets/fx/grass_rustle.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Шевеление высокой травы, когда сквозь неё проходят. 4 кадр(ов) 16×16.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#6a9a4a"
+      }
+    },
+    {
+      "id": "fx.leaf_fall",
+      "category": "weather",
+      "path": "assets/fx/leaf_fall.png",
+      "width": 32,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 8,
+      "frameHeight": 8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Падающий лист (редкие частицы у деревьев). 4 кадр(ов) 8×8.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#d8a04a"
+      }
+    },
+    {
+      "id": "fx.footprint_snow",
+      "category": "weather",
+      "path": "assets/fx/footprint_snow.png",
+      "width": 16,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 8,
+      "frameHeight": 8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "След на снегу (левый, правый). 2 кадр(ов) 8×8.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#e8eef4"
+      }
+    },
+    {
+      "id": "fx.shadow",
+      "category": "lighting",
+      "path": "assets/fx/shadow.png",
+      "width": 16,
+      "height": 6,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 6,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Мягкая тень под персонажем/объектом (полупрозрачная). 1 кадр(ов) 16×6.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#000000"
+      }
+    },
+    {
+      "id": "fx.water_sparkle",
+      "category": "weather",
+      "path": "assets/fx/water_sparkle.png",
+      "width": 32,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 8,
+      "frameHeight": 8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Блик на воде. 4 кадр(ов) 8×8.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#e0f0ff"
+      }
+    },
+    {
+      "id": "fx.spell.glow_orb",
+      "category": "lighting",
+      "path": "assets/fx/spell_glow_orb.png",
+      "width": 256,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 8,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Магия: светящаяся сфера «Светлячок» (бытовая магия). 8 кадр(ов) 32×32.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#b8e8ff"
+      }
+    },
+    {
+      "id": "fx.spell.cast_ring",
+      "category": "lighting",
+      "path": "assets/fx/spell_cast_ring.png",
+      "width": 384,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 8,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Магия: кольцо сотворения у ног во время каста. 8 кадр(ов) 48×48.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#a8d8ff"
+      }
+    },
+    {
+      "id": "fx.status.sparkle",
+      "category": "weather",
+      "path": "assets/fx/status_sparkle.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Искры при получении временного эффекта. 4 кадр(ов) 16×16.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#f8e08a"
+      }
+    },
+    {
+      "id": "fx.tool.impact",
+      "category": "items",
+      "path": "assets/fx/tool_impact.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Щепки/крошка камня при ударе инструментом. 4 кадр(ов) 16×16.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#c8b090"
+      }
+    },
+    {
+      "id": "fx.water.pour",
+      "category": "items",
+      "path": "assets/fx/water_pour.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Струя воды из лейки. 4 кадр(ов) 16×16.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#80b8e8"
+      }
+    },
+    {
+      "id": "tool.axe.overlay",
+      "category": "tools",
+      "path": "assets/tools/overlay/axe_overlay.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Инструмент в руках (axe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно.",
+      "priority": "P1",
+      "stage": 2,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "tool.pickaxe.overlay",
+      "category": "tools",
+      "path": "assets/tools/overlay/pickaxe_overlay.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Инструмент в руках (pickaxe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно.",
+      "priority": "P1",
+      "stage": 2,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "tool.scythe.overlay",
+      "category": "tools",
+      "path": "assets/tools/overlay/scythe_overlay.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Инструмент в руках (scythe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно.",
+      "priority": "P1",
+      "stage": 2,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "tool.hoe.overlay",
+      "category": "tools",
+      "path": "assets/tools/overlay/hoe_overlay.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Инструмент в руках (hoe): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов tool_swing, остальное прозрачно.",
+      "priority": "P1",
+      "stage": 2,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "tool.watering_can.overlay",
+      "category": "tools",
+      "path": "assets/tools/overlay/watering_can_overlay.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Инструмент в руках (watering_can): слой поверх персонажа, раскладка humanoid_32x48 — заполнены строки клипов water, остальное прозрачно.",
+      "priority": "P1",
+      "stage": 2,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "ui.hud.portrait_frame",
+      "category": "ui",
+      "path": "assets/ui/hud_portrait_frame.png",
+      "width": 112,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Круглая бронзовая рамка портрета героя (слева внизу на ПК, слева вверху на телефоне).",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#bd6e38"
+      }
+    },
+    {
+      "id": "ui.hud.stat_bar",
+      "category": "ui",
+      "path": "assets/ui/hud_stat_bar.png",
+      "width": 220,
+      "height": 28,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 220,
+      "frameHeight": 28,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Рамка шкалы характеристики (дерево, бронза), 3-slice по горизонтали.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#6b4426"
+      }
+    },
+    {
+      "id": "ui.icon.stat",
+      "category": "ui",
+      "path": "assets/ui/icon_stat.png",
+      "width": 48,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 3,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Иконки характеристик 16×16: сердце (здоровье), молния (энергия), кристалл (мана).",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#d8504a"
+      }
+    },
+    {
+      "id": "ui.hud.menu_buttons",
+      "category": "ui",
+      "path": "assets/ui/hud_menu_buttons.png",
+      "width": 240,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 5,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Кнопки правой колонки 48×48: сумка, дневник, карта, строительство, настройки.",
+      "priority": "P0",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#7a4e2c"
+      }
+    },
+    {
+      "id": "ui.hud.minimap_frame",
+      "category": "ui",
+      "path": "assets/ui/hud_minimap_frame.png",
+      "width": 192,
+      "height": 192,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Резная рамка миникарты (справа внизу).",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#bd6e38"
+      }
+    },
+    {
+      "id": "ui.hud.logo_small",
+      "category": "ui",
+      "path": "assets/ui/hud_logo_small.png",
+      "width": 240,
+      "height": 80,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 240,
+      "frameHeight": 80,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Малый логотип на игровом экране (слева вверху).",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "box",
+        "color": "#c99a5a"
+      }
+    },
+    {
+      "id": "ui.quest.check",
+      "category": "ui",
+      "path": "assets/ui/quest_check.png",
+      "width": 32,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Отметка задания: пусто / выполнено (16×16).",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#6f8a3a"
+      }
+    },
+    {
+      "id": "ui.icon.effects",
+      "category": "ui",
+      "path": "assets/ui/icon_effects.png",
+      "width": 144,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 9,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Иконки временных эффектов 16×16: скорость, удача, инструменты, экономия энергии, защита, здоровье, мана, магическая сила, качество.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#a8742e"
+      }
+    },
+    {
+      "id": "ui.build.cell",
+      "category": "ui",
+      "path": "assets/ui/build_cell.png",
+      "width": 32,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Клетка строительной сетки 16×16: можно (зелёная), нельзя (красная).",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#6a9a4a"
+      }
+    },
+    {
+      "id": "ui.build.toolbar_icons",
+      "category": "ui",
+      "path": "assets/ui/build_toolbar_icons.png",
+      "width": 192,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "linear",
+      "purpose": "Иконки режима строительства 32×32: разместить, переместить, повернуть, убрать, пол, обои.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#8a5a34"
+      }
+    },
+    {
+      "id": "hero.male.portrait.hud",
+      "category": "portraits",
+      "path": "assets/portraits/heroes/male/male_hud.png",
+      "width": 128,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "linear",
+      "purpose": "Портрет героя для HUD (голова и плечи) в круглой рамке. Пока отсутствует — используется обрезка полноразмерного портрета.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#4f6f8f"
+      }
+    },
+    {
+      "id": "hero.female.portrait.hud",
+      "category": "portraits",
+      "path": "assets/portraits/heroes/female/female_hud.png",
+      "width": 128,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "linear",
+      "purpose": "Портрет героя для HUD (голова и плечи) в круглой рамке. Пока отсутствует — используется обрезка полноразмерного портрета.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#8f5a4f"
+      }
+    },
+    {
+      "id": "item.food_berry_tea",
+      "category": "items",
+      "path": "assets/items/item_food_berry_tea.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: Ягодный чай.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#b84a5a"
+      }
+    },
+    {
+      "id": "item.blueprint",
+      "category": "items",
+      "path": "assets/items/item_blueprint.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: Чертёж.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#5a7aa8"
+      }
+    }
+  ]
+}
