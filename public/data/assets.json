@@ -3818,6 +3818,98 @@
       "placeholder": {
         "color": "#5a7aa8"
       }
+    },
+    {
+      "id": "crop.parsnip",
+      "category": "vegetation",
+      "path": "assets/crops/parsnip.png",
+      "width": 80,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 5,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Пастернак: 5 кадров роста (семена, всход, молодое растение, развитое растение/цветение, зрелый урожай). Графика подготовлена для будущей реализации земледелия; игровой контент ещё не подключён.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#6f9a4a"
+      }
+    },
+    {
+      "id": "crop.strawberry",
+      "category": "vegetation",
+      "path": "assets/crops/strawberry.png",
+      "width": 80,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 5,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Клубника: 5 кадров роста (семена, всход, молодое растение, развитое растение/цветение, зрелый урожай). Графика подготовлена для будущей реализации земледелия; игровой контент ещё не подключён.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#6f9a4a"
+      }
+    },
+    {
+      "id": "crop.tomato",
+      "category": "vegetation",
+      "path": "assets/crops/tomato.png",
+      "width": 80,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 5,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Томат: 5 кадров роста (семена, всход, молодое растение, развитое растение/цветение, зрелый урожай). Графика подготовлена для будущей реализации земледелия; игровой контент ещё не подключён.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#6f9a4a"
+      }
+    },
+    {
+      "id": "crop.pumpkin",
+      "category": "vegetation",
+      "path": "assets/crops/pumpkin.png",
+      "width": 80,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 5,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Тыква: 5 кадров роста (семена, всход, молодое растение, развитое растение/цветение, зрелый урожай). Графика подготовлена для будущей реализации земледелия; игровой контент ещё не подключён.",
+      "priority": "P1",
+      "stage": 2,
+      "placeholder": {
+        "color": "#6f9a4a"
+      }
     }
   ]
 }
