@@ -197,6 +197,32 @@ for (const q of data('quests.json').quests) {
 for (const id of index.newGame.quests ?? []) if (!questIds.has(id)) err(`newGame.quests: нет задания ${id}`);
 for (const l of data(index.stage3.mail).letters) if (!l.text || !l.title) err(`${l.id}: письмо без текста`);
 
+// ---------- Этап 04.2: социальная симуляция ----------
+const social = data(index.stage4.social);
+const residentIds = new Set(social.residents.map((r) => r.id));
+const decisionIds = new Set(social.decisions.map((d) => d.id));
+for (const r of social.residents) {
+  if (!castIds.has(r.cast)) err(`${r.id}: нет записи cast ${r.cast}`);
+  for (const list of Object.values(r.gifts)) for (const g of list) if (!g.startsWith('tag:') && !g.startsWith('category:')) needItem(g, `${r.id} подарки`);
+}
+for (const rel of social.relations) for (const id of [rel.a, rel.b]) if (!residentIds.has(id)) err(`relations: неизвестный житель ${id}`);
+for (const ev of social.autonomous) {
+  for (const id of ev.pair) if (!residentIds.has(id)) err(`${ev.id}: неизвестный житель ${id}`);
+  if (ev.mutual && !decisionIds.has(ev.mutual)) err(`${ev.id}: нет вида решения ${ev.mutual}`);
+}
+for (const arc of social.arcs)
+  for (const ch of arc.chapters) {
+    if (!scriptIds.has(ch.script)) err(`${ch.id}: нет сценария ${ch.script}`);
+    if (!mapIds.has(ch.trigger.map)) err(`${ch.id}: неизвестная карта ${ch.trigger.map}`);
+  }
+// Решения в сценариях ссылаются на существующие виды решений.
+for (const b of index.scripts.map((p) => data(p)))
+  for (const sc of b.scripts)
+    JSON.stringify(sc).replace(/"decide":\{[^}]*"kind":"([^"]+)"/g, (_m, k) => {
+      if (!decisionIds.has(k)) err(`${sc.id}: неизвестный вид решения ${k}`);
+      return '';
+    });
+
 // Локализация: ключи сезонов и дней недели
 const ru = data('locale/ru.json');
 for (const k of ['season.spring', 'season.summer', 'season.autumn', 'season.winter', ...Array.from({ length: 7 }, (_, i) => `weekday.short.${i}`)])

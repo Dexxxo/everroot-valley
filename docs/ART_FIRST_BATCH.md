@@ -54,3 +54,15 @@
 |---|---|---|
 | 21 | Посадка и сбор для героя и героини (6 кадров × 4 направления каждое) | `hero.male.farm_actions`, `hero.female.farm_actions` — 256×384, позы в ANIMATION_SPEC.md, раздел 4 |
 | 22 | Недостающие клипы героев: бег, сидение, сон, магия (в том же листе 256×1632) | `hero.*.base`, строки 8–11, 24–33 |
+
+## 5. Этап 04.2 — жители Эвервуда (P0–P1)
+
+| # | Что | ID | Размер |
+|---|---|---|---|
+| 23 | Портреты Фариса, Селин и Ирвина: neutral (P0), happy, sad, angry, surprised, thoughtful | `npc.faris.portrait.default.*`, `npc.selin.portrait.default.*`, `npc.irvin.portrait.default.*` | 1024×1536, масштаб как у Ольдена |
+| 24 | Фарис и Селин, листы анимаций (сначала строки 0–7) | `npc.faris.base`, `npc.selin.base` | 256×1632, кадр 32×48, ноги (16,44) |
+| 25 | Ювелирная мастерская | `building.jeweler` | 80×96, дверь по центру нижнего края |
+| 26 | Мольберт Селин | `decor.easel` | 16×32 |
+| 27 | Иконки: кварц, медное колечко, кулон с кварцем | `item.quartz`, `item.ring_copper`, `item.pendant_quartz` | 16×16 |
+
+Характеры и внешность — в `social.json` и описаниях заданий в ASSET_REQUESTS.md.
