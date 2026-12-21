@@ -4637,24 +4637,47 @@
     {
       "id": "building.jeweler",
       "category": "buildings",
-      "path": "assets/buildings/jeweler_workshop.png",
-      "width": 80,
-      "height": 96,
+      "path": "assets/buildings/arden_jewelry_studio.png",
+      "width": 112,
+      "height": 112,
       "format": "png",
       "transparent": true,
       "frames": 1,
-      "frameWidth": 80,
-      "frameHeight": 96,
+      "frameWidth": 112,
+      "frameHeight": 112,
       "anchor": [
         0.5,
         1
       ],
       "filter": "nearest",
-      "purpose": "Ювелирная мастерская Фариса в Эвервуде: каменный первый этаж с витриной (кольца на бархате), деревянный второй этаж — жилой, вывеска с кольцом и молоточком, труба кузнечного горна. Дверь по центру нижнего края.",
+      "purpose": "Ювелирная лавка Фариса и студия Селин (дом Арденов) в Эвервуде: витрина с украшениями, вывеска с камнем, слева мастерская, справа студия с навесом и мольбертом. Дверь около x=58 нижнего края.",
       "priority": "P0",
       "stage": 4,
       "placeholder": {
         "color": "#7a6a5a"
+      }
+    },
+    {
+      "id": "building.arden_manor",
+      "category": "buildings",
+      "path": "assets/buildings/arden_manor.png",
+      "width": 160,
+      "height": 144,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 160,
+      "frameHeight": 144,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Особняк Арденов для будущего богатого квартала Эвервуда. Вход около x=90 нижнего края. Пока не размещён на карте (квартал — следующий этап).",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#8a7a6a"
       }
     },
     {

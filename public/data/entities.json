@@ -383,19 +383,19 @@
     },
     {
       "id": "entity.jeweler_workshop",
-      "name": "Ювелирная мастерская",
+      "name": "Лавка и студия Арденов",
       "sprite": "building.jeweler",
       "collider": {
-        "x": -40,
-        "y": -46,
-        "w": 80,
-        "h": 44
+        "x": -54,
+        "y": -40,
+        "w": 108,
+        "h": 38
       },
       "interaction": {
         "prompt": "Мастерская Фариса",
         "range": 20,
         "offset": [
-          0,
+          2,
           4
         ],
         "action": "open_shop",
