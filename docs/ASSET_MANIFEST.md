@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 58 из 153.** Отсутствуют: P0 — 37, P1 — 39, P2 — 14, P3 — 5.
+**Готово файлов: 75 из 153.** Отсутствуют: P0 — 33, P1 — 35, P2 — 9, P3 — 1.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -128,8 +128,8 @@
 | ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `tiles.farm` | farm_tileset.png | `public/assets/tiles/farm_tileset.png` | 256×128 | PNG (nearest) | да | 128 | 16×16 | левый верх (0, 0) | — | Тайлсет фермы 16×16: 16 столбцов × 8 строк. Назначение каждого тайла — в таблице раскладки ниже (номер = позиция в сетке). | P0 | 1 | готово |
-| `tiles.water_anim` | water_anim.png | `public/assets/tiles/water_anim.png` | 64×32 | PNG (nearest) | да | 8 | 16×16 | левый верх (0, 0) | — | Анимация воды: 4 кадра для глубокой (строка 0) и мелкой (строка 1) воды, 16×16. | P2 | 2 | заглушка |
-| `tiles.interior` | interior_tileset.png | `public/assets/tiles/interior_tileset.png` | 256×64 | PNG (nearest) | да | 64 | 16×16 | левый верх (0, 0) | — | Тайлсет интерьера 16×16: стены, плинтус, проёмы, пустота за стенами (см. таблицу раскладки). | P0 | 2 | заглушка |
+| `tiles.water_anim` | water_anim.png | `public/assets/tiles/water_anim.png` | 64×32 | PNG (nearest) | да | 8 | 16×16 | левый верх (0, 0) | — | Анимация воды: 4 кадра для глубокой (строка 0) и мелкой (строка 1) воды, 16×16. | P2 | 2 | готово |
+| `tiles.interior` | interior_tileset.png | `public/assets/tiles/interior_tileset.png` | 256×64 | PNG (nearest) | да | 64 | 16×16 | левый верх (0, 0) | — | Тайлсет интерьера 16×16: стены, плинтус, проёмы, пустота за стенами (см. таблицу раскладки). | P0 | 2 | готово |
 | `floor.wood_oak` | floor_wood_oak.png | `public/assets/tiles/floors/floor_wood_oak.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | левый верх (0, 0) | — | Напольное покрытие «Дубовые доски»: бесшовная плитка 32×32 (повторяется по комнате). | P0 | 2 | готово |
 | `floor.stone_slate` | floor_stone_slate.png | `public/assets/tiles/floors/floor_stone_slate.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | левый верх (0, 0) | — | Напольное покрытие «Каменная плитка»: бесшовная плитка 32×32 (повторяется по комнате). | P1 | 2 | готово |
 | `floor.woven_rug` | floor_woven_rug.png | `public/assets/tiles/floors/floor_woven_rug.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | левый верх (0, 0) | — | Напольное покрытие «Плетёный пол»: бесшовная плитка 32×32 (повторяется по комнате). | P1 | 2 | готово |
@@ -157,9 +157,9 @@
 | `furniture.chest_wood.down` | chest_wood_down.png | `public/assets/furniture/chest_wood_down.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | down | Мебель «Деревянный сундук», ориентация down: кадры: закрыт, открыт. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | готово |
 | `furniture.chest_wood.left` | chest_wood_left.png | `public/assets/furniture/chest_wood_left.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | left | Мебель «Деревянный сундук», ориентация left: боком, кадры: закрыт, открыт. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | готово |
 | `furniture.chest_wood.right` | chest_wood_right.png | `public/assets/furniture/chest_wood_right.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | right | Мебель «Деревянный сундук», ориентация right: боком, кадры: закрыт, открыт. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | готово |
-| `furniture.lamp_floor.down` | lamp_floor_down.png | `public/assets/furniture/lamp_floor_down.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | down | Мебель «Напольный светильник», ориентация down: кадры: выключен, включён. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
-| `furniture.door_wood.down` | door_wood_down.png | `public/assets/furniture/door_wood_down.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | down | Мебель «Деревянная дверь», ориентация down: в стене, вид спереди; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
-| `furniture.door_wood.left` | door_wood_left.png | `public/assets/furniture/door_wood_left.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | left | Мебель «Деревянная дверь», ориентация left: в боковой стене; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | заглушка |
+| `furniture.lamp_floor.down` | lamp_floor_down.png | `public/assets/furniture/lamp_floor_down.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | down | Мебель «Напольный светильник», ориентация down: кадры: выключен, включён. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | готово |
+| `furniture.door_wood.down` | door_wood_down.png | `public/assets/furniture/door_wood_down.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | down | Мебель «Деревянная дверь», ориентация down: в стене, вид спереди; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | готово |
+| `furniture.door_wood.left` | door_wood_left.png | `public/assets/furniture/door_wood_left.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | left | Мебель «Деревянная дверь», ориентация left: в боковой стене; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | готово |
 | `furniture.sofa_two.down` | sofa_two_down.png | `public/assets/furniture/sofa_two_down.png` | 48×32 | PNG (nearest) | да | 1 | 48×32 | низ по центру (24, 32) | down | Мебель «Диван на двоих (модель данных, этап 3)», ориентация down: два независимых места. Кадр 48×32, точка привязки — низ по центру занимаемой площади. | P2 | 2 | готово |
 
 ## Растительность и природные объекты
@@ -205,9 +205,9 @@
 | `item.wood` | item_wood.png | `public/assets/items/item_wood.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: древесина. | P2 | 2 | готово |
 | `item.stone` | item_stone.png | `public/assets/items/item_stone.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: камень. | P2 | 2 | готово |
 | `item.fiber` | item_fiber.png | `public/assets/items/item_fiber.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: волокно. | P2 | 2 | готово |
-| `decor.flower_vase` | flower_vase.png | `public/assets/decor/flower_vase.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Ваза с цветами. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | заглушка |
-| `decor.book_stack` | book_stack.png | `public/assets/decor/book_stack.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Стопка книг. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | заглушка |
-| `decor.candle` | candle.png | `public/assets/decor/candle.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Свеча. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | заглушка |
+| `decor.flower_vase` | flower_vase.png | `public/assets/decor/flower_vase.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Ваза с цветами. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | готово |
+| `decor.book_stack` | book_stack.png | `public/assets/decor/book_stack.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Стопка книг. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | готово |
+| `decor.candle` | candle.png | `public/assets/decor/candle.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | низ по центру (8, 16) | — | Декор для поверхностей мебели: Свеча. Ставится в слот поверхности, точка привязки — низ по центру. | P1 | 2 | готово |
 | `fx.tool.impact` | tool_impact.png | `public/assets/fx/tool_impact.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Щепки/крошка камня при ударе инструментом. 4 кадр(ов) 16×16. | P1 | 2 | готово |
 | `fx.water.pour` | water_pour.png | `public/assets/fx/water_pour.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Струя воды из лейки. 4 кадр(ов) 16×16. | P1 | 2 | готово |
 | `item.food_berry_tea` | item_food_berry_tea.png | `public/assets/items/item_food_berry_tea.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: Ягодный чай. | P1 | 2 | заглушка |
@@ -217,11 +217,11 @@
 
 | ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `light.window_glow` | window_glow.png | `public/assets/lighting/window_glow.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | центр (16, 16) | — | Мягкий тёплый свет окна ночью (аддитивное смешивание). | P2 | 2 | заглушка |
-| `light.lantern` | lantern_glow.png | `public/assets/lighting/lantern_glow.png` | 64×64 | PNG (nearest) | да | 1 | 64×64 | центр (32, 32) | — | Ореол фонаря/костра (аддитивный). | P2 | 2 | заглушка |
-| `light.vignette` | vignette.png | `public/assets/lighting/vignette.png` | 640×360 | PNG (linear) | да | 1 | 640×360 | левый верх (0, 0) | — | Мягкая виньетка по краям экрана (вечер и ночь). | P3 | 2 | заглушка |
-| `light.sun_rays` | sun_rays.png | `public/assets/lighting/sun_rays.png` | 640×360 | PNG (linear) | да | 1 | 640×360 | левый верх (0, 0) | — | Золотистые лучи утром и на закате (поверх мира, аддитивно). | P3 | 2 | заглушка |
-| `fx.shadow` | shadow.png | `public/assets/fx/shadow.png` | 16×6 | PNG (nearest) | да | 1 | 16×6 | центр (8, 3) | — | Мягкая тень под персонажем/объектом (полупрозрачная). 1 кадр(ов) 16×6. | P1 | 2 | заглушка |
+| `light.window_glow` | window_glow.png | `public/assets/lighting/window_glow.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | центр (16, 16) | — | Мягкий тёплый свет окна ночью (аддитивное смешивание). | P2 | 2 | готово |
+| `light.lantern` | lantern_glow.png | `public/assets/lighting/lantern_glow.png` | 64×64 | PNG (nearest) | да | 1 | 64×64 | центр (32, 32) | — | Ореол фонаря/костра (аддитивный). | P2 | 2 | готово |
+| `light.vignette` | vignette.png | `public/assets/lighting/vignette.png` | 640×360 | PNG (linear) | да | 1 | 640×360 | левый верх (0, 0) | — | Мягкая виньетка по краям экрана (вечер и ночь). | P3 | 2 | готово |
+| `light.sun_rays` | sun_rays.png | `public/assets/lighting/sun_rays.png` | 640×360 | PNG (linear) | да | 1 | 640×360 | левый верх (0, 0) | — | Золотистые лучи утром и на закате (поверх мира, аддитивно). | P3 | 2 | готово |
+| `fx.shadow` | shadow.png | `public/assets/fx/shadow.png` | 16×6 | PNG (nearest) | да | 1 | 16×6 | центр (8, 3) | — | Мягкая тень под персонажем/объектом (полупрозрачная). 1 кадр(ов) 16×6. | P1 | 2 | готово |
 | `fx.spell.glow_orb` | spell_glow_orb.png | `public/assets/fx/spell_glow_orb.png` | 256×32 | PNG (nearest) | да | 8 | 32×32 | центр (16, 16) | — | Магия: светящаяся сфера «Светлячок» (бытовая магия). 8 кадр(ов) 32×32. | P1 | 2 | заглушка |
 | `fx.spell.cast_ring` | spell_cast_ring.png | `public/assets/fx/spell_cast_ring.png` | 384×48 | PNG (nearest) | да | 8 | 48×48 | центр (24, 24) | — | Магия: кольцо сотворения у ног во время каста. 8 кадр(ов) 48×48. | P1 | 2 | заглушка |
 
@@ -229,10 +229,10 @@
 
 | ID | Файл | Путь | Размер | Формат | Прозр. | Кадров | Кадр | Точка привязки | Ориентация | Назначение | Приоритет | Этап | Статус |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `weather.rain` | rain.png | `public/assets/weather/rain.png` | 256×64 | PNG (nearest) | да | 4 | 64×64 | левый верх (0, 0) | — | Капли дождя: 4 кадра 64×64 (повторяемая текстура). | P2 | 2 | заглушка |
-| `weather.petals_wind` | petals_wind.png | `public/assets/weather/petals_wind.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Лепестки на ветру (погода «цветение»): 4 кадра 8×8. | P2 | 2 | заглушка |
-| `weather.cloud_shadow` | cloud_shadow.png | `public/assets/weather/cloud_shadow.png` | 256×128 | PNG (linear) | да | 1 | 256×128 | левый верх (0, 0) | — | Тень облака, проплывающая по земле. | P3 | 2 | заглушка |
-| `weather.snow` | snow.png | `public/assets/weather/snow.png` | 256×64 | PNG (nearest) | да | 4 | 64×64 | левый верх (0, 0) | — | Снег: 4 кадра 64×64. | P3 | 3 | заглушка |
+| `weather.rain` | rain.png | `public/assets/weather/rain.png` | 256×64 | PNG (nearest) | да | 4 | 64×64 | левый верх (0, 0) | — | Капли дождя: 4 кадра 64×64 (повторяемая текстура). | P2 | 2 | готово |
+| `weather.petals_wind` | petals_wind.png | `public/assets/weather/petals_wind.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Лепестки на ветру (погода «цветение»): 4 кадра 8×8. | P2 | 2 | готово |
+| `weather.cloud_shadow` | cloud_shadow.png | `public/assets/weather/cloud_shadow.png` | 256×128 | PNG (linear) | да | 1 | 256×128 | левый верх (0, 0) | — | Тень облака, проплывающая по земле. | P3 | 2 | готово |
+| `weather.snow` | snow.png | `public/assets/weather/snow.png` | 256×64 | PNG (nearest) | да | 4 | 64×64 | левый верх (0, 0) | — | Снег: 4 кадра 64×64. | P3 | 3 | готово |
 | `fx.dust` | dust.png | `public/assets/fx/dust.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Пыль из-под ног на дорожках. 4 кадр(ов) 8×8. | P1 | 2 | заглушка |
 | `fx.splash` | splash.png | `public/assets/fx/splash.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | центр (8, 8) | — | Брызги на влажной поверхности/мелкой воде. 4 кадр(ов) 16×16. | P1 | 2 | заглушка |
 | `fx.leaf_fall` | leaf_fall.png | `public/assets/fx/leaf_fall.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Падающий лист (редкие частицы у деревьев). 4 кадр(ов) 8×8. | P1 | 2 | заглушка |
