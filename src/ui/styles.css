@@ -1934,3 +1934,45 @@ body.touch .item-transfer .inv-caption { font-size: 0.85rem; }
 /* Рамка диалога ChatGPT (48 px): табличка с именем — над рамкой, не поверх текста. */
 .has--art-dialogue .vn-box:not(.narration) { padding-top: 8px; }
 .has--art-dialogue .vn-box:not(.narration) .vn-name { top: -72px; left: -16px; }
+
+/* ---------- Этап 04.2: дневник жителей ---------- */
+.residents { display: grid; grid-template-columns: 150px 1fr; gap: 12px; min-height: 320px; }
+.res-list { display: flex; flex-direction: column; gap: 4px; }
+.res-tab { text-align: left; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(120, 80, 40, 0.3); background: rgba(255, 244, 220, 0.5); font: inherit; cursor: pointer; }
+.res-tab[aria-pressed='true'] { background: rgba(196, 140, 70, 0.35); font-weight: 700; }
+.res-card { max-height: 56vh; overflow: auto; padding-right: 6px; }
+.res-head { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; }
+.res-head h3 { margin: 0; }
+.res-portrait { width: 96px; height: 144px; object-fit: cover; object-position: top; border-radius: 8px; background: rgba(120, 80, 40, 0.15); box-shadow: inset 0 0 0 2px rgba(120, 80, 40, 0.35); }
+.res-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; margin: 8px 0; }
+.res-stat.resentment .skill-bar i { background: #b0503a; }
+.res-card h4 { margin: 10px 0 4px; }
+.res-log { margin: 2px 0; }
+@media (max-width: 640px) {
+  .residents { grid-template-columns: 1fr; }
+  .res-list { flex-direction: row; flex-wrap: wrap; }
+  .res-stats { grid-template-columns: 1fr; }
+}
+
+/* Повествование в диалогах на рамке ChatGPT: тёмный курсив на пергаменте (светлый текст был нечитаем). */
+.has--art-dialogue .vn-box.narration {
+  background: none;
+  border: 48px solid transparent;
+  border-image: var(--art-dialogue) 48 fill / 48px round;
+  box-shadow: none;
+  padding: 8px 0 0;
+  color: var(--ink);
+  font-style: italic;
+}
+
+/* Панель строительства на рамке ChatGPT: компактная, чтобы не закрывать комнату и дверь. */
+.has--art-panel .panel.build-bar {
+  border-width: 14px;
+  border-image-width: 14px;
+  padding: 2px 6px;
+  gap: 4px;
+}
+.build-bar .build-tools .btn { padding: 3px 10px; min-height: 28px; font-size: 0.86rem; }
+.build-bar .build-item { padding: 2px 4px; min-height: 0; }
+.build-bar .build-item img { width: 24px; height: 24px; }
+.build-bar .build-status { font-size: 0.85rem; margin: 0; }

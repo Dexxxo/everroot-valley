@@ -87,6 +87,258 @@
           "activity": "rest"
         }
       ]
+    },
+    {
+      "id": "npc.faris",
+      "name": "Фарис",
+      "sprite": "npc.faris.base",
+      "speed": 40,
+      "startNode": "home",
+      "dialogue": "dialogue.faris.talk",
+      "nodes": {
+        "home": {
+          "map": "map.settlement",
+          "x": 672,
+          "y": 252,
+          "hidden": true
+        },
+        "workshop": {
+          "map": "map.settlement",
+          "x": 672,
+          "y": 252,
+          "hidden": true
+        },
+        "door": {
+          "map": "map.settlement",
+          "x": 672,
+          "y": 270,
+          "facing": "down"
+        },
+        "bench": {
+          "map": "map.settlement",
+          "x": 392,
+          "y": 356,
+          "facing": "down"
+        }
+      },
+      "links": [
+        [
+          "home",
+          "workshop",
+          "walk"
+        ],
+        [
+          "workshop",
+          "door",
+          "door"
+        ],
+        [
+          "door",
+          "bench",
+          "walk"
+        ]
+      ],
+      "schedule": [
+        {
+          "at": "00:00",
+          "node": "home",
+          "activity": "rest"
+        },
+        {
+          "at": "08:00",
+          "node": "workshop",
+          "activity": "work"
+        },
+        {
+          "at": "13:00",
+          "node": "bench",
+          "activity": "lunch"
+        },
+        {
+          "at": "14:00",
+          "node": "workshop",
+          "activity": "work"
+        },
+        {
+          "at": "19:00",
+          "node": "home",
+          "activity": "rest"
+        }
+      ],
+      "variants": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "arc.fs.selin_away"
+              },
+              {
+                "season": "summer"
+              }
+            ]
+          },
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "home",
+              "activity": "rest"
+            },
+            {
+              "at": "09:00",
+              "node": "workshop",
+              "activity": "work"
+            },
+            {
+              "at": "13:00",
+              "node": "home",
+              "activity": "rest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc.selin",
+      "name": "Селин",
+      "sprite": "npc.selin.base",
+      "speed": 36,
+      "startNode": "home",
+      "dialogue": "dialogue.selin.talk",
+      "nodes": {
+        "home": {
+          "map": "map.settlement",
+          "x": 672,
+          "y": 252,
+          "hidden": true
+        },
+        "door": {
+          "map": "map.settlement",
+          "x": 672,
+          "y": 270,
+          "facing": "down"
+        },
+        "easel": {
+          "map": "map.settlement",
+          "x": 444,
+          "y": 330,
+          "facing": "right"
+        },
+        "away": {
+          "map": "map.settlement",
+          "x": 760,
+          "y": 350,
+          "hidden": true
+        },
+        "studio_home": {
+          "map": "map.settlement",
+          "x": 160,
+          "y": 214,
+          "hidden": true
+        },
+        "studio_door": {
+          "map": "map.settlement",
+          "x": 160,
+          "y": 232,
+          "facing": "down"
+        }
+      },
+      "links": [
+        [
+          "home",
+          "door",
+          "door"
+        ],
+        [
+          "door",
+          "easel",
+          "walk"
+        ],
+        [
+          "door",
+          "away",
+          "door"
+        ],
+        [
+          "easel",
+          "studio_door",
+          "walk"
+        ],
+        [
+          "studio_door",
+          "studio_home",
+          "door"
+        ]
+      ],
+      "schedule": [
+        {
+          "at": "00:00",
+          "node": "home",
+          "activity": "rest"
+        },
+        {
+          "at": "09:30",
+          "node": "easel",
+          "activity": "paint"
+        },
+        {
+          "at": "16:00",
+          "node": "home",
+          "activity": "rest"
+        }
+      ],
+      "variants": [
+        {
+          "when": {
+            "flag": "arc.fs.selin_left"
+          },
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "away"
+            }
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "arc.fs.selin_away"
+              },
+              {
+                "season": "summer"
+              }
+            ]
+          },
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "away"
+            }
+          ]
+        },
+        {
+          "when": {
+            "flag": "arc.fs.selin_studio"
+          },
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "studio_home",
+              "activity": "rest"
+            },
+            {
+              "at": "09:30",
+              "node": "easel",
+              "activity": "paint"
+            },
+            {
+              "at": "16:00",
+              "node": "studio_home",
+              "activity": "rest"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

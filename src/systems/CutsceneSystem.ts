@@ -31,6 +31,16 @@ export interface ScriptContext {
   today: number;
   /** Игровые действия из эффектов: sleep, giveItem, teleport... */
   onAction?: (action: string, args: Record<string, unknown>) => void | Promise<void>;
+  /**
+   * Универсальные обработчики условий и эффектов, которые добавляют системы
+   * (социальная симуляция и т. п.). undefined / false — «не моё».
+   */
+  extension?: ScriptExtension;
+}
+
+export interface ScriptExtension {
+  condition(c: Record<string, unknown>, ctx: ScriptContext): boolean | undefined;
+  effect(e: Record<string, unknown>, ctx: ScriptContext): boolean | Promise<boolean>;
 }
 
 export interface ChoiceView {
@@ -246,6 +256,8 @@ export function evaluateCondition(c: Condition, ctx: ScriptContext): boolean {
     if (r.lte !== undefined && value > r.lte) return false;
     return true;
   }
+  const ext = ctx.extension?.condition(c as unknown as Record<string, unknown>, ctx);
+  if (ext !== undefined) return ext;
   throw new Error(`Неизвестное условие: ${JSON.stringify(c)}`);
 }
 
@@ -265,7 +277,7 @@ export async function applyEffects(effects: Effect[], ctx: ScriptContext): Promi
         owner: m.owner,
         type: m.type,
         summary: interpolate(m.summary, ctx.vars),
-        subjects: [PLAYER_ID],
+        subjects: m.subjects ?? [PLAYER_ID],
         importance: m.importance,
         valence: m.valence,
         tags: m.tags,
@@ -275,6 +287,8 @@ export async function applyEffects(effects: Effect[], ctx: ScriptContext): Promi
       ctx.reputation.adjust(e.reputation.community, e.reputation.delta);
     } else if ('action' in e) {
       await ctx.onAction?.(e.action, e.args ?? {});
+    } else if (!(await ctx.extension?.effect(e as unknown as Record<string, unknown>, ctx))) {
+      throw new Error(`Неизвестный эффект: ${JSON.stringify(e)}`);
     }
   }
 }

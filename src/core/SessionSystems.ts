@@ -10,9 +10,10 @@ import { FarmingSystem, type DayGrowthReport, type FarmingState } from '../syste
 import { PriceList, ShippingBin, ShopSystem, type EconomyState, type ShippingRecord } from '../systems/EconomySystem';
 import { WeatherSystem, type WeatherKind, type WeatherState } from '../systems/WeatherSystem';
 import { NpcScheduler, type NpcState } from '../systems/NpcScheduler';
+import { SocialSystem, type SocialState } from '../systems/SocialSystem';
+import { evaluateCondition } from '../systems/CutsceneSystem';
 import type { LetterDefinition } from './Content';
 import { addTo } from '../systems/InventorySystem';
-import { evaluateCondition } from '../systems/CutsceneSystem';
 import type { Condition } from '../data/types';
 import { PLAYER_ID } from '../systems/RelationshipSystem';
 
@@ -37,6 +38,8 @@ export class SessionSystems {
   readonly weather: WeatherSystem;
   readonly npcs: NpcScheduler;
   readonly quests: QuestTracker;
+  /** Социальная симуляция (этап 04.2). */
+  readonly social: SocialSystem;
   /** Почта: доставленные и прочитанные письма. */
   mail = { delivered: [] as string[], read: [] as string[] };
   /** Последний завершённый день (сквозной номер) — защита от повторной обработки. */
@@ -59,9 +62,29 @@ export class SessionSystems {
     this.prices = new PriceList(content.economy, lookup);
     this.shipping = new ShippingBin(lookup, this.prices, content.economy.shippingSlots);
     this.shops = new ShopSystem(content.economy.shops, lookup);
+    this.shops.hasFlag = (f) => Boolean(session.world.getFlag(f));
     this.weather = new WeatherSystem(content.weather);
     this.npcs = new NpcScheduler(content.npcs);
     this.quests = new QuestTracker(content.quests);
+    this.npcs.conditionCheck = (c) => {
+      try {
+        return evaluateCondition(c as never, session.scriptContext());
+      } catch {
+        return false;
+      }
+    };
+    this.social = new SocialSystem(content.social, {
+      relationships: session.relationships,
+      memory: session.memory,
+      reputation: session.reputation,
+      skills: this.skills,
+      item: (id) => content.item(id),
+      calendar: () => ({ totalDays: session.calendar.totalDays, season: session.calendar.season, day: session.calendar.day }),
+      seed: () => this.weather.seed,
+      flag: (k) => session.world.getFlag(k),
+      setFlag: (k, v) => session.world.setFlag(k, v as never),
+      scriptContext: () => session.scriptContext(),
+    });
 
     // Универсальные обработчики эффектов заклинаний.
     this.spells.registerHandler('apply_status', (e) => void this.effects.apply(String(e.status), `spell`));
@@ -109,6 +132,18 @@ export class SessionSystems {
       () => ({ delivered: [...this.mail.delivered], read: [...this.mail.read] }),
       (d) => (this.mail = { delivered: [...(d.delivered ?? [])], read: [...(d.read ?? [])] }),
       () => (this.mail = { delivered: [], read: [] }),
+    );
+    hook<SocialState>(
+      'social',
+      () => this.social.serialize(),
+      (d) => {
+        this.social.deserialize(d);
+        this.social.seedRelations();
+      },
+      () => {
+        this.social.reset();
+        this.social.seedRelations();
+      },
     );
     hook<{ lastEnded: number }>('day', () => ({ ...this.day }), (d) => (this.day = { lastEnded: d.lastEnded ?? 0 }), () => (this.day = { lastEnded: 0 }));
   }
@@ -190,7 +225,7 @@ export class SessionSystems {
    * восстановление → задания, открытия, почта, жители. Повторный вызов за тот же
    * день возвращает null и ничего не меняет (рост, деньги, награды, календарь).
    */
-  endDay(reason: 'sleep' | 'exhausted'): DayReport | null {
+  async endDay(reason: 'sleep' | 'exhausted'): Promise<DayReport | null> {
     const s = this.session;
     const ended = s.calendar.totalDays;
     if (this.day.lastEnded >= ended) return null;
@@ -220,13 +255,15 @@ export class SessionSystems {
     if (reason === 'sleep') this.stats.fill('energy');
     else this.stats.set('energy', Math.max(this.stats.get('energy'), this.stats.max('energy') / 2));
     this.reservations.releaseActor('player');
+    // Жители живут своей жизнью: встречи, ссоры, примирения, новые дружбы — без игрока.
+    const social = await this.social.dailyTick();
     // Жители просыпаются дома.
     this.npcs.startDay(s.clock.displayMinute);
     // Задания, открытия, почта.
     this.evaluateUnlocks();
     const letters = this.deliverMail();
     this.updateQuests();
-    return { endedDay: ended, sales, growth, seasonChanged, withered, weather, rained, letters };
+    return { endedDay: ended, sales, growth, seasonChanged, withered, weather, rained, letters, social };
   }
   facts(): UnlockFacts {
     const s = this.session;
@@ -258,4 +295,6 @@ export interface DayReport {
   weather: WeatherKind;
   rained: number;
   letters: LetterDefinition[];
+  /** Автономные события жителей за ночь. */
+  social: string[];
 }

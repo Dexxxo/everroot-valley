@@ -86,6 +86,7 @@ export function openJournal(game: Game, onClose: () => void, onCast: (spellId: s
     (close) => {
       const body = h('div');
       const tabs: [string, () => HTMLElement[]][] = [
+        ['Жители', () => residentsTab(game)],
         [
           'Навыки',
           () =>
@@ -190,4 +191,96 @@ export function openDebug(game: Game, actions: DebugAction[], onClose: () => voi
     },
     onClose,
   );
+}
+
+const SEASON_NAMES: Record<string, string> = { spring: 'весны', summer: 'лета', autumn: 'осени', winter: 'зимы' };
+const TIER_NAMES: Record<string, string> = { love: 'Обожает', like: 'Нравится', neutral: 'Всё равно', dislike: 'Не нравится', hate: 'Терпеть не может' };
+const STAT_NAMES: [string, string][] = [
+  ['trust', 'Доверие'],
+  ['respect', 'Уважение'],
+  ['affection', 'Симпатия'],
+  ['resentment', 'Обида'],
+];
+
+/** Дневник: жители, с которыми игрок знаком. Неизвестные тайны и сведения скрыты. */
+function residentsTab(game: Game): HTMLElement[] {
+  const s = game.session!;
+  const social = s.systems.social;
+  const met = social.residents.filter((r) => !r.metFlag || s.world.getFlag(r.metFlag));
+  if (!met.length) return [h('p', { class: 'hint', text: 'Вы пока ни с кем не знакомы. Загляните в Эвервуд.' })];
+  const list = h('div', { class: 'res-list' });
+  const card = h('div', { class: 'res-card' });
+  const select = (id: string) => {
+    list.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+    card.replaceChildren(...residentCard(game, id));
+  };
+  for (const r of met) list.append(h('button', { type: 'button', class: 'res-tab', 'data-id': r.id, text: r.name, onclick: () => select(r.id) }));
+  select(met[0].id);
+  return [h('div', { class: 'residents' }, list, card)];
+}
+
+function residentCard(game: Game, id: string): HTMLElement[] {
+  const s = game.session!;
+  const social = s.systems.social;
+  const r = social.resident(id)!;
+  const cast = game.content.cast.find((c) => c.id === r.cast);
+  const portraitId = cast?.portraits?.[cast.defaultOutfit]?.[social.moodEmotion(id) as 'neutral'] ?? cast?.portraits?.[cast.defaultOutfit]?.neutral;
+  const rel = s.relationships.peek(id, 'player');
+  const statuses = social.statusesOf(id, 'player').map((x) => social.statusLabel(x));
+  const known = social.state.known[id] ?? {};
+  const knownItems = Object.entries(known);
+  const others = social.residents
+    .filter((o) => o.id !== id && (!o.metFlag || s.world.getFlag(o.metFlag)))
+    .map((o) => ({ o, st: social.statusesOf(id, o.id).filter((x) => x !== 'stranger') }))
+    .filter((x) => x.st.length);
+  const chapters = s.content.social.arcs.flatMap((a) => a.chapters.filter((c) => social.chapterSeen(c.id) && a.residents.includes(id)).map((c) => ({ a, c })));
+  const secrets = r.secrets ?? [];
+  const known_ = secrets.filter((x) => social.state.secrets.includes(x.id));
+  const log = social.logFor(id).slice(-8).reverse();
+  return [
+    h(
+      'div',
+      { class: 'res-head' },
+      portraitId && game.assets.has(portraitId) ? h('img', { class: 'res-portrait', src: game.assets.url(portraitId), alt: r.name }) : h('div', { class: 'res-portrait' }),
+      h(
+        'div',
+        {},
+        h('h3', { text: r.name }),
+        h('p', { class: 'hint', text: `${r.profession} · ${years(r.age)} · день рождения ${r.birthday.day} ${SEASON_NAMES[r.birthday.season] ?? ''}` }),
+        h('p', { text: r.about }),
+        h('p', {}, h('strong', { text: 'С вами: ' }), statuses.join(', ') || 'Незнакомцы', h('span', { class: 'hint', text: ` · настроение: ${social.moodLabel(id).toLowerCase()}` })),
+      ),
+    ),
+    h(
+      'div',
+      { class: 'res-stats' },
+      ...STAT_NAMES.map(([k, name]) => {
+        const v = (rel?.stats as Record<string, number> | undefined)?.[k] ?? 0;
+        const pct = k === 'resentment' ? v : (v + 100) / 2;
+        return h('div', { class: `skill-row res-stat ${k}` }, h('span', { text: name }), h('div', { class: 'skill-bar' }, h('i', { style: `width:${Math.round(pct)}%` })));
+      }),
+    ),
+    h('h4', { text: 'Известные предпочтения' }),
+    knownItems.length
+      ? h('p', {}, knownItems.map(([item, tier]) => `${TIER_NAMES[tier]}: ${game.content.item(item)?.name ?? item}`).join(' · '))
+      : h('p', { class: 'hint', text: 'Пока неизвестны — подарите что-нибудь и посмотрите на реакцию.' }),
+    ...(others.length
+      ? [h('h4', { text: 'Отношения с другими' }), h('p', {}, others.map((x) => `${x.o.name}: ${x.st.map((st) => social.statusLabel(st).toLowerCase()).join(', ')}`).join(' · '))]
+      : []),
+    ...(chapters.length
+      ? [h('h4', { text: 'Главы истории' }), ...chapters.map(({ a, c }) => h('p', {}, h('strong', { text: `${a.title}. ${c.title}. ` }), social.chapterSummary(c)))]
+      : []),
+    h('h4', { text: 'Тайны' }),
+    ...known_.map((x) => h('p', {}, h('strong', { text: `${x.title}. ` }), x.text)),
+    h('p', { class: 'hint', text: secrets.length - known_.length > 0 ? 'Кажется, здесь есть что-то, о чём вы пока не знаете.' : known_.length ? 'Больше секретов нет.' : 'Ничего не известно.' }),
+    h('h4', { text: 'Совместные события' }),
+    ...(log.length ? log.map((l) => h('p', { class: 'res-log' }, h('span', { class: 'hint', text: `День ${l.day}. ` }), l.text)) : [h('p', { class: 'hint', text: 'Пока ничего памятного.' })]),
+  ];
+}
+
+function years(n: number): string {
+  const d = n % 10;
+  const dd = n % 100;
+  const w = dd >= 11 && dd <= 14 ? 'лет' : d === 1 ? 'год' : d >= 2 && d <= 4 ? 'года' : 'лет';
+  return `${n} ${w}`;
 }

@@ -1,0 +1,3727 @@
+{
+  "version": 1,
+  "scripts": [
+    {
+      "id": "dialogue.fs.ch1",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "На площади Эвервуда у мольберта стоит женщина в заляпанном краской фартуке и спорит с облаками: то и дело поднимает кисть к небу, сверяя оттенок."
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "left",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Нет-нет… ты опять стал серым. Минуту назад был золотым."
+        },
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "neutral"
+        },
+        {
+          "op": "narrate",
+          "text": "Через площадь идёт мужчина с корзинкой. На рукаве — белая пыль полировальной пасты."
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Ты снова забыла пообедать. Я принёс лепёшки и сыр."
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Ты мой спаситель. Посмотри — свет над мельницей. Его надо поймать, пока не ушёл.",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Свет никуда не денется. А поставщик серебра уехал, так тебя и не дождавшись. Ты обещала посчитать заказы.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Обещала. Завтра посчитаю.",
+          "emotion": "sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Ты говоришь «завтра» с самой зимы."
+        },
+        {
+          "op": "narrate",
+          "text": "Селин замечает тебя первой — и явно рада сменить тему."
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "О! Новый хозяин старой фермы? Я Селин. А этот ворчун — мой муж Фарис. Лучший ювелир по эту сторону гор.",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Единственный ювелир по эту сторону гор. Мастерская — у восточной дороги. Нужна пряжка или кольцо — заходите."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Красивая картина. Вы часто пишете здесь?",
+              "effects": [
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "affection",
+                    "delta": 3
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "trust",
+                    "delta": 1
+                  }
+                }
+              ],
+              "goto": "c1_selin"
+            },
+            {
+              "text": "Фарис, обязательно загляну в мастерскую.",
+              "effects": [
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": 2
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "trust",
+                    "delta": 1
+                  }
+                }
+              ],
+              "goto": "c1_faris"
+            },
+            {
+              "text": "[Красноречие 2] Кажется, вы оба правы, просто о разном: у Селин — свет, у Фариса — время.",
+              "effects": [
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "trust",
+                    "delta": 3
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "trust",
+                    "delta": 3
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": 2
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": 2
+                  }
+                },
+                {
+                  "eloquenceXp": {
+                    "key": "fs.ch1.wisdom",
+                    "amount": 15
+                  }
+                }
+              ],
+              "goto": "c1_wise",
+              "condition": {
+                "skill": {
+                  "id": "eloquence",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c1_selin"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Каждый день, если небо позволяет. Остальное время — Фарис позволяет.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "c1_end"
+        },
+        {
+          "op": "label",
+          "name": "c1_faris"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Буду рад. Только по делу — болтать я не мастер."
+        },
+        {
+          "op": "goto",
+          "label": "c1_end"
+        },
+        {
+          "op": "label",
+          "name": "c1_wise"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "…Хм. Может, и так.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Слышишь, Фарис? Мудрые люди теперь живут на старой ферме.",
+          "emotion": "happy"
+        },
+        {
+          "op": "label",
+          "name": "c1_end"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "npc.faris.met",
+              "value": true
+            },
+            {
+              "set": "npc.selin.met",
+              "value": true
+            },
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "player",
+                "set": "acquaintance"
+              }
+            },
+            {
+              "status": {
+                "a": "npc.selin",
+                "b": "player",
+                "set": "acquaintance"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "met_player",
+                "summary": "Познакомился с новым фермером на площади.",
+                "importance": 0.4,
+                "valence": 0.3
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "met_player",
+                "summary": "Познакомилась с новым фермером — смотрел{g:|а} на мою картину.",
+                "importance": 0.4,
+                "valence": 0.5
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.faris",
+                  "npc.selin"
+                ],
+                "text": "Знакомство на площади: Селин писала свет над мельницей, Фарис принёс обед.",
+                "importance": 1
+              }
+            },
+            {
+              "chapter": "fs.ch1"
+            }
+          ]
+        },
+        {
+          "op": "hide",
+          "character": "npc.faris"
+        },
+        {
+          "op": "hide",
+          "character": "npc.selin"
+        },
+        {
+          "op": "hide",
+          "character": "npc.irvin"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.fs.ch2",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Дверь мастерской Фариса приоткрыта. Изнутри — голоса, и не самые спокойные."
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "left",
+          "emotion": "angry"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Это не просто письмо, Фарис. Ирвин Ленц предлагает мне целый зал. В Валемонте! На всё лето."
+        },
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "angry"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "На всё лето. А ярмарка урожая? Заказы к свадьбе Мельников? Ты обещала помочь с эскизами."
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Двадцать лет я помогаю с эскизами. Двадцать лет мои картины висят у нас в коридоре, и смотрит на них только почтальон."
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Я смотрю на них.",
+          "emotion": "sad"
+        },
+        {
+          "op": "narrate",
+          "text": "Повисает тишина. Селин замечает тебя в дверях."
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "{player.name}… вы всё слышали. Тогда скажите вы: разве одно лето — это так много?",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Селин, такой шанс бывает раз в жизни. Поезжайте.",
+              "effects": [
+                {
+                  "set": "arc.fs.side",
+                  "value": "selin"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "trust",
+                    "delta": 4
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "affection",
+                    "delta": 2
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "resentment",
+                    "delta": 4
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": -2
+                  }
+                },
+                {
+                  "decide": {
+                    "npc": "npc.selin",
+                    "about": "npc.faris",
+                    "kind": "go_to_city",
+                    "flag": "arc.fs.selin_goes",
+                    "bonus": 0.25
+                  }
+                }
+              ],
+              "goto": "c2_after"
+            },
+            {
+              "text": "Фарис прав: семья важнее выставок.",
+              "effects": [
+                {
+                  "set": "arc.fs.side",
+                  "value": "faris"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "trust",
+                    "delta": 4
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "resentment",
+                    "delta": 4
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": -2
+                  }
+                },
+                {
+                  "decide": {
+                    "npc": "npc.selin",
+                    "about": "npc.faris",
+                    "kind": "go_to_city",
+                    "flag": "arc.fs.selin_goes",
+                    "bonus": -0.25
+                  }
+                }
+              ],
+              "goto": "c2_after"
+            },
+            {
+              "text": "[Красноречие 3] А если Валемонт приедет в Эвервуд? Устроим выставку здесь, на площади, летом.",
+              "effects": [
+                {
+                  "set": "arc.fs.side",
+                  "value": "both"
+                },
+                {
+                  "eloquenceXp": {
+                    "key": "fs.ch2.compromise",
+                    "amount": 20
+                  }
+                },
+                {
+                  "decide": {
+                    "npc": "npc.selin",
+                    "about": "npc.faris",
+                    "kind": "accept_compromise",
+                    "flag": "arc.fs.selin_agrees",
+                    "bonus": 0.15
+                  }
+                },
+                {
+                  "decide": {
+                    "npc": "npc.faris",
+                    "about": "npc.selin",
+                    "kind": "accept_compromise",
+                    "flag": "arc.fs.faris_agrees",
+                    "bonus": 0.15
+                  }
+                }
+              ],
+              "goto": "c2_comp",
+              "condition": {
+                "skill": {
+                  "id": "eloquence",
+                  "level": 3
+                }
+              }
+            },
+            {
+              "text": "Это ваше семейное дело. Я не буду вмешиваться.",
+              "effects": [
+                {
+                  "set": "arc.fs.side",
+                  "value": "none"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": 1
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": 1
+                  }
+                },
+                {
+                  "decide": {
+                    "npc": "npc.selin",
+                    "about": "npc.faris",
+                    "kind": "go_to_city",
+                    "flag": "arc.fs.selin_goes",
+                    "bonus": 0
+                  }
+                }
+              ],
+              "goto": "c2_after"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c2_comp"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "flag": "arc.fs.selin_agrees"
+              },
+              {
+                "flag": "arc.fs.faris_agrees"
+              }
+            ]
+          },
+          "goto": "c2_yes"
+        },
+        {
+          "op": "narrate",
+          "text": "Идея повисает в воздухе. Кто-то из них к ней не готов."
+        },
+        {
+          "op": "if",
+          "condition": {
+            "not": {
+              "flag": "arc.fs.faris_agrees"
+            }
+          },
+          "goto": "c2_no_faris"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Это мило, {player.name}. Но площадь Эвервуда — не галерея. Я хочу, чтобы мои картины увидели не только соседи.",
+          "emotion": "sad"
+        },
+        {
+          "op": "goto",
+          "label": "c2_comp_fail"
+        },
+        {
+          "op": "label",
+          "name": "c2_no_faris"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Выставка на площади? Чтобы весь город обсуждал, сколько мы потратили на рамы? Нет.",
+          "emotion": "angry"
+        },
+        {
+          "op": "label",
+          "name": "c2_comp_fail"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "decide": {
+                "npc": "npc.selin",
+                "about": "npc.faris",
+                "kind": "go_to_city",
+                "flag": "arc.fs.selin_goes",
+                "bonus": 0
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "c2_after"
+        },
+        {
+          "op": "label",
+          "name": "c2_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Здесь?.. На нашей площади?",
+          "emotion": "surprised"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Рамы я сделаю сам. Из дуба. …Если ты правда этого хочешь.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Хочу.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "arc.fs.compromise",
+              "value": true
+            },
+            {
+              "relationship": {
+                "from": "npc.faris",
+                "to": "npc.selin",
+                "stat": "affection",
+                "delta": 6
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.selin",
+                "to": "npc.faris",
+                "stat": "affection",
+                "delta": 6
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.faris",
+                "to": "npc.selin",
+                "stat": "resentment",
+                "delta": -10
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.selin",
+                "to": "npc.faris",
+                "stat": "resentment",
+                "delta": -10
+              }
+            },
+            {
+              "mood": {
+                "npc": "npc.faris",
+                "mood": "joyful",
+                "days": 2
+              }
+            },
+            {
+              "mood": {
+                "npc": "npc.selin",
+                "mood": "joyful",
+                "days": 3
+              }
+            },
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": 3
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "player_compromise",
+                "summary": "Фермер придумал{g:|а} выставку в Эвервуде — и Селин осталась.",
+                "importance": 0.8,
+                "valence": 0.8
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "player_compromise",
+                "summary": "Фермер предложил{g:|а} выставку на площади. Фарис согласился!",
+                "importance": 0.8,
+                "valence": 0.9
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.faris",
+                  "npc.selin"
+                ],
+                "text": "Ссора из-за письма из Валемонта. Вы предложили выставку в Эвервуде — оба согласились.",
+                "importance": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "c2_end"
+        },
+        {
+          "op": "label",
+          "name": "c2_after"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.selin_goes"
+          },
+          "goto": "c2_goes"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Хорошо. Я напишу Ирвину, что не приеду.",
+          "emotion": "sad"
+        },
+        {
+          "op": "narrate",
+          "text": "Она говорит спокойно. Слишком спокойно. Фарис облегчённо кивает — и не замечает, как она складывает письмо вчетверо, очень аккуратно."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "arc.fs.selin_stays",
+              "value": true
+            },
+            {
+              "relationship": {
+                "from": "npc.selin",
+                "to": "npc.faris",
+                "stat": "resentment",
+                "delta": 15
+              }
+            },
+            {
+              "mood": {
+                "npc": "npc.selin",
+                "mood": "sad",
+                "days": 4
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "gave_up_exhibition",
+                "summary": "Отказалась от выставки в Валемонте.",
+                "importance": 0.9,
+                "valence": -0.6,
+                "subjects": [
+                  "npc.faris"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.faris",
+                  "npc.selin"
+                ],
+                "text": "Ссора из-за письма из Валемонта. Селин осталась дома — но картины больше не пишет.",
+                "importance": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "c2_end"
+        },
+        {
+          "op": "label",
+          "name": "c2_goes"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Я поеду, Фарис. В начале лета. И вернусь — к ярмарке."
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Возвращайся.",
+          "emotion": "sad"
+        },
+        {
+          "op": "narrate",
+          "text": "Фарис отворачивается к верстаку. Полировальный круг жужжит дольше, чем нужно."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "arc.fs.selin_away",
+              "value": true
+            },
+            {
+              "relationship": {
+                "from": "npc.faris",
+                "to": "npc.selin",
+                "stat": "resentment",
+                "delta": 10
+              }
+            },
+            {
+              "mood": {
+                "npc": "npc.faris",
+                "mood": "sad",
+                "days": 3
+              }
+            },
+            {
+              "mood": {
+                "npc": "npc.selin",
+                "mood": "thoughtful",
+                "days": 2
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "selin_leaves",
+                "summary": "Селин уезжает в Валемонт на всё лето.",
+                "importance": 0.9,
+                "valence": -0.5,
+                "subjects": [
+                  "npc.selin"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.faris",
+                  "npc.selin"
+                ],
+                "text": "Ссора из-за письма из Валемонта. Селин решила уехать на лето в город.",
+                "importance": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c2_end"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "chapter": "fs.ch2"
+            },
+            {
+              "set": "npc.irvin.mentioned",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "hide",
+          "character": "npc.faris"
+        },
+        {
+          "op": "hide",
+          "character": "npc.selin"
+        },
+        {
+          "op": "hide",
+          "character": "npc.irvin"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.fs.ch3a",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Площадь Эвервуда не узнать: между фонарями натянуты гирлянды, на деревянных стойках — картины в тёмных дубовых рамах. Пахнет свежей стружкой и липовым цветом."
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "left",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "{player.name}! Вы пришли. Без вас этого бы не было — правда."
+        },
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Рамы держатся. Я проверил каждую. Дважды."
+        },
+        {
+          "op": "show",
+          "character": "npc.irvin",
+          "slot": "center",
+          "emotion": "neutral"
+        },
+        {
+          "op": "narrate",
+          "text": "К стойкам подходит высокий мужчина в дорожном плаще. Он долго, молча смотрит на пейзаж с мельницей."
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Ирвин Ленц, галерея «Северный свет», Валемонт. Селин, вы скромничали в письмах. Это лучше, чем я думал."
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Осенью у меня освобождается большой зал. Эти работы должны висеть там. Все."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.faris",
+          "emotion": "angry"
+        },
+        {
+          "op": "narrate",
+          "text": "Фарис ставит на землю ящик с инструментами чуть громче, чем нужно."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Фарис, рамы — тоже искусство. Посмотрите, как они держат свет.",
+              "effects": [
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": 4
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "affection",
+                    "delta": 3
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.irvin",
+                    "to": "npc.faris",
+                    "stat": "respect",
+                    "delta": 5
+                  }
+                },
+                {
+                  "mood": {
+                    "npc": "npc.faris",
+                    "mood": "joyful",
+                    "days": 2
+                  }
+                }
+              ],
+              "goto": "c3a_frames"
+            },
+            {
+              "text": "Ирвин, вы здесь гость. Не уводите хозяйку выставки в первый же вечер.",
+              "effects": [
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "trust",
+                    "delta": 4
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.irvin",
+                    "to": "player",
+                    "stat": "resentment",
+                    "delta": 4
+                  }
+                },
+                {
+                  "status": {
+                    "a": "npc.faris",
+                    "b": "npc.irvin",
+                    "set": "rival"
+                  }
+                }
+              ],
+              "goto": "c3a_guard"
+            },
+            {
+              "text": "[Красноречие 4] Ирвин, а вам не нужны такие рамы для галереи? Фарис делает их вручную.",
+              "effects": [
+                {
+                  "eloquenceXp": {
+                    "key": "fs.ch3a.deal",
+                    "amount": 25
+                  }
+                },
+                {
+                  "set": "arc.fs.irvin_orders_frames",
+                  "value": true
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "npc.irvin",
+                    "stat": "respect",
+                    "delta": 10
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "npc.irvin",
+                    "stat": "resentment",
+                    "delta": -5
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.irvin",
+                    "to": "npc.faris",
+                    "stat": "respect",
+                    "delta": 8
+                  }
+                },
+                {
+                  "reputation": {
+                    "community": "evervud",
+                    "delta": 3
+                  }
+                }
+              ],
+              "goto": "c3a_deal",
+              "condition": {
+                "skill": {
+                  "id": "eloquence",
+                  "level": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c3a_frames"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Вы правы. Я не сразу заметил — а это и есть секрет. Картина и рама дышат вместе.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "…Спасибо.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "c3a_end"
+        },
+        {
+          "op": "label",
+          "name": "c3a_guard"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Не уводить, а приглашать. Но я вас понял.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "narrate",
+          "text": "Фарис и Ирвин обмениваются взглядами — вежливыми и очень холодными."
+        },
+        {
+          "op": "goto",
+          "label": "c3a_end"
+        },
+        {
+          "op": "label",
+          "name": "c3a_deal"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Сорок рам к осени? Плачу вперёд.",
+          "emotion": "surprised"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Сорок… Это работа на всё лето. Хорошая работа.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "c3a_end"
+        },
+        {
+          "op": "label",
+          "name": "c3a_end"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Посмотрите на них, {player.name}. Весь Эвервуд пришёл. Даже старый Ольден надел шляпу.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "arc.fs.exhibition_local",
+              "value": true
+            },
+            {
+              "set": "npc.irvin.met",
+              "value": true
+            },
+            {
+              "status": {
+                "a": "npc.selin",
+                "b": "npc.irvin",
+                "set": "acquaintance"
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.irvin",
+                "to": "npc.selin",
+                "stat": "affection",
+                "delta": 6
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.selin",
+                "to": "npc.irvin",
+                "stat": "respect",
+                "delta": 5
+              }
+            },
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": 5
+              }
+            },
+            {
+              "mood": {
+                "npc": "npc.selin",
+                "mood": "joyful",
+                "days": 3
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "exhibition",
+                "summary": "Первая выставка — на площади Эвервуда.",
+                "importance": 1.0,
+                "valence": 0.9,
+                "subjects": [
+                  "npc.faris",
+                  "player"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.faris",
+                  "npc.selin",
+                  "npc.irvin"
+                ],
+                "text": "Выставка Селин на площади Эвервуда. Приехал галерист Ирвин Ленц.",
+                "importance": 2
+              }
+            },
+            {
+              "chapter": "fs.ch3a"
+            }
+          ]
+        },
+        {
+          "op": "hide",
+          "character": "npc.faris"
+        },
+        {
+          "op": "hide",
+          "character": "npc.selin"
+        },
+        {
+          "op": "hide",
+          "character": "npc.irvin"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.fs.ch3b",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Мольберт Селин стоит на площади, укрытый мешковиной. Рядом на скамье сидит Фарис и крутит в пальцах неоконченное кольцо."
+        },
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Она пишет каждую неделю. Выставка идёт хорошо. Ирвин нашёл покупателя на «Мельницу»."
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Я рад. Правда рад. Просто… в мастерской очень тихо."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Хотите, я буду заходить? Не ради заказов — просто так.",
+              "effects": [
+                {
+                  "decide": {
+                    "npc": "npc.faris",
+                    "about": "player",
+                    "kind": "accept_help",
+                    "flag": "arc.fs.faris_accepts",
+                    "bonus": 0
+                  }
+                }
+              ],
+              "goto": "c3b_help"
+            },
+            {
+              "text": "Напишите ей. Не про заказы — про то, что скучаете.",
+              "effects": [
+                {
+                  "set": "arc.fs.faris_wrote",
+                  "value": true
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "npc.selin",
+                    "stat": "affection",
+                    "delta": 4
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "npc.selin",
+                    "stat": "resentment",
+                    "delta": -6
+                  }
+                }
+              ],
+              "goto": "c3b_letter"
+            },
+            {
+              "text": "[Красноречие 4] Вы ведь тоже когда-то хотели уехать, правда?",
+              "effects": [
+                {
+                  "eloquenceXp": {
+                    "key": "fs.ch3b.past",
+                    "amount": 25
+                  }
+                }
+              ],
+              "goto": "c3b_past",
+              "condition": {
+                "all": [
+                  {
+                    "skill": {
+                      "id": "eloquence",
+                      "level": 4
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.faris",
+                      "stat": "trust",
+                      "gte": 10
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "text": "Это пройдёт. Лето короткое.",
+              "goto": "c3b_end"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c3b_help"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.faris_accepts"
+          },
+          "goto": "c3b_help_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Не нужно. Я справлюсь. Я всегда справляюсь.",
+          "emotion": "angry"
+        },
+        {
+          "op": "goto",
+          "label": "c3b_end"
+        },
+        {
+          "op": "label",
+          "name": "c3b_help_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "…Заходите. У меня есть хороший чай. Селин его не пьёт — говорит, пахнет сеном.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "relationship": {
+                "to": "npc.faris",
+                "stat": "trust",
+                "delta": 6
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.faris",
+                "stat": "affection",
+                "delta": 4
+              }
+            },
+            {
+              "set": "arc.fs.player_supported",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "player_support",
+                "summary": "Фермер поддержал{g:|а} меня, когда Селин уехала.",
+                "importance": 0.8,
+                "valence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "c3b_end"
+        },
+        {
+          "op": "label",
+          "name": "c3b_letter"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Про то, что скучаю… Я не умею писать такие письма.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Но попробую. Сегодня же."
+        },
+        {
+          "op": "goto",
+          "label": "c3b_end"
+        },
+        {
+          "op": "label",
+          "name": "c3b_past"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "…Откуда вы знаете?",
+          "emotion": "surprised"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Двадцать лет назад меня звали учиться в столицу. Мастер Орель сам написал. А я остался — отец болел, лавка… Я так и не ответил ему.",
+          "emotion": "sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Письмо до сих пор лежит в ящике верстака. Глупо, да? Я боюсь, что она уедет — так, как мог уехать я. И уже не вернётся."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "secret": "faris.letter"
+            },
+            {
+              "relationship": {
+                "to": "npc.faris",
+                "stat": "trust",
+                "delta": 8
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "confided",
+                "summary": "Рассказал фермеру про неотправленное письмо.",
+                "importance": 0.9,
+                "valence": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c3b_end"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "log": {
+                "npc": [
+                  "npc.faris"
+                ],
+                "text": "Лето без Селин: Фарис один в мастерской.",
+                "importance": 1
+              }
+            },
+            {
+              "chapter": "fs.ch3b"
+            }
+          ]
+        },
+        {
+          "op": "hide",
+          "character": "npc.faris"
+        },
+        {
+          "op": "hide",
+          "character": "npc.selin"
+        },
+        {
+          "op": "hide",
+          "character": "npc.irvin"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.fs.ch3c",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Мольберт Селин на месте, но холст на нём чистый уже который день. Сама Селин сидит рядом и смотрит на мельницу — просто смотрит."
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "left",
+          "emotion": "sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Знаете, что странно? Я думала, будет обидно. А стало просто тихо. Как будто краски высохли внутри."
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Фарис счастлив. Он не заметил. Он вообще редко замечает, когда я молчу."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Начните с маленького. Один набросок — не для выставки, для себя.",
+              "effects": [
+                {
+                  "decide": {
+                    "npc": "npc.selin",
+                    "about": "player",
+                    "kind": "accept_help",
+                    "flag": "arc.fs.selin_accepts",
+                    "bonus": 0
+                  }
+                }
+              ],
+              "goto": "c3c_help"
+            },
+            {
+              "text": "[Красноречие 3] Хотите, я поговорю с Фарисом? Он должен знать.",
+              "effects": [
+                {
+                  "eloquenceXp": {
+                    "key": "fs.ch3c.tell",
+                    "amount": 20
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "npc.selin",
+                    "stat": "affection",
+                    "delta": 5
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "npc.faris",
+                    "stat": "resentment",
+                    "delta": -10
+                  }
+                },
+                {
+                  "set": "arc.fs.faris_knows",
+                  "value": true
+                }
+              ],
+              "goto": "c3c_tell",
+              "condition": {
+                "skill": {
+                  "id": "eloquence",
+                  "level": 3
+                }
+              }
+            },
+            {
+              "text": "[Красноречие 4] А что вы рисуете, когда никто не видит?",
+              "effects": [
+                {
+                  "eloquenceXp": {
+                    "key": "fs.ch3c.sketch",
+                    "amount": 25
+                  }
+                }
+              ],
+              "goto": "c3c_secret",
+              "condition": {
+                "all": [
+                  {
+                    "skill": {
+                      "id": "eloquence",
+                      "level": 4
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.selin",
+                      "stat": "trust",
+                      "gte": 10
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "text": "Может, это и к лучшему.",
+              "effects": [
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "resentment",
+                    "delta": 3
+                  }
+                }
+              ],
+              "goto": "c3c_end"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c3c_help"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.selin_accepts"
+          },
+          "goto": "c3c_help_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Не сейчас. Простите.",
+          "emotion": "sad"
+        },
+        {
+          "op": "goto",
+          "label": "c3c_end"
+        },
+        {
+          "op": "label",
+          "name": "c3c_help_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Для себя… Я и забыла, как это. Ладно. Один набросок.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "arc.fs.selin_paints_again",
+              "value": true
+            },
+            {
+              "mood": {
+                "npc": "npc.selin",
+                "mood": "content",
+                "days": 3
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.selin",
+                "stat": "trust",
+                "delta": 6
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "player_support",
+                "summary": "Фермер вернул{g:|а} мне кисть.",
+                "importance": 0.8,
+                "valence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "c3c_end"
+        },
+        {
+          "op": "label",
+          "name": "c3c_tell"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Поговорите? Он не любит, когда в наши дела… Хотя. Попробуйте.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "narrate",
+          "text": "Вечером Фарис долго стоит у пустого холста. Потом молча ставит рядом новую коробку красок — дорогих, из Валемонта."
+        },
+        {
+          "op": "goto",
+          "label": "c3c_end"
+        },
+        {
+          "op": "label",
+          "name": "c3c_secret"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Никто не видит?.. Его руки.",
+          "emotion": "surprised"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Каждое утро, пока он работает. Целый альбом — руки над верстаком, над кольцами, над моими рамами. Он не знает.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "secret": "selin.sketches"
+            },
+            {
+              "relationship": {
+                "to": "npc.selin",
+                "stat": "trust",
+                "delta": 8
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "confided",
+                "summary": "Показала фермеру альбом с набросками.",
+                "importance": 0.9,
+                "valence": 0.6
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c3c_end"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "log": {
+                "npc": [
+                  "npc.selin"
+                ],
+                "text": "Лето: Селин осталась, но перестала писать.",
+                "importance": 1
+              }
+            },
+            {
+              "chapter": "fs.ch3c"
+            }
+          ]
+        },
+        {
+          "op": "hide",
+          "character": "npc.faris"
+        },
+        {
+          "op": "hide",
+          "character": "npc.selin"
+        },
+        {
+          "op": "hide",
+          "character": "npc.irvin"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.fs.ch4",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Вечер. В мастерской горит одна лампа. На верстаке — дорожная сумка Селин, наполовину собранная."
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "left",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "sad"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.selin_away"
+          },
+          "goto": "c4_back"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Ирвин зовёт меня в Валемонт. Не на лето — насовсем. Мастерская, ученики, зал."
+        },
+        {
+          "op": "goto",
+          "label": "c4_talk"
+        },
+        {
+          "op": "label",
+          "name": "c4_back"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Я вернулась, как обещала. Но Ирвин зовёт обратно — насовсем. Мастерская, ученики, зал."
+        },
+        {
+          "op": "label",
+          "name": "c4_talk"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "А ты хочешь?"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Я не знаю, Фарис. Я хочу, чтобы ты хоть раз спросил это раньше, чем я соберу сумку.",
+          "emotion": "sad"
+        },
+        {
+          "op": "narrate",
+          "text": "Оба смотрят на тебя. Решать не тебе — но сказать ты можешь."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Фарис, расскажите ей про письмо в ящике верстака.",
+              "effects": [
+                {
+                  "set": "arc.fs.told_letter",
+                  "value": true
+                },
+                {
+                  "decide": {
+                    "npc": "npc.faris",
+                    "about": "npc.selin",
+                    "kind": "stay_together",
+                    "flag": "arc.fs.faris_stays",
+                    "bonus": 0.2
+                  }
+                },
+                {
+                  "decide": {
+                    "npc": "npc.selin",
+                    "about": "npc.faris",
+                    "kind": "stay_together",
+                    "flag": "arc.fs.selin_stays_final",
+                    "bonus": 0.3
+                  }
+                }
+              ],
+              "goto": "c4_letter",
+              "condition": {
+                "secret": "faris.letter"
+              }
+            },
+            {
+              "text": "Селин, покажите ему альбом.",
+              "effects": [
+                {
+                  "set": "arc.fs.showed_sketches",
+                  "value": true
+                },
+                {
+                  "decide": {
+                    "npc": "npc.faris",
+                    "about": "npc.selin",
+                    "kind": "stay_together",
+                    "flag": "arc.fs.faris_stays",
+                    "bonus": 0.3
+                  }
+                },
+                {
+                  "decide": {
+                    "npc": "npc.selin",
+                    "about": "npc.faris",
+                    "kind": "stay_together",
+                    "flag": "arc.fs.selin_stays_final",
+                    "bonus": 0.2
+                  }
+                }
+              ],
+              "goto": "c4_album",
+              "condition": {
+                "secret": "selin.sketches"
+              }
+            },
+            {
+              "text": "[Красноречие 5] Вы оба боитесь одного и того же — что другой уйдёт. Скажите это вслух.",
+              "effects": [
+                {
+                  "eloquenceXp": {
+                    "key": "fs.ch4.fear",
+                    "amount": 30
+                  }
+                },
+                {
+                  "decide": {
+                    "npc": "npc.faris",
+                    "about": "npc.selin",
+                    "kind": "stay_together",
+                    "flag": "arc.fs.faris_stays",
+                    "bonus": 0.25
+                  }
+                },
+                {
+                  "decide": {
+                    "npc": "npc.selin",
+                    "about": "npc.faris",
+                    "kind": "stay_together",
+                    "flag": "arc.fs.selin_stays_final",
+                    "bonus": 0.25
+                  }
+                }
+              ],
+              "goto": "c4_decide",
+              "condition": {
+                "skill": {
+                  "id": "eloquence",
+                  "level": 5
+                }
+              }
+            },
+            {
+              "text": "Решайте сами. Что бы вы ни выбрали — я рядом с обоими.",
+              "effects": [
+                {
+                  "decide": {
+                    "npc": "npc.faris",
+                    "about": "npc.selin",
+                    "kind": "stay_together",
+                    "flag": "arc.fs.faris_stays",
+                    "bonus": 0
+                  }
+                },
+                {
+                  "decide": {
+                    "npc": "npc.selin",
+                    "about": "npc.faris",
+                    "kind": "stay_together",
+                    "flag": "arc.fs.selin_stays_final",
+                    "bonus": 0
+                  }
+                }
+              ],
+              "goto": "c4_decide"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c4_letter"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Двадцать лет назад меня звали в столицу. Я остался и ни разу не пожалел — пока не увидел твою сумку. Я испугался, что ты сделаешь то, чего не сделал я.",
+          "emotion": "sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Ты никогда не говорил…",
+          "emotion": "surprised"
+        },
+        {
+          "op": "goto",
+          "label": "c4_decide"
+        },
+        {
+          "op": "label",
+          "name": "c4_album"
+        },
+        {
+          "op": "narrate",
+          "text": "Селин достаёт из сумки потрёпанный альбом и молча кладёт на верстак. Фарис листает. Руки. Его руки — сотни раз."
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Ты… всё это время?",
+          "emotion": "surprised"
+        },
+        {
+          "op": "goto",
+          "label": "c4_decide"
+        },
+        {
+          "op": "label",
+          "name": "c4_decide"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "flag": "arc.fs.faris_stays"
+              },
+              {
+                "flag": "arc.fs.selin_stays_final"
+              }
+            ]
+          },
+          "goto": "c4_together"
+        },
+        {
+          "op": "narrate",
+          "text": "Долгая пауза. Потом Селин застёгивает сумку."
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Мне нужно уехать, Фарис. Не от тебя — к себе. Прости.",
+          "emotion": "sad"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "not": {
+              "flag": "arc.fs.faris_stays"
+            }
+          },
+          "goto": "c4_faris_lets"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Я бы хотел, чтобы ты осталась. Но держать тебя я не буду.",
+          "emotion": "sad"
+        },
+        {
+          "op": "goto",
+          "label": "c4_apart"
+        },
+        {
+          "op": "label",
+          "name": "c4_faris_lets"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Может, так честнее. Мы давно говорим о разном.",
+          "emotion": "sad"
+        },
+        {
+          "op": "label",
+          "name": "c4_apart"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "arc.fs.outcome",
+              "value": "apart"
+            },
+            {
+              "set": "arc.fs.apart",
+              "value": true
+            },
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "npc.selin",
+                "set": "separated"
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.faris",
+                "to": "npc.selin",
+                "stat": "affection",
+                "delta": -10
+              }
+            },
+            {
+              "mood": {
+                "npc": "npc.faris",
+                "mood": "sad",
+                "days": 5
+              }
+            },
+            {
+              "mood": {
+                "npc": "npc.selin",
+                "mood": "sad",
+                "days": 3
+              }
+            },
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": -1
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "separation",
+                "summary": "Селин уходит.",
+                "importance": 1.0,
+                "valence": -0.9,
+                "subjects": [
+                  "npc.selin"
+                ]
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "separation",
+                "summary": "Ушла от Фариса.",
+                "importance": 1.0,
+                "valence": -0.6,
+                "subjects": [
+                  "npc.faris"
+                ]
+              }
+            },
+            {
+              "decide": {
+                "npc": "npc.selin",
+                "about": "npc.irvin",
+                "kind": "new_love",
+                "flag": "arc.fs.selin_irvin",
+                "bonus": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.selin_irvin"
+          },
+          "goto": "c4_irvin"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "arc.fs.selin_studio",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "narrate",
+          "text": "Через неделю в пустующем доме у западной дороги открываются ставни. На крыльце — мольберт."
+        },
+        {
+          "op": "goto",
+          "label": "c4_end"
+        },
+        {
+          "op": "label",
+          "name": "c4_irvin"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.selin",
+                "b": "npc.irvin",
+                "set": "in_love"
+              }
+            },
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "npc.irvin",
+                "set": "enemy",
+                "clear": [
+                  "rival"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "narrate",
+          "text": "В Эвервуде говорят, что письма из Валемонта теперь приходят Селин каждый день. Фарис перестал здороваться с почтальоном."
+        },
+        {
+          "op": "goto",
+          "label": "c4_end"
+        },
+        {
+          "op": "label",
+          "name": "c4_together"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Останься. Не потому, что мастерская. Потому что я без тебя — просто человек с напильником.",
+          "emotion": "sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Дурак. Я и не собиралась уезжать насовсем. Я собиралась, чтобы ты меня остановил.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "arc.fs.outcome",
+              "value": "together"
+            },
+            {
+              "set": "arc.fs.together",
+              "value": true
+            },
+            {
+              "relationship": {
+                "from": "npc.faris",
+                "to": "npc.selin",
+                "stat": "affection",
+                "delta": 12
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.selin",
+                "to": "npc.faris",
+                "stat": "affection",
+                "delta": 12
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.faris",
+                "to": "npc.selin",
+                "stat": "resentment",
+                "delta": -25
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.selin",
+                "to": "npc.faris",
+                "stat": "resentment",
+                "delta": -25
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.faris",
+                "to": "npc.selin",
+                "stat": "trust",
+                "delta": 10
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.selin",
+                "to": "npc.faris",
+                "stat": "trust",
+                "delta": 10
+              }
+            },
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "npc.irvin",
+                "clear": [
+                  "rival",
+                  "enemy"
+                ]
+              }
+            },
+            {
+              "status": {
+                "a": "npc.selin",
+                "b": "npc.irvin",
+                "set": "friend"
+              }
+            },
+            {
+              "mood": {
+                "npc": "npc.faris",
+                "mood": "joyful",
+                "days": 3
+              }
+            },
+            {
+              "mood": {
+                "npc": "npc.selin",
+                "mood": "joyful",
+                "days": 3
+              }
+            },
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": 2
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "stayed",
+                "summary": "Селин осталась. Мы наконец поговорили.",
+                "importance": 1.0,
+                "valence": 0.9,
+                "subjects": [
+                  "npc.selin"
+                ]
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "stayed",
+                "summary": "Фарис попросил меня остаться.",
+                "importance": 1.0,
+                "valence": 0.9,
+                "subjects": [
+                  "npc.faris"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c4_end"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "relationship": {
+                "to": "npc.faris",
+                "stat": "trust",
+                "delta": 3
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.selin",
+                "stat": "trust",
+                "delta": 3
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.faris",
+                  "npc.selin"
+                ],
+                "text": "Осенний вечер в мастерской: решение о будущем.",
+                "importance": 3
+              }
+            },
+            {
+              "chapter": "fs.ch4"
+            }
+          ]
+        },
+        {
+          "op": "hide",
+          "character": "npc.faris"
+        },
+        {
+          "op": "hide",
+          "character": "npc.selin"
+        },
+        {
+          "op": "hide",
+          "character": "npc.irvin"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.fs.ch5a",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Зимняя площадь Эвервуда. Снег утоптан, горят фонари. Половина города пришла смотреть, как Фарис и Селин второй раз говорят друг другу «да»."
+        },
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "happy"
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "left",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Двадцать лет назад кольцо было медным — на серебро не хватило. Это — из кварца с вашей фермы, {player.name}. Я сам искал жилу."
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "А это тебе. Альбом. Всё, что я рисовала, пока ты не смотрел.",
+          "emotion": "happy"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "secret": "selin.sketches"
+          },
+          "goto": "c5a_known"
+        },
+        {
+          "op": "narrate",
+          "text": "Фарис открывает альбом — и долго не может перевернуть первую страницу."
+        },
+        {
+          "op": "goto",
+          "label": "c5a_end"
+        },
+        {
+          "op": "label",
+          "name": "c5a_known"
+        },
+        {
+          "op": "narrate",
+          "text": "Фарис уже видел этот альбом осенью. Но сейчас он смотрит на него так, будто впервые."
+        },
+        {
+          "op": "label",
+          "name": "c5a_end"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Спасибо, {player.name}. Вы были рядом, когда нам самим было страшно."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "npc.selin",
+                "set": "married"
+              }
+            },
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": 5
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.faris",
+                "stat": "affection",
+                "delta": 6
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.selin",
+                "stat": "affection",
+                "delta": 6
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "vows",
+                "summary": "Новые клятвы на зимней площади.",
+                "importance": 1.0,
+                "valence": 1.0,
+                "subjects": [
+                  "npc.selin",
+                  "player"
+                ]
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "vows",
+                "summary": "Новые клятвы на зимней площади.",
+                "importance": 1.0,
+                "valence": 1.0,
+                "subjects": [
+                  "npc.faris",
+                  "player"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.faris",
+                  "npc.selin"
+                ],
+                "text": "Новые клятвы на зимней площади Эвервуда.",
+                "importance": 3
+              }
+            },
+            {
+              "set": "arc.fs.finished",
+              "value": true
+            },
+            {
+              "chapter": "fs.ch5a"
+            }
+          ]
+        },
+        {
+          "op": "hide",
+          "character": "npc.faris"
+        },
+        {
+          "op": "hide",
+          "character": "npc.selin"
+        },
+        {
+          "op": "hide",
+          "character": "npc.irvin"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.fs.ch5b",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "У почтовой станции Эвервуда стоит дилижанс на Валемонт. Ирвин грузит последние холсты. Селин ищет кого-то взглядом — и находит тебя."
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "left",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "show",
+          "character": "npc.irvin",
+          "slot": "right",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Я уезжаю. Насовсем. Не говорите ничего — я знаю, что вы думаете."
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Мы откроем мастерскую для учеников. Селин будет учить. Ей давно пора учить других, а не оправдываться."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Будьте счастливы. Правда.",
+              "effects": [
+                {
+                  "relationship": {
+                    "to": "npc.selin",
+                    "stat": "affection",
+                    "delta": 5
+                  }
+                },
+                {
+                  "relationship": {
+                    "to": "npc.irvin",
+                    "stat": "trust",
+                    "delta": 3
+                  }
+                }
+              ],
+              "goto": "c5b_bless"
+            },
+            {
+              "text": "А Фарис? Вы хоть попрощались?",
+              "effects": [
+                {
+                  "relationship": {
+                    "to": "npc.selin",
+                    "stat": "resentment",
+                    "delta": 2
+                  }
+                },
+                {
+                  "relationship": {
+                    "to": "npc.faris",
+                    "stat": "trust",
+                    "delta": 4
+                  }
+                }
+              ],
+              "goto": "c5b_faris"
+            },
+            {
+              "text": "[Красноречие 6] Вы не обязаны выбирать, кем остаться для Фариса. Напишите ему — не как бывшая жена, как друг.",
+              "effects": [
+                {
+                  "eloquenceXp": {
+                    "key": "fs.ch5b.friend",
+                    "amount": 30
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "npc.faris",
+                    "stat": "resentment",
+                    "delta": -10
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "npc.selin",
+                    "stat": "resentment",
+                    "delta": -10
+                  }
+                },
+                {
+                  "set": "arc.fs.friends_after",
+                  "value": true
+                }
+              ],
+              "goto": "c5b_bless",
+              "condition": {
+                "skill": {
+                  "id": "eloquence",
+                  "level": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c5b_faris"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Попрощались. Он сделал мне раму для дороги. Без слов — как всегда.",
+          "emotion": "sad"
+        },
+        {
+          "op": "label",
+          "name": "c5b_bless"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.selin",
+                "b": "npc.irvin",
+                "set": "couple"
+              }
+            },
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "npc.selin",
+                "set": "ex",
+                "clear": [
+                  "married",
+                  "family"
+                ]
+              }
+            },
+            {
+              "set": "arc.fs.selin_left",
+              "value": true
+            },
+            {
+              "mood": {
+                "npc": "npc.faris",
+                "mood": "sad",
+                "days": 3
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.selin",
+                  "npc.irvin"
+                ],
+                "text": "Селин уехала в Валемонт с Ирвином.",
+                "importance": 3
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.faris"
+                ],
+                "text": "Селин уехала в Валемонт. Фарис остался в мастерской.",
+                "importance": 2
+              }
+            },
+            {
+              "set": "arc.fs.finished",
+              "value": true
+            },
+            {
+              "chapter": "fs.ch5b"
+            }
+          ]
+        },
+        {
+          "op": "hide",
+          "character": "npc.selin"
+        },
+        {
+          "op": "hide",
+          "character": "npc.irvin"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.friends_after"
+          },
+          "goto": "c5b_friends"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "c5b_friends"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "npc.selin",
+                "set": "friend"
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.fs.ch5c",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "В бывшем пустующем доме у западной дороги — открытая дверь и запах скипидара. На вывеске от руки: «Мастерская Селин. Уроки живописи по субботам»."
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "left",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "{player.name}! Первый гость. Проходите, только не наступите на ультрамарин."
+        },
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "narrate",
+          "text": "Через порог неловко переступает Фарис. В руках — тяжёлая дубовая рама."
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Для витрины. Чтобы с дороги было видно."
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Ты всё-таки пришёл.",
+          "emotion": "surprised"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Мы плохо умели быть мужем и женой. Может, соседями у нас получится лучше."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "decide": {
+                "npc": "npc.selin",
+                "about": "npc.faris",
+                "kind": "befriend",
+                "flag": "arc.fs.selin_friend",
+                "bonus": 0.2
+              }
+            },
+            {
+              "decide": {
+                "npc": "npc.faris",
+                "about": "npc.selin",
+                "kind": "befriend",
+                "flag": "arc.fs.faris_friend",
+                "bonus": 0.2
+              }
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "flag": "arc.fs.selin_friend"
+              },
+              {
+                "flag": "arc.fs.faris_friend"
+              }
+            ]
+          },
+          "goto": "c5c_friends"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Спасибо за раму, Фарис.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "narrate",
+          "text": "Они вежливы — и только. Но рама висит в витрине."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "npc.selin",
+                "set": "ex",
+                "clear": [
+                  "separated",
+                  "married",
+                  "family"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "c5c_end"
+        },
+        {
+          "op": "label",
+          "name": "c5c_friends"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Соседями. Да. Заходи по субботам — будешь учить детей делать рамы.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "npc.selin",
+                "set": "friend",
+                "clear": [
+                  "separated",
+                  "married",
+                  "family"
+                ]
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.faris",
+                "to": "npc.selin",
+                "stat": "resentment",
+                "delta": -20
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.selin",
+                "to": "npc.faris",
+                "stat": "resentment",
+                "delta": -20
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "c5c_end"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": 3
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.faris",
+                  "npc.selin"
+                ],
+                "text": "Открытие мастерской Селин в Эвервуде.",
+                "importance": 2
+              }
+            },
+            {
+              "set": "arc.fs.finished",
+              "value": true
+            },
+            {
+              "chapter": "fs.ch5c"
+            }
+          ]
+        },
+        {
+          "op": "hide",
+          "character": "npc.faris"
+        },
+        {
+          "op": "hide",
+          "character": "npc.selin"
+        },
+        {
+          "op": "hide",
+          "character": "npc.irvin"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.faris.talk",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "neutral"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "not": {
+              "flag": "npc.faris.met"
+            }
+          },
+          "goto": "f_first"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "npc.talkedToday"
+          },
+          "goto": "f_menu"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "mood": {
+              "npc": "npc.faris",
+              "is": [
+                "sad",
+                "upset"
+              ]
+            }
+          },
+          "goto": "f_sad"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "mood": {
+              "npc": "npc.faris",
+              "is": "angry"
+            }
+          },
+          "goto": "f_angry"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "mood": {
+              "npc": "npc.faris",
+              "is": "joyful"
+            }
+          },
+          "goto": "f_joy"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "time.minute",
+            "lt": 720
+          },
+          "goto": "f_morning"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Добрый день. Пряжка, кольцо, починка? Или просто мимо шли?"
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_morning"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Утро. Металл утром послушнее — не люблю, когда отвлекают, но для вас минута найдётся."
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_sad"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.faris",
+          "emotion": "sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "…А, это вы. Простите, я сегодня не в духе."
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_angry"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.faris",
+          "emotion": "angry"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Если вы по поводу вчерашнего шума — это не ваше дело."
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_joy"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.faris",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "{player.name}! Хороший день. Даже напильник сегодня поёт."
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_first"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Мы, кажется, не знакомы. Фарис, ювелир. Мастерская у восточной дороги."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "npc.faris.met",
+              "value": true
+            },
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "player",
+                "set": "acquaintance"
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "f_menu"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.faris",
+          "emotion": "neutral"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Покажите украшения.",
+              "effects": [
+                {
+                  "action": "openShop",
+                  "args": {
+                    "shop": "shop.jeweler"
+                  }
+                }
+              ],
+              "goto": "f_bye_quiet",
+              "condition": {
+                "var": "npc.atCounter"
+              }
+            },
+            {
+              "text": "Вот дуб для рам.",
+              "effects": [
+                {
+                  "action": "takeItem",
+                  "args": {
+                    "item": "item.wood",
+                    "qty": 20
+                  }
+                },
+                {
+                  "set": "arc.fs.frames_delivered",
+                  "value": true
+                },
+                {
+                  "relationship": {
+                    "to": "npc.faris",
+                    "stat": "trust",
+                    "delta": 5
+                  }
+                },
+                {
+                  "relationship": {
+                    "to": "npc.faris",
+                    "stat": "respect",
+                    "delta": 4
+                  }
+                },
+                {
+                  "log": {
+                    "npc": [
+                      "npc.faris"
+                    ],
+                    "text": "Привезли дуб для рам к выставке.",
+                    "importance": 1
+                  }
+                }
+              ],
+              "goto": "f_frames",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "quest.started.quest.fs.frames"
+                  },
+                  {
+                    "not": {
+                      "flag": "arc.fs.frames_delivered"
+                    }
+                  },
+                  {
+                    "var": "inv.item.wood",
+                    "gte": 20
+                  }
+                ]
+              }
+            },
+            {
+              "text": "Как вы познакомились с Селин?",
+              "effects": [
+                {
+                  "eloquenceXp": {
+                    "key": "faris.story",
+                    "amount": 10
+                  }
+                }
+              ],
+              "goto": "f_story",
+              "condition": {
+                "all": [
+                  {
+                    "skill": {
+                      "id": "eloquence",
+                      "level": 2
+                    }
+                  },
+                  {
+                    "not": {
+                      "flag": "arc.fs.apart"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "text": "Просто зашёл{g:|ла} проведать.",
+              "effects": [],
+              "goto": "f_visit",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "arc.fs.selin_away"
+                  },
+                  {
+                    "season": "summer"
+                  },
+                  {
+                    "not": {
+                      "var": "npc.talkedToday"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "text": "Что нового?",
+              "goto": "f_news"
+            },
+            {
+              "text": "До встречи.",
+              "goto": "f_bye"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "f_frames"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Двадцать досок, сухих, без сучков. Вы понимаете в дереве.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "f_bye"
+        },
+        {
+          "op": "label",
+          "name": "f_story"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Она рисовала мою мастерскую с улицы. Три дня подряд. На четвёртый я вышел и спросил, не продаётся ли картина. Она сказала: «Только вместе с художницей».",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_visit"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Спасибо. Садитесь, чай ещё горячий.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "relationship": {
+                "to": "npc.faris",
+                "stat": "affection",
+                "delta": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "f_bye"
+        },
+        {
+          "op": "label",
+          "name": "f_news"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.together"
+          },
+          "goto": "f_news_t"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.apart"
+          },
+          "goto": "f_news_a"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Новостей мало. Работы много. Так и должно быть."
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_news_t"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Селин учит меня держать кисть. Безнадёжно, но весело.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_news_a"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Работаю. Это помогает.",
+          "emotion": "sad"
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_bye"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Удачи."
+        },
+        {
+          "op": "label",
+          "name": "f_bye_quiet"
+        },
+        {
+          "op": "hide",
+          "character": "npc.faris"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.selin.talk",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "left",
+          "emotion": "neutral"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "not": {
+              "flag": "npc.selin.met"
+            }
+          },
+          "goto": "s_first"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "npc.talkedToday"
+          },
+          "goto": "s_menu"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "mood": {
+              "npc": "npc.selin",
+              "is": [
+                "sad",
+                "upset"
+              ]
+            }
+          },
+          "goto": "s_sad"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "mood": {
+              "npc": "npc.selin",
+              "is": "joyful"
+            }
+          },
+          "goto": "s_joy"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "time.minute",
+            "lt": 720
+          },
+          "goto": "s_morning"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "{player.name}! Встаньте вот сюда — нет, левее. Вы загораживаете мне облако. Шучу. Привет!",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_morning"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Утренний свет самый честный. Днём он уже начинает врать."
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_sad"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.selin",
+          "emotion": "sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Привет. Не обращайте внимания — краски сегодня не слушаются."
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_joy"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.selin",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Какой день! Я сегодня закончила то, что начинала ещё весной."
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_first"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Новое лицо! Я Селин. Рисую всё, что не убегает."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "npc.selin.met",
+              "value": true
+            },
+            {
+              "status": {
+                "a": "npc.selin",
+                "b": "player",
+                "set": "acquaintance"
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "s_menu"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.selin",
+          "emotion": "neutral"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Что вы сейчас пишете?",
+              "goto": "s_paint"
+            },
+            {
+              "text": "Расскажите про Валемонт.",
+              "effects": [
+                {
+                  "eloquenceXp": {
+                    "key": "selin.valemont",
+                    "amount": 10
+                  }
+                }
+              ],
+              "goto": "s_city",
+              "condition": {
+                "all": [
+                  {
+                    "skill": {
+                      "id": "eloquence",
+                      "level": 2
+                    }
+                  },
+                  {
+                    "flag": "npc.irvin.mentioned"
+                  }
+                ]
+              }
+            },
+            {
+              "text": "Что нового в Эвервуде?",
+              "goto": "s_news"
+            },
+            {
+              "text": "До встречи.",
+              "goto": "s_bye"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "s_paint"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.selin_stays"
+          },
+          "goto": "s_paint_none"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Мельницу. Опять. Она каждый день другая — это нечестно с её стороны.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_paint_none"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.selin_paints_again"
+          },
+          "goto": "s_paint_back"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Ничего. Пока ничего.",
+          "emotion": "sad"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_paint_back"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Наброски. Маленькие. Для себя — как вы сказали.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_city"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Город, где на выставки ходят, как у нас на ярмарку. Там у Ирвина галерея. Он видит в картинах то, что я сама не всегда вижу.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_news"
+        },
+        {
+          "op": "narrate",
+          "text": "{social.gossip}"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_bye"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Заходите на площадь!"
+        },
+        {
+          "op": "hide",
+          "character": "npc.selin"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    }
+  ]
+}

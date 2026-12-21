@@ -304,7 +304,7 @@ describe('Навыки и открытие контента', () => {
     s.addXp('farming', 400);
     expect(s.level('farming')).toBe(2);
     expect(ups).toEqual([1, 2]);
-    expect(skillsData.skills).toHaveLength(13);
+    expect(skillsData.skills).toHaveLength(14) // +красноречие (этап 04.2);
   });
   it('условия открытия: день, навык, флаг, цепочки', () => {
     const u = new UnlockSystem(readJson('data/unlocks.json').unlocks);

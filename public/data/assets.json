@@ -4633,6 +4633,585 @@
         "kind": "humanoid",
         "color": "#4f6f8f"
       }
+    },
+    {
+      "id": "building.jeweler",
+      "category": "buildings",
+      "path": "assets/buildings/jeweler_workshop.png",
+      "width": 80,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 80,
+      "frameHeight": 96,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ювелирная мастерская Фариса в Эвервуде: каменный первый этаж с витриной (кольца на бархате), деревянный второй этаж — жилой, вывеска с кольцом и молоточком, труба кузнечного горна. Дверь по центру нижнего края.",
+      "priority": "P0",
+      "stage": 4,
+      "placeholder": {
+        "color": "#7a6a5a"
+      }
+    },
+    {
+      "id": "decor.easel",
+      "category": "furniture",
+      "path": "assets/furniture/easel.png",
+      "width": 16,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мольберт Селин на площади: деревянная тренога с холстом (пейзаж с мельницей), ящик красок у ножки. Вид 3/4 сверху.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#a07a4a"
+      }
+    },
+    {
+      "id": "item.quartz",
+      "category": "items",
+      "path": "assets/items/item_quartz.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: кварц — прозрачный кристалл. 16×16.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#d8e8f0"
+      }
+    },
+    {
+      "id": "item.ring_copper",
+      "category": "items",
+      "path": "assets/items/item_ring_copper.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: медное колечко. 16×16.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#c87a3a"
+      }
+    },
+    {
+      "id": "item.pendant_quartz",
+      "category": "items",
+      "path": "assets/items/item_pendant_quartz.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка предмета: кулон: кварц в серебре на цепочке. 16×16.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#c0d0e0"
+      }
+    },
+    {
+      "id": "npc.faris.base",
+      "category": "npc",
+      "path": "assets/characters/npc/faris/faris_base.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Фарис, ювелир (46 лет): смуглый, коротко стриженная тёмная борода с сединой, кожаный фартук с инструментами, закатанные рукава, увеличительная лупа на лбу. Лист анимаций 32×48, раскладка humanoid_32x48; сначала строки 0–7 (ожидание и ходьба).",
+      "priority": "P0",
+      "stage": 4,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.selin.base",
+      "category": "npc",
+      "path": "assets/characters/npc/selin/selin_base.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Селин, художница (41 год): длинные каштановые волосы, собранные карандашом, свободная льняная рубаха в пятнах краски, шарф, кисть за ухом. Лист анимаций 32×48, раскладка humanoid_32x48; сначала строки 0–7 (ожидание и ходьба).",
+      "priority": "P0",
+      "stage": 4,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.faris.portrait.default.neutral",
+      "category": "portraits",
+      "path": "assets/portraits/npc/faris/faris_default_neutral.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Фарис, ювелир 46 лет. Эмоция: спокойное. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P0",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.faris.portrait.default.happy",
+      "category": "portraits",
+      "path": "assets/portraits/npc/faris/faris_default_happy.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Фарис, ювелир 46 лет. Эмоция: радость, тёплая улыбка. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.faris.portrait.default.sad",
+      "category": "portraits",
+      "path": "assets/portraits/npc/faris/faris_default_sad.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Фарис, ювелир 46 лет. Эмоция: грусть. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.faris.portrait.default.angry",
+      "category": "portraits",
+      "path": "assets/portraits/npc/faris/faris_default_angry.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Фарис, ювелир 46 лет. Эмоция: гнев, сдвинутые брови. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.faris.portrait.default.surprised",
+      "category": "portraits",
+      "path": "assets/portraits/npc/faris/faris_default_surprised.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Фарис, ювелир 46 лет. Эмоция: удивление. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.faris.portrait.default.thoughtful",
+      "category": "portraits",
+      "path": "assets/portraits/npc/faris/faris_default_thoughtful.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Фарис, ювелир 46 лет. Эмоция: задумчивость. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.selin.portrait.default.neutral",
+      "category": "portraits",
+      "path": "assets/portraits/npc/selin/selin_default_neutral.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Селин, художница 41 года. Эмоция: спокойное. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P0",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.selin.portrait.default.happy",
+      "category": "portraits",
+      "path": "assets/portraits/npc/selin/selin_default_happy.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Селин, художница 41 года. Эмоция: радость, тёплая улыбка. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.selin.portrait.default.sad",
+      "category": "portraits",
+      "path": "assets/portraits/npc/selin/selin_default_sad.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Селин, художница 41 года. Эмоция: грусть. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.selin.portrait.default.angry",
+      "category": "portraits",
+      "path": "assets/portraits/npc/selin/selin_default_angry.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Селин, художница 41 года. Эмоция: гнев, сдвинутые брови. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.selin.portrait.default.surprised",
+      "category": "portraits",
+      "path": "assets/portraits/npc/selin/selin_default_surprised.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Селин, художница 41 года. Эмоция: удивление. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.selin.portrait.default.thoughtful",
+      "category": "portraits",
+      "path": "assets/portraits/npc/selin/selin_default_thoughtful.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Селин, художница 41 года. Эмоция: задумчивость. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.irvin.portrait.default.neutral",
+      "category": "portraits",
+      "path": "assets/portraits/npc/irvin/irvin_default_neutral.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Ирвин Ленц, галерист 44 лет из города Валемонт: элегантный дорожный плащ, шейный платок, аккуратные усы, внимательный взгляд. Эмоция: спокойное. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P0",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.irvin.portrait.default.happy",
+      "category": "portraits",
+      "path": "assets/portraits/npc/irvin/irvin_default_happy.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Ирвин Ленц, галерист 44 лет из города Валемонт: элегантный дорожный плащ, шейный платок, аккуратные усы, внимательный взгляд. Эмоция: радость, тёплая улыбка. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.irvin.portrait.default.sad",
+      "category": "portraits",
+      "path": "assets/portraits/npc/irvin/irvin_default_sad.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Ирвин Ленц, галерист 44 лет из города Валемонт: элегантный дорожный плащ, шейный платок, аккуратные усы, внимательный взгляд. Эмоция: грусть. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.irvin.portrait.default.angry",
+      "category": "portraits",
+      "path": "assets/portraits/npc/irvin/irvin_default_angry.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Ирвин Ленц, галерист 44 лет из города Валемонт: элегантный дорожный плащ, шейный платок, аккуратные усы, внимательный взгляд. Эмоция: гнев, сдвинутые брови. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.irvin.portrait.default.surprised",
+      "category": "portraits",
+      "path": "assets/portraits/npc/irvin/irvin_default_surprised.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Ирвин Ленц, галерист 44 лет из города Валемонт: элегантный дорожный плащ, шейный платок, аккуратные усы, внимательный взгляд. Эмоция: удивление. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.irvin.portrait.default.thoughtful",
+      "category": "portraits",
+      "path": "assets/portraits/npc/irvin/irvin_default_thoughtful.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет для диалогов и дневника: Ирвин Ленц, галерист 44 лет из города Валемонт: элегантный дорожный плащ, шейный платок, аккуратные усы, внимательный взгляд. Эмоция: задумчивость. 1024×1536, прозрачный фон, масштаб и нижняя точка как у портретов Ольдена.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6f5a8a"
+      }
     }
   ]
 }

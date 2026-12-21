@@ -380,6 +380,52 @@
       "tags": [
         "furniture"
       ]
+    },
+    {
+      "id": "entity.jeweler_workshop",
+      "name": "Ювелирная мастерская",
+      "sprite": "building.jeweler",
+      "collider": {
+        "x": -40,
+        "y": -46,
+        "w": 80,
+        "h": 44
+      },
+      "interaction": {
+        "prompt": "Мастерская Фариса",
+        "range": 20,
+        "offset": [
+          0,
+          4
+        ],
+        "action": "open_shop",
+        "args": {
+          "shop": "shop.jeweler"
+        }
+      },
+      "tags": [
+        "building",
+        "shop"
+      ]
+    },
+    {
+      "id": "entity.easel",
+      "name": "Мольберт Селин",
+      "sprite": "decor.easel",
+      "collider": {
+        "x": -7,
+        "y": -5,
+        "w": 14,
+        "h": 4
+      },
+      "interaction": {
+        "prompt": "Посмотреть картину",
+        "range": 18,
+        "script": "dialogue.easel.look"
+      },
+      "tags": [
+        "decor"
+      ]
     }
   ]
 }

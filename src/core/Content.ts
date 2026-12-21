@@ -22,6 +22,7 @@ import type { FarmingConfig } from '../systems/FarmingSystem';
 import type { EconomyConfig } from '../systems/EconomySystem';
 import type { WeatherDefinition } from '../systems/WeatherSystem';
 import type { NpcDefinitionData } from '../systems/NpcScheduler';
+import type { SocialConfig } from '../systems/SocialSystem';
 
 /**
  * База игрового контента. Всё загружается из public/data — код не содержит
@@ -45,6 +46,7 @@ export interface ContentIndex {
   scripts_daily: { exhausted: string };
   stage2: Record<'furniture' | 'effects' | 'skills' | 'spells' | 'unlocks' | 'quests', string>;
   stage3: Record<'farming' | 'economy' | 'weather' | 'npcs' | 'mail', string>;
+  stage4: Record<'social', string>;
 }
 
 export interface LetterDefinition {
@@ -91,6 +93,7 @@ export class ContentDatabase {
   weather: WeatherDefinition[] = [];
   npcs: NpcDefinitionData[] = [];
   letters: LetterDefinition[] = [];
+  social!: SocialConfig;
   menu!: MenuConfig;
   credits!: CreditsData;
   character!: CharacterConfig;
@@ -164,6 +167,7 @@ export class ContentDatabase {
     this.weather = weather.weather;
     this.npcs = npcs.npcs;
     this.letters = mail.letters;
+    this.social = await this.json<SocialConfig>(index.stage4.social);
     const bundles = await Promise.all(index.scripts.map((p) => this.json<ScriptBundle>(p)));
     for (const b of bundles) this.scripts.add(b.scripts);
   }

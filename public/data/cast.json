@@ -28,6 +28,54 @@
           "surprised": "npc.thomas.portrait.default.surprised"
         }
       }
+    },
+    {
+      "id": "npc.faris",
+      "name": "Фарис",
+      "nameColor": "#5c3b1e",
+      "defaultOutfit": "default",
+      "portraits": {
+        "default": {
+          "neutral": "npc.faris.portrait.default.neutral",
+          "happy": "npc.faris.portrait.default.happy",
+          "sad": "npc.faris.portrait.default.sad",
+          "angry": "npc.faris.portrait.default.angry",
+          "surprised": "npc.faris.portrait.default.surprised",
+          "thoughtful": "npc.faris.portrait.default.thoughtful"
+        }
+      }
+    },
+    {
+      "id": "npc.selin",
+      "name": "Селин",
+      "nameColor": "#6b2f4a",
+      "defaultOutfit": "default",
+      "portraits": {
+        "default": {
+          "neutral": "npc.selin.portrait.default.neutral",
+          "happy": "npc.selin.portrait.default.happy",
+          "sad": "npc.selin.portrait.default.sad",
+          "angry": "npc.selin.portrait.default.angry",
+          "surprised": "npc.selin.portrait.default.surprised",
+          "thoughtful": "npc.selin.portrait.default.thoughtful"
+        }
+      }
+    },
+    {
+      "id": "npc.irvin",
+      "name": "Ирвин",
+      "nameColor": "#2f4a6b",
+      "defaultOutfit": "default",
+      "portraits": {
+        "default": {
+          "neutral": "npc.irvin.portrait.default.neutral",
+          "happy": "npc.irvin.portrait.default.happy",
+          "sad": "npc.irvin.portrait.default.sad",
+          "angry": "npc.irvin.portrait.default.angry",
+          "surprised": "npc.irvin.portrait.default.surprised",
+          "thoughtful": "npc.irvin.portrait.default.thoughtful"
+        }
+      }
     }
   ]
 }

@@ -104,6 +104,10 @@
               ]
             },
             {
+              "text": "Что нового в Эвервуде?",
+              "goto": "gossip"
+            },
+            {
               "text": "Честность — это редкость. Буду заходить.",
               "effects": [
                 {
@@ -358,6 +362,10 @@
               "goto": "advice"
             },
             {
+              "text": "Что нового в Эвервуде?",
+              "goto": "gossip"
+            },
+            {
               "text": "До встречи.",
               "goto": "bye"
             }
@@ -467,6 +475,24 @@
         },
         {
           "op": "label",
+          "name": "gossip"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Новости? Я торгую семенами, а не сплетнями. Но кое-что слышал.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "narrate",
+          "text": "{social.gossip}"
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
           "name": "bye"
         },
         {
@@ -481,6 +507,73 @@
         {
           "op": "hide",
           "character": "npc.thomas"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.easel.look",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.selin_left"
+          },
+          "goto": "gone"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.selin_stays"
+          },
+          "goto": "blank"
+        },
+        {
+          "op": "narrate",
+          "text": "На холсте — мельница в утреннем свете. Краска ещё не высохла."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "blank"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.selin_paints_again"
+          },
+          "goto": "sketch"
+        },
+        {
+          "op": "narrate",
+          "text": "Холст чистый. Кисти аккуратно разложены — и сухие."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "sketch"
+        },
+        {
+          "op": "narrate",
+          "text": "В углу чистого холста — маленький карандашный набросок: чьи-то руки над верстаком."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "gone"
+        },
+        {
+          "op": "narrate",
+          "text": "Мольберт пуст. На перекладине кто-то оставил засохшую кисть — то ли забыл, то ли нарочно."
         },
         {
           "op": "end"

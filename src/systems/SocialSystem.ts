@@ -1,0 +1,604 @@
+/**
+ * Динамическая социальная симуляция (этап 04.2).
+ *
+ * Строится поверх существующих систем и не дублирует их:
+ *  - RelationshipSystem — четыре независимые шкалы (доверие, уважение, симпатия, обида)
+ *    и статусы пар, в том числе между NPC без участия игрока;
+ *  - MemorySystem — что каждый житель помнит и как к этому относится;
+ *  - ReputationSystem — репутация игрока в сообществах.
+ *
+ * Здесь — воля персонажей и последствия:
+ *  - decide(): житель сам решает (принять компромисс, остаться, помириться…) по характеру,
+ *    ценностям, шкалам, памяти и настроению. Решение детерминировано (seed мира), поэтому
+ *    перезагрузка не меняет исход. Игрок влияет поступками и красноречием, но не решает за NPC;
+ *  - статусы меняют только события (главы историй и автономные события) — никогда
+ *    автоматически по набранным очкам;
+ *  - настроение, подарки, красноречие, главы, тайны, история совместных событий;
+ *  - автономные события между жителями каждый день, независимо от игрока.
+ *
+ * Всё содержание — в social.json; новые жители и истории добавляются данными.
+ */
+import type { Condition, Effect, RelationshipStat } from '../data/types';
+import type { ItemDefinition } from '../data/types';
+import { evaluateCondition, applyEffects, type ScriptContext, type ScriptExtension } from './CutsceneSystem';
+import { hashRoll } from './FarmingSystem';
+import type { MemorySystem } from './MemorySystem';
+import { PLAYER_ID, STAGE_STATUSES, type RelationshipStatus, type RelationshipSystem } from './RelationshipSystem';
+import type { ReputationSystem } from './ReputationSystem';
+import type { SkillSystem } from './ProgressionSystem';
+
+// ---------- Данные ----------
+
+export type GiftTier = 'love' | 'like' | 'neutral' | 'dislike' | 'hate';
+
+export interface PersonalityData {
+  openness: number;
+  conscientiousness: number;
+  extraversion: number;
+  agreeableness: number;
+  neuroticism: number;
+  traits: string[];
+  values: Record<string, number>;
+}
+
+export interface ResidentData {
+  id: string;
+  name: string;
+  age: number;
+  profession: string;
+  birthday: { season: string; day: number };
+  /** id в cast.json (портреты и эмоции). */
+  cast: string;
+  personality: PersonalityData;
+  /** Предпочтения подарков: id предметов или теги (tag:vegetable). */
+  gifts: Partial<Record<GiftTier, string[]>>;
+  /** Короткое публичное описание для дневника. */
+  about: string;
+  secrets?: { id: string; title: string; text: string }[];
+  /** Житель виден в дневнике после флага (знакомство). */
+  metFlag?: string;
+}
+
+export interface InitialRelation {
+  a: string;
+  b: string;
+  stats?: Partial<Record<RelationshipStat, number>>;
+  /** Обратное направление, если отличается. */
+  back?: Partial<Record<RelationshipStat, number>>;
+  statuses?: RelationshipStatus[];
+  family?: string;
+}
+
+export interface DecisionKind {
+  id: string;
+  label: string;
+  /** Вес шкал отношения к другому участнику (−100..100 → −1..1). */
+  stats?: Partial<Record<RelationshipStat, number>>;
+  /** Вес черт характера (0..1, центр 0,5). */
+  personality?: Partial<Record<'openness' | 'conscientiousness' | 'extraversion' | 'agreeableness' | 'neuroticism', number>>;
+  /** Вес ценностей жителя. */
+  values?: Record<string, number>;
+  /** Вес общего отношения по памяти (−1..1). */
+  memory?: number;
+  /** Сдвиг по настроению. */
+  moods?: Record<string, number>;
+  base?: number;
+  /** Разброс решения (детерминированный). */
+  noise?: number;
+}
+
+export interface TieData {
+  a: string;
+  b: string;
+  /** Как часто они пересекаются (0..1 в день). */
+  frequency: number;
+}
+
+export interface AutonomousEvent {
+  id: string;
+  pair: [string, string];
+  when?: Condition;
+  /** Шанс в день, когда условия выполнены. */
+  chance: number;
+  /** Решение обоих участников (kind) — событие происходит только по взаимному согласию. */
+  mutual?: string;
+  cooldownDays?: number;
+  once?: boolean;
+  effects: Effect[];
+  /** Слух, который потом можно услышать от жителей. */
+  gossip?: string;
+}
+
+export interface ChapterData {
+  id: string;
+  title: string;
+  /** Описание в дневнике после просмотра; варианты — по условиям. */
+  summary: { text: string; when?: Condition }[];
+  /** Когда глава становится доступной (сезон, день, прошлые главы, флаги, отношения). */
+  availableWhen: Condition;
+  /** Где и когда сцена запускается сама: карта и окно времени. */
+  trigger: { map: string; from?: string; to?: string };
+  script: string;
+}
+
+export interface ArcData {
+  id: string;
+  title: string;
+  residents: string[];
+  chapters: ChapterData[];
+}
+
+export interface SocialConfig {
+  version: number;
+  statusLabels: Record<string, string>;
+  moods: { id: string; label: string; emotion: string }[];
+  defaultMood: string;
+  gifts: {
+    perDay: number;
+    perWeek: number;
+    birthdayMultiplier: number;
+    tiers: Record<GiftTier, { stats: Partial<Record<RelationshipStat, number>>; mood?: string; line: string }>;
+  };
+  eloquence: { skill: string; dailyTalkXp: number; maxPerDay: number };
+  residents: ResidentData[];
+  relations: InitialRelation[];
+  decisions: DecisionKind[];
+  ties: TieData[];
+  autonomous: AutonomousEvent[];
+  arcs: ArcData[];
+}
+
+// ---------- Состояние ----------
+
+export interface SocialLogEntry {
+  day: number;
+  npcs: string[];
+  text: string;
+  importance: number;
+}
+
+export interface SocialState {
+  moods: Record<string, { mood: string; until: number }>;
+  /** Подарки: npc → дни, в которые дарили. */
+  gifts: Record<string, number[]>;
+  /** Известные игроку предпочтения: npc → item → tier. */
+  known: Record<string, Record<string, GiftTier>>;
+  chapters: string[];
+  secrets: string[];
+  /** Ключи разового опыта красноречия. */
+  eloquenceKeys: string[];
+  /** Опыт красноречия за сегодня (сквозной день → сумма). */
+  eloquenceToday: { day: number; xp: number; talked: string[] };
+  log: SocialLogEntry[];
+  gossip: { day: number; text: string }[];
+  /** Автономные события: id → последний день. */
+  autonomous: Record<string, number>;
+  /** Последний обработанный день. */
+  lastTick: number;
+  /** Решения жителей: flag → результат (для дневника и отладки). */
+  decisions: Record<string, boolean>;
+  seeded: boolean;
+}
+
+const emptyState = (): SocialState => ({
+  moods: {},
+  gifts: {},
+  known: {},
+  chapters: [],
+  secrets: [],
+  eloquenceKeys: [],
+  eloquenceToday: { day: 0, xp: 0, talked: [] },
+  log: [],
+  gossip: [],
+  autonomous: {},
+  lastTick: 0,
+  decisions: {},
+  seeded: false,
+});
+
+export interface SocialDeps {
+  relationships: RelationshipSystem;
+  memory: MemorySystem;
+  reputation: ReputationSystem;
+  skills: SkillSystem;
+  item: (id: string) => ItemDefinition | undefined;
+  /** Сквозной день, сезон, день сезона. */
+  calendar: () => { totalDays: number; season: string; day: number };
+  seed: () => number;
+  flag: (k: string) => unknown;
+  setFlag: (k: string, v: unknown) => void;
+  /** Контекст сценариев (для автономных событий и проверки условий). */
+  scriptContext: () => ScriptContext;
+}
+
+export class SocialSystem implements ScriptExtension {
+  state: SocialState = emptyState();
+  private readonly residentsById = new Map<string, ResidentData>();
+  private readonly decisionsById = new Map<string, DecisionKind>();
+
+  constructor(
+    readonly config: SocialConfig,
+    private readonly deps: SocialDeps,
+  ) {
+    for (const r of config.residents) this.residentsById.set(r.id, r);
+    for (const d of config.decisions) this.decisionsById.set(d.id, d);
+  }
+
+  resident(id: string): ResidentData | undefined {
+    return this.residentsById.get(id);
+  }
+
+  get residents(): ResidentData[] {
+    return this.config.residents;
+  }
+
+  private get today(): number {
+    return this.deps.calendar().totalDays;
+  }
+
+  /** Начальные связи жителей (семьи, давние дружбы) — один раз за игру. */
+  seedRelations(): void {
+    if (this.state.seeded) return;
+    const rel = this.deps.relationships;
+    for (const r of this.config.relations) {
+      const set = (from: string, to: string, stats?: InitialRelation['stats']) => {
+        const x = rel.get(from, to);
+        for (const [k, v] of Object.entries(stats ?? {})) x.stats[k as RelationshipStat] = v!;
+      };
+      set(r.a, r.b, r.stats);
+      set(r.b, r.a, r.back ?? r.stats);
+      for (const st of r.statuses ?? []) rel.setStatus(r.a, r.b, st);
+      if (r.family) {
+        rel.get(r.a, r.b).family = r.family as never;
+        rel.get(r.b, r.a).family = r.family as never;
+      }
+    }
+    this.state.seeded = true;
+  }
+
+  // ---------- Настроение ----------
+
+  mood(npc: string): string {
+    const m = this.state.moods[npc];
+    return m && m.until >= this.today ? m.mood : this.config.defaultMood;
+  }
+
+  setMood(npc: string, mood: string, days = 1): void {
+    this.state.moods[npc] = { mood, until: this.today + Math.max(0, days - 1) };
+  }
+
+  moodLabel(npc: string): string {
+    return this.config.moods.find((m) => m.id === this.mood(npc))?.label ?? '';
+  }
+
+  /** Эмоция портрета по настроению. */
+  moodEmotion(npc: string): string {
+    return this.config.moods.find((m) => m.id === this.mood(npc))?.emotion ?? 'neutral';
+  }
+
+  // ---------- Воля ----------
+
+  /**
+   * Решение жителя npc по отношению к about. Детерминировано: seed мира + день + вид.
+   * bonus — влияние игрока (убедительность, поступки); оно сдвигает, но не отменяет волю.
+   */
+  score(npc: string, about: string, kindId: string, bonus = 0): number {
+    const kind = this.decisionsById.get(kindId);
+    const res = this.residentsById.get(npc);
+    if (!kind || !res) throw new Error(`Решение ${kindId} для ${npc}: нет данных`);
+    const rel = this.deps.relationships.peek(npc, about);
+    let s = kind.base ?? 0;
+    for (const [k, w] of Object.entries(kind.stats ?? {})) s += ((rel?.stats[k as RelationshipStat] ?? 0) / 100) * w!;
+    for (const [k, w] of Object.entries(kind.personality ?? {})) s += (res.personality[k as keyof PersonalityData] as number - 0.5) * w!;
+    for (const [k, w] of Object.entries(kind.values ?? {})) s += (res.personality.values[k] ?? 0) * w;
+    if (kind.memory) s += this.deps.memory.sentiment(npc, about, this.today) * kind.memory;
+    s += kind.moods?.[this.mood(npc)] ?? 0;
+    const noise = kind.noise ?? 0.15;
+    s += (hashRoll(this.deps.seed(), `${kindId}|${npc}|${about}|${this.today}`) - 0.5) * 2 * noise;
+    return s + bonus;
+  }
+
+  decide(npc: string, about: string, kindId: string, bonus = 0): boolean {
+    return this.score(npc, about, kindId, bonus) > 0;
+  }
+
+  // ---------- Статусы ----------
+
+  statusLabel(status: string): string {
+    return this.config.statusLabels[status] ?? status;
+  }
+
+  /** Отношение a к b: ступень + метки. */
+  statusesOf(a: string, b: string): string[] {
+    const rel = this.deps.relationships;
+    const tags = (rel.peek(a, b)?.statuses ?? []).filter((s) => !STAGE_STATUSES.includes(s));
+    return [rel.stage(a, b), ...tags];
+  }
+
+  // ---------- Подарки ----------
+
+  giftTier(npc: string, itemId: string): GiftTier {
+    const res = this.residentsById.get(npc);
+    const item = this.deps.item(itemId);
+    if (!res || !item) return 'neutral';
+    const matches = (list?: string[]) => !!list?.some((x) => x === itemId || (x.startsWith('tag:') && item.tags?.includes(x.slice(4))) || (x.startsWith('category:') && item.category === x.slice(9)));
+    for (const t of ['love', 'hate', 'like', 'dislike'] as GiftTier[]) if (matches(res.gifts[t])) return t;
+    return 'neutral';
+  }
+
+  isBirthday(npc: string): boolean {
+    const r = this.residentsById.get(npc);
+    const c = this.deps.calendar();
+    return !!r && r.birthday.season === c.season && r.birthday.day === c.day;
+  }
+
+  canGift(npc: string): { ok: true } | { ok: false; reason: 'today' | 'week' } {
+    const days = this.state.gifts[npc] ?? [];
+    const t = this.today;
+    if (days.includes(t)) return { ok: false, reason: 'today' };
+    const weekStart = t - ((t - 1) % 7);
+    if (!this.isBirthday(npc) && days.filter((d) => d >= weekStart).length >= this.config.gifts.perWeek) return { ok: false, reason: 'week' };
+    return { ok: true };
+  }
+
+  /** Подарить предмет. Возвращает реакцию; изменения шкал, память, настроение, известные вкусы. */
+  giveGift(npc: string, itemId: string): { tier: GiftTier; line: string; birthday: boolean } | { error: 'today' | 'week' | 'unknown' } {
+    const res = this.residentsById.get(npc);
+    if (!res || !this.deps.item(itemId)) return { error: 'unknown' };
+    const can = this.canGift(npc);
+    if (!can.ok) return { error: can.reason };
+    const tier = this.giftTier(npc, itemId);
+    const cfg = this.config.gifts.tiers[tier];
+    const birthday = this.isBirthday(npc);
+    const mult = birthday ? this.config.gifts.birthdayMultiplier : 1;
+    for (const [k, v] of Object.entries(cfg.stats)) this.deps.relationships.adjust(npc, PLAYER_ID, k as RelationshipStat, v! * mult, this.today);
+    if (cfg.mood) this.setMood(npc, cfg.mood, 1);
+    (this.state.gifts[npc] ??= []).push(this.today);
+    this.state.gifts[npc] = this.state.gifts[npc].filter((d) => d > this.today - 14);
+    (this.state.known[npc] ??= {})[itemId] = tier;
+    const item = this.deps.item(itemId)!;
+    if (tier === 'love' || tier === 'hate' || birthday) {
+      this.deps.memory.remember({
+        owner: npc,
+        type: 'gift',
+        summary: `${birthday ? 'На день рождения ' : ''}подарил${tier === 'hate' ? ' неприятное' : ''}: ${item.name}`,
+        subjects: [PLAYER_ID],
+        importance: birthday ? 0.7 : 0.4,
+        valence: tier === 'hate' ? -0.6 : 0.7,
+        tags: ['gift', tier],
+        day: this.today,
+      });
+      this.addLog([npc], birthday ? `Подарок на день рождения: ${item.name}` : `${tier === 'love' ? 'Очень понравился' : 'Не понравился'} подарок: ${item.name}`, 1);
+    }
+    if (tier === 'love') this.eloquenceXp(`gift.love.${npc}.${itemId}`, 3);
+    return { tier, line: cfg.line, birthday };
+  }
+
+  // ---------- Красноречие ----------
+
+  /** Разовый опыт красноречия по уникальному ключу; дневной предел против гринда. */
+  eloquenceXp(key: string, amount: number): number {
+    if (this.state.eloquenceKeys.includes(key)) return 0;
+    this.state.eloquenceKeys.push(key);
+    return this.grantEloquence(amount);
+  }
+
+  /** Опыт за первый разговор с жителем за день (не за повторные разговоры). */
+  dailyTalk(npc: string): number {
+    const st = this.state.eloquenceToday;
+    if (st.day !== this.today) this.state.eloquenceToday = { day: this.today, xp: 0, talked: [] };
+    if (this.state.eloquenceToday.talked.includes(npc)) return 0;
+    this.state.eloquenceToday.talked.push(npc);
+    return this.grantEloquence(this.config.eloquence.dailyTalkXp);
+  }
+
+  private grantEloquence(amount: number): number {
+    const st = this.state.eloquenceToday.day === this.today ? this.state.eloquenceToday : (this.state.eloquenceToday = { day: this.today, xp: 0, talked: [] });
+    const room = Math.max(0, this.config.eloquence.maxPerDay - st.xp);
+    const give = Math.min(room, amount);
+    if (give <= 0) return 0;
+    st.xp += give;
+    this.deps.skills.addXp(this.config.eloquence.skill, give);
+    return give;
+  }
+
+  eloquenceLevel(): number {
+    return this.deps.skills.level(this.config.eloquence.skill);
+  }
+
+  // ---------- История, главы, тайны, слухи ----------
+
+  addLog(npcs: string[], text: string, importance = 1): void {
+    this.state.log.push({ day: this.today, npcs, text, importance });
+    if (this.state.log.length > 300) this.state.log.splice(0, this.state.log.length - 300);
+  }
+
+  logFor(npc: string): SocialLogEntry[] {
+    return this.state.log.filter((l) => l.npcs.includes(npc));
+  }
+
+  chapterSeen(id: string): boolean {
+    return this.state.chapters.includes(id);
+  }
+
+  markChapter(id: string): void {
+    if (!this.state.chapters.includes(id)) this.state.chapters.push(id);
+  }
+
+  revealSecret(id: string): void {
+    if (!this.state.secrets.includes(id)) this.state.secrets.push(id);
+  }
+
+  latestGossip(): string | null {
+    return this.state.gossip[this.state.gossip.length - 1]?.text ?? null;
+  }
+
+  /** Глава, которую пора показать на этой карте в это время. */
+  pendingChapter(mapId: string, minute: number): { arc: ArcData; chapter: ChapterData } | null {
+    const ctx = this.deps.scriptContext();
+    for (const arc of this.config.arcs)
+      for (const ch of arc.chapters) {
+        if (this.chapterSeen(ch.id) || ch.trigger.map !== mapId) continue;
+        if (ch.trigger.from && minute < hhmm(ch.trigger.from)) continue;
+        if (ch.trigger.to && minute >= hhmm(ch.trigger.to)) continue;
+        if (evaluateCondition(ch.availableWhen, ctx)) return { arc, chapter: ch };
+      }
+    return null;
+  }
+
+  /** Описание главы для дневника — вариант, соответствующий исходу. */
+  chapterSummary(ch: ChapterData): string {
+    const ctx = this.deps.scriptContext();
+    return ch.summary.find((s) => !s.when || evaluateCondition(s.when, ctx))?.text ?? '';
+  }
+
+  // ---------- День ----------
+
+  /**
+   * Ежедневная жизнь жителей без игрока: встречи по связям (шкалы немного дрейфуют
+   * по совместимости характеров и настроению), затухание обиды, автономные события.
+   * Вызывается из завершения дня; повторный вызов за тот же день ничего не делает.
+   */
+  async dailyTick(): Promise<string[]> {
+    const t = this.today;
+    if (this.state.lastTick >= t) return [];
+    this.state.lastTick = t;
+    const rel = this.deps.relationships;
+    const seed = this.deps.seed();
+    for (const tie of this.config.ties) {
+      if (hashRoll(seed, `tie|${tie.a}|${tie.b}|${t}`) > tie.frequency) continue;
+      const ra = this.residentsById.get(tie.a);
+      const rb = this.residentsById.get(tie.b);
+      if (!ra || !rb) continue;
+      const compat = compatibility(ra.personality, rb.personality);
+      for (const [from, to] of [[tie.a, tie.b], [tie.b, tie.a]]) {
+        const mood = this.mood(from);
+        const moodShift = mood === 'joyful' ? 1 : mood === 'angry' || mood === 'upset' ? -1 : 0;
+        rel.adjust(from, to, 'affection', Math.round((compat - 0.5) * 2 + moodShift * 0.5), t);
+        const r = rel.get(from, to);
+        if (r.stats.resentment > 0 && moodShift >= 0) rel.adjust(from, to, 'resentment', -1, t);
+      }
+    }
+    const fired: string[] = [];
+    const ctx = this.deps.scriptContext();
+    for (const ev of this.config.autonomous) {
+      const last = this.state.autonomous[ev.id];
+      if (last !== undefined && (ev.once || t - last < (ev.cooldownDays ?? 1))) continue;
+      if (ev.when && !evaluateCondition(ev.when, ctx)) continue;
+      if (hashRoll(seed, `auto|${ev.id}|${t}`) > ev.chance) continue;
+      const [a, b] = ev.pair;
+      if (ev.mutual && !(this.decide(a, b, ev.mutual) && this.decide(b, a, ev.mutual))) continue;
+      this.state.autonomous[ev.id] = t;
+      await applyEffects(ev.effects, ctx);
+      if (ev.gossip) {
+        this.state.gossip.push({ day: t, text: ev.gossip });
+        if (this.state.gossip.length > 20) this.state.gossip.shift();
+      }
+      fired.push(ev.id);
+    }
+    return fired;
+  }
+
+  // ---------- Расширение сценариев ----------
+
+  condition(c: Record<string, unknown>, ctx: ScriptContext): boolean | undefined {
+    if ('status' in c) {
+      const s = c.status as { a: string; b: string; is?: string; not?: string };
+      const a = s.a === 'player' ? PLAYER_ID : s.a;
+      const b = s.b === 'player' ? PLAYER_ID : s.b;
+      if (s.is && !this.deps.relationships.has(a, b, s.is as RelationshipStatus)) return false;
+      if (s.not && this.deps.relationships.has(a, b, s.not as RelationshipStatus)) return false;
+      return true;
+    }
+    if ('skill' in c) {
+      const s = c.skill as { id: string; level: number };
+      return this.deps.skills.level(s.id) >= s.level;
+    }
+    if ('mood' in c) {
+      const m = c.mood as { npc: string; is: string | string[] };
+      const cur = this.mood(m.npc);
+      return Array.isArray(m.is) ? m.is.includes(cur) : cur === m.is;
+    }
+    if ('chapter' in c) return this.chapterSeen(c.chapter as string);
+    if ('secret' in c) return this.state.secrets.includes(c.secret as string);
+    if ('season' in c) {
+      const want = c.season as string | string[];
+      const cur = this.deps.calendar().season;
+      return Array.isArray(want) ? want.includes(cur) : want === cur;
+    }
+    if ('minDay' in c) return this.today >= (c.minDay as number);
+    if ('seasonDay' in c) return this.deps.calendar().day >= (c.seasonDay as number);
+    void ctx;
+    return undefined;
+  }
+
+  effect(e: Record<string, unknown>, ctx: ScriptContext): boolean {
+    const rel = this.deps.relationships;
+    const pid = (x: string) => (x === 'player' ? PLAYER_ID : x);
+    if ('status' in e) {
+      const s = e.status as { a: string; b: string; set?: RelationshipStatus; clear?: RelationshipStatus[] };
+      for (const st of s.clear ?? []) rel.clearStatus(pid(s.a), pid(s.b), st);
+      if (s.set) rel.setStatus(pid(s.a), pid(s.b), s.set);
+      return true;
+    }
+    if ('mood' in e) {
+      const m = e.mood as { npc: string; mood: string; days?: number };
+      this.setMood(m.npc, m.mood, m.days ?? 1);
+      return true;
+    }
+    if ('decide' in e) {
+      const d = e.decide as { npc: string; about: string; kind: string; flag: string; bonus?: number };
+      const yes = this.decide(d.npc, pid(d.about), d.kind, d.bonus ?? 0);
+      this.state.decisions[d.flag] = yes;
+      this.deps.setFlag(d.flag, yes);
+      return true;
+    }
+    if ('chapter' in e) {
+      this.markChapter(e.chapter as string);
+      return true;
+    }
+    if ('secret' in e) {
+      this.revealSecret(e.secret as string);
+      return true;
+    }
+    if ('eloquenceXp' in e) {
+      const x = e.eloquenceXp as { key: string; amount: number };
+      this.eloquenceXp(x.key, x.amount);
+      return true;
+    }
+    if ('log' in e) {
+      const l = e.log as { npc: string[]; text: string; importance?: number };
+      this.addLog(l.npc, l.text, l.importance ?? 1);
+      return true;
+    }
+    void ctx;
+    return false;
+  }
+
+  // ---------- Сохранение ----------
+
+  serialize(): SocialState {
+    return structuredClone(this.state);
+  }
+
+  deserialize(s: Partial<SocialState>): void {
+    this.state = { ...emptyState(), ...structuredClone(s) };
+  }
+
+  reset(): void {
+    this.state = emptyState();
+  }
+}
+
+function hhmm(s: string): number {
+  const [h, m] = s.split(':').map(Number);
+  return h * 60 + m;
+}
+
+/** Совместимость характеров 0..1 (чем ближе черты, тем легче общаться). */
+export function compatibility(a: PersonalityData, b: PersonalityData): number {
+  const keys = ['openness', 'conscientiousness', 'extraversion', 'agreeableness'] as const;
+  const diff = keys.reduce((s, k) => s + Math.abs(a[k] - b[k]), 0) / keys.length;
+  const calm = 1 - (a.neuroticism + b.neuroticism) / 4;
+  return Math.max(0, Math.min(1, (1 - diff) * 0.7 + calm * 0.3));
+}

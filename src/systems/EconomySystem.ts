@@ -25,6 +25,8 @@ export interface ShopStockEntry {
   price: number;
   /** Открытие (UnlockSystem), без которого товар не виден. */
   requires?: string;
+  /** Флаг мира (последствия сюжета), без которого товар не виден. */
+  requiresFlag?: string;
 }
 
 export interface ShopDefinition {
@@ -234,9 +236,12 @@ export class ShopSystem {
     return minute >= parseHHMM(d.hours.open) && minute < parseHHMM(d.hours.close);
   }
 
-  /** Товары, видимые сейчас (с учётом открытий). */
+  /** Проверка флагов мира для товаров с requiresFlag (задаёт сессия). */
+  hasFlag: (f: string) => boolean = () => false;
+
+  /** Товары, видимые сейчас (с учётом открытий и последствий сюжета). */
   stock(id: string, hasUnlock: (u: string) => boolean): ShopStockEntry[] {
-    return (this.shops.get(id)?.stock ?? []).filter((s) => !s.requires || hasUnlock(s.requires));
+    return (this.shops.get(id)?.stock ?? []).filter((s) => (!s.requires || hasUnlock(s.requires)) && (!s.requiresFlag || this.hasFlag(s.requiresFlag)));
   }
 
   /** Проверка покупки без изменений. */

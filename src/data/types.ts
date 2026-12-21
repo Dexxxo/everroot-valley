@@ -216,6 +216,7 @@ export type Condition =
   | { flag: string; equals?: unknown; exists?: boolean }
   | { var: string; equals?: unknown; in?: unknown[]; gte?: number; lt?: number }
   | { relationship: { from?: string; to: string; stat: RelationshipStat; gte?: number; lte?: number } }
+  | SocialCondition
   | { all: Condition[] }
   | { any: Condition[] }
   | { not: Condition };
@@ -223,9 +224,32 @@ export type Condition =
 export type Effect =
   | { set: string; value: unknown }
   | { relationship: { from?: string; to: string; stat: RelationshipStat; delta: number } }
-  | { memory: { owner: string; type: string; summary: string; importance?: number; valence?: number; tags?: string[] } }
+  | { memory: { owner: string; type: string; summary: string; importance?: number; valence?: number; tags?: string[]; subjects?: string[] } }
   | { reputation: { community: string; delta: number } }
-  | { action: string; args?: Record<string, unknown> };
+  | { action: string; args?: Record<string, unknown> }
+  | SocialEffect;
+
+/**
+ * Этап 04.2: условия социальной симуляции. Обрабатываются ScriptContext.extension
+ * (SocialSystem), поэтому новые виды условий не требуют правки движка сценариев.
+ */
+export type SocialCondition =
+  | { status: { a: string; b: string; is?: string; not?: string } }
+  | { skill: { id: string; level: number } }
+  | { mood: { npc: string; is: string | string[] } }
+  | { chapter: string }
+  | { secret: string }
+  | { season: string | string[] };
+
+/** Этап 04.2: эффекты социальной симуляции (SocialSystem). */
+export type SocialEffect =
+  | { status: { a: string; b: string; set?: string; clear?: string[] } }
+  | { mood: { npc: string; mood: string; days?: number } }
+  | { decide: { npc: string; about: string; kind: string; flag: string; bonus?: number } }
+  | { chapter: string }
+  | { secret: string }
+  | { eloquenceXp: { key: string; amount: number } }
+  | { log: { npc: string[]; text: string; importance?: number } };
 
 export type SlotPosition = 'left' | 'center' | 'right' | 'farLeft' | 'farRight';
 export type Transition = 'cut' | 'fade' | 'dissolve' | 'slide';
@@ -307,6 +331,8 @@ export interface ItemUse {
   overlay?: string;
   /** entity id -> [предмет, количество] при уборке объекта. */
   yield?: Record<string, [string, number]>;
+  /** Дополнительная находка с шансом: entity id → [предмет, количество, шанс 0..1]. */
+  bonusYield?: Record<string, [string, number, number]>;
   restore?: Partial<Record<'health' | 'energy' | 'mana', number>>;
   effect?: string;
   /** Фермерский инструмент: обработка земли или полив (FarmActionController). */

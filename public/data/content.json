@@ -3,7 +3,8 @@
   "scripts": [
     "cutscenes/intro.json",
     "dialogues/farm.json",
-    "dialogues/settlement.json"
+    "dialogues/settlement.json",
+    "dialogues/faris_selin.json"
   ],
   "maps": {
     "map.farm": "maps/farm.tmj",
@@ -102,5 +103,8 @@
     "weather": "weather.json",
     "npcs": "npcs.json",
     "mail": "mail.json"
+  },
+  "stage4": {
+    "social": "social.json"
   }
 }

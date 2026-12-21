@@ -1,0 +1,1158 @@
+{
+  "version": 1,
+  "statusLabels": {
+    "stranger": "Незнакомцы",
+    "acquaintance": "Знакомые",
+    "friend": "Друзья",
+    "close_friend": "Близкие друзья",
+    "in_love": "Влюблённые",
+    "couple": "Пара",
+    "dating": "Пара",
+    "engaged": "Помолвлены",
+    "married": "Супруги",
+    "separated": "Живут раздельно",
+    "ex": "Бывшие партнёры",
+    "rival": "Соперники",
+    "enemy": "Враждуют",
+    "family": "Семья"
+  },
+  "moods": [
+    {
+      "id": "joyful",
+      "label": "Радостное",
+      "emotion": "happy"
+    },
+    {
+      "id": "content",
+      "label": "Спокойное",
+      "emotion": "neutral"
+    },
+    {
+      "id": "thoughtful",
+      "label": "Задумчивое",
+      "emotion": "thoughtful"
+    },
+    {
+      "id": "sad",
+      "label": "Грустное",
+      "emotion": "sad"
+    },
+    {
+      "id": "upset",
+      "label": "Расстроенное",
+      "emotion": "sad"
+    },
+    {
+      "id": "angry",
+      "label": "Сердитое",
+      "emotion": "angry"
+    }
+  ],
+  "defaultMood": "content",
+  "gifts": {
+    "perDay": 1,
+    "perWeek": 2,
+    "birthdayMultiplier": 4,
+    "tiers": {
+      "love": {
+        "stats": {
+          "affection": 8,
+          "trust": 2,
+          "resentment": -3
+        },
+        "mood": "joyful",
+        "line": "Как вы угадали? Это именно то, что я люблю!"
+      },
+      "like": {
+        "stats": {
+          "affection": 4,
+          "trust": 1
+        },
+        "line": "Спасибо, очень приятно."
+      },
+      "neutral": {
+        "stats": {
+          "affection": 1
+        },
+        "line": "Спасибо."
+      },
+      "dislike": {
+        "stats": {
+          "affection": -3,
+          "resentment": 2
+        },
+        "line": "Хм… спасибо, наверное."
+      },
+      "hate": {
+        "stats": {
+          "affection": -8,
+          "trust": -2,
+          "resentment": 6
+        },
+        "mood": "upset",
+        "line": "Это… шутка такая? Заберите."
+      }
+    }
+  },
+  "eloquence": {
+    "skill": "eloquence",
+    "dailyTalkXp": 4,
+    "maxPerDay": 24
+  },
+  "residents": [
+    {
+      "id": "npc.thomas",
+      "name": "Томас",
+      "age": 43,
+      "profession": "Владелец семенной лавки",
+      "birthday": {
+        "season": "autumn",
+        "day": 3
+      },
+      "cast": "npc.thomas",
+      "metFlag": "npc.thomas.met",
+      "about": "Практичный и спокойный. Ценит честность и надёжность, не любит торговаться.",
+      "personality": {
+        "openness": 0.35,
+        "conscientiousness": 0.85,
+        "extraversion": 0.4,
+        "agreeableness": 0.65,
+        "neuroticism": 0.25,
+        "traits": [
+          "практичный",
+          "спокойный",
+          "честный"
+        ],
+        "values": {
+          "stability": 0.8,
+          "family": 0.6,
+          "craft": 0.6,
+          "art": 0.2,
+          "freedom": 0.3
+        }
+      },
+      "gifts": {
+        "love": [
+          "item.food_berry_tea"
+        ],
+        "like": [
+          "tag:vegetable",
+          "item.wood"
+        ],
+        "dislike": [
+          "item.fiber"
+        ],
+        "hate": [
+          "item.parsnip"
+        ]
+      },
+      "secrets": [
+        {
+          "id": "thomas.wife",
+          "title": "Почему Томас один",
+          "text": "Лавку Томас открыл вместе с женой. Она уехала к сестре на побережье «на одно лето» девять лет назад и не вернулась. Он до сих пор держит на прилавке её весы."
+        }
+      ]
+    },
+    {
+      "id": "npc.faris",
+      "name": "Фарис",
+      "age": 46,
+      "profession": "Ювелир",
+      "birthday": {
+        "season": "summer",
+        "day": 9
+      },
+      "cast": "npc.faris",
+      "metFlag": "npc.faris.met",
+      "about": "Ювелир Эвервуда. Упорный, гордится ремеслом, заботлив — и ревнив больше, чем готов признать.",
+      "personality": {
+        "openness": 0.35,
+        "conscientiousness": 0.85,
+        "extraversion": 0.4,
+        "agreeableness": 0.55,
+        "neuroticism": 0.6,
+        "traits": [
+          "упорный",
+          "заботливый",
+          "ревнивый",
+          "гордый ремеслом"
+        ],
+        "values": {
+          "family": 0.9,
+          "craft": 0.8,
+          "stability": 0.7,
+          "art": 0.2,
+          "freedom": 0.1
+        }
+      },
+      "gifts": {
+        "love": [
+          "item.quartz"
+        ],
+        "like": [
+          "item.stone",
+          "item.food_berry_tea"
+        ],
+        "dislike": [
+          "item.fiber",
+          "item.peas"
+        ],
+        "hate": [
+          "item.fertilizer_basic"
+        ]
+      },
+      "secrets": [
+        {
+          "id": "faris.letter",
+          "title": "Неотправленное письмо",
+          "text": "В ящике верстака Фарис хранит письмо, которое не отправил двадцать лет назад: его звали учиться в столичную мастерскую, а он остался ради семьи. Он боится, что Селин уедет так, как когда-то мог уехать он."
+        }
+      ]
+    },
+    {
+      "id": "npc.selin",
+      "name": "Селин",
+      "age": 41,
+      "profession": "Художница",
+      "birthday": {
+        "season": "spring",
+        "day": 22
+      },
+      "cast": "npc.selin",
+      "metFlag": "npc.selin.met",
+      "about": "Пишет пейзажи долины прямо на площади. Мечтательная, наблюдательная, тёплая и очень упрямая.",
+      "personality": {
+        "openness": 0.9,
+        "conscientiousness": 0.4,
+        "extraversion": 0.6,
+        "agreeableness": 0.6,
+        "neuroticism": 0.45,
+        "traits": [
+          "мечтательная",
+          "наблюдательная",
+          "упрямая",
+          "тёплая"
+        ],
+        "values": {
+          "art": 0.95,
+          "freedom": 0.7,
+          "family": 0.6,
+          "stability": 0.2,
+          "craft": 0.4
+        }
+      },
+      "gifts": {
+        "love": [
+          "item.pendant_quartz",
+          "item.decor.flower_vase"
+        ],
+        "like": [
+          "tag:vegetable",
+          "item.food_berry_tea",
+          "item.ring_copper"
+        ],
+        "dislike": [
+          "item.stone",
+          "item.wood"
+        ],
+        "hate": [
+          "item.fertilizer_basic"
+        ]
+      },
+      "secrets": [
+        {
+          "id": "selin.sketches",
+          "title": "Альбом с набросками",
+          "text": "Каждое утро Селин рисует руки Фариса над верстаком. Целый альбом, который она никому не показывает — даже ему."
+        }
+      ]
+    },
+    {
+      "id": "npc.irvin",
+      "name": "Ирвин Ленц",
+      "age": 44,
+      "profession": "Галерист из Валемонта",
+      "birthday": {
+        "season": "autumn",
+        "day": 14
+      },
+      "cast": "npc.irvin",
+      "metFlag": "npc.irvin.met",
+      "about": "Владелец галереи в городе Валемонт. Обаятельный, деловой, говорит об искусстве так, будто от него зависит жизнь.",
+      "personality": {
+        "openness": 0.8,
+        "conscientiousness": 0.7,
+        "extraversion": 0.8,
+        "agreeableness": 0.5,
+        "neuroticism": 0.3,
+        "traits": [
+          "обаятельный",
+          "честолюбивый",
+          "знаток искусства"
+        ],
+        "values": {
+          "art": 0.9,
+          "success": 0.8,
+          "freedom": 0.6,
+          "family": 0.3,
+          "stability": 0.3
+        }
+      },
+      "gifts": {
+        "love": [
+          "item.decor.candle"
+        ],
+        "like": [
+          "item.food_berry_tea",
+          "item.ring_copper"
+        ],
+        "dislike": [
+          "tag:vegetable"
+        ],
+        "hate": [
+          "item.fertilizer_basic"
+        ]
+      },
+      "secrets": [
+        {
+          "id": "irvin.past",
+          "title": "Брошенная кисть",
+          "text": "Когда-то Ирвин сам был художником и бросил кисть после провала первой выставки. В Селин он видит то, чего не добился сам."
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "a": "npc.faris",
+      "b": "npc.selin",
+      "stats": {
+        "trust": 45,
+        "respect": 55,
+        "affection": 60,
+        "resentment": 15
+      },
+      "back": {
+        "trust": 50,
+        "respect": 50,
+        "affection": 55,
+        "resentment": 20
+      },
+      "statuses": [
+        "married",
+        "family"
+      ],
+      "family": "spouse"
+    },
+    {
+      "a": "npc.thomas",
+      "b": "npc.faris",
+      "stats": {
+        "trust": 25,
+        "respect": 40,
+        "affection": 20
+      },
+      "statuses": [
+        "acquaintance"
+      ]
+    },
+    {
+      "a": "npc.thomas",
+      "b": "npc.selin",
+      "stats": {
+        "trust": 20,
+        "respect": 30,
+        "affection": 25
+      },
+      "statuses": [
+        "acquaintance"
+      ]
+    },
+    {
+      "a": "npc.selin",
+      "b": "npc.irvin",
+      "stats": {
+        "trust": 10,
+        "respect": 45,
+        "affection": 15
+      },
+      "back": {
+        "trust": 15,
+        "respect": 60,
+        "affection": 25
+      },
+      "statuses": [
+        "acquaintance"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "accept_compromise",
+      "label": "Согласиться на компромисс",
+      "stats": {
+        "trust": 0.6,
+        "affection": 0.4,
+        "resentment": -0.8
+      },
+      "personality": {
+        "agreeableness": 0.8,
+        "openness": 0.4
+      },
+      "values": {
+        "family": 0.3
+      },
+      "base": -0.05,
+      "noise": 0.15
+    },
+    {
+      "id": "go_to_city",
+      "label": "Уехать на выставку в город",
+      "stats": {
+        "affection": -0.3,
+        "resentment": 0.6
+      },
+      "personality": {
+        "openness": 0.5
+      },
+      "values": {
+        "art": 0.6,
+        "freedom": 0.4,
+        "family": -0.5
+      },
+      "base": -0.05,
+      "noise": 0.12
+    },
+    {
+      "id": "stay_together",
+      "label": "Сохранить брак",
+      "stats": {
+        "trust": 0.7,
+        "affection": 0.8,
+        "respect": 0.3,
+        "resentment": -1.0
+      },
+      "values": {
+        "family": 0.5,
+        "freedom": -0.2
+      },
+      "memory": 0.5,
+      "moods": {
+        "angry": -0.3,
+        "upset": -0.2,
+        "joyful": 0.2
+      },
+      "base": -0.1,
+      "noise": 0.12
+    },
+    {
+      "id": "new_love",
+      "label": "Ответить на чувства",
+      "stats": {
+        "affection": 0.9,
+        "trust": 0.4
+      },
+      "values": {
+        "freedom": 0.3,
+        "art": 0.3,
+        "family": -0.3
+      },
+      "base": -0.35,
+      "noise": 0.12
+    },
+    {
+      "id": "reconcile_small",
+      "label": "Помириться после ссоры",
+      "stats": {
+        "affection": 0.5,
+        "trust": 0.3,
+        "resentment": -0.6
+      },
+      "personality": {
+        "agreeableness": 0.6
+      },
+      "base": 0.05,
+      "noise": 0.2
+    },
+    {
+      "id": "befriend",
+      "label": "Подружиться",
+      "stats": {
+        "trust": 0.6,
+        "respect": 0.4,
+        "affection": 0.5
+      },
+      "personality": {
+        "extraversion": 0.3
+      },
+      "base": -0.15,
+      "noise": 0.1
+    },
+    {
+      "id": "accept_help",
+      "label": "Принять помощь",
+      "stats": {
+        "trust": 0.8,
+        "affection": 0.4
+      },
+      "personality": {
+        "agreeableness": 0.3
+      },
+      "base": 0,
+      "noise": 0.1
+    }
+  ],
+  "ties": [
+    {
+      "a": "npc.thomas",
+      "b": "npc.faris",
+      "frequency": 0.5
+    },
+    {
+      "a": "npc.thomas",
+      "b": "npc.selin",
+      "frequency": 0.3
+    },
+    {
+      "a": "npc.faris",
+      "b": "npc.selin",
+      "frequency": 0.9
+    }
+  ],
+  "autonomous": [
+    {
+      "id": "auto.fs.quarrel",
+      "pair": [
+        "npc.faris",
+        "npc.selin"
+      ],
+      "when": {
+        "all": [
+          {
+            "status": {
+              "a": "npc.faris",
+              "b": "npc.selin",
+              "is": "married"
+            }
+          },
+          {
+            "relationship": {
+              "from": "npc.faris",
+              "to": "npc.selin",
+              "stat": "resentment",
+              "gte": 30
+            }
+          }
+        ]
+      },
+      "chance": 0.35,
+      "cooldownDays": 3,
+      "effects": [
+        {
+          "relationship": {
+            "from": "npc.faris",
+            "to": "npc.selin",
+            "stat": "resentment",
+            "delta": 5
+          }
+        },
+        {
+          "relationship": {
+            "from": "npc.selin",
+            "to": "npc.faris",
+            "stat": "resentment",
+            "delta": 5
+          }
+        },
+        {
+          "mood": {
+            "npc": "npc.faris",
+            "mood": "angry"
+          }
+        },
+        {
+          "mood": {
+            "npc": "npc.selin",
+            "mood": "upset"
+          }
+        },
+        {
+          "log": {
+            "npc": [
+              "npc.faris",
+              "npc.selin"
+            ],
+            "text": "Размолвка дома: вечером в мастерской было громко.",
+            "importance": 0
+          }
+        }
+      ],
+      "gossip": "Говорят, у Фариса и Селин опять размолвка — вечером в мастерской было громко."
+    },
+    {
+      "id": "auto.fs.makeup",
+      "pair": [
+        "npc.faris",
+        "npc.selin"
+      ],
+      "mutual": "reconcile_small",
+      "when": {
+        "all": [
+          {
+            "status": {
+              "a": "npc.faris",
+              "b": "npc.selin",
+              "is": "married"
+            }
+          },
+          {
+            "relationship": {
+              "from": "npc.selin",
+              "to": "npc.faris",
+              "stat": "resentment",
+              "gte": 20
+            }
+          }
+        ]
+      },
+      "chance": 0.4,
+      "cooldownDays": 4,
+      "effects": [
+        {
+          "relationship": {
+            "from": "npc.faris",
+            "to": "npc.selin",
+            "stat": "resentment",
+            "delta": -12
+          }
+        },
+        {
+          "relationship": {
+            "from": "npc.selin",
+            "to": "npc.faris",
+            "stat": "resentment",
+            "delta": -12
+          }
+        },
+        {
+          "relationship": {
+            "from": "npc.faris",
+            "to": "npc.selin",
+            "stat": "affection",
+            "delta": 4
+          }
+        },
+        {
+          "relationship": {
+            "from": "npc.selin",
+            "to": "npc.faris",
+            "stat": "affection",
+            "delta": 4
+          }
+        },
+        {
+          "mood": {
+            "npc": "npc.faris",
+            "mood": "content"
+          }
+        },
+        {
+          "mood": {
+            "npc": "npc.selin",
+            "mood": "joyful"
+          }
+        },
+        {
+          "log": {
+            "npc": [
+              "npc.faris",
+              "npc.selin"
+            ],
+            "text": "Помирились после размолвки — гуляли вместе у реки.",
+            "importance": 0
+          }
+        }
+      ],
+      "gossip": "Видели, как Фарис и Селин вместе гуляли у реки. Кажется, помирились."
+    },
+    {
+      "id": "auto.thomas_faris.friends",
+      "pair": [
+        "npc.thomas",
+        "npc.faris"
+      ],
+      "mutual": "befriend",
+      "once": true,
+      "when": {
+        "all": [
+          {
+            "not": {
+              "status": {
+                "a": "npc.thomas",
+                "b": "npc.faris",
+                "is": "friend"
+              }
+            }
+          },
+          {
+            "relationship": {
+              "from": "npc.thomas",
+              "to": "npc.faris",
+              "stat": "affection",
+              "gte": 24
+            }
+          }
+        ]
+      },
+      "chance": 0.3,
+      "effects": [
+        {
+          "status": {
+            "a": "npc.thomas",
+            "b": "npc.faris",
+            "set": "friend"
+          }
+        },
+        {
+          "log": {
+            "npc": [
+              "npc.thomas",
+              "npc.faris"
+            ],
+            "text": "Томас и Фарис стали друзьями: по пятницам играют в шашки у лавки."
+          }
+        },
+        {
+          "memory": {
+            "owner": "npc.thomas",
+            "type": "friendship",
+            "summary": "Подружился с Фарисом.",
+            "importance": 0.6,
+            "valence": 0.6,
+            "subjects": [
+              "npc.faris"
+            ]
+          }
+        }
+      ],
+      "gossip": "Томас и Фарис теперь по пятницам играют в шашки у лавки. Кто бы мог подумать."
+    },
+    {
+      "id": "auto.selin_irvin.letters",
+      "pair": [
+        "npc.selin",
+        "npc.irvin"
+      ],
+      "when": {
+        "all": [
+          {
+            "flag": "arc.fs.selin_away"
+          },
+          {
+            "season": "summer"
+          }
+        ]
+      },
+      "chance": 0.5,
+      "cooldownDays": 2,
+      "effects": [
+        {
+          "relationship": {
+            "from": "npc.selin",
+            "to": "npc.irvin",
+            "stat": "affection",
+            "delta": 3
+          }
+        },
+        {
+          "relationship": {
+            "from": "npc.irvin",
+            "to": "npc.selin",
+            "stat": "affection",
+            "delta": 4
+          }
+        },
+        {
+          "relationship": {
+            "from": "npc.selin",
+            "to": "npc.irvin",
+            "stat": "trust",
+            "delta": 2
+          }
+        }
+      ],
+      "gossip": "Почтальон жалуется: письма из Валемонта для Фариса приходят всё реже."
+    },
+    {
+      "id": "auto.faris.lonely",
+      "pair": [
+        "npc.faris",
+        "npc.selin"
+      ],
+      "when": {
+        "all": [
+          {
+            "flag": "arc.fs.selin_away"
+          },
+          {
+            "season": "summer"
+          }
+        ]
+      },
+      "chance": 0.4,
+      "cooldownDays": 3,
+      "effects": [
+        {
+          "relationship": {
+            "from": "npc.faris",
+            "to": "npc.selin",
+            "stat": "resentment",
+            "delta": 3
+          }
+        },
+        {
+          "mood": {
+            "npc": "npc.faris",
+            "mood": "sad",
+            "days": 2
+          }
+        }
+      ],
+      "gossip": "Мастерская Фариса теперь закрывается сразу после обеда."
+    }
+  ],
+  "arcs": [
+    {
+      "id": "arc.faris_selin",
+      "title": "Фарис и Селин",
+      "residents": [
+        "npc.faris",
+        "npc.selin",
+        "npc.irvin"
+      ],
+      "chapters": [
+        {
+          "id": "fs.ch1",
+          "title": "Мастерская и мольберт",
+          "availableWhen": {
+            "minDay": 3
+          },
+          "trigger": {
+            "map": "map.settlement",
+            "from": "09:30",
+            "to": "16:00"
+          },
+          "script": "dialogue.fs.ch1",
+          "summary": [
+            {
+              "text": "Знакомство на площади. Селин ловит свет над мельницей, Фарис напоминает о заказах. Они любят друг друга — и говорят о разном."
+            }
+          ]
+        },
+        {
+          "id": "fs.ch2",
+          "title": "Письмо из Валемонта",
+          "availableWhen": {
+            "all": [
+              {
+                "chapter": "fs.ch1"
+              },
+              {
+                "minDay": 13
+              }
+            ]
+          },
+          "trigger": {
+            "map": "map.settlement",
+            "from": "10:00",
+            "to": "18:00"
+          },
+          "script": "dialogue.fs.ch2",
+          "summary": [
+            {
+              "when": {
+                "flag": "arc.fs.compromise"
+              },
+              "text": "Галерист Ирвин Ленц позвал Селин на лето в Валемонт. Вы предложили выставку в Эвервуде — и оба согласились."
+            },
+            {
+              "when": {
+                "flag": "arc.fs.selin_away"
+              },
+              "text": "Галерист Ирвин Ленц позвал Селин на лето в Валемонт. Она решила ехать. Фарис остался в мастерской."
+            },
+            {
+              "text": "Галерист Ирвин Ленц позвал Селин на лето в Валемонт. Селин отказалась — слишком спокойно."
+            }
+          ]
+        },
+        {
+          "id": "fs.ch3a",
+          "title": "Выставка на площади",
+          "availableWhen": {
+            "all": [
+              {
+                "chapter": "fs.ch2"
+              },
+              {
+                "flag": "arc.fs.compromise"
+              },
+              {
+                "minDay": 33
+              }
+            ]
+          },
+          "trigger": {
+            "map": "map.settlement",
+            "from": "09:30",
+            "to": "16:00"
+          },
+          "script": "dialogue.fs.ch3a",
+          "summary": [
+            {
+              "when": {
+                "flag": "arc.fs.irvin_orders_frames"
+              },
+              "text": "Выставка Селин собрала весь Эвервуд. Ирвин заказал у Фариса сорок рам — ревность уступила ремеслу."
+            },
+            {
+              "when": {
+                "status": {
+                  "a": "npc.faris",
+                  "b": "npc.irvin",
+                  "is": "rival"
+                }
+              },
+              "text": "Выставка Селин собрала весь Эвервуд. Ирвин зовёт её в Валемонт осенью, и Фарис видит в нём соперника."
+            },
+            {
+              "text": "Выставка Селин собрала весь Эвервуд. Ирвин зовёт её в Валемонт осенью."
+            }
+          ]
+        },
+        {
+          "id": "fs.ch3b",
+          "title": "Пустой мольберт",
+          "availableWhen": {
+            "all": [
+              {
+                "chapter": "fs.ch2"
+              },
+              {
+                "flag": "arc.fs.selin_away"
+              },
+              {
+                "minDay": 33
+              }
+            ]
+          },
+          "trigger": {
+            "map": "map.settlement",
+            "from": "09:30",
+            "to": "16:00"
+          },
+          "script": "dialogue.fs.ch3b",
+          "summary": [
+            {
+              "when": {
+                "flag": "arc.fs.player_supported"
+              },
+              "text": "Лето без Селин. Фарис принял вашу поддержку — теперь вы пьёте у него чай, пахнущий сеном."
+            },
+            {
+              "text": "Лето без Селин. Мастерская закрывается после обеда, мольберт укрыт мешковиной."
+            }
+          ]
+        },
+        {
+          "id": "fs.ch3c",
+          "title": "Несказанное",
+          "availableWhen": {
+            "all": [
+              {
+                "chapter": "fs.ch2"
+              },
+              {
+                "flag": "arc.fs.selin_stays"
+              },
+              {
+                "minDay": 33
+              }
+            ]
+          },
+          "trigger": {
+            "map": "map.settlement",
+            "from": "09:30",
+            "to": "16:00"
+          },
+          "script": "dialogue.fs.ch3c",
+          "summary": [
+            {
+              "when": {
+                "flag": "arc.fs.selin_paints_again"
+              },
+              "text": "Селин осталась и перестала писать. Вы уговорили её на один набросок — для себя."
+            },
+            {
+              "when": {
+                "flag": "arc.fs.faris_knows"
+              },
+              "text": "Селин осталась и перестала писать. Фарис узнал об этом от вас и принёс новые краски."
+            },
+            {
+              "text": "Селин осталась и перестала писать. Фарис не заметил."
+            }
+          ]
+        },
+        {
+          "id": "fs.ch4",
+          "title": "Решение",
+          "availableWhen": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "chapter": "fs.ch3a"
+                  },
+                  {
+                    "chapter": "fs.ch3b"
+                  },
+                  {
+                    "chapter": "fs.ch3c"
+                  }
+                ]
+              },
+              {
+                "minDay": 63
+              }
+            ]
+          },
+          "trigger": {
+            "map": "map.settlement",
+            "from": "16:00",
+            "to": "21:00"
+          },
+          "script": "dialogue.fs.ch4",
+          "summary": [
+            {
+              "when": {
+                "flag": "arc.fs.together"
+              },
+              "text": "Осенний вечер в мастерской. Ирвин звал Селин в Валемонт насовсем. Фарис попросил её остаться — и она осталась."
+            },
+            {
+              "when": {
+                "flag": "arc.fs.selin_irvin"
+              },
+              "text": "Осенний вечер в мастерской. Селин ушла от Фариса. В Эвервуде говорят о письмах из Валемонта."
+            },
+            {
+              "text": "Осенний вечер в мастерской. Фарис и Селин решили жить раздельно."
+            }
+          ]
+        },
+        {
+          "id": "fs.ch5a",
+          "title": "Новые клятвы",
+          "availableWhen": {
+            "all": [
+              {
+                "chapter": "fs.ch4"
+              },
+              {
+                "flag": "arc.fs.together"
+              },
+              {
+                "minDay": 87
+              }
+            ]
+          },
+          "trigger": {
+            "map": "map.settlement",
+            "from": "17:00",
+            "to": "22:00"
+          },
+          "script": "dialogue.fs.ch5a",
+          "summary": [
+            {
+              "text": "Зимой на площади Фарис и Селин второй раз сказали друг другу «да». Кольцо — из кварца с вашей фермы."
+            }
+          ]
+        },
+        {
+          "id": "fs.ch5b",
+          "title": "Дилижанс на Валемонт",
+          "availableWhen": {
+            "all": [
+              {
+                "chapter": "fs.ch4"
+              },
+              {
+                "flag": "arc.fs.selin_irvin"
+              },
+              {
+                "minDay": 87
+              }
+            ]
+          },
+          "trigger": {
+            "map": "map.settlement",
+            "from": "09:00",
+            "to": "15:00"
+          },
+          "script": "dialogue.fs.ch5b",
+          "summary": [
+            {
+              "when": {
+                "flag": "arc.fs.friends_after"
+              },
+              "text": "Селин уехала с Ирвином в Валемонт. Она пишет Фарису — как другу."
+            },
+            {
+              "text": "Селин уехала с Ирвином в Валемонт. Фарис остался в мастерской."
+            }
+          ]
+        },
+        {
+          "id": "fs.ch5c",
+          "title": "Мастерская у западной дороги",
+          "availableWhen": {
+            "all": [
+              {
+                "chapter": "fs.ch4"
+              },
+              {
+                "flag": "arc.fs.selin_studio"
+              },
+              {
+                "minDay": 87
+              }
+            ]
+          },
+          "trigger": {
+            "map": "map.settlement",
+            "from": "10:00",
+            "to": "17:00"
+          },
+          "script": "dialogue.fs.ch5c",
+          "summary": [
+            {
+              "when": {
+                "status": {
+                  "a": "npc.faris",
+                  "b": "npc.selin",
+                  "is": "friend"
+                }
+              },
+              "text": "Селин открыла мастерскую в Эвервуде. Бывшие супруги стали добрыми соседями — Фарис учит детей делать рамы."
+            },
+            {
+              "text": "Селин открыла мастерскую в Эвервуде. Фарис принёс раму для витрины."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

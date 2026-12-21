@@ -62,6 +62,27 @@
           "requires": "unlock.blueprint.chest"
         }
       ]
+    },
+    {
+      "id": "shop.jeweler",
+      "name": "Ювелирная мастерская Фариса",
+      "keeper": "npc.faris",
+      "keeperNode": "workshop",
+      "hours": {
+        "open": "09:00",
+        "close": "18:00"
+      },
+      "stock": [
+        {
+          "item": "item.ring_copper",
+          "price": 150
+        },
+        {
+          "item": "item.pendant_quartz",
+          "price": 320,
+          "requiresFlag": "arc.fs.exhibition_local"
+        }
+      ]
     }
   ]
 }

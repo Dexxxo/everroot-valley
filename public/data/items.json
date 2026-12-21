@@ -137,6 +137,18 @@
             "item.stone",
             8
           ]
+        },
+        "bonusYield": {
+          "entity.rock_small": [
+            "item.quartz",
+            1,
+            0.25
+          ],
+          "entity.rock_large": [
+            "item.quartz",
+            2,
+            0.6
+          ]
         }
       }
     },
@@ -371,6 +383,43 @@
         "clip": "plant",
         "fertilizer": "fertilizer.basic"
       }
+    },
+    {
+      "id": "item.quartz",
+      "name": "Кварц",
+      "description": "Прозрачный кристалл из камней на ферме. Ювелиры его ценят.",
+      "icon": "item.quartz",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 30,
+      "tags": [
+        "gem",
+        "mineral"
+      ]
+    },
+    {
+      "id": "item.ring_copper",
+      "name": "Медное колечко",
+      "description": "Простое кольцо работы Фариса. Хороший подарок.",
+      "icon": "item.ring_copper",
+      "category": "gift",
+      "maxStack": 99,
+      "basePrice": 75,
+      "tags": [
+        "jewelry"
+      ]
+    },
+    {
+      "id": "item.pendant_quartz",
+      "name": "Кулон с кварцем",
+      "description": "Кварц в серебре. Фарис сделал серию к выставке Селин.",
+      "icon": "item.pendant_quartz",
+      "category": "gift",
+      "maxStack": 99,
+      "basePrice": 160,
+      "tags": [
+        "jewelry"
+      ]
     }
   ]
 }

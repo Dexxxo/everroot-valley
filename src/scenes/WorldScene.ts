@@ -20,6 +20,7 @@ import { openLetter, openShipping, openShop, showShippingReport } from '../ui/Fa
 import { FarmLayer } from '../world/FarmLayer';
 import { NpcController } from '../world/NpcController';
 import { FarmActionController } from '../world/FarmActions';
+import { hashRoll } from '../systems/FarmingSystem';
 import type { DayReport } from '../core/SessionSystems';
 import { h, sleep } from '../ui/dom';
 import { galleryPanel, openModal, settingsPanel } from '../ui/panels';
@@ -462,7 +463,16 @@ export class WorldScene implements Scene {
     };
     this.npcs.setTalking(id, true, { x: this.player.motor.x, y: this.player.motor.y });
     try {
-      await this.runDialogue(def.dialogue);
+      // Подарок: предмет в руке и житель с профилем — сначала спросить.
+      const item = this.selectedItem();
+      const resident = this.sys.social.resident(id);
+      const giftable = !!item && !!resident && !['tool', 'quest'].includes(item.category) && item.sellable !== false;
+      let gifted = false;
+      if (giftable) gifted = await this.offerGift(id, item!.id);
+      if (!gifted) {
+        this.sys.social.dailyTalk(id);
+        await this.runDialogue(def.dialogue);
+      }
     } finally {
       this.npcs.setTalking(id, false);
       s.extraVars = {};
@@ -470,6 +480,78 @@ export class WorldScene implements Scene {
       this.sys.updateQuests();
       this.hud.refreshQuests();
     }
+  }
+
+  /** Предложить подарок. true — подарок вручён (обычный разговор не нужен). */
+  private async offerGift(npc: string, itemId: string): Promise<boolean> {
+    const social = this.sys.social;
+    const item = this.game.content.item(itemId)!;
+    const lib = this.game.content.scripts;
+    let choice: 'gift' | 'talk' = 'talk';
+    this.pendingAction = null;
+    lib.add([
+      {
+        id: 'dialogue.gift.offer',
+        mode: 'dialogue',
+        steps: [
+          { op: 'show', character: npc, slot: 'right', emotion: social.moodEmotion(npc) as never },
+          {
+            op: 'choice',
+            options: [
+              { text: `Подарить: ${item.name}`, effects: [{ action: 'gift' }], goto: 'end' },
+              { text: 'Просто поговорить', goto: 'end' },
+            ],
+          },
+          { op: 'label', name: 'end' },
+        ],
+      } as never,
+    ]);
+    const prevAction = this.pendingAction;
+    await this.runDialogue('dialogue.gift.offer');
+    if ((this.pendingAction as { action: string } | null)?.action === 'gift') choice = 'gift';
+    this.pendingAction = prevAction;
+    if (choice !== 'gift') return false;
+    const r = social.giveGift(npc, itemId);
+    if ('error' in r) {
+      const name = social.resident(npc)?.name ?? '';
+      this.game.toast(r.error === 'today' ? `${name}: сегодня подарок уже был` : r.error === 'week' ? `${name}: на этой неделе подарков уже достаточно` : 'Это нельзя подарить');
+      return false;
+    }
+    const slot = this.session.inventory.selected;
+    if (!this.session.inventory.removeAt(slot, 1)) this.session.inventory.remove(itemId, 1);
+    await this.player.playAction({ clip: 'interact' });
+    const emotion = { love: 'happy', like: 'happy', neutral: 'neutral', dislike: 'thoughtful', hate: 'angry' }[r.tier];
+    lib.add([
+      {
+        id: 'dialogue.gift.reaction',
+        mode: 'dialogue',
+        steps: [
+          { op: 'show', character: npc, slot: 'right', emotion },
+          ...(r.birthday ? [{ op: 'say', character: npc, text: 'Подарок на мой день рождения? Вы запомнили!', emotion: 'surprised' }] : []),
+          { op: 'say', character: npc, text: r.line, emotion },
+          { op: 'hide', character: npc },
+        ],
+      } as never,
+    ]);
+    await this.runDialogue('dialogue.gift.reaction');
+    this.sys.social.dailyTalk(npc);
+    this.hud.renderToolbar();
+    return true;
+  }
+
+  /** Глава истории, которая ждёт игрока здесь и сейчас, — показать (раз в полсекунды проверка). */
+  private chapterCheckAt = 0;
+  private async checkChapters(): Promise<void> {
+    if (this.time < this.chapterCheckAt || this.modal !== 'none' || !['idle', 'moving'].includes(this.player.state.state) || this.farm.busy) return;
+    this.chapterCheckAt = this.time + 0.5;
+    const pend = this.sys.social.pendingChapter(this.map.id, this.session.clock.displayMinute);
+    if (!pend) return;
+    this.sys.social.markChapter(pend.chapter.id);
+    this.game.toast(`${pend.arc.title}: «${pend.chapter.title}»`);
+    await this.runDialogue(pend.chapter.script);
+    this.sys.updateQuests();
+    this.hud.refreshQuests();
+    this.npcs.sync(this.map.id, this.collisions);
   }
 
   private keeperPresent(shopId: string): boolean {
@@ -628,6 +710,7 @@ export class WorldScene implements Scene {
     this.fx.update(dt);
 
     if (this.modal === 'none') {
+      void this.checkChapters();
       if (input.consume('menu')) return this.openPause();
       if (input.consume('build')) return void this.enterBuild();
       if (input.consume('inventory')) return this.onHudButton('inventory');
@@ -1101,6 +1184,11 @@ export class WorldScene implements Scene {
       this.game.toast(left ? 'Сумка полна' : `+${reward[1] - left} ${name}`);
       this.hud.renderToolbar();
     }
+    const bonus = use.bonusYield?.[hit.def.id];
+    if (bonus && hashRoll(this.sys.weather.seed, `bonus|${hit.id}`) < bonus[2] && this.session.inventory.add(bonus[0], bonus[1]) === 0) {
+      this.game.toast(`Находка: ${this.game.content.item(bonus[0])?.name ?? bonus[0]}`);
+      this.hud.renderToolbar();
+    }
     world.incrementFlag('debris.cleared');
     void this.game.audio.playSfx(hit.def.tags?.includes('breakable') ? 'sfx.tool_mine' : hit.def.tags?.includes('cuttable') ? 'sfx.tool_cut' : 'sfx.tool_chop');
     this.hud.refreshQuests();
@@ -1199,7 +1287,7 @@ export class WorldScene implements Scene {
     try {
       const ctx = s.scriptContext(async (action, args) => {
         if (action === 'sleep') this.pendingSleep = true;
-        else if (action === 'openShop') this.pendingAction = { action, args };
+        else if (action === 'openShop' || action === 'gift') this.pendingAction = { action, args };
         else if (action === 'takeItem') {
           const a = args as { item: string; qty: number };
           if (!s.inventory.remove(a.item, a.qty)) console.warn('[World] takeItem: не хватает предметов', a);
@@ -1220,7 +1308,7 @@ export class WorldScene implements Scene {
       this.interactCooldownUntil = this.time + 0.25;
     }
     const pending = this.pendingAction;
-    this.pendingAction = null;
+    if (pending?.action !== 'gift') this.pendingAction = null;
     if (pending?.action === 'openShop') this.openShopPanel(String(pending.args?.shop ?? ''));
     if (this.pendingSleep && scriptId !== 'dialogue.bed.sleep') {
       this.pendingSleep = false;
@@ -1294,7 +1382,7 @@ export class WorldScene implements Scene {
       this.cancelAuto();
       await this.game.fade('black', 700);
       // Единый процесс завершения дня: продажи, рост, календарь, погода, полив, силы, задания.
-      const report = sys.endDay(reason);
+      const report = await sys.endDay(reason);
       this.player.clearPose();
       if (this.map.id !== HOME_MAP) {
         this.unloadMap();

@@ -405,7 +405,7 @@ describe('Сессия: завершение дня, задания, сохра�
     expect(s.systems.quests.active).toContain('quest.first_field');
   });
 
-  it('завершение дня: продажа, рост, календарь, погода; повторный вызов ничего не дублирует', () => {
+  it('завершение дня: продажа, рост, календарь, погода; повторный вызов ничего не дублирует', async () => {
     const s = GameSession.newGame(content, profile);
     const sys = s.systems;
     sys.farming.till(M, 30, 25, open);
@@ -414,24 +414,24 @@ describe('Сессия: завершение дня, задания, сохра�
     s.inventory.add('item.radish', 2);
     const idx = s.inventory.slots.findIndex((x) => x?.itemId === 'item.radish');
     sys.shipping.put(s.inventory.slots, idx);
-    const r = sys.endDay('sleep')!;
+    const r = (await sys.endDay('sleep'))!;
     expect(r.sales?.total).toBe(130);
     expect(s.gold).toBe(630);
     expect(s.calendar.totalDays).toBe(2);
     expect(sys.farming.cell(M, 30, 25)!.crop!.daysGrown).toBe(1);
-    expect(sys.endDay('sleep')).not.toBeNull(); // это уже конец дня 2
+    expect(await sys.endDay('sleep')).not.toBeNull(); // это уже конец дня 2
     expect(s.calendar.totalDays).toBe(3);
     // Повторная обработка того же дня (например, 02:00 сразу после сна) — нет.
     sys.day.lastEnded = s.calendar.totalDays;
     const gold = s.gold;
-    expect(sys.endDay('exhausted')).toBeNull();
+    expect(await sys.endDay('exhausted')).toBeNull();
     expect(s.gold).toBe(gold);
     expect(s.calendar.totalDays).toBe(3);
   });
 
-  it('письмо дня 2 и задание посетить лавку появляются по календарю', () => {
+  it('письмо дня 2 и задание посетить лавку появляются по календарю', async () => {
     const s = GameSession.newGame(content, profile);
-    s.systems.endDay('sleep');
+    await s.systems.endDay('sleep');
     expect(s.systems.unreadMail().map((l) => l.id)).toContain('letter.settlement_welcome');
     expect(s.systems.quests.active).toContain('quest.visit_shop');
   });

@@ -41,6 +41,11 @@ export interface NpcDefinitionData {
   nodes: Record<string, NpcNode>;
   links: [string, string, 'walk' | 'door'][];
   schedule: NpcScheduleEntry[];
+  /**
+   * Варианты расписания по обстоятельствам (сюжет, сезон): первый подходящий
+   * заменяет обычное расписание. Условия — язык сценариев (флаги, сезон, статусы).
+   */
+  variants?: { when: unknown; schedule: NpcScheduleEntry[] }[];
   /** Сценарий разговора. */
   dialogue: string;
 }
@@ -65,12 +70,14 @@ export class NpcScheduler {
   private states = new Map<string, NpcState>();
   /** NPC, которых сейчас ведёт сцена (они на карте игрока). */
   private readonly driven = new Set<string>();
+  /** Проверка условий вариантов расписания (задаёт сессия). */
+  conditionCheck: (c: unknown) => boolean = () => false;
 
   constructor(defs: NpcDefinitionData[]) {
     for (const d of defs) {
       if (!d.nodes[d.startNode]) throw new Error(`NPC ${d.id}: нет стартового узла ${d.startNode}`);
       for (const [a, b] of d.links) if (!d.nodes[a] || !d.nodes[b]) throw new Error(`NPC ${d.id}: связь с неизвестным узлом ${a}–${b}`);
-      for (const e of d.schedule) if (!d.nodes[e.node]) throw new Error(`NPC ${d.id}: в расписании неизвестный узел ${e.node}`);
+      for (const e of [d.schedule, ...(d.variants ?? []).map((v) => v.schedule)].flat()) if (!d.nodes[e.node]) throw new Error(`NPC ${d.id}: в расписании неизвестный узел ${e.node}`);
       this.defs.set(d.id, d);
     }
     this.reset();
@@ -91,8 +98,9 @@ export class NpcScheduler {
   /** Узел, где NPC должен быть в эту минуту (последняя запись расписания не позже minute). */
   goalAt(id: string, minute: number): { node: string; activity?: string } {
     const d = this.defs.get(id)!;
+    const schedule = d.variants?.find((v) => this.conditionCheck(v.when))?.schedule ?? d.schedule;
     let best: NpcScheduleEntry | undefined;
-    for (const e of d.schedule) {
+    for (const e of schedule) {
       const t = parseHHMM(e.at);
       if (t <= minute && (!best || t >= parseHHMM(best.at))) best = e;
     }

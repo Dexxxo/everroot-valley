@@ -257,6 +257,91 @@
           }
         ]
       }
+    },
+    {
+      "id": "quest.fs.frames",
+      "title": "Дуб для рам",
+      "giver": "npc.faris",
+      "description": "Фарис делает рамы для выставки Селин на площади. Ему нужен сухой дуб — 20 древесины.",
+      "availableWhen": {
+        "flag": "arc.fs.compromise"
+      },
+      "objectives": [
+        {
+          "id": "wood",
+          "text": "Собрать 20 древесины",
+          "check": {
+            "any": [
+              {
+                "item": {
+                  "id": "item.wood",
+                  "qty": 20
+                }
+              },
+              {
+                "flag": "arc.fs.frames_delivered"
+              }
+            ]
+          }
+        },
+        {
+          "id": "deliver",
+          "text": "Отнести Фарису",
+          "condition": {
+            "flag": "arc.fs.frames_delivered"
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 200,
+        "xp": [
+          {
+            "skill": "crafting",
+            "amount": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.fs.quartz",
+      "title": "Камень для кольца",
+      "giver": "npc.faris",
+      "description": "Фарис задумал новое кольцо для Селин. Ему нужен кварц — он попадается в камнях на ферме.",
+      "availableWhen": {
+        "all": [
+          {
+            "flag": "arc.fs.together"
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "q",
+          "text": "Найти 3 кварца",
+          "check": {
+            "any": [
+              {
+                "item": {
+                  "id": "item.quartz",
+                  "qty": 3
+                }
+              },
+              {
+                "flag": "arc.fs.quartz_given"
+              }
+            ]
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 150,
+        "xp": [
+          {
+            "skill": "mining",
+            "amount": 20
+          }
+        ]
+      }
     }
   ]
 }

@@ -16,13 +16,26 @@ export type RelationshipStatus =
   | 'acquaintance'
   | 'friend'
   | 'close_friend'
+  /** Влюблённые: взаимная симпатия признана, но парой ещё не стали. */
+  | 'in_love'
+  /** Пара. ('dating' — синоним из сохранений этапа 02.) */
+  | 'couple'
   | 'dating'
   | 'engaged'
   | 'married'
   | 'separated'
   | 'ex'
   | 'rival'
+  /** Враждующие. */
+  | 'enemy'
   | 'family';
+
+/**
+ * Ступени близости: у пары персонажей одновременно действует одна ступень.
+ * Соперничество, вражда и семья — отдельные метки, совместимые со ступенью.
+ */
+export const STAGE_STATUSES: RelationshipStatus[] = ['stranger', 'acquaintance', 'friend', 'close_friend', 'in_love', 'couple', 'dating', 'engaged', 'married', 'separated', 'ex'];
+export const TAG_STATUSES: RelationshipStatus[] = ['rival', 'enemy', 'family'];
 
 export type FamilyRole = 'parent' | 'child' | 'sibling' | 'spouse' | 'grandparent' | 'grandchild' | 'cousin' | 'other';
 
@@ -87,10 +100,16 @@ export class RelationshipSystem {
     return rel.stats[stat];
   }
 
+  /**
+   * Установить статус. Ступень близости заменяет прежнюю ступень (друзья → пара),
+   * метки (соперники, враги, семья) добавляются. Числа шкал статус не меняют и
+   * сами статус не меняют: статусы переключают только события (SocialSystem).
+   */
   setStatus(from: string, to: string, status: RelationshipStatus, mutual = true): void {
+    const isStage = STAGE_STATUSES.includes(status);
     const apply = (a: string, b: string) => {
       const rel = this.get(a, b);
-      rel.statuses = [...rel.statuses.filter((s) => s !== 'stranger' && s !== status), status];
+      rel.statuses = [...rel.statuses.filter((s) => s !== status && s !== 'stranger' && !(isStage && STAGE_STATUSES.includes(s))), status];
     };
     apply(from, to);
     if (mutual) apply(to, from);
@@ -103,6 +122,20 @@ export class RelationshipSystem {
     };
     apply(from, to);
     if (mutual) apply(to, from);
+  }
+
+  /** Текущая ступень близости (без меток). */
+  stage(from: string, to: string): RelationshipStatus {
+    const st = this.peek(from, to)?.statuses ?? [];
+    const found = [...st].reverse().find((s) => STAGE_STATUSES.includes(s));
+    return found === 'dating' ? 'couple' : (found ?? 'stranger');
+  }
+
+  has(from: string, to: string, status: RelationshipStatus): boolean {
+    const st = this.peek(from, to)?.statuses ?? [];
+    if (status === 'couple') return st.includes('couple') || st.includes('dating');
+    if (status === 'stranger') return this.stage(from, to) === 'stranger';
+    return st.includes(status);
   }
 
   /** Все отношения персонажа к другим. */
