@@ -12,7 +12,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "map:farm": "node tools/generate-farm-map.mjs",
-    "manifest": "node tools/build-asset-manifest.mjs",
+    "manifest": "node tools/build-asset-manifest.mjs && node tools/build-asset-requests.mjs",
     "validate": "node tools/validate-content.mjs",
     "map:interior": "node tools/generate-interior-map.mjs"
   },

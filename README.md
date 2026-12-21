@@ -41,10 +41,13 @@ Node.js 20+.
 
 ## Документация
 
+- [PROTOCOL.md](docs/PROTOCOL.md) — постоянный протокол разработки и графики (приоритет над требованиями этапов)
 - [GAME_DESIGN.md](docs/GAME_DESIGN.md) — концепция и правила
 - [ARCHITECTURE.md](docs/ARCHITECTURE.md) — устройство кода и данных
 - [ART_BIBLE.md](docs/ART_BIBLE.md) — художественный стандарт
-- [ASSET_MANIFEST.md](docs/ASSET_MANIFEST.md) — нужные ассеты (генерируется: `npm run manifest`)
+- [ASSET_MANIFEST.md](docs/ASSET_MANIFEST.md) — реестр ассетов (генерируется: `npm run manifest`)
+- [ASSET_REQUESTS.md](docs/ASSET_REQUESTS.md) — технические задания на отсутствующие ассеты (генерируется: `npm run manifest`)
+- [ANIMATION_SPEC.md](docs/ANIMATION_SPEC.md) — стандарты анимаций: кадры, позы, события
 - [ROADMAP.md](docs/ROADMAP.md) — этапы
 - [CHANGELOG.md](docs/CHANGELOG.md) — история изменений
 

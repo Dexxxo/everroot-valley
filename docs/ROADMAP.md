@@ -43,5 +43,8 @@
 
 ## Постоянно
 
-- Поддерживать ASSET_MANIFEST (`npm run manifest`), ART_BIBLE, ARCHITECTURE, CHANGELOG.
+- Следовать PROTOCOL.md: графика только из ChatGPT по эталону, заглушки явно помечены.
+- Поддерживать ART_BIBLE, ASSET_MANIFEST и ASSET_REQUESTS (`npm run manifest`), ANIMATION_SPEC, GAME_DESIGN, ARCHITECTURE, ROADMAP, CHANGELOG.
+- Перед каждой новой визуальной механикой — задание на ассеты в ASSET_REQUESTS и, для анимаций, таблица в ANIMATION_SPEC.
+- После каждого этапа — отчёт по разделу 8 протокола.
 - Каждый подэтап закрывать тестами и приёмочной проверкой в браузере.

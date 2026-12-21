@@ -1,5 +1,7 @@
 # ART_BIBLE — единый художественный стандарт Everroot Valley
 
+> Действует постоянный протокол разработки и графики: [PROTOCOL.md](PROTOCOL.md). Все оригинальные ассеты создаются в ChatGPT по эталону; Claude отвечает за интеграцию. Задания на ассеты — [ASSET_REQUESTS.md](ASSET_REQUESTS.md), стандарты анимаций — [ANIMATION_SPEC.md](ANIMATION_SPEC.md).
+
 Обязательные эталоны:
 
 - `docs/art/reference_concept.png` — художественный концепт проекта: мир, диалоги, портреты, панели, кат-сцены.
