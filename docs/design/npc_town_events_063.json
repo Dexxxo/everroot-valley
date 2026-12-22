@@ -1,0 +1,961 @@
+{
+  "schemaVersion": 1,
+  "status": "design_candidate_not_runtime",
+  "sourceCommit": "e22593c80f91f196da08be25735ad3c4f5f0d4f7",
+  "timezone": "game calendar, not wall clock",
+  "policy": {
+    "ordinaryDailyCap": 2,
+    "ordinaryPerNpcDailyCap": 1,
+    "ordinaryPerPairDailyCap": 1,
+    "minCooldownDays": 7,
+    "maxDeltaPerDirectionPerEvent": 1,
+    "npcDecision": "accept_help or a new non-romantic social_activity decision adapted to actual activity; existing story decision reserved",
+    "festivalRules": "ordinary events suppressed during festival day except explicitly tagged compatible template, real provider availability required",
+    "weekdays": "0=Monday, 4=Friday, 6=Sunday (CalendarSystem weekday is (day-1)%7; verify locale labels)",
+    "existingStoryArcsUnaffected": true,
+    "maxProposedTemplates": 12
+  },
+  "events": [
+    {
+      "id": "town063.shop_records",
+      "title": "Записи о семенах",
+      "actors": [
+        {
+          "npc": "npc.village_head",
+          "nodes": [
+            "shop_corner"
+          ],
+          "activities": [
+            "archive"
+          ]
+        },
+        {
+          "npc": "npc.thomas",
+          "nodes": [
+            "counter"
+          ],
+          "activities": [
+            "work"
+          ]
+        }
+      ],
+      "window": {
+        "start": "09:40",
+        "end": "11:40",
+        "durationMinutes": 10
+      },
+      "mode": "nearby",
+      "priority": 30,
+      "chance": 0.35,
+      "cooldownDays": 10,
+      "scope": "shareable",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.village_head",
+          "to": "npc.thomas",
+          "delta": {
+            "respect": 1
+          }
+        },
+        {
+          "from": "npc.thomas",
+          "to": "npc.village_head",
+          "delta": {
+            "trust": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.village_head",
+          "emotion": "thoughtful",
+          "text": "Томас, сверим конечные запасы семян? Не хочу вписывать приблизительные числа."
+        },
+        {
+          "speaker": "npc.thomas",
+          "emotion": "neutral",
+          "text": "У меня всё отмечено. Давайте начнём с того, что уже лежит на полках."
+        },
+        {
+          "speaker": "npc.village_head",
+          "emotion": "happy",
+          "text": "Отлично, теперь запись будет точной."
+        },
+        {
+          "speaker": "npc.thomas",
+          "emotion": "happy",
+          "text": "Вот за такой разговор я всегда."
+        }
+      ],
+      "summary": "Томас и Ольден обсудили записи о запасах семян.",
+      "weather": [
+        "rain",
+        "storm",
+        "snow"
+      ],
+      "maxDistance": 80,
+      "extendsExisting": "auto.thomas_olden.assortment",
+      "migrationNote": "Alternative authored presentation of one existing event; preserve its effects, id, history and cooldown. Do not register a second parallel event or apply candidate effects on top."
+    },
+    {
+      "id": "town063.shop_spring",
+      "title": "Подготовка к сезону",
+      "actors": [
+        {
+          "npc": "npc.village_head",
+          "nodes": [
+            "shop_corner"
+          ],
+          "activities": [
+            "archive"
+          ]
+        },
+        {
+          "npc": "npc.thomas",
+          "nodes": [
+            "counter"
+          ],
+          "activities": [
+            "work"
+          ]
+        }
+      ],
+      "window": {
+        "start": "14:30",
+        "end": "16:00",
+        "durationMinutes": 10
+      },
+      "mode": "nearby",
+      "priority": 25,
+      "chance": 0.25,
+      "cooldownDays": 12,
+      "scope": "shareable",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.village_head",
+          "to": "npc.thomas",
+          "delta": {
+            "trust": 1
+          }
+        },
+        {
+          "from": "npc.thomas",
+          "to": "npc.village_head",
+          "delta": {
+            "respect": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.thomas",
+          "emotion": "thoughtful",
+          "text": "Некоторые овощи покупают чаще остальных. Но на следующий сезон не стоит заказывать всё подряд."
+        },
+        {
+          "speaker": "npc.village_head",
+          "emotion": "neutral",
+          "text": "Запишу, что нужно спросить у остальных фермеров."
+        },
+        {
+          "speaker": "npc.thomas",
+          "emotion": "happy",
+          "text": "Тогда у нас будут реальные сведения, а не догадки."
+        },
+        {
+          "speaker": "npc.village_head",
+          "emotion": "neutral",
+          "text": "Именно так и должен составляться список."
+        }
+      ],
+      "summary": "Томас и Ольден обсудили подготовку к будущим посевам.",
+      "weather": [
+        "rain",
+        "storm",
+        "snow"
+      ],
+      "maxDistance": 80,
+      "extendsExisting": "auto.thomas_olden.assortment",
+      "migrationNote": "Alternative authored presentation of one existing event; preserve its effects, id, history and cooldown. Do not register a second parallel event or apply candidate effects on top."
+    },
+    {
+      "id": "town063.seedshop_colors",
+      "title": "Цветы для улицы",
+      "actors": [
+        {
+          "npc": "npc.selin",
+          "nodes": [
+            "seedshop_shelf"
+          ],
+          "activities": [
+            "browse"
+          ]
+        },
+        {
+          "npc": "npc.thomas",
+          "nodes": [
+            "counter"
+          ],
+          "activities": [
+            "work"
+          ]
+        }
+      ],
+      "window": {
+        "start": "15:36",
+        "end": "16:05",
+        "durationMinutes": 8
+      },
+      "mode": "nearby",
+      "priority": 32,
+      "chance": 0.35,
+      "cooldownDays": 8,
+      "scope": "shareable",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.selin",
+          "to": "npc.thomas",
+          "delta": {
+            "respect": 1
+          }
+        },
+        {
+          "from": "npc.thomas",
+          "to": "npc.selin",
+          "delta": {
+            "affection": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.selin",
+          "emotion": "happy",
+          "text": "Томас, у этих цветов прекрасное сочетание оттенков. Уложатся ли они в один сезон?"
+        },
+        {
+          "speaker": "npc.thomas",
+          "emotion": "thoughtful",
+          "text": "Не все. Вот эти зацветают позже, зато вместе очередь будет красивой."
+        },
+        {
+          "speaker": "npc.selin",
+          "emotion": "thoughtful",
+          "text": "Тогда я сначала нарисую оба варианта клумбы."
+        },
+        {
+          "speaker": "npc.thomas",
+          "emotion": "neutral",
+          "text": "Хорошая мысль. Выбирать будет проще."
+        }
+      ],
+      "summary": "Селин спросила Томаса о сезонных цветах для улицы.",
+      "maxDistance": 82
+    },
+    {
+      "id": "town063.arden_lunch",
+      "title": "Планы на мастерскую",
+      "actors": [
+        {
+          "npc": "npc.faris",
+          "nodes": [
+            "bench"
+          ],
+          "activities": [
+            "lunch"
+          ]
+        },
+        {
+          "npc": "npc.selin",
+          "nodes": [
+            "bench"
+          ],
+          "activities": [
+            "lunch"
+          ]
+        }
+      ],
+      "window": {
+        "start": "13:08",
+        "end": "13:48",
+        "durationMinutes": 9
+      },
+      "mode": "nearby",
+      "priority": 24,
+      "chance": 0.25,
+      "cooldownDays": 9,
+      "scope": "private",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.faris",
+          "to": "npc.selin",
+          "delta": {
+            "respect": 1
+          }
+        },
+        {
+          "from": "npc.selin",
+          "to": "npc.faris",
+          "delta": {
+            "respect": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.faris",
+          "emotion": "neutral",
+          "text": "У меня на следующую неделю несколько заказов. Хочу заранее распределить рабочее время."
+        },
+        {
+          "speaker": "npc.selin",
+          "emotion": "thoughtful",
+          "text": "А мне нужно закончить эскизы. Давай сверим планы, чтобы каждый спокойно работал."
+        },
+        {
+          "speaker": "npc.faris",
+          "emotion": "thoughtful",
+          "text": "Согласен. Можно начать с того, что важнее всего для каждого."
+        },
+        {
+          "speaker": "npc.selin",
+          "emotion": "neutral",
+          "text": "Хорошо, запишем это позже."
+        }
+      ],
+      "summary": "Фарис и Селин обсудили свои рабочие планы.",
+      "maxDistance": 48,
+      "requiresNoUnresolvedSeriousConflict": true
+    },
+    {
+      "id": "town063.arden_space",
+      "title": "Разные рабочие часы",
+      "actors": [
+        {
+          "npc": "npc.faris",
+          "nodes": [
+            "bench"
+          ],
+          "activities": [
+            "lunch"
+          ]
+        },
+        {
+          "npc": "npc.selin",
+          "nodes": [
+            "bench"
+          ],
+          "activities": [
+            "lunch"
+          ]
+        }
+      ],
+      "window": {
+        "start": "13:08",
+        "end": "13:48",
+        "durationMinutes": 9
+      },
+      "mode": "nearby",
+      "priority": 20,
+      "chance": 0.2,
+      "cooldownDays": 10,
+      "scope": "private",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.faris",
+          "to": "npc.selin",
+          "delta": {
+            "trust": 1
+          }
+        },
+        {
+          "from": "npc.selin",
+          "to": "npc.faris",
+          "delta": {
+            "trust": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.selin",
+          "emotion": "thoughtful",
+          "text": "В разное время нам обоим нужна тишина. Предлагаю обговорить рабочие часы."
+        },
+        {
+          "speaker": "npc.faris",
+          "emotion": "neutral",
+          "text": "Давай. У верстака мне тоже лучше не отвлекаться."
+        },
+        {
+          "speaker": "npc.selin",
+          "emotion": "neutral",
+          "text": "Отлично. Остальное можно обсуждать после работы."
+        },
+        {
+          "speaker": "npc.faris",
+          "emotion": "happy",
+          "text": "И без спешки."
+        }
+      ],
+      "summary": "Фарис и Селин спокойно обсудили условия работы.",
+      "maxDistance": 48,
+      "requiresNoUnresolvedSeriousConflict": true
+    },
+    {
+      "id": "town063.square_sign",
+      "title": "Вывески Эвервуда",
+      "actors": [
+        {
+          "npc": "npc.faris",
+          "nodes": [
+            "square"
+          ],
+          "activities": [
+            "rest"
+          ]
+        },
+        {
+          "npc": "npc.village_head",
+          "nodes": [
+            "square"
+          ],
+          "activities": [
+            "walk"
+          ]
+        }
+      ],
+      "window": {
+        "start": "18:08",
+        "end": "18:45",
+        "durationMinutes": 9
+      },
+      "mode": "nearby",
+      "priority": 31,
+      "chance": 0.35,
+      "cooldownDays": 9,
+      "scope": "shareable",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.village_head",
+          "to": "npc.faris",
+          "delta": {
+            "respect": 1
+          }
+        },
+        {
+          "from": "npc.faris",
+          "to": "npc.village_head",
+          "delta": {
+            "trust": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.village_head",
+          "emotion": "neutral",
+          "text": "Фарис, как думаете, надписи на старых вывесках достаточно хорошо видны?"
+        },
+        {
+          "speaker": "npc.faris",
+          "emotion": "thoughtful",
+          "text": "На некоторых контуры стёрлись. Лучше сначала осмотреть сами доски."
+        },
+        {
+          "speaker": "npc.village_head",
+          "emotion": "thoughtful",
+          "text": "Запишу как предложение на будущее."
+        },
+        {
+          "speaker": "npc.faris",
+          "emotion": "neutral",
+          "text": "Так будет разумнее."
+        }
+      ],
+      "summary": "Фарис и Ольден обсуждали состояние городских вывесок.",
+      "maxDistance": 72
+    },
+    {
+      "id": "town063.square_planters",
+      "title": "Место для цветов",
+      "actors": [
+        {
+          "npc": "npc.faris",
+          "nodes": [
+            "square"
+          ],
+          "activities": [
+            "rest"
+          ]
+        },
+        {
+          "npc": "npc.village_head",
+          "nodes": [
+            "square"
+          ],
+          "activities": [
+            "walk"
+          ]
+        }
+      ],
+      "window": {
+        "start": "18:08",
+        "end": "18:45",
+        "durationMinutes": 9
+      },
+      "mode": "nearby",
+      "priority": 23,
+      "chance": 0.25,
+      "cooldownDays": 13,
+      "scope": "shareable",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.faris",
+          "to": "npc.village_head",
+          "delta": {
+            "respect": 1
+          }
+        },
+        {
+          "from": "npc.village_head",
+          "to": "npc.faris",
+          "delta": {
+            "trust": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.faris",
+          "emotion": "thoughtful",
+          "text": "На проходе у мастерских лучше оставить побольше свободного места."
+        },
+        {
+          "speaker": "npc.village_head",
+          "emotion": "neutral",
+          "text": "Согласен. Цветы должны украшать улицу, а не мешать жителям."
+        },
+        {
+          "speaker": "npc.faris",
+          "emotion": "neutral",
+          "text": "Нужно посмотреть, где на площадь выходят двери."
+        },
+        {
+          "speaker": "npc.village_head",
+          "emotion": "happy",
+          "text": "Хорошее предложение. Отмечу его."
+        }
+      ],
+      "summary": "Ольден и Фарис обсудили размещение городского декора.",
+      "maxDistance": 72
+    },
+    {
+      "id": "town063.easel_review",
+      "title": "Разговор об эскизе",
+      "actors": [
+        {
+          "npc": "npc.selin",
+          "nodes": [
+            "easel"
+          ],
+          "activities": [
+            "paint"
+          ]
+        },
+        {
+          "npc": "npc.irvin",
+          "nodes": [
+            "easel_side"
+          ],
+          "activities": [
+            "review"
+          ]
+        }
+      ],
+      "window": {
+        "start": "10:40",
+        "end": "12:20",
+        "durationMinutes": 10
+      },
+      "mode": "nearby",
+      "priority": 34,
+      "chance": 0.5,
+      "cooldownDays": 7,
+      "scope": "shareable",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.irvin",
+          "to": "npc.selin",
+          "delta": {
+            "respect": 1
+          }
+        },
+        {
+          "from": "npc.selin",
+          "to": "npc.irvin",
+          "delta": {
+            "respect": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.irvin",
+          "emotion": "thoughtful",
+          "text": "Здесь хороший ритм света и тени. Хотите обсудить композицию?"
+        },
+        {
+          "speaker": "npc.selin",
+          "emotion": "neutral",
+          "text": "Да, но цветовое решение я пока оставлю прежним."
+        },
+        {
+          "speaker": "npc.irvin",
+          "emotion": "happy",
+          "text": "Разумеется. Мне интересен именно ваш взгляд."
+        },
+        {
+          "speaker": "npc.selin",
+          "emotion": "happy",
+          "text": "Тогда начнём со светлой части."
+        }
+      ],
+      "summary": "Селин и Ирвин обсудили композицию эскиза.",
+      "maxDistance": 64
+    },
+    {
+      "id": "town063.exhibition_review",
+      "title": "Взгляд на выставку",
+      "actors": [
+        {
+          "npc": "npc.selin",
+          "nodes": [
+            "fest_art"
+          ],
+          "activities": [
+            "present"
+          ]
+        },
+        {
+          "npc": "npc.irvin",
+          "nodes": [
+            "fest_review"
+          ],
+          "activities": [
+            "review"
+          ]
+        }
+      ],
+      "window": {
+        "start": "11:12",
+        "end": "12:40",
+        "durationMinutes": 8
+      },
+      "mode": "nearby",
+      "priority": 42,
+      "chance": 0.75,
+      "cooldownDays": 28,
+      "scope": "shareable",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.irvin",
+          "to": "npc.selin",
+          "delta": {
+            "respect": 1
+          }
+        },
+        {
+          "from": "npc.selin",
+          "to": "npc.irvin",
+          "delta": {
+            "trust": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.selin",
+          "emotion": "thoughtful",
+          "text": "При дневном свете эта работа выглядит немного иначе, чем в мастерской."
+        },
+        {
+          "speaker": "npc.irvin",
+          "emotion": "neutral",
+          "text": "Площадь добавляет контраст. Предлагаю дать зрителям время рассмотреть её самим."
+        },
+        {
+          "speaker": "npc.selin",
+          "emotion": "happy",
+          "text": "Да, интересно узнать их впечатления."
+        },
+        {
+          "speaker": "npc.irvin",
+          "emotion": "happy",
+          "text": "Хорошая выставка начинается с такого любопытства."
+        }
+      ],
+      "summary": "На выставке Селин и Ирвин коротко обсудили представление картин.",
+      "festival": "exhibition.selin_summer",
+      "maxDistance": 70
+    },
+    {
+      "id": "town063.lantern_palette",
+      "title": "Цвет вечерней площади",
+      "actors": [
+        {
+          "npc": "npc.selin",
+          "nodes": [
+            "fest_square"
+          ],
+          "activities": [
+            "rest"
+          ]
+        },
+        {
+          "npc": "npc.village_head",
+          "nodes": [
+            "square"
+          ],
+          "activities": [
+            "walk"
+          ]
+        }
+      ],
+      "window": {
+        "start": "18:12",
+        "end": "20:30",
+        "durationMinutes": 10
+      },
+      "mode": "nearby",
+      "priority": 40,
+      "chance": 0.7,
+      "cooldownDays": 28,
+      "scope": "shareable",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.village_head",
+          "to": "npc.selin",
+          "delta": {
+            "respect": 1
+          }
+        },
+        {
+          "from": "npc.selin",
+          "to": "npc.village_head",
+          "delta": {
+            "affection": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.village_head",
+          "emotion": "happy",
+          "text": "Вечерние фонари делают площадь совсем другой."
+        },
+        {
+          "speaker": "npc.selin",
+          "emotion": "thoughtful",
+          "text": "Особенно интересно, как тёплый свет отражается от камней."
+        },
+        {
+          "speaker": "npc.village_head",
+          "emotion": "neutral",
+          "text": "Будет хорошо вспомнить об этом при подготовке следующего праздника."
+        },
+        {
+          "speaker": "npc.selin",
+          "emotion": "happy",
+          "text": "Можно будет набросать несколько вариантов."
+        }
+      ],
+      "summary": "Селин и Ольден обсудили освещение праздничной площади.",
+      "festival": "festival.summer_lanterns",
+      "maxDistance": 80
+    },
+    {
+      "id": "town063.fair_break",
+      "title": "Перерыв на ярмарке",
+      "actors": [
+        {
+          "npc": "npc.thomas",
+          "nodes": [
+            "fest_square"
+          ],
+          "activities": [
+            "lunch"
+          ]
+        },
+        {
+          "npc": "npc.faris",
+          "nodes": [
+            "bench"
+          ],
+          "activities": [
+            "lunch"
+          ]
+        }
+      ],
+      "window": {
+        "start": "13:05",
+        "end": "13:15",
+        "durationMinutes": 5
+      },
+      "mode": "nearby",
+      "priority": 40,
+      "chance": 0.6,
+      "cooldownDays": 28,
+      "scope": "shareable",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.thomas",
+          "to": "npc.faris",
+          "delta": {
+            "affection": 1
+          }
+        },
+        {
+          "from": "npc.faris",
+          "to": "npc.thomas",
+          "delta": {
+            "respect": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.thomas",
+          "emotion": "neutral",
+          "text": "Как идёт торговля у вашей палатки?"
+        },
+        {
+          "speaker": "npc.faris",
+          "emotion": "happy",
+          "text": "Спокойнее, чем утром. Успели отдохнуть?"
+        },
+        {
+          "speaker": "npc.thomas",
+          "emotion": "thoughtful",
+          "text": "Немного. Сейчас снова к конкурсу."
+        },
+        {
+          "speaker": "npc.faris",
+          "emotion": "neutral",
+          "text": "Удачи. Обсудим итоги потом."
+        }
+      ],
+      "summary": "Томас и Фарис встретились в короткий перерыв на ярмарке.",
+      "festival": "festival.spring_harvest",
+      "maxDistance": 78
+    },
+    {
+      "id": "town063.checkers",
+      "title": "Вечерняя партия",
+      "actors": [
+        {
+          "npc": "npc.thomas",
+          "nodes": [
+            "plaza"
+          ],
+          "activities": [
+            "rest",
+            "social_rest"
+          ]
+        },
+        {
+          "npc": "npc.faris",
+          "nodes": [
+            "square"
+          ],
+          "activities": [
+            "rest",
+            "social_rest"
+          ]
+        }
+      ],
+      "window": {
+        "start": "18:20",
+        "end": "18:45",
+        "durationMinutes": 15
+      },
+      "mode": "appointment",
+      "priority": 29,
+      "chance": 0.55,
+      "cooldownDays": 7,
+      "scope": "shareable",
+      "requiresBothAvailable": true,
+      "requiresBothAgree": true,
+      "effects": [
+        {
+          "from": "npc.thomas",
+          "to": "npc.faris",
+          "delta": {
+            "affection": 1
+          }
+        },
+        {
+          "from": "npc.faris",
+          "to": "npc.thomas",
+          "delta": {
+            "affection": 1
+          }
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "npc.thomas",
+          "emotion": "happy",
+          "text": "Может, сегодня сыграем одну партию? После работы есть немного времени."
+        },
+        {
+          "speaker": "npc.faris",
+          "emotion": "thoughtful",
+          "text": "Одну. Мне ещё нужно вернуться домой."
+        },
+        {
+          "speaker": "npc.thomas",
+          "emotion": "neutral",
+          "text": "Договорились. Только без долгих споров о ходах."
+        },
+        {
+          "speaker": "npc.faris",
+          "emotion": "happy",
+          "text": "Честная партия, как всегда."
+        }
+      ],
+      "summary": "Томас и Фарис договорились о короткой партии в шашки.",
+      "requiresStatusAny": [
+        "friend",
+        "close_friend"
+      ],
+      "weekdays": [
+        4
+      ],
+      "requiresAppointmentImplementation": true,
+      "appointmentNotes": "0.6.1 adds Thomas evening plaza slot. Requires voluntary reserved safe meeting and board/scene support; until implemented do not report played game or result. Existing friendship event retains its id."
+    }
+  ]
+}
