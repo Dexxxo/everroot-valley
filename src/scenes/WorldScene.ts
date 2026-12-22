@@ -481,6 +481,9 @@ export class WorldScene implements Scene {
       npc: {
         talkedToday: s.world.getFlag(`${id}.lastTalkDay`) === today,
         atCounter: !!shop && this.keeperPresent(shop.id),
+        // Где житель и чем занят — для реплик по месту и занятию (этап 05.4).
+        node: this.sys.npcs.state(id)?.node ?? null,
+        activity: this.sys.npcs.state(id)?.activity ?? null,
         reaction: reaction ? { text: reaction.text, emotion: reaction.emotion ?? 'mood' } : null,
       },
     };

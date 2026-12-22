@@ -874,6 +874,179 @@
           "priority": 8
         }
       ]
+    },
+    {
+      "id": "npc.village_head",
+      "name": "Ольден",
+      "age": 62,
+      "profession": "Староста Эвервуда и архивариус",
+      "birthday": {
+        "season": "autumn",
+        "day": 18
+      },
+      "cast": "npc.village_head",
+      "metFlag": "intro.completed",
+      "about": "Ведёт книги участков, общественных решений и праздников. Наблюдательный, сдержанный, надёжный и упрямый. Ценит работу, честность и сдержанные обещания; не любит слухи и спешку.",
+      "personality": {
+        "openness": 0.48,
+        "conscientiousness": 0.9,
+        "extraversion": 0.38,
+        "agreeableness": 0.7,
+        "neuroticism": 0.35,
+        "traits": [
+          "наблюдательный",
+          "сдержанный",
+          "надёжный",
+          "упрямый"
+        ],
+        "values": {
+          "stability": 0.9,
+          "family": 0.75,
+          "craft": 0.6,
+          "art": 0.55,
+          "freedom": 0.4
+        }
+      },
+      "gifts": {
+        "love": [
+          "item.food_berry_tea",
+          "item.decor.book_stack"
+        ],
+        "like": [
+          "item.wood",
+          "item.decor.candle",
+          "item.turnip"
+        ],
+        "dislike": [
+          "item.fiber"
+        ],
+        "hate": [
+          "item.fertilizer_basic"
+        ]
+      },
+      "secrets": [
+        {
+          "id": "olden.registry",
+          "title": "Строка не сходится",
+          "text": "В старой книге участков Эвервуда сведения о нескольких наделах не совпадают с картой. Ольден знает об этом давно и молчит — почему, пока неизвестно."
+        }
+      ],
+      "reactions": [
+        {
+          "id": "olden.r.promise_kept",
+          "when": {
+            "remembers": {
+              "npc": "npc.village_head",
+              "type": "promise_kept"
+            }
+          },
+          "text": "Вы тогда обещали и сделали. Я записал. В книге таких строк меньше, чем хотелось бы.",
+          "emotion": "happy",
+          "priority": 9
+        },
+        {
+          "id": "olden.r.fest_place",
+          "when": {
+            "remembers": {
+              "npc": "npc.village_head",
+              "type": "town_festival",
+              "tag": "place"
+            }
+          },
+          "text": "Урожай растёт из маленьких дел. А ваш ещё и на ярмарке призы берёт. Записал и это.",
+          "emotion": "happy",
+          "priority": 8
+        },
+        {
+          "id": "olden.r.soup",
+          "when": {
+            "remembers": {
+              "npc": "npc.village_head",
+              "type": "town_help",
+              "tag": "soup"
+            }
+          },
+          "text": "Томас говорит, суп на ярмарке был из вашей репы. Город такое помнит дольше, чем призы.",
+          "emotion": "happy",
+          "priority": 7
+        },
+        {
+          "id": "olden.r.fair",
+          "when": {
+            "flag": "festival.spring_harvest.done"
+          },
+          "text": "Урожай растёт из маленьких дел. У Эвервуда, к счастью, их становится всё больше.",
+          "emotion": "thoughtful",
+          "priority": 6
+        },
+        {
+          "id": "olden.r.shelf",
+          "when": {
+            "flag": "quest.done.quest.thomas_shelf"
+          },
+          "text": "Новая полка у Томаса — ваша работа? Он хвастается ею третий день. Значит, хорошая.",
+          "emotion": "happy",
+          "priority": 5
+        },
+        {
+          "id": "olden.r.selin_left",
+          "when": {
+            "flag": "arc.fs.selin_left"
+          },
+          "text": "Площадь без мольберта непривычная. Я записал: «уехала учиться». Так честнее, чем то, что болтают.",
+          "emotion": "sad",
+          "priority": 5
+        },
+        {
+          "id": "olden.r.exhibition",
+          "when": {
+            "flag": "exhibition.selin_summer.done"
+          },
+          "text": "Выставка Селин — первая в истории Эвервуда. Я вклеил в книгу её афишу.",
+          "emotion": "happy",
+          "priority": 5
+        },
+        {
+          "id": "olden.r.trust",
+          "when": {
+            "relationship": {
+              "to": "npc.village_head",
+              "stat": "trust",
+              "gte": 40
+            }
+          },
+          "text": "Мы уже не первый сезон знакомы. Если понадобится совет по земле, заходите.",
+          "emotion": "thoughtful",
+          "priority": 4
+        },
+        {
+          "id": "olden.r.cold",
+          "when": {
+            "relationship": {
+              "to": "npc.village_head",
+              "stat": "resentment",
+              "gte": 30
+            }
+          },
+          "text": "Сегодня лучше говорить по делу. К остальному вернёмся, когда будет время спокойно обсудить.",
+          "emotion": "angry",
+          "priority": 3,
+          "once": false,
+          "cooldown": 5
+        },
+        {
+          "id": "olden.r.reputation",
+          "when": {
+            "reputation": {
+              "community": "evervud",
+              "gte": 30
+            }
+          },
+          "text": "В городе о вас говорят хорошо. Я слухов не записываю, но этот, пожалуй, исключение.",
+          "emotion": "happy",
+          "priority": 2
+        }
+      ]
     }
   ],
   "relations": [
@@ -934,6 +1107,42 @@
         "trust": 15,
         "respect": 60,
         "affection": 25
+      },
+      "statuses": [
+        "acquaintance"
+      ]
+    },
+    {
+      "a": "npc.village_head",
+      "b": "npc.thomas",
+      "stats": {
+        "trust": 45,
+        "respect": 60,
+        "affection": 35
+      },
+      "statuses": [
+        "acquaintance"
+      ]
+    },
+    {
+      "a": "npc.village_head",
+      "b": "npc.faris",
+      "stats": {
+        "trust": 30,
+        "respect": 55,
+        "affection": 25
+      },
+      "statuses": [
+        "acquaintance"
+      ]
+    },
+    {
+      "a": "npc.village_head",
+      "b": "npc.selin",
+      "stats": {
+        "trust": 35,
+        "respect": 50,
+        "affection": 30
       },
       "statuses": [
         "acquaintance"

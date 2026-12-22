@@ -1534,6 +1534,31 @@
       }
     },
     {
+      "id": "npc.village_head.work_archive",
+      "category": "npc",
+      "path": "assets/characters/npc/village_head/village_head_work.png",
+      "width": 256,
+      "height": 192,
+      "format": "png",
+      "transparent": true,
+      "frames": 32,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Ольден ведёт записи: книга и перо, 6 кадров на направление. Раскладка humanoid_work_32x48.",
+      "priority": "P1",
+      "stage": 5,
+      "layout": "humanoid_work_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#7a6a4a"
+      }
+    },
+    {
       "id": "npc.village_head.portrait.default.neutral",
       "category": "portraits",
       "path": "assets/portraits/npc/village_head/village_head_default_neutral.png",
@@ -1623,6 +1648,52 @@
       "stage": 1,
       "placeholder": {
         "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.village_head.portrait.default.sad",
+      "category": "portraits",
+      "path": "assets/portraits/npc/village_head/village_head_default_sad.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Ольден, портрет: sad. Готовая графика ChatGPT (OLDEN_CHARACTER_AND_ART.md).",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#7a6a4a"
+      }
+    },
+    {
+      "id": "npc.village_head.portrait.default.angry",
+      "category": "portraits",
+      "path": "assets/portraits/npc/village_head/village_head_default_angry.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Ольден, портрет: angry. Готовая графика ChatGPT (OLDEN_CHARACTER_AND_ART.md).",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#7a6a4a"
       }
     },
     {

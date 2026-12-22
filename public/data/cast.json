@@ -11,7 +11,9 @@
           "neutral": "npc.village_head.portrait.default.neutral",
           "happy": "npc.village_head.portrait.default.happy",
           "thoughtful": "npc.village_head.portrait.default.thoughtful",
-          "surprised": "npc.village_head.portrait.default.surprised"
+          "surprised": "npc.village_head.portrait.default.surprised",
+          "sad": "npc.village_head.portrait.default.sad",
+          "angry": "npc.village_head.portrait.default.angry"
         }
       }
     },

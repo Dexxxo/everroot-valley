@@ -197,6 +197,8 @@ export interface SocialState {
   /** Решения жителей: flag → результат (для дневника и отладки). */
   decisions: Record<string, boolean>;
   seeded: boolean;
+  /** Пары начальных связей, уже заведённые (этап 05.4). */
+  seededPairs?: string[];
   /** Показанные реакции: id → день (этап 04.3). */
   reactions: Record<string, number>;
 }
@@ -270,10 +272,20 @@ export class SocialSystem implements ScriptExtension {
   }
 
   /** Начальные связи жителей (семьи, давние дружбы) — один раз за игру. */
+  /**
+   * Начальные связи из social.json. Каждая пара — один раз (seededPairs): новые жители
+   * (например, Ольден в 05.4) получают свои связи и в старом сохранении, а уже
+   * существующие связи старого сохранения не перезаписываются.
+   */
   seedRelations(): void {
-    if (this.state.seeded) return;
     const rel = this.deps.relationships;
+    const done = new Set(this.state.seededPairs ?? []);
+    const legacy = this.state.seeded && !this.state.seededPairs;
     for (const r of this.config.relations) {
+      const key = `${r.a}|${r.b}`;
+      if (done.has(key)) continue;
+      done.add(key);
+      if (legacy && (rel.peek(r.a, r.b) || rel.peek(r.b, r.a))) continue;
       const set = (from: string, to: string, stats?: InitialRelation['stats']) => {
         const x = rel.get(from, to);
         for (const [k, v] of Object.entries(stats ?? {})) x.stats[k as RelationshipStat] = v!;
@@ -287,6 +299,7 @@ export class SocialSystem implements ScriptExtension {
       }
     }
     this.state.seeded = true;
+    this.state.seededPairs = [...done];
   }
 
   // ---------- Настроение ----------

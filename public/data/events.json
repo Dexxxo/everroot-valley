@@ -347,6 +347,55 @@
               "node": "valemont"
             }
           ]
+        },
+        "npc.village_head": {
+          "nodes": {
+            "fest_post": {
+              "map": "map.settlement",
+              "x": 578,
+              "y": 306,
+              "facing": "right"
+            }
+          },
+          "links": [
+            [
+              "road_e",
+              "fest_post",
+              "walk"
+            ],
+            [
+              "fest_post",
+              "square",
+              "walk"
+            ]
+          ],
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "home",
+              "activity": "rest"
+            },
+            {
+              "at": "08:30",
+              "node": "fest_post",
+              "activity": "host"
+            },
+            {
+              "at": "13:00",
+              "node": "square",
+              "activity": "walk"
+            },
+            {
+              "at": "14:00",
+              "node": "fest_post",
+              "activity": "host"
+            },
+            {
+              "at": "18:30",
+              "node": "home",
+              "activity": "rest"
+            }
+          ]
         }
       },
       "scenes": [
@@ -465,6 +514,19 @@
                 "mood": "joyful",
                 "days": 1
               }
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "town_festival",
+                "summary": "Фермер взял{g:|а} приз на ярмарке урожая.",
+                "importance": 0.7,
+                "valence": 0.6,
+                "tags": [
+                  "town",
+                  "place"
+                ]
+              }
             }
           ],
           "2": [
@@ -510,6 +572,19 @@
                 "text": "Второе место на конкурсе урожая.",
                 "importance": 1
               }
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "town_festival",
+                "summary": "Фермер взял{g:|а} приз на ярмарке урожая.",
+                "importance": 0.7,
+                "valence": 0.6,
+                "tags": [
+                  "town",
+                  "place"
+                ]
+              }
             }
           ],
           "3": [
@@ -554,6 +629,19 @@
                 ],
                 "text": "Третье место на конкурсе урожая.",
                 "importance": 1
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "town_festival",
+                "summary": "Фермер взял{g:|а} приз на ярмарке урожая.",
+                "importance": 0.7,
+                "valence": 0.6,
+                "tags": [
+                  "town",
+                  "place"
+                ]
               }
             }
           ],
@@ -921,6 +1009,30 @@
               "at": "18:00",
               "node": "fest_square",
               "activity": "rest"
+            },
+            {
+              "at": "23:45",
+              "node": "home",
+              "activity": "rest"
+            }
+          ]
+        },
+        "npc.village_head": {
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "home",
+              "activity": "rest"
+            },
+            {
+              "at": "09:00",
+              "node": "office",
+              "activity": "archive"
+            },
+            {
+              "at": "17:30",
+              "node": "square",
+              "activity": "walk"
             },
             {
               "at": "23:45",

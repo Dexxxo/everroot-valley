@@ -573,7 +573,16 @@
       "tags": [
         "decor",
         "bench"
-      ]
+      ],
+      "interaction": {
+        "prompt": "Посмотреть на скамейку",
+        "range": 20,
+        "offset": [
+          0,
+          4
+        ],
+        "script": "dialogue.settlement.bench"
+      }
     },
     {
       "id": "entity.garden_lantern",

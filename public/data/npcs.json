@@ -831,6 +831,249 @@
           ]
         }
       ]
+    },
+    {
+      "id": "npc.village_head",
+      "name": "Ольден",
+      "sprite": "npc.village_head.base",
+      "speed": 32,
+      "startNode": "home",
+      "dialogue": "dialogue.village_head.talk",
+      "sheets": [
+        "npc.village_head.work_archive"
+      ],
+      "activities": {
+        "archive": {
+          "clip": "work",
+          "label": "ведёт записи"
+        }
+      },
+      "nodes": {
+        "home": {
+          "map": "map.settlement",
+          "x": 760,
+          "y": 334,
+          "hidden": true
+        },
+        "road_e": {
+          "map": "map.settlement",
+          "x": 744,
+          "y": 336,
+          "facing": "left"
+        },
+        "morning": {
+          "map": "map.settlement",
+          "x": 200,
+          "y": 300,
+          "facing": "down"
+        },
+        "office": {
+          "map": "map.settlement",
+          "x": 432,
+          "y": 196,
+          "facing": "down"
+        },
+        "garden": {
+          "map": "map.settlement",
+          "x": 350,
+          "y": 424,
+          "facing": "down"
+        },
+        "board": {
+          "map": "map.settlement",
+          "x": 464,
+          "y": 274,
+          "facing": "down"
+        },
+        "square": {
+          "map": "map.settlement",
+          "x": 560,
+          "y": 344,
+          "facing": "left"
+        },
+        "shop_door_out": {
+          "map": "map.settlement",
+          "x": 363,
+          "y": 270,
+          "facing": "up"
+        },
+        "shop_door_in": {
+          "map": "map.shop",
+          "x": 112,
+          "y": 134,
+          "facing": "up"
+        },
+        "shop_corner": {
+          "map": "map.shop",
+          "x": 56,
+          "y": 106,
+          "facing": "up"
+        }
+      },
+      "links": [
+        [
+          "home",
+          "road_e",
+          "door"
+        ],
+        [
+          "road_e",
+          "square",
+          "walk"
+        ],
+        [
+          "square",
+          "board",
+          "walk"
+        ],
+        [
+          "board",
+          "office",
+          "walk"
+        ],
+        [
+          "board",
+          "morning",
+          "walk"
+        ],
+        [
+          "morning",
+          "garden",
+          "walk"
+        ],
+        [
+          "garden",
+          "square",
+          "walk"
+        ],
+        [
+          "office",
+          "square",
+          "walk"
+        ],
+        [
+          "board",
+          "shop_door_out",
+          "walk"
+        ],
+        [
+          "shop_door_out",
+          "shop_door_in",
+          "door"
+        ],
+        [
+          "shop_door_in",
+          "shop_corner",
+          "walk"
+        ],
+        [
+          "road_e",
+          "shop_door_out",
+          "walk"
+        ],
+        [
+          "office",
+          "garden",
+          "walk"
+        ]
+      ],
+      "schedule": [
+        {
+          "at": "00:00",
+          "node": "home",
+          "activity": "rest"
+        },
+        {
+          "at": "07:00",
+          "node": "morning",
+          "activity": "walk"
+        },
+        {
+          "at": "07:00",
+          "node": "home",
+          "activity": "rest",
+          "when": {
+            "weather": [
+              "rain",
+              "storm",
+              "snow"
+            ]
+          }
+        },
+        {
+          "at": "09:00",
+          "node": "office",
+          "activity": "archive"
+        },
+        {
+          "at": "09:00",
+          "node": "shop_corner",
+          "activity": "archive",
+          "when": {
+            "weather": [
+              "rain",
+              "storm",
+              "snow"
+            ]
+          }
+        },
+        {
+          "at": "12:30",
+          "node": "garden",
+          "activity": "rest"
+        },
+        {
+          "at": "12:30",
+          "node": "shop_corner",
+          "activity": "rest",
+          "when": {
+            "weather": [
+              "rain",
+              "storm",
+              "snow"
+            ]
+          }
+        },
+        {
+          "at": "14:00",
+          "node": "board",
+          "activity": "receive"
+        },
+        {
+          "at": "14:00",
+          "node": "shop_corner",
+          "activity": "archive",
+          "when": {
+            "weather": [
+              "rain",
+              "storm",
+              "snow"
+            ]
+          }
+        },
+        {
+          "at": "17:00",
+          "node": "square",
+          "activity": "walk"
+        },
+        {
+          "at": "17:00",
+          "node": "home",
+          "activity": "rest",
+          "when": {
+            "weather": [
+              "rain",
+              "storm",
+              "snow"
+            ]
+          }
+        },
+        {
+          "at": "19:00",
+          "node": "home",
+          "activity": "rest"
+        }
+      ]
     }
   ]
 }

@@ -369,6 +369,101 @@
           }
         ]
       }
+    },
+    {
+      "id": "quest.olden.walk",
+      "title": "Улица после зимы",
+      "giver": "npc.village_head",
+      "description": "Ольден не успел после зимы обойти площадь. Осмотрите фонтан, указатель у дороги с фермы и скамейку и расскажите ему.",
+      "availableWhen": {
+        "flag": "olden.walk.asked"
+      },
+      "objectives": [
+        {
+          "id": "f",
+          "text": "Осмотреть фонтан",
+          "check": {
+            "flag": "olden.walk.fountain"
+          }
+        },
+        {
+          "id": "s",
+          "text": "Осмотреть указатель у дороги",
+          "check": {
+            "flag": "olden.walk.sign"
+          }
+        },
+        {
+          "id": "b",
+          "text": "Осмотреть скамейку",
+          "check": {
+            "flag": "olden.walk.bench"
+          }
+        },
+        {
+          "id": "t",
+          "text": "Рассказать Ольдену",
+          "check": {
+            "flag": "olden.walk.done"
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 50
+      }
+    },
+    {
+      "id": "quest.olden.flowerbeds",
+      "title": "Клумбы Эвервуда",
+      "giver": "npc.village_head",
+      "description": "(Готовится.) Помочь Ольдену с общественными клумбами.",
+      "availableWhen": {
+        "all": [
+          {
+            "flag": "olden.walk.done"
+          },
+          {
+            "flag": "olden.stage.flowerbeds_open"
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "q",
+          "text": "Принести Ольдену цветы для клумб",
+          "check": {
+            "flag": "olden.flowerbeds.done"
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 80
+      }
+    },
+    {
+      "id": "quest.olden.registry",
+      "title": "Строка не сходится",
+      "giver": "npc.village_head",
+      "description": "(Готовится.) Старая карта и книга участков расходятся.",
+      "availableWhen": {
+        "all": [
+          {
+            "flag": "olden.walk.done"
+          },
+          {
+            "flag": "olden.stage.registry_open"
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "q",
+          "text": "Выслушать Ольдена",
+          "check": {
+            "flag": "olden.registry.heard"
+          }
+        }
+      ]
     }
   ]
 }

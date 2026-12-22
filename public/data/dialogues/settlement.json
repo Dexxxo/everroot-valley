@@ -56,8 +56,44 @@
       "mode": "dialogue",
       "steps": [
         {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "flag": "quest.started.quest.olden.walk"
+              },
+              {
+                "not": {
+                  "flag": "olden.walk.sign"
+                }
+              }
+            ]
+          },
+          "goto": "walk"
+        },
+        {
           "op": "narrate",
           "text": "Указатель: «Эвервуд». Стрелка на запад: «Старая ферма»."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "walk"
+        },
+        {
+          "op": "narrate",
+          "text": "Указатель на дороге с фермы покосился после зимних ветров. Надо сказать Ольдену."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "olden.walk.sign",
+              "value": true
+            }
+          ]
         }
       ]
     },
@@ -652,6 +688,19 @@
                     "text": "Помогли Томасу с ярмарочным супом.",
                     "importance": 1
                   }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.village_head",
+                    "type": "town_help",
+                    "summary": "Фермер выручил{g:|а} ярмарочный суп своей репой.",
+                    "importance": 0.6,
+                    "valence": 0.6,
+                    "tags": [
+                      "town",
+                      "soup"
+                    ]
+                  }
                 }
               ]
             },
@@ -788,8 +837,731 @@
       "mode": "dialogue",
       "steps": [
         {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "flag": "quest.started.quest.olden.walk"
+              },
+              {
+                "not": {
+                  "flag": "olden.walk.fountain"
+                }
+              }
+            ]
+          },
+          "goto": "walk"
+        },
+        {
           "op": "narrate",
           "text": "Вода тихо журчит в каменной чаше. На дне блестят монетки — кто-то из Эвервуда загадывал желания задолго до вас."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "walk"
+        },
+        {
+          "op": "narrate",
+          "text": "Вы внимательно осматриваете фонтан: чаша цела, вода чистая. Ольден будет доволен."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "olden.walk.fountain",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dialogue.village_head.talk",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "right",
+          "emotion": "mood"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "not": {
+              "flag": "npc.village_head.met"
+            }
+          },
+          "goto": "o_first"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "var": "npc.reaction.text"
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "o_react"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "npc.talkedToday"
+          },
+          "goto": "o_again"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "festival": {
+              "id": "festival.spring_harvest",
+              "open": true
+            }
+          },
+          "goto": "o_fest"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "npc.activity",
+            "equals": "archive"
+          },
+          "goto": "o_work"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "var": "npc.activity",
+                "equals": "walk"
+              },
+              {
+                "var": "time.minute",
+                "lt": 540
+              }
+            ]
+          },
+          "goto": "o_dawn"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "weather": [
+              "rain",
+              "storm"
+            ]
+          },
+          "goto": "o_rain"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "weather": "snow"
+          },
+          "goto": "o_snow"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "mood": {
+              "npc": "npc.village_head",
+              "is": [
+                "sad",
+                "upset",
+                "angry"
+              ]
+            }
+          },
+          "goto": "o_low"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "npc.node",
+            "equals": "garden"
+          },
+          "goto": "o_garden"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "time.minute",
+            "gte": 1020
+          },
+          "goto": "o_evening"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Добрый день, {player.name}. Как земля — слушается?"
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_first"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "В Эвервуде любой новый сад начинается с терпения. Обойдите площадь, загляните к Томасу. Остальное придёт со временем.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "npc.village_head.met",
+              "value": true
+            },
+            {
+              "status": {
+                "a": "npc.village_head",
+                "b": "player",
+                "set": "acquaintance"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "met_player",
+                "summary": "Новый хозяин старой фермы зашёл поговорить.",
+                "importance": 0.5,
+                "valence": 0.4,
+                "tags": [
+                  "town"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_react"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "{npc.reaction.text}",
+          "emotion": "{npc.reaction.emotion}"
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_again"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Что-то ещё? Говорите, я слушаю."
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_fest"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Ярмарка — единственный день в году, когда я не открываю книгу до вечера. Почти не открываю.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_work"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Ещё строка — и я смогу отложить эту книгу. Что привело вас сюда?",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_dawn"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "На рассвете город честнее всего: сразу видно, кто вчера не убрал у своего крыльца."
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_rain"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Хороший дождь. На полях его встречают охотнее, чем на бумаге. Я вот у Томаса прячу книги от сырости."
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_snow"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Снег заметает тропинки, а книга помнит, где они были. Для того её и ведут.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_low"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Простите, я сегодня неразговорчив. Бывают дни, когда цифры в книге тяжелее обычного.",
+          "emotion": "sad"
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_garden"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Сажусь здесь после полудня. Клумбы в Эвервуде старше меня — и, честно говоря, ухоженнее."
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_evening"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Вечерний обход. Фонари горят, двери закрыты — значит, день прошёл как надо."
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_menu"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.village_head",
+          "emotion": "mood"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Что нового в Эвервуде?",
+              "goto": "o_news"
+            },
+            {
+              "text": "Чем я могу помочь городу?",
+              "goto": "o_offer",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "npc.village_head.met"
+                  },
+                  {
+                    "var": "calendar.totalDays",
+                    "gte": 2
+                  },
+                  {
+                    "not": {
+                      "flag": "olden.walk.asked"
+                    }
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "set": "olden.walk.asked",
+                  "value": true
+                },
+                {
+                  "memory": {
+                    "owner": "npc.village_head",
+                    "type": "player_promise",
+                    "summary": "Фермер обещал{g:|а} осмотреть площадь и рассказать, что там не так.",
+                    "importance": 0.3,
+                    "valence": 0.5,
+                    "tags": [
+                      "promise"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Я обош{g:ёл|ла} площадь.",
+              "goto": "o_walk_done",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "olden.walk.asked"
+                  },
+                  {
+                    "not": {
+                      "flag": "olden.walk.done"
+                    }
+                  },
+                  {
+                    "flag": "olden.walk.fountain"
+                  },
+                  {
+                    "flag": "olden.walk.sign"
+                  },
+                  {
+                    "flag": "olden.walk.bench"
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "set": "olden.walk.done",
+                  "value": true
+                },
+                {
+                  "relationship": {
+                    "to": "npc.village_head",
+                    "stat": "trust",
+                    "delta": 6
+                  }
+                },
+                {
+                  "relationship": {
+                    "to": "npc.village_head",
+                    "stat": "respect",
+                    "delta": 4
+                  }
+                },
+                {
+                  "reputation": {
+                    "community": "evervud",
+                    "delta": 3
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.village_head",
+                    "type": "promise_kept",
+                    "summary": "Фермер сдержал{g:|а} слово: обош{g:ёл|ла} площадь и всё рассказал{g:|а}.",
+                    "importance": 0.8,
+                    "valence": 0.8,
+                    "tags": [
+                      "promise",
+                      "town"
+                    ]
+                  }
+                },
+                {
+                  "log": {
+                    "npc": [
+                      "npc.village_head"
+                    ],
+                    "text": "Помогли Ольдену осмотреть площадь.",
+                    "importance": 2
+                  }
+                },
+                {
+                  "eloquenceXp": {
+                    "key": "olden.walk",
+                    "amount": 10
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Кажется, мы с вами подружились?",
+              "goto": "o_friend",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "npc.village_head.met"
+                  },
+                  {
+                    "not": {
+                      "status": {
+                        "a": "npc.village_head",
+                        "b": "player",
+                        "is": "friend"
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "status": {
+                        "a": "npc.village_head",
+                        "b": "player",
+                        "is": "close_friend"
+                      }
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.village_head",
+                      "stat": "affection",
+                      "gte": 35
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.village_head",
+                      "stat": "trust",
+                      "gte": 30
+                    }
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "decide": {
+                    "npc": "npc.village_head",
+                    "about": "player",
+                    "kind": "befriend",
+                    "flag": "npc.village_head.friend_ok"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "До свидания.",
+              "goto": "o_bye"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "o_news"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Слухи пересказывать не люблю. А вот что я слышал своими ушами:",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "narrate",
+          "text": "{social.gossip}"
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_offer"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Помочь? Хорошо. После зимы я не успел обойти площадь. Посмотрите фонтан, указатель у дороги с фермы и скамейку у фонтана — всё ли цело. Потом расскажете.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Не спешите. Обещание, выполненное через неделю, лучше обещания, забытого назавтра."
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_walk_done"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Вы сказали, что поможете, и помогли. Это гораздо важнее красивых речей.",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Запишу в книгу: «Площадь осмотрена. Фонтан в порядке, указатель покосился, скамейку надо подкрасить». И ваше имя рядом."
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_friend"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.village_head.friend_ok"
+          },
+          "goto": "o_friend_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Друзья — слово, которое я записываю в книгу не сразу. Дайте мне ещё сезон.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "o_friend_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Пожалуй, да. Записываю: «друг». Чернилами, не карандашом.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.village_head",
+                "b": "player",
+                "set": "friend"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "friendship",
+                "summary": "Подружились с фермером.",
+                "importance": 0.8,
+                "valence": 0.8,
+                "tags": [
+                  "friendship"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.village_head"
+                ],
+                "text": "Вы стали друзьями.",
+                "importance": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "o_bye"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Ступайте. И не забывайте поливать — земля помнит всё."
+        },
+        {
+          "op": "hide",
+          "character": "npc.village_head"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.settlement.bench",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "flag": "quest.started.quest.olden.walk"
+              },
+              {
+                "not": {
+                  "flag": "olden.walk.bench"
+                }
+              }
+            ]
+          },
+          "goto": "walk"
+        },
+        {
+          "op": "narrate",
+          "text": "Скамейка у фонтана. Краска облупилась, но сидеть удобно."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "walk"
+        },
+        {
+          "op": "narrate",
+          "text": "Скамейка крепкая, но краска облупилась. Запомните для Ольдена."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "olden.walk.bench",
+              "value": true
+            }
+          ]
         }
       ]
     }
