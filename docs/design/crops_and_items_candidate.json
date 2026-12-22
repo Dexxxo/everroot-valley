@@ -1,0 +1,3047 @@
+{
+  "status": "design_candidate_not_runtime",
+  "baseline": "347f8447f7197214c524ba39b1c1a6a8cb7116ef",
+  "version": 1,
+  "principles": [
+    "Никаких новых активных схем до внедрения Claude. Существующие активные ID и цены не менять; 4 старых графических слота культур и 2 иконки пастернака переиспользовать.",
+    "Весна: 5 культур после нового контента, лето: 6 включая горох, осень: 6 включая кукурузу, зима: 2. Зимняя посадка — на обычной вскопанной грядке, доступ к воде сохраняется; ограничение защищёнными грядками отложено до их реальной реализации.",
+    "Срок созревания — число завершившихся политых дней. Повторный урожай: regrowDays, один плод, если harvestQuantity отсутствует. Осенью кукуруза с лета не увядает.",
+    "Покупка сезонных семян доступна без порогов дружбы/сюжета с 1-го дня сезона; не менять условия старого гороха. Новое поле stock.seasons — предложенное расширение текущего ShopStockEntry, одинаково проверяется в витрине и buy."
+  ],
+  "farmingAppend": [
+    {
+      "id": "crop.parsnip",
+      "name": "Пастернак",
+      "seedItem": "item.parsnip_seeds",
+      "harvestItem": "item.parsnip",
+      "seasons": [
+        "spring"
+      ],
+      "sprite": "crop.parsnip",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 1,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "harvestXp": 7
+    },
+    {
+      "id": "crop.strawberry",
+      "name": "Клубника",
+      "seedItem": "item.seeds_strawberry",
+      "harvestItem": "item.strawberry",
+      "seasons": [
+        "spring"
+      ],
+      "sprite": "crop.strawberry",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "regrowDays": 4,
+      "harvestXp": 8
+    },
+    {
+      "id": "crop.tomato",
+      "name": "Томат",
+      "seedItem": "item.seeds_tomato",
+      "harvestItem": "item.tomato",
+      "seasons": [
+        "summer"
+      ],
+      "sprite": "crop.tomato",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 3,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "regrowDays": 4,
+      "harvestXp": 10
+    },
+    {
+      "id": "crop.cucumber",
+      "name": "Огурец",
+      "seedItem": "item.seeds_cucumber",
+      "harvestItem": "item.cucumber",
+      "seasons": [
+        "summer"
+      ],
+      "sprite": "crop.cucumber",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        },
+        {
+          "id": "flower",
+          "days": 1,
+          "frame": 4
+        }
+      ],
+      "ripeFrame": 5,
+      "witheredFrame": 6,
+      "regrowDays": 3,
+      "harvestXp": 6
+    },
+    {
+      "id": "crop.corn",
+      "name": "Кукуруза",
+      "seedItem": "item.seeds_corn",
+      "harvestItem": "item.corn",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "sprite": "crop.corn",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 3,
+          "frame": 3
+        },
+        {
+          "id": "flower",
+          "days": 2,
+          "frame": 4
+        }
+      ],
+      "ripeFrame": 5,
+      "witheredFrame": 6,
+      "regrowDays": 5,
+      "harvestXp": 9
+    },
+    {
+      "id": "crop.zucchini",
+      "name": "Кабачок",
+      "seedItem": "item.seeds_zucchini",
+      "harvestItem": "item.zucchini",
+      "seasons": [
+        "summer"
+      ],
+      "sprite": "crop.zucchini",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 10
+    },
+    {
+      "id": "crop.sunflower",
+      "name": "Подсолнечник",
+      "seedItem": "item.seeds_sunflower",
+      "harvestItem": "item.sunflower",
+      "seasons": [
+        "summer"
+      ],
+      "sprite": "crop.sunflower",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 3,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 3,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 15
+    },
+    {
+      "id": "crop.carrot",
+      "name": "Морковь",
+      "seedItem": "item.seeds_carrot",
+      "harvestItem": "item.carrot",
+      "seasons": [
+        "autumn"
+      ],
+      "sprite": "crop.carrot",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 1,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 8
+    },
+    {
+      "id": "crop.beet",
+      "name": "Свёкла",
+      "seedItem": "item.seeds_beet",
+      "harvestItem": "item.beet",
+      "seasons": [
+        "autumn"
+      ],
+      "sprite": "crop.beet",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 10
+    },
+    {
+      "id": "crop.pumpkin",
+      "name": "Тыква",
+      "seedItem": "item.seeds_pumpkin",
+      "harvestItem": "item.pumpkin",
+      "seasons": [
+        "autumn"
+      ],
+      "sprite": "crop.pumpkin",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 3,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 5,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "harvestXp": 18
+    },
+    {
+      "id": "crop.cabbage",
+      "name": "Капуста",
+      "seedItem": "item.seeds_cabbage",
+      "harvestItem": "item.cabbage",
+      "seasons": [
+        "autumn"
+      ],
+      "sprite": "crop.cabbage",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 12
+    },
+    {
+      "id": "crop.buckwheat",
+      "name": "Гречиха",
+      "seedItem": "item.seeds_buckwheat",
+      "harvestItem": "item.buckwheat",
+      "seasons": [
+        "autumn"
+      ],
+      "sprite": "crop.buckwheat",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 11
+    },
+    {
+      "id": "crop.leek",
+      "name": "Порей",
+      "seedItem": "item.seeds_leek",
+      "harvestItem": "item.leek",
+      "seasons": [
+        "winter"
+      ],
+      "sprite": "crop.leek",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 9
+    },
+    {
+      "id": "crop.frostroot",
+      "name": "Снежный корень",
+      "seedItem": "item.seeds_frostroot",
+      "harvestItem": "item.frostroot",
+      "seasons": [
+        "winter"
+      ],
+      "sprite": "crop.frostroot",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 3,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 12
+    }
+  ],
+  "itemsAppend": [
+    {
+      "id": "item.seeds_strawberry",
+      "name": "Семена клубники",
+      "description": "Весна. Первый урожай через 7 политых дн. Повторный урожай каждые 4 политых дн.",
+      "icon": "item.seeds_strawberry",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 27,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.strawberry",
+      "name": "Клубника",
+      "description": "Клубника с фермерской грядки.",
+      "icon": "item.strawberry",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 55,
+      "tags": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "item.seeds_tomato",
+      "name": "Семена томата",
+      "description": "Лето. Первый урожай через 8 политых дн. Повторный урожай каждые 4 политых дн.",
+      "icon": "item.seeds_tomato",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 40,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.tomato",
+      "name": "Томат",
+      "description": "Томат с фермерской грядки.",
+      "icon": "item.tomato",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 55,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_cucumber",
+      "name": "Семена огурца",
+      "description": "Лето. Первый урожай через 6 политых дн. Повторный урожай каждые 3 политых дн.",
+      "icon": "item.seeds_cucumber",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 32,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.cucumber",
+      "name": "Огурец",
+      "description": "Огурец с фермерской грядки.",
+      "icon": "item.cucumber",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 36,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_corn",
+      "name": "Семена кукурузы",
+      "description": "Лето и Осень. Первый урожай через 10 политых дн. Повторный урожай каждые 5 политых дн.",
+      "icon": "item.seeds_corn",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 47,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.corn",
+      "name": "Кукуруза",
+      "description": "Кукуруза с фермерской грядки.",
+      "icon": "item.corn",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 68,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_zucchini",
+      "name": "Семена кабачка",
+      "description": "Лето. Первый урожай через 5 политых дн.",
+      "icon": "item.seeds_zucchini",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 17,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.zucchini",
+      "name": "Кабачок",
+      "description": "Кабачок с фермерской грядки.",
+      "icon": "item.zucchini",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 72,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_sunflower",
+      "name": "Семена подсолнечника",
+      "description": "Лето. Первый урожай через 9 политых дн.",
+      "icon": "item.seeds_sunflower",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 30,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.sunflower",
+      "name": "Подсолнечник",
+      "description": "Спелая головка подсолнечника с семенами.",
+      "icon": "item.sunflower",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 138,
+      "tags": [
+        "flower"
+      ]
+    },
+    {
+      "id": "item.seeds_carrot",
+      "name": "Семена моркови",
+      "description": "Осень. Первый урожай через 4 политых дн.",
+      "icon": "item.seeds_carrot",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 13,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.carrot",
+      "name": "Морковь",
+      "description": "Морковь с фермерской грядки.",
+      "icon": "item.carrot",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 53,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_beet",
+      "name": "Семена свёклы",
+      "description": "Осень. Первый урожай через 5 политых дн.",
+      "icon": "item.seeds_beet",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 19,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.beet",
+      "name": "Свёкла",
+      "description": "Свёкла с фермерской грядки.",
+      "icon": "item.beet",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 82,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_pumpkin",
+      "name": "Семена тыквы",
+      "description": "Осень. Первый урожай через 11 политых дн.",
+      "icon": "item.seeds_pumpkin",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 47,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.pumpkin",
+      "name": "Тыква",
+      "description": "Тыква с фермерской грядки.",
+      "icon": "item.pumpkin",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 205,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_cabbage",
+      "name": "Семена капусты",
+      "description": "Осень. Первый урожай через 7 политых дн.",
+      "icon": "item.seeds_cabbage",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 22,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.cabbage",
+      "name": "Капуста",
+      "description": "Капуста с фермерской грядки.",
+      "icon": "item.cabbage",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 105,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_buckwheat",
+      "name": "Семена гречихи",
+      "description": "Осень. Первый урожай через 6 политых дн.",
+      "icon": "item.seeds_buckwheat",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 21,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.buckwheat",
+      "name": "Гречиха",
+      "description": "Зёрна гречихи для домашней кухни.",
+      "icon": "item.buckwheat",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 90,
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "item.seeds_leek",
+      "name": "Семена порея",
+      "description": "Зима. Первый урожай через 6 политых дн.",
+      "icon": "item.seeds_leek",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 16,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.leek",
+      "name": "Порей",
+      "description": "Порей с фермерской грядки.",
+      "icon": "item.leek",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 66,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_frostroot",
+      "name": "Семена снежного корня",
+      "description": "Зима. Первый урожай через 8 политых дн.",
+      "icon": "item.seeds_frostroot",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 22,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.frostroot",
+      "name": "Снежный корень",
+      "description": "Светлый корнеплод, который растёт даже в мороз.",
+      "icon": "item.frostroot",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 100,
+      "tags": [
+        "vegetable"
+      ]
+    }
+  ],
+  "itemPatches": [
+    {
+      "id": "item.parsnip_seeds",
+      "replaceFields": {
+        "description": "Весна. Первый урожай через 4 политых дн.",
+        "use": {
+          "type": "seed",
+          "clip": "plant"
+        }
+      }
+    },
+    {
+      "id": "item.parsnip",
+      "replaceFields": {
+        "description": "Пастернак с фермерской грядки.",
+        "basePrice": 35,
+        "tags": [
+          "vegetable"
+        ]
+      }
+    }
+  ],
+  "assetsAppend": [
+    {
+      "id": "item.seeds_strawberry",
+      "category": "items",
+      "path": "assets/items/item_seeds_strawberry.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена клубники",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.strawberry",
+      "category": "items",
+      "path": "assets/items/item_strawberry.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Клубника",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.seeds_tomato",
+      "category": "items",
+      "path": "assets/items/item_seeds_tomato.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена томата",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.tomato",
+      "category": "items",
+      "path": "assets/items/item_tomato.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Томат",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.seeds_cucumber",
+      "category": "items",
+      "path": "assets/items/item_seeds_cucumber.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена огурца",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.cucumber",
+      "category": "items",
+      "path": "assets/items/item_cucumber.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Огурец",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.cucumber",
+      "category": "vegetation",
+      "path": "assets/crops/cucumber.png",
+      "width": 112,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 7,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Огурец: лежащее растение с усиками, жёлтые цветы, зелёные продолговатые плоды; кадры seed, sprout, young, grown, flower, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_corn",
+      "category": "items",
+      "path": "assets/items/item_seeds_corn.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена кукурузы",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.corn",
+      "category": "items",
+      "path": "assets/items/item_corn.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Кукуруза",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.corn",
+      "category": "vegetation",
+      "path": "assets/crops/corn.png",
+      "width": 112,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 7,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Кукуруза: высокий стебель с жёлтыми початками в зелёной обёртке; кадры seed, sprout, young, grown, flower, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_zucchini",
+      "category": "items",
+      "path": "assets/items/item_seeds_zucchini.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена кабачка",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.zucchini",
+      "category": "items",
+      "path": "assets/items/item_zucchini.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Кабачок",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.zucchini",
+      "category": "vegetation",
+      "path": "assets/crops/zucchini.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Кабачок: раскидистые широкие листья, продолговатый светло-зелёный плод; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_sunflower",
+      "category": "items",
+      "path": "assets/items/item_seeds_sunflower.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена подсолнечника",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.sunflower",
+      "category": "items",
+      "path": "assets/items/item_sunflower.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Подсолнечник",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.sunflower",
+      "category": "vegetation",
+      "path": "assets/crops/sunflower.png",
+      "width": 96,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Подсолнечник: высокий стебель с жёлтой головкой, семена в центре; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_carrot",
+      "category": "items",
+      "path": "assets/items/item_seeds_carrot.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена моркови",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.carrot",
+      "category": "items",
+      "path": "assets/items/item_carrot.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Морковь",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.carrot",
+      "category": "vegetation",
+      "path": "assets/crops/carrot.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Морковь: ажурная ботва над оранжевым корнеплодом; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_beet",
+      "category": "items",
+      "path": "assets/items/item_seeds_beet.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена свёклы",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.beet",
+      "category": "items",
+      "path": "assets/items/item_beet.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Свёкла",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.beet",
+      "category": "vegetation",
+      "path": "assets/crops/beet.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Свёкла: бордовая верхушка корнеплода и широкие листья с пурпурными жилками; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_pumpkin",
+      "category": "items",
+      "path": "assets/items/item_seeds_pumpkin.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена тыквы",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.pumpkin",
+      "category": "items",
+      "path": "assets/items/item_pumpkin.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Тыква",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.seeds_cabbage",
+      "category": "items",
+      "path": "assets/items/item_seeds_cabbage.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена капусты",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.cabbage",
+      "category": "items",
+      "path": "assets/items/item_cabbage.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Капуста",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.cabbage",
+      "category": "vegetation",
+      "path": "assets/crops/cabbage.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Капуста: круглая плотная зелёная розетка, светлый центр; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_buckwheat",
+      "category": "items",
+      "path": "assets/items/item_seeds_buckwheat.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена гречихи",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.buckwheat",
+      "category": "items",
+      "path": "assets/items/item_buckwheat.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Гречиха",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.buckwheat",
+      "category": "vegetation",
+      "path": "assets/crops/buckwheat.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Гречиха: тонкие разветвлённые стебли с бело-розовыми цветами и бурыми зёрнами; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_leek",
+      "category": "items",
+      "path": "assets/items/item_seeds_leek.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена порея",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.leek",
+      "category": "items",
+      "path": "assets/items/item_leek.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Порей",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.leek",
+      "category": "vegetation",
+      "path": "assets/crops/leek.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Порей: морозостойкая зелень с толстым белым стеблем; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_frostroot",
+      "category": "items",
+      "path": "assets/items/item_seeds_frostroot.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена снежного корня",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.frostroot",
+      "category": "items",
+      "path": "assets/items/item_frostroot.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Снежный корень",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.frostroot",
+      "category": "vegetation",
+      "path": "assets/crops/frostroot.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Снежный корень: вымышленный бело-голубой корнеплод с сизыми листьями, без магии; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    }
+  ],
+  "assetNotes": [
+    {
+      "id": "crop.parsnip",
+      "source": "existing",
+      "visual": "светлый корнеплод с тонкой зелёной ботвой",
+      "ripeFrame": 4,
+      "witheredFrame": null,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 5,
+      "notes": "Сохранить утверждённый PNG 80×16; fallback кадр grown при увядании + обязательный сухой оттенок в рендерере, пока не появится отдельный кадр."
+    },
+    {
+      "id": "crop.strawberry",
+      "source": "existing",
+      "visual": "низкий куст со светлыми цветками и красными ягодами",
+      "ripeFrame": 4,
+      "witheredFrame": null,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 5,
+      "notes": "Сохранить утверждённый PNG 80×16; fallback кадр grown при увядании + обязательный сухой оттенок в рендерере, пока не появится отдельный кадр."
+    },
+    {
+      "id": "crop.tomato",
+      "source": "existing",
+      "visual": "компактный куст, яркие красные плоды",
+      "ripeFrame": 4,
+      "witheredFrame": null,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 5,
+      "notes": "Сохранить утверждённый PNG 80×16; fallback кадр grown при увядании + обязательный сухой оттенок в рендерере, пока не появится отдельный кадр."
+    },
+    {
+      "id": "crop.cucumber",
+      "source": "new",
+      "visual": "лежащее растение с усиками, жёлтые цветы, зелёные продолговатые плоды",
+      "ripeFrame": 5,
+      "witheredFrame": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 7,
+      "notes": "Низ кадра = низ клетки, листья не перекрывают соседние клетки, высота 32 только визуальная."
+    },
+    {
+      "id": "crop.corn",
+      "source": "new",
+      "visual": "высокий стебель с жёлтыми початками в зелёной обёртке",
+      "ripeFrame": 5,
+      "witheredFrame": 6,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "frames": 7,
+      "notes": "Низ кадра = низ клетки, листья не перекрывают соседние клетки, высота 32 только визуальная."
+    },
+    {
+      "id": "crop.zucchini",
+      "source": "new",
+      "visual": "раскидистые широкие листья, продолговатый светло-зелёный плод",
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 6,
+      "notes": "Низ кадра = низ клетки, листья не перекрывают соседние клетки, высота 32 только визуальная."
+    },
+    {
+      "id": "crop.sunflower",
+      "source": "new",
+      "visual": "высокий стебель с жёлтой головкой, семена в центре",
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "frames": 6,
+      "notes": "Низ кадра = низ клетки, листья не перекрывают соседние клетки, высота 32 только визуальная."
+    },
+    {
+      "id": "crop.carrot",
+      "source": "new",
+      "visual": "ажурная ботва над оранжевым корнеплодом",
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 6,
+      "notes": "Низ кадра = низ клетки, листья не перекрывают соседние клетки, высота 32 только визуальная."
+    },
+    {
+      "id": "crop.beet",
+      "source": "new",
+      "visual": "бордовая верхушка корнеплода и широкие листья с пурпурными жилками",
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 6,
+      "notes": "Низ кадра = низ клетки, листья не перекрывают соседние клетки, высота 32 только визуальная."
+    },
+    {
+      "id": "crop.pumpkin",
+      "source": "existing",
+      "visual": "оранжевый плод с ребристостью и стелющимися листьями",
+      "ripeFrame": 4,
+      "witheredFrame": null,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 5,
+      "notes": "Сохранить утверждённый PNG 80×16; fallback кадр grown при увядании + обязательный сухой оттенок в рендерере, пока не появится отдельный кадр."
+    },
+    {
+      "id": "crop.cabbage",
+      "source": "new",
+      "visual": "круглая плотная зелёная розетка, светлый центр",
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 6,
+      "notes": "Низ кадра = низ клетки, листья не перекрывают соседние клетки, высота 32 только визуальная."
+    },
+    {
+      "id": "crop.buckwheat",
+      "source": "new",
+      "visual": "тонкие разветвлённые стебли с бело-розовыми цветами и бурыми зёрнами",
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 6,
+      "notes": "Низ кадра = низ клетки, листья не перекрывают соседние клетки, высота 32 только визуальная."
+    },
+    {
+      "id": "crop.leek",
+      "source": "new",
+      "visual": "морозостойкая зелень с толстым белым стеблем",
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 6,
+      "notes": "Низ кадра = низ клетки, листья не перекрывают соседние клетки, высота 32 только визуальная."
+    },
+    {
+      "id": "crop.frostroot",
+      "source": "new",
+      "visual": "вымышленный бело-голубой корнеплод с сизыми листьями, без магии",
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": 6,
+      "notes": "Низ кадра = низ клетки, листья не перекрывают соседние клетки, высота 32 только визуальная."
+    }
+  ],
+  "shopPatch": {
+    "shop": "shop.seeds",
+    "proposedProperty": "seasons?: string[]; absent = all seasons",
+    "existingEntriesAddSeasons": [
+      {
+        "item": "item.seeds_turnip",
+        "seasons": [
+          "spring"
+        ]
+      },
+      {
+        "item": "item.seeds_radish",
+        "seasons": [
+          "spring"
+        ]
+      },
+      {
+        "item": "item.seeds_peas",
+        "seasons": [
+          "spring",
+          "summer"
+        ]
+      }
+    ],
+    "newEntries": [
+      {
+        "item": "item.parsnip_seeds",
+        "price": 20,
+        "seasons": [
+          "spring"
+        ]
+      },
+      {
+        "item": "item.seeds_strawberry",
+        "price": 55,
+        "seasons": [
+          "spring"
+        ]
+      },
+      {
+        "item": "item.seeds_tomato",
+        "price": 80,
+        "seasons": [
+          "summer"
+        ]
+      },
+      {
+        "item": "item.seeds_cucumber",
+        "price": 65,
+        "seasons": [
+          "summer"
+        ]
+      },
+      {
+        "item": "item.seeds_corn",
+        "price": 95,
+        "seasons": [
+          "summer",
+          "autumn"
+        ]
+      },
+      {
+        "item": "item.seeds_zucchini",
+        "price": 35,
+        "seasons": [
+          "summer"
+        ]
+      },
+      {
+        "item": "item.seeds_sunflower",
+        "price": 60,
+        "seasons": [
+          "summer"
+        ]
+      },
+      {
+        "item": "item.seeds_carrot",
+        "price": 26,
+        "seasons": [
+          "autumn"
+        ]
+      },
+      {
+        "item": "item.seeds_beet",
+        "price": 38,
+        "seasons": [
+          "autumn"
+        ]
+      },
+      {
+        "item": "item.seeds_pumpkin",
+        "price": 95,
+        "seasons": [
+          "autumn"
+        ]
+      },
+      {
+        "item": "item.seeds_cabbage",
+        "price": 45,
+        "seasons": [
+          "autumn"
+        ]
+      },
+      {
+        "item": "item.seeds_buckwheat",
+        "price": 42,
+        "seasons": [
+          "autumn"
+        ]
+      },
+      {
+        "item": "item.seeds_leek",
+        "price": 32,
+        "seasons": [
+          "winter"
+        ]
+      },
+      {
+        "item": "item.seeds_frostroot",
+        "price": 45,
+        "seasons": [
+          "winter"
+        ]
+      }
+    ]
+  },
+  "futureCooking_07_2": {
+    "status": "future_not_06_5",
+    "itemsAppend": [
+      {
+        "id": "item.food_radish_salad",
+        "name": "Салат с редисом",
+        "description": "Восстанавливает 30 игровой энергии.",
+        "icon": "item.food_radish_salad",
+        "category": "food",
+        "maxStack": 99,
+        "basePrice": 68,
+        "use": {
+          "type": "consume",
+          "clip": "interact",
+          "restore": {
+            "energy": 30
+          }
+        }
+      },
+      {
+        "id": "item.food_root_soup",
+        "name": "Овощной суп",
+        "description": "Восстанавливает 35 игровой энергии.",
+        "icon": "item.food_root_soup",
+        "category": "food",
+        "maxStack": 99,
+        "basePrice": 65,
+        "use": {
+          "type": "consume",
+          "clip": "interact",
+          "restore": {
+            "energy": 35
+          }
+        }
+      },
+      {
+        "id": "item.food_pea_mash",
+        "name": "Гороховое пюре",
+        "description": "Восстанавливает 27 игровой энергии.",
+        "icon": "item.food_pea_mash",
+        "category": "food",
+        "maxStack": 99,
+        "basePrice": 55,
+        "use": {
+          "type": "consume",
+          "clip": "interact",
+          "restore": {
+            "energy": 27
+          }
+        }
+      },
+      {
+        "id": "item.food_roasted_pumpkin",
+        "name": "Печёная тыква",
+        "description": "Восстанавливает 50 игровой энергии.",
+        "icon": "item.food_roasted_pumpkin",
+        "category": "food",
+        "maxStack": 99,
+        "basePrice": 145,
+        "use": {
+          "type": "consume",
+          "clip": "interact",
+          "restore": {
+            "energy": 50
+          }
+        }
+      },
+      {
+        "id": "item.food_grain_flatbread",
+        "name": "Кукурузно-гречневая лепёшка",
+        "description": "Восстанавливает 40 игровой энергии.",
+        "icon": "item.food_grain_flatbread",
+        "category": "food",
+        "maxStack": 99,
+        "basePrice": 100,
+        "use": {
+          "type": "consume",
+          "clip": "interact",
+          "restore": {
+            "energy": 40
+          }
+        }
+      },
+      {
+        "id": "item.food_strawberry_compote",
+        "name": "Клубничный компот",
+        "description": "Восстанавливает 34 игровой энергии.",
+        "icon": "item.food_strawberry_compote",
+        "category": "food",
+        "maxStack": 99,
+        "basePrice": 75,
+        "use": {
+          "type": "consume",
+          "clip": "interact",
+          "restore": {
+            "energy": 34
+          }
+        }
+      },
+      {
+        "id": "item.food_braised_cabbage",
+        "name": "Тушёная капуста",
+        "description": "Восстанавливает 45 игровой энергии.",
+        "icon": "item.food_braised_cabbage",
+        "category": "food",
+        "maxStack": 99,
+        "basePrice": 125,
+        "use": {
+          "type": "consume",
+          "clip": "interact",
+          "restore": {
+            "energy": 45
+          }
+        }
+      },
+      {
+        "id": "item.food_winter_broth",
+        "name": "Суп из снежного корня",
+        "description": "Восстанавливает 40 игровой энергии.",
+        "icon": "item.food_winter_broth",
+        "category": "food",
+        "maxStack": 99,
+        "basePrice": 112,
+        "use": {
+          "type": "consume",
+          "clip": "interact",
+          "restore": {
+            "energy": 40
+          }
+        }
+      }
+    ],
+    "recipes": [
+      {
+        "id": "recipe.radish_salad",
+        "name": "Салат с редисом",
+        "ingredients": [
+          {
+            "item": "item.radish",
+            "quantity": 1
+          },
+          {
+            "item": "item.cucumber",
+            "quantity": 1
+          }
+        ],
+        "output": {
+          "item": "item.food_radish_salad",
+          "quantity": 1,
+          "quality": 0
+        },
+        "station": "station.kitchen_table",
+        "available": "07.2",
+        "learn": "starter",
+        "sellPrice": 68
+      },
+      {
+        "id": "recipe.root_soup",
+        "name": "Овощной суп",
+        "ingredients": [
+          {
+            "item": "item.turnip",
+            "quantity": 1
+          },
+          {
+            "item": "item.carrot",
+            "quantity": 1
+          }
+        ],
+        "output": {
+          "item": "item.food_root_soup",
+          "quantity": 1,
+          "quality": 0
+        },
+        "station": "station.kitchen_table",
+        "available": "07.2",
+        "learn": "starter",
+        "sellPrice": 65
+      },
+      {
+        "id": "recipe.pea_mash",
+        "name": "Гороховое пюре",
+        "ingredients": [
+          {
+            "item": "item.peas",
+            "quantity": 2
+          }
+        ],
+        "output": {
+          "item": "item.food_pea_mash",
+          "quantity": 1,
+          "quality": 0
+        },
+        "station": "station.kitchen_table",
+        "available": "07.2",
+        "learn": "starter",
+        "sellPrice": 55
+      },
+      {
+        "id": "recipe.roasted_pumpkin",
+        "name": "Печёная тыква",
+        "ingredients": [
+          {
+            "item": "item.pumpkin",
+            "quantity": 1
+          }
+        ],
+        "output": {
+          "item": "item.food_roasted_pumpkin",
+          "quantity": 1,
+          "quality": 0
+        },
+        "station": "station.kitchen_table",
+        "available": "07.2",
+        "learn": "starter",
+        "sellPrice": 145
+      },
+      {
+        "id": "recipe.grain_flatbread",
+        "name": "Кукурузно-гречневая лепёшка",
+        "ingredients": [
+          {
+            "item": "item.corn",
+            "quantity": 1
+          },
+          {
+            "item": "item.buckwheat",
+            "quantity": 1
+          }
+        ],
+        "output": {
+          "item": "item.food_grain_flatbread",
+          "quantity": 1,
+          "quality": 0
+        },
+        "station": "station.kitchen_table",
+        "available": "07.2",
+        "learn": "starter",
+        "sellPrice": 100
+      },
+      {
+        "id": "recipe.strawberry_compote",
+        "name": "Клубничный компот",
+        "ingredients": [
+          {
+            "item": "item.strawberry",
+            "quantity": 2
+          }
+        ],
+        "output": {
+          "item": "item.food_strawberry_compote",
+          "quantity": 1,
+          "quality": 0
+        },
+        "station": "station.kitchen_table",
+        "available": "07.2",
+        "learn": "starter",
+        "sellPrice": 75
+      },
+      {
+        "id": "recipe.braised_cabbage",
+        "name": "Тушёная капуста",
+        "ingredients": [
+          {
+            "item": "item.cabbage",
+            "quantity": 1
+          },
+          {
+            "item": "item.beet",
+            "quantity": 1
+          }
+        ],
+        "output": {
+          "item": "item.food_braised_cabbage",
+          "quantity": 1,
+          "quality": 0
+        },
+        "station": "station.kitchen_table",
+        "available": "07.2",
+        "learn": "starter",
+        "sellPrice": 125
+      },
+      {
+        "id": "recipe.winter_broth",
+        "name": "Суп из снежного корня",
+        "ingredients": [
+          {
+            "item": "item.leek",
+            "quantity": 1
+          },
+          {
+            "item": "item.frostroot",
+            "quantity": 1
+          }
+        ],
+        "output": {
+          "item": "item.food_winter_broth",
+          "quantity": 1,
+          "quality": 0
+        },
+        "station": "station.kitchen_table",
+        "available": "07.2",
+        "learn": "starter",
+        "sellPrice": 112
+      }
+    ],
+    "assetsAppend": [
+      {
+        "id": "item.food_radish_salad",
+        "category": "items",
+        "path": "assets/items/item_food_radish_salad.png",
+        "width": 16,
+        "height": 16,
+        "format": "png",
+        "transparent": true,
+        "frames": 1,
+        "frameWidth": 16,
+        "frameHeight": 16,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "filter": "nearest",
+        "purpose": "Блюдо: Салат с редисом",
+        "priority": "P1",
+        "stage": 3,
+        "placeholder": {
+          "color": "#9d9a70"
+        }
+      },
+      {
+        "id": "item.food_root_soup",
+        "category": "items",
+        "path": "assets/items/item_food_root_soup.png",
+        "width": 16,
+        "height": 16,
+        "format": "png",
+        "transparent": true,
+        "frames": 1,
+        "frameWidth": 16,
+        "frameHeight": 16,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "filter": "nearest",
+        "purpose": "Блюдо: Овощной суп",
+        "priority": "P1",
+        "stage": 3,
+        "placeholder": {
+          "color": "#9d9a70"
+        }
+      },
+      {
+        "id": "item.food_pea_mash",
+        "category": "items",
+        "path": "assets/items/item_food_pea_mash.png",
+        "width": 16,
+        "height": 16,
+        "format": "png",
+        "transparent": true,
+        "frames": 1,
+        "frameWidth": 16,
+        "frameHeight": 16,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "filter": "nearest",
+        "purpose": "Блюдо: Гороховое пюре",
+        "priority": "P1",
+        "stage": 3,
+        "placeholder": {
+          "color": "#9d9a70"
+        }
+      },
+      {
+        "id": "item.food_roasted_pumpkin",
+        "category": "items",
+        "path": "assets/items/item_food_roasted_pumpkin.png",
+        "width": 16,
+        "height": 16,
+        "format": "png",
+        "transparent": true,
+        "frames": 1,
+        "frameWidth": 16,
+        "frameHeight": 16,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "filter": "nearest",
+        "purpose": "Блюдо: Печёная тыква",
+        "priority": "P1",
+        "stage": 3,
+        "placeholder": {
+          "color": "#9d9a70"
+        }
+      },
+      {
+        "id": "item.food_grain_flatbread",
+        "category": "items",
+        "path": "assets/items/item_food_grain_flatbread.png",
+        "width": 16,
+        "height": 16,
+        "format": "png",
+        "transparent": true,
+        "frames": 1,
+        "frameWidth": 16,
+        "frameHeight": 16,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "filter": "nearest",
+        "purpose": "Блюдо: Кукурузно-гречневая лепёшка",
+        "priority": "P1",
+        "stage": 3,
+        "placeholder": {
+          "color": "#9d9a70"
+        }
+      },
+      {
+        "id": "item.food_strawberry_compote",
+        "category": "items",
+        "path": "assets/items/item_food_strawberry_compote.png",
+        "width": 16,
+        "height": 16,
+        "format": "png",
+        "transparent": true,
+        "frames": 1,
+        "frameWidth": 16,
+        "frameHeight": 16,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "filter": "nearest",
+        "purpose": "Блюдо: Клубничный компот",
+        "priority": "P1",
+        "stage": 3,
+        "placeholder": {
+          "color": "#9d9a70"
+        }
+      },
+      {
+        "id": "item.food_braised_cabbage",
+        "category": "items",
+        "path": "assets/items/item_food_braised_cabbage.png",
+        "width": 16,
+        "height": 16,
+        "format": "png",
+        "transparent": true,
+        "frames": 1,
+        "frameWidth": 16,
+        "frameHeight": 16,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "filter": "nearest",
+        "purpose": "Блюдо: Тушёная капуста",
+        "priority": "P1",
+        "stage": 3,
+        "placeholder": {
+          "color": "#9d9a70"
+        }
+      },
+      {
+        "id": "item.food_winter_broth",
+        "category": "items",
+        "path": "assets/items/item_food_winter_broth.png",
+        "width": 16,
+        "height": 16,
+        "format": "png",
+        "transparent": true,
+        "frames": 1,
+        "frameWidth": 16,
+        "frameHeight": 16,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "filter": "nearest",
+        "purpose": "Блюдо: Суп из снежного корня",
+        "priority": "P1",
+        "stage": 3,
+        "placeholder": {
+          "color": "#9d9a70"
+        }
+      }
+    ],
+    "shopAppend": [
+      {
+        "item": "item.food_root_soup",
+        "price": 130,
+        "seasons": [
+          "spring",
+          "autumn",
+          "winter"
+        ]
+      },
+      {
+        "item": "item.food_pea_mash",
+        "price": 110,
+        "seasons": [
+          "spring",
+          "summer"
+        ]
+      },
+      {
+        "item": "item.food_winter_broth",
+        "price": 224,
+        "seasons": [
+          "winter"
+        ]
+      }
+    ]
+  },
+  "economyTargets_06_6": {
+    "status": "future_design_not_runtime",
+    "expenses": [
+      {
+        "id": "proposal.watering_nozzle",
+        "name": "Насадка для лейки",
+        "gold": 950,
+        "materials": [
+          [
+            "item.wood",
+            8
+          ],
+          [
+            "item.stone",
+            6
+          ]
+        ],
+        "timing": "spring day 28+",
+        "effect": "ёмкость 60 вместо 40, без изменения расхода энергии за клетку"
+      },
+      {
+        "id": "proposal.hoe_upgrade",
+        "name": "Улучшенная мотыга",
+        "gold": 1600,
+        "materials": [
+          [
+            "item.stone",
+            15
+          ]
+        ],
+        "timing": "summer",
+        "effect": "вспахивание 3 клеток только с явным выбором и пропорциональной энергией, обычный режим сохраняется"
+      },
+      {
+        "id": "proposal.farm_extension",
+        "name": "Расчищенная площадка",
+        "gold": 2400,
+        "materials": [
+          [
+            "item.wood",
+            30
+          ],
+          [
+            "item.stone",
+            20
+          ]
+        ],
+        "timing": "autumn",
+        "effect": "дополнительный участок только после добавления реальной карты; не продавать пустое обещание"
+      }
+    ],
+    "priceFloor": "Не увеличивать обязательные расходы; первые покупки факультативны; никакой платы за доступ к обычному циклу.",
+    "decorStockProposal": {
+      "shop": "shop.seeds",
+      "notes": "Одна секция «Для дома», переиспользовать уже существующие предметы и графику. Все покупки добровольны; не открывать новую лавку или NPC.",
+      "entries": [
+        {
+          "item": "item.decor.flower_vase",
+          "price": 75,
+          "seasons": [
+            "spring",
+            "summer"
+          ]
+        },
+        {
+          "item": "item.decor.book_stack",
+          "price": 75
+        },
+        {
+          "item": "item.decor.candle",
+          "price": 65,
+          "seasons": [
+            "autumn",
+            "winter"
+          ]
+        },
+        {
+          "item": "item.furniture.lamp_floor",
+          "price": 200
+        },
+        {
+          "item": "item.furniture.chair_wood",
+          "price": 180
+        },
+        {
+          "item": "item.furniture.table_small",
+          "price": 330
+        },
+        {
+          "item": "item.furniture.sofa_two",
+          "price": 650
+        }
+      ]
+    }
+  },
+  "seasonReminderRules": {
+    "status": "proposed_adapter_not_mail_json",
+    "trigger": {
+      "dayOfSeason": 24,
+      "oncePer": [
+        "year",
+        "season"
+      ],
+      "source": "npc.thomas"
+    },
+    "onLoad": "Старый save: не рассылать просроченные сезонные письма, показать только актуальное. Существующая почта не меняется. Постоянная подсказка в лавке и дневнике не зависит от письма.",
+    "messages": [
+      {
+        "season": "spring",
+        "title": "Скоро лето",
+        "text": "Сосед! Через пять дней лето. Репу, редис, пастернак и клубнику стоит собрать до смены сезона. Горох переживёт лето. Привезу томаты, огурцы, кукурузу, кабачки и подсолнечник. — Томас"
+      },
+      {
+        "season": "summer",
+        "title": "Осенние семена",
+        "text": "Собери летние культуры до холодов. Кукуруза останется на осенней грядке. На прилавке появятся морковь, свёкла, тыква, капуста и гречиха. — Томас"
+      },
+      {
+        "season": "autumn",
+        "title": "Готовимся к зиме",
+        "text": "До первых морозов собери осенний урожай. Зимой можно перерыв устроить, а можно посадить порей и снежный корень. Семена будут с первого дня зимы. — Томас"
+      },
+      {
+        "season": "winter",
+        "title": "Скоро весна",
+        "text": "До весны пять дней. Убери порей и снежный корень до смены сезона. На полках снова будут весенние семена. — Томас"
+      }
+    ]
+  },
+  "balanceSimulation": {
+    "normal": {
+      "name": "умеренный",
+      "rows": [
+        {
+          "week": 1,
+          "season": "spring",
+          "seedCost": 395,
+          "harvestUnits": 11,
+          "gross": 435,
+          "optionalSpend": 0,
+          "netOperating": 40,
+          "cash": 540,
+          "waterings": 72,
+          "maxDailyWater": 12
+        },
+        {
+          "week": 2,
+          "season": "spring",
+          "seedCost": 330,
+          "harvestUnits": 19,
+          "gross": 865,
+          "optionalSpend": 0,
+          "netOperating": 535,
+          "cash": 1075,
+          "waterings": 72,
+          "maxDailyWater": 12
+        },
+        {
+          "week": 3,
+          "season": "spring",
+          "seedCost": 405,
+          "harvestUnits": 15,
+          "gross": 725,
+          "optionalSpend": 0,
+          "netOperating": 320,
+          "cash": 1395,
+          "waterings": 96,
+          "maxDailyWater": 16
+        },
+        {
+          "week": 4,
+          "season": "spring",
+          "seedCost": 250,
+          "harvestUnits": 31,
+          "gross": 1495,
+          "optionalSpend": 950,
+          "netOperating": 1245,
+          "cash": 1690,
+          "waterings": 94,
+          "maxDailyWater": 16
+        },
+        {
+          "week": 5,
+          "season": "summer",
+          "seedCost": 1480,
+          "harvestUnits": 8,
+          "gross": 432,
+          "optionalSpend": 0,
+          "netOperating": -1048,
+          "cash": 642,
+          "waterings": 120,
+          "maxDailyWater": 20
+        },
+        {
+          "week": 6,
+          "season": "summer",
+          "seedCost": 380,
+          "harvestUnits": 28,
+          "gross": 1840,
+          "optionalSpend": 0,
+          "netOperating": 1460,
+          "cash": 2102,
+          "waterings": 120,
+          "maxDailyWater": 20
+        },
+        {
+          "week": 7,
+          "season": "summer",
+          "seedCost": 520,
+          "harvestUnits": 24,
+          "gross": 1620,
+          "optionalSpend": 0,
+          "netOperating": 1100,
+          "cash": 3202,
+          "waterings": 120,
+          "maxDailyWater": 20
+        },
+        {
+          "week": 8,
+          "season": "summer",
+          "seedCost": 380,
+          "harvestUnits": 24,
+          "gross": 1288,
+          "optionalSpend": 1600,
+          "netOperating": 908,
+          "cash": 2510,
+          "waterings": 120,
+          "maxDailyWater": 20
+        },
+        {
+          "week": 9,
+          "season": "autumn",
+          "seedCost": 952,
+          "harvestUnits": 22,
+          "gross": 1551,
+          "optionalSpend": 0,
+          "netOperating": 599,
+          "cash": 3109,
+          "waterings": 144,
+          "maxDailyWater": 24
+        },
+        {
+          "week": 10,
+          "season": "autumn",
+          "seedCost": 762,
+          "harvestUnits": 25,
+          "gross": 2462,
+          "optionalSpend": 0,
+          "netOperating": 1700,
+          "cash": 4809,
+          "waterings": 144,
+          "maxDailyWater": 24
+        },
+        {
+          "week": 11,
+          "season": "autumn",
+          "seedCost": 261,
+          "harvestUnits": 19,
+          "gross": 1384,
+          "optionalSpend": 0,
+          "netOperating": 1123,
+          "cash": 5932,
+          "waterings": 144,
+          "maxDailyWater": 24
+        },
+        {
+          "week": 12,
+          "season": "autumn",
+          "seedCost": 156,
+          "harvestUnits": 34,
+          "gross": 2999,
+          "optionalSpend": 2400,
+          "netOperating": 2843,
+          "cash": 6375,
+          "waterings": 131,
+          "maxDailyWater": 24
+        },
+        {
+          "week": 13,
+          "season": "winter",
+          "seedCost": 654,
+          "harvestUnits": 6,
+          "gross": 396,
+          "optionalSpend": 0,
+          "netOperating": -258,
+          "cash": 6117,
+          "waterings": 72,
+          "maxDailyWater": 12
+        },
+        {
+          "week": 14,
+          "season": "winter",
+          "seedCost": 462,
+          "harvestUnits": 12,
+          "gross": 996,
+          "optionalSpend": 0,
+          "netOperating": 534,
+          "cash": 6651,
+          "waterings": 72,
+          "maxDailyWater": 12
+        },
+        {
+          "week": 15,
+          "season": "winter",
+          "seedCost": 462,
+          "harvestUnits": 12,
+          "gross": 996,
+          "optionalSpend": 0,
+          "netOperating": 534,
+          "cash": 7185,
+          "waterings": 72,
+          "maxDailyWater": 12
+        },
+        {
+          "week": 16,
+          "season": "winter",
+          "seedCost": 0,
+          "harvestUnits": 12,
+          "gross": 996,
+          "optionalSpend": 0,
+          "netOperating": 996,
+          "cash": 8181,
+          "waterings": 72,
+          "maxDailyWater": 12
+        }
+      ],
+      "cash": 8181,
+      "purchases": [
+        {
+          "day": 28,
+          "id": "watering",
+          "price": 950
+        },
+        {
+          "day": 56,
+          "id": "hoe",
+          "price": 1600
+        },
+        {
+          "day": 84,
+          "id": "extension",
+          "price": 2400
+        }
+      ],
+      "harvestUnits": 302,
+      "operatingNet": 12631,
+      "totalSeed": 7849,
+      "totalGross": 20480
+    },
+    "relaxed": {
+      "name": "небольшая ферма",
+      "rows": [
+        {
+          "week": 1,
+          "season": "spring",
+          "seedCost": 200,
+          "harvestUnits": 8,
+          "gross": 320,
+          "optionalSpend": 0,
+          "netOperating": 120,
+          "cash": 620,
+          "waterings": 48,
+          "maxDailyWater": 8
+        },
+        {
+          "week": 2,
+          "season": "spring",
+          "seedCost": 220,
+          "harvestUnits": 12,
+          "gross": 515,
+          "optionalSpend": 0,
+          "netOperating": 295,
+          "cash": 915,
+          "waterings": 48,
+          "maxDailyWater": 8
+        },
+        {
+          "week": 3,
+          "season": "spring",
+          "seedCost": 170,
+          "harvestUnits": 9,
+          "gross": 455,
+          "optionalSpend": 0,
+          "netOperating": 285,
+          "cash": 1200,
+          "waterings": 48,
+          "maxDailyWater": 8
+        },
+        {
+          "week": 4,
+          "season": "spring",
+          "seedCost": 110,
+          "harvestUnits": 15,
+          "gross": 715,
+          "optionalSpend": 0,
+          "netOperating": 605,
+          "cash": 1805,
+          "waterings": 47,
+          "maxDailyWater": 8
+        },
+        {
+          "week": 5,
+          "season": "summer",
+          "seedCost": 610,
+          "harvestUnits": 3,
+          "gross": 144,
+          "optionalSpend": 0,
+          "netOperating": -466,
+          "cash": 1339,
+          "waterings": 48,
+          "maxDailyWater": 8
+        },
+        {
+          "week": 6,
+          "season": "summer",
+          "seedCost": 95,
+          "harvestUnits": 12,
+          "gross": 710,
+          "optionalSpend": 0,
+          "netOperating": 615,
+          "cash": 1954,
+          "waterings": 48,
+          "maxDailyWater": 8
+        },
+        {
+          "week": 7,
+          "season": "summer",
+          "seedCost": 130,
+          "harvestUnits": 10,
+          "gross": 600,
+          "optionalSpend": 0,
+          "netOperating": 470,
+          "cash": 2424,
+          "waterings": 48,
+          "maxDailyWater": 8
+        },
+        {
+          "week": 8,
+          "season": "summer",
+          "seedCost": 95,
+          "harvestUnits": 11,
+          "gross": 572,
+          "optionalSpend": 0,
+          "netOperating": 477,
+          "cash": 2901,
+          "waterings": 48,
+          "maxDailyWater": 8
+        },
+        {
+          "week": 9,
+          "season": "autumn",
+          "seedCost": 471,
+          "harvestUnits": 9,
+          "gross": 662,
+          "optionalSpend": 0,
+          "netOperating": 191,
+          "cash": 3092,
+          "waterings": 60,
+          "maxDailyWater": 10
+        },
+        {
+          "week": 10,
+          "season": "autumn",
+          "seedCost": 353,
+          "harvestUnits": 10,
+          "gross": 1041,
+          "optionalSpend": 0,
+          "netOperating": 688,
+          "cash": 3780,
+          "waterings": 60,
+          "maxDailyWater": 10
+        },
+        {
+          "week": 11,
+          "season": "autumn",
+          "seedCost": 163,
+          "harvestUnits": 8,
+          "gross": 631,
+          "optionalSpend": 0,
+          "netOperating": 468,
+          "cash": 4248,
+          "waterings": 60,
+          "maxDailyWater": 10
+        },
+        {
+          "week": 12,
+          "season": "autumn",
+          "seedCost": 52,
+          "harvestUnits": 13,
+          "gross": 1215,
+          "optionalSpend": 0,
+          "netOperating": 1163,
+          "cash": 5411,
+          "waterings": 53,
+          "maxDailyWater": 10
+        },
+        {
+          "week": 13,
+          "season": "winter",
+          "seedCost": 327,
+          "harvestUnits": 3,
+          "gross": 198,
+          "optionalSpend": 0,
+          "netOperating": -129,
+          "cash": 5282,
+          "waterings": 36,
+          "maxDailyWater": 6
+        },
+        {
+          "week": 14,
+          "season": "winter",
+          "seedCost": 231,
+          "harvestUnits": 6,
+          "gross": 498,
+          "optionalSpend": 0,
+          "netOperating": 267,
+          "cash": 5549,
+          "waterings": 36,
+          "maxDailyWater": 6
+        },
+        {
+          "week": 15,
+          "season": "winter",
+          "seedCost": 231,
+          "harvestUnits": 6,
+          "gross": 498,
+          "optionalSpend": 0,
+          "netOperating": 267,
+          "cash": 5816,
+          "waterings": 36,
+          "maxDailyWater": 6
+        },
+        {
+          "week": 16,
+          "season": "winter",
+          "seedCost": 0,
+          "harvestUnits": 6,
+          "gross": 498,
+          "optionalSpend": 0,
+          "netOperating": 498,
+          "cash": 6314,
+          "waterings": 36,
+          "maxDailyWater": 6
+        }
+      ],
+      "cash": 6314,
+      "purchases": [],
+      "harvestUnits": 141,
+      "operatingNet": 5814,
+      "totalSeed": 3458,
+      "totalGross": 9272
+    }
+  }
+}
