@@ -5411,6 +5411,56 @@
       "placeholder": {
         "color": "#6f5a8a"
       }
+    },
+    {
+      "id": "npc.irvin.base",
+      "category": "npc",
+      "path": "assets/characters/npc/irvin/irvin_base.png",
+      "width": 256,
+      "height": 1632,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Ирвин Ленц, галерист из Валемонта (44): сине-серый дорожный плащ с золотистой вышивкой, бордовый платок, седина на висках, усы, кожаная папка. Раскладка humanoid_32x48: idle, walk, interact (жест с папкой).",
+      "priority": "P1",
+      "stage": 4,
+      "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#4a5a7a"
+      }
+    },
+    {
+      "id": "npc.irvin.work_review",
+      "category": "npc",
+      "path": "assets/characters/npc/irvin/irvin_work.png",
+      "width": 256,
+      "height": 192,
+      "format": "png",
+      "transparent": true,
+      "frames": 32,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Ирвин просматривает эскизы в папке: цикл 6 кадров на направление. Раскладка humanoid_work_32x48.",
+      "priority": "P1",
+      "stage": 4,
+      "layout": "humanoid_work_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#4a5a7a"
+      }
     }
   ]
 }

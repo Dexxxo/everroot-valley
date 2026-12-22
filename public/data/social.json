@@ -156,7 +156,8 @@
           "title": "Почему Томас один",
           "text": "Лавку Томас открыл вместе с женой. Она уехала к сестре на побережье «на одно лето» девять лет назад и не вернулась. Он до сих пор держит на прилавке её весы."
         }
-      ]
+      ],
+      "reactions": []
     },
     {
       "id": "npc.faris",
@@ -396,6 +397,32 @@
           "text": "О вас в городе говорят хорошее. Я слушаю — но верю своим глазам. Пока глаза согласны.",
           "priority": 2,
           "emotion": "neutral"
+        },
+        {
+          "id": "faris.r.selin_engaged",
+          "when": {
+            "remembers": {
+              "npc": "npc.faris",
+              "type": "selin_engaged",
+              "about": "npc.selin"
+            }
+          },
+          "text": "Слышали? Селин выходит за него. Я… рад за неё. Почти. Дайте мне неделю — буду рад по-настоящему.",
+          "emotion": "sad",
+          "priority": 8
+        },
+        {
+          "id": "faris.r.close",
+          "when": {
+            "status": {
+              "a": "npc.faris",
+              "b": "player",
+              "is": "close_friend"
+            }
+          },
+          "text": "Для вас — особая цена: бесплатно. Шучу. Но чай за верстаком — всегда.",
+          "emotion": "happy",
+          "priority": 5
         }
       ]
     },
@@ -626,6 +653,19 @@
           "text": "Томас говорит, вы лучший фермер, что был в долине. Он, правда, так говорит про всех, кто покупает у него семена.",
           "priority": 2,
           "emotion": "happy"
+        },
+        {
+          "id": "selin.r.close",
+          "when": {
+            "status": {
+              "a": "npc.selin",
+              "b": "player",
+              "is": "close_friend"
+            }
+          },
+          "text": "Я начала новый холст и первым делом подумала: надо показать вам. Это что-то значит, правда?",
+          "emotion": "happy",
+          "priority": 5
         }
       ]
     },
@@ -680,6 +720,52 @@
           "id": "irvin.past",
           "title": "Брошенная кисть",
           "text": "Когда-то Ирвин сам был художником и бросил кисть после провала первой выставки. В Селин он видит то, чего не добился сам."
+        }
+      ],
+      "reactions": [
+        {
+          "id": "irvin.r.compromise",
+          "when": {
+            "flag": "arc.fs.compromise"
+          },
+          "text": "Выставка на площади оказалась лучше половины валемонтских. Не говорите никому, что я так сказал.",
+          "emotion": "happy",
+          "priority": 6
+        },
+        {
+          "id": "irvin.r.side_selin",
+          "when": {
+            "flag": "arc.fs.side",
+            "equals": "selin"
+          },
+          "text": "Это вы сказали ей «поезжайте»? Спасибо. Хотя Фарис, кажется, придумал для меня новое ругательство.",
+          "emotion": "happy",
+          "priority": 7
+        },
+        {
+          "id": "irvin.r.side_faris",
+          "when": {
+            "flag": "arc.fs.side",
+            "equals": "faris"
+          },
+          "text": "А, тот самый фермер, по мнению которого семья важнее искусства. Не спорю. Но и не соглашаюсь.",
+          "emotion": "thoughtful",
+          "priority": 7
+        },
+        {
+          "id": "irvin.r.enemy",
+          "when": {
+            "status": {
+              "a": "npc.faris",
+              "b": "npc.irvin",
+              "is": "enemy"
+            }
+          },
+          "text": "Фарис смотрит на меня так, будто я украл у него самое ценное. Возможно, он прав.",
+          "emotion": "sad",
+          "priority": 5,
+          "once": false,
+          "cooldown": 7
         }
       ]
     }
@@ -862,6 +948,41 @@
       },
       "base": 0,
       "noise": 0.1
+    },
+    {
+      "id": "close_friendship",
+      "label": "Стать близкими друзьями",
+      "stats": {
+        "trust": 0.8,
+        "respect": 0.4,
+        "affection": 0.6,
+        "resentment": -0.8
+      },
+      "memory": 0.4,
+      "personality": {
+        "agreeableness": 0.2
+      },
+      "base": -0.45,
+      "noise": 0.1
+    },
+    {
+      "id": "accept_proposal",
+      "label": "Принять предложение",
+      "stats": {
+        "affection": 0.8,
+        "trust": 0.6,
+        "resentment": -0.6
+      },
+      "values": {
+        "family": 0.3,
+        "freedom": -0.1
+      },
+      "moods": {
+        "joyful": 0.2,
+        "angry": -0.3
+      },
+      "base": -0.3,
+      "noise": 0.12
     }
   ],
   "ties": [
@@ -1181,6 +1302,154 @@
         }
       ],
       "gossip": "Мастерская Фариса теперь закрывается сразу после обеда."
+    },
+    {
+      "id": "auto.thomas_faris.close",
+      "pair": [
+        "npc.thomas",
+        "npc.faris"
+      ],
+      "mutual": "close_friendship",
+      "once": true,
+      "when": {
+        "all": [
+          {
+            "status": {
+              "a": "npc.thomas",
+              "b": "npc.faris",
+              "is": "friend"
+            }
+          },
+          {
+            "relationship": {
+              "from": "npc.thomas",
+              "to": "npc.faris",
+              "stat": "affection",
+              "gte": 45
+            }
+          },
+          {
+            "relationship": {
+              "from": "npc.faris",
+              "to": "npc.thomas",
+              "stat": "trust",
+              "gte": 35
+            }
+          },
+          {
+            "minDay": 40
+          }
+        ]
+      },
+      "chance": 0.15,
+      "effects": [
+        {
+          "status": {
+            "a": "npc.thomas",
+            "b": "npc.faris",
+            "set": "close_friend"
+          }
+        },
+        {
+          "log": {
+            "npc": [
+              "npc.thomas",
+              "npc.faris"
+            ],
+            "text": "Томас и Фарис теперь близкие друзья: Фарис выковал для лавки Томаса новую вывеску."
+          }
+        },
+        {
+          "memory": {
+            "owner": "npc.faris",
+            "type": "friendship",
+            "summary": "Томас — настоящий друг.",
+            "importance": 0.7,
+            "valence": 0.7,
+            "subjects": [
+              "npc.thomas"
+            ]
+          }
+        }
+      ],
+      "gossip": "Видели новую вывеску у семенной лавки? Фарис сделал её Томасу просто так, по дружбе."
+    },
+    {
+      "id": "auto.selin_irvin.engaged",
+      "pair": [
+        "npc.irvin",
+        "npc.selin"
+      ],
+      "mutual": "accept_proposal",
+      "once": true,
+      "when": {
+        "all": [
+          {
+            "status": {
+              "a": "npc.selin",
+              "b": "npc.irvin",
+              "is": "couple"
+            }
+          },
+          {
+            "chapter": "fs.ch5b"
+          },
+          {
+            "minDay": 100
+          }
+        ]
+      },
+      "chance": 0.25,
+      "effects": [
+        {
+          "status": {
+            "a": "npc.selin",
+            "b": "npc.irvin",
+            "set": "engaged"
+          }
+        },
+        {
+          "log": {
+            "npc": [
+              "npc.selin",
+              "npc.irvin"
+            ],
+            "text": "Ирвин сделал Селин предложение в Валемонте — и она согласилась."
+          }
+        },
+        {
+          "memory": {
+            "owner": "npc.selin",
+            "type": "engagement",
+            "summary": "Ирвин сделал мне предложение.",
+            "importance": 1.0,
+            "valence": 0.9,
+            "subjects": [
+              "npc.irvin"
+            ]
+          }
+        },
+        {
+          "memory": {
+            "owner": "npc.faris",
+            "type": "selin_engaged",
+            "summary": "Селин выходит за Ирвина.",
+            "importance": 0.9,
+            "valence": -0.4,
+            "subjects": [
+              "npc.selin"
+            ]
+          }
+        },
+        {
+          "mood": {
+            "npc": "npc.faris",
+            "mood": "sad",
+            "days": 2
+          }
+        }
+      ],
+      "gossip": "Из Валемонта пришла новость: Селин и Ирвин помолвлены. Фарис весь день не выходил из мастерской."
     }
   ],
   "arcs": [

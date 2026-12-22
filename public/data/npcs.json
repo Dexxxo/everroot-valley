@@ -646,6 +646,178 @@
           "label": "пишет картину"
         }
       }
+    },
+    {
+      "id": "npc.irvin",
+      "name": "Ирвин Ленц",
+      "sprite": "npc.irvin.base",
+      "speed": 42,
+      "startNode": "valemont",
+      "dialogue": "dialogue.irvin.talk",
+      "sheets": [
+        "npc.irvin.work_review"
+      ],
+      "activities": {
+        "review": {
+          "clip": "work",
+          "label": "рассматривает эскизы"
+        }
+      },
+      "nodes": {
+        "valemont": {
+          "map": "map.settlement",
+          "x": 760,
+          "y": 350,
+          "hidden": true
+        },
+        "road": {
+          "map": "map.settlement",
+          "x": 744,
+          "y": 352,
+          "facing": "left"
+        },
+        "gallery": {
+          "map": "map.settlement",
+          "x": 484,
+          "y": 346,
+          "facing": "left"
+        },
+        "easel_side": {
+          "map": "map.settlement",
+          "x": 478,
+          "y": 330,
+          "facing": "left"
+        },
+        "square": {
+          "map": "map.settlement",
+          "x": 540,
+          "y": 372,
+          "facing": "left"
+        }
+      },
+      "links": [
+        [
+          "valemont",
+          "road",
+          "door"
+        ],
+        [
+          "road",
+          "gallery",
+          "walk"
+        ],
+        [
+          "road",
+          "square",
+          "walk"
+        ],
+        [
+          "gallery",
+          "square",
+          "walk"
+        ],
+        [
+          "road",
+          "easel_side",
+          "walk"
+        ],
+        [
+          "easel_side",
+          "square",
+          "walk"
+        ]
+      ],
+      "schedule": [
+        {
+          "at": "00:00",
+          "node": "valemont"
+        }
+      ],
+      "variants": [
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "arc.fs.selin_irvin"
+              },
+              {
+                "not": {
+                  "chapter": "fs.ch5b"
+                }
+              },
+              {
+                "weekday": 5
+              }
+            ]
+          },
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "valemont"
+            },
+            {
+              "at": "10:30",
+              "node": "easel_side",
+              "activity": "review"
+            },
+            {
+              "at": "13:00",
+              "node": "square",
+              "activity": "rest"
+            },
+            {
+              "at": "15:00",
+              "node": "valemont"
+            }
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "flag": "arc.fs.compromise"
+              },
+              {
+                "chapter": "fs.ch3a"
+              },
+              {
+                "season": "summer"
+              },
+              {
+                "weekday": [
+                  4,
+                  5
+                ]
+              }
+            ]
+          },
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "valemont"
+            },
+            {
+              "at": "10:00",
+              "node": "gallery",
+              "activity": "review"
+            },
+            {
+              "at": "12:30",
+              "node": "square",
+              "activity": "rest"
+            },
+            {
+              "at": "14:00",
+              "node": "gallery",
+              "activity": "review"
+            },
+            {
+              "at": "16:00",
+              "node": "valemont"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

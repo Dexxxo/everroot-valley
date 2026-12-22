@@ -330,3 +330,52 @@ describe('Постепенная дружба, конфликты и репут�
     expect(back.relationships.peek(S, PLAYER_ID)!.stats.trust).toBe(12);
   });
 });
+
+describe('Все статусы достижимы событиями (этап 04.2, дополнение)', () => {
+  it('близкие друзья с героем — отдельное событие после дружбы, при высоком доверии', async () => {
+    const s = GameSession.newGame(content, profile);
+    s.world.setFlag('npc.faris.met', true);
+    const rel = s.relationships;
+    rel.setStatus(F, PLAYER_ID, 'friend');
+    rel.adjust(F, PLAYER_ID, 'affection', 50);
+    rel.adjust(F, PLAYER_ID, 'trust', 40);
+    let p = await play(s, 'dialogue.faris.talk', ['До']);
+    expect(p.offered[0]).not.toContain('Вы для меня теперь очень близкий друг.');
+    rel.adjust(F, PLAYER_ID, 'affection', 40);
+    rel.adjust(F, PLAYER_ID, 'trust', 40);
+    rel.adjust(F, PLAYER_ID, 'respect', 50);
+    p = await play(s, 'dialogue.faris.talk', ['Вы для меня теперь очень близкий друг']);
+    expect(p.offered[0]).toContain('Вы для меня теперь очень близкий друг.');
+    expect(rel.stage(F, PLAYER_ID)).toBe('close_friend');
+    expect(s.systems.social.pickReaction(F)?.id).toBe('faris.r.close');
+  });
+
+  it('помолвка Селин и Ирвина — автономное событие после эпилога, с взаимным решением, слухом и реакцией Фариса', async () => {
+    const s = GameSession.newGame(content, profile);
+    const sys = s.systems;
+    const rel = s.relationships;
+    sys.social.markChapter('fs.ch5b');
+    rel.setStatus(S, 'npc.irvin', 'couple');
+    for (const [a, b] of [[S, 'npc.irvin'], ['npc.irvin', S]]) {
+      rel.adjust(a, b, 'affection', 90);
+      rel.adjust(a, b, 'trust', 80);
+    }
+    while (s.calendar.totalDays < 100) s.calendar.advanceDay();
+    for (let i = 0; i < 60 && rel.stage(S, 'npc.irvin') !== 'engaged'; i++) await sys.endDay('sleep');
+    expect(rel.stage(S, 'npc.irvin')).toBe('engaged');
+    expect(sys.social.state.gossip.some((g) => g.text.includes('помолвлены'))).toBe(true);
+    expect(sys.social.pickReaction(F)?.id).toBe('faris.r.selin_engaged');
+  });
+
+  it('Ирвин — приезжий: появляется только по сюжету и рассматривает эскизы из своего листа', () => {
+    const s = GameSession.newGame(content, profile);
+    const sch = s.systems.npcs;
+    expect(sch.goalAt('npc.irvin', 11 * 60).node).toBe('valemont');
+    s.world.setFlag('arc.fs.compromise', true);
+    s.systems.social.markChapter('fs.ch3a');
+    while (s.calendar.season !== 'summer' || s.calendar.weekday !== 4) s.calendar.advanceDay();
+    expect(sch.goalAt('npc.irvin', 11 * 60)).toEqual({ node: 'gallery', activity: 'review' });
+    const layout = npcLayout(assets, sch.definition('npc.irvin') as never)!;
+    expect(layout.animations.work.sheet).toBe('npc.irvin.work_review');
+  });
+});

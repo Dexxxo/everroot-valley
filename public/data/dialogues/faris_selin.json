@@ -3274,6 +3274,79 @@
         },
         {
           "op": "label",
+          "name": "f_close"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.faris.close_ok"
+          },
+          "goto": "f_close_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Мы друзья, и мне это дорого. Но «самый близкий» — это не за один сезон. Не обижайтесь.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "f_close_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Я не мастер говорить. Но если вдруг понадобится — приходите хоть ночью. Для вас мастерская открыта всегда.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "player",
+                "set": "close_friend"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "close_friendship",
+                "summary": "Фермер стал близким другом.",
+                "importance": 0.9,
+                "valence": 0.9,
+                "tags": [
+                  "deed",
+                  "friendship"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.faris"
+                ],
+                "text": "Вы стали близкими друзьями.",
+                "importance": 2
+              }
+            },
+            {
+              "eloquenceXp": {
+                "key": "close.npc.faris",
+                "amount": 20
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
           "name": "f_friend"
         },
         {
@@ -3615,6 +3688,52 @@
               }
             },
             {
+              "text": "Вы для меня теперь очень близкий друг.",
+              "effects": [
+                {
+                  "decide": {
+                    "npc": "npc.faris",
+                    "about": "player",
+                    "kind": "close_friendship",
+                    "flag": "npc.faris.close_ok"
+                  }
+                }
+              ],
+              "goto": "f_close",
+              "condition": {
+                "all": [
+                  {
+                    "status": {
+                      "a": "npc.faris",
+                      "b": "player",
+                      "is": "friend"
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.faris",
+                      "stat": "affection",
+                      "gte": 65
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.faris",
+                      "stat": "trust",
+                      "gte": 55
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.faris",
+                      "stat": "respect",
+                      "gte": 30
+                    }
+                  }
+                ]
+              }
+            },
+            {
               "text": "До встречи.",
               "goto": "f_bye"
             }
@@ -3945,6 +4064,79 @@
         },
         {
           "op": "label",
+          "name": "s_close"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.selin.close_ok"
+          },
+          "goto": "s_close_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Я вас очень ценю. Просто… мне сейчас трудно впускать людей ближе. Дайте время.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "s_close_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Вы же знаете ответ. Вы — один из немногих, кому я показываю незаконченные картины.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.selin",
+                "b": "player",
+                "set": "close_friend"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "close_friendship",
+                "summary": "Фермер стал близким другом.",
+                "importance": 0.9,
+                "valence": 0.9,
+                "tags": [
+                  "deed",
+                  "friendship"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.selin"
+                ],
+                "text": "Вы стали близкими друзьями.",
+                "importance": 2
+              }
+            },
+            {
+              "eloquenceXp": {
+                "key": "close.npc.selin",
+                "amount": 20
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
           "name": "s_friend"
         },
         {
@@ -4109,6 +4301,52 @@
                       "to": "npc.selin",
                       "stat": "trust",
                       "gte": 25
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "text": "Вы для меня теперь очень близкий друг.",
+              "effects": [
+                {
+                  "decide": {
+                    "npc": "npc.selin",
+                    "about": "player",
+                    "kind": "close_friendship",
+                    "flag": "npc.selin.close_ok"
+                  }
+                }
+              ],
+              "goto": "s_close",
+              "condition": {
+                "all": [
+                  {
+                    "status": {
+                      "a": "npc.selin",
+                      "b": "player",
+                      "is": "friend"
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.selin",
+                      "stat": "affection",
+                      "gte": 65
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.selin",
+                      "stat": "trust",
+                      "gte": 55
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.selin",
+                      "stat": "respect",
+                      "gte": 30
                     }
                   }
                 ]
@@ -4336,6 +4574,233 @@
         {
           "op": "narrate",
           "text": "Лестница наверх, в жилые комнаты Арденов. Без приглашения туда не стоит."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.irvin.talk",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.irvin",
+          "slot": "right",
+          "emotion": "mood"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "not": {
+              "flag": "npc.irvin.met"
+            }
+          },
+          "goto": "i_first"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "var": "npc.reaction.text"
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "i_react"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "mood": {
+              "npc": "npc.irvin",
+              "is": [
+                "sad",
+                "upset"
+              ]
+            }
+          },
+          "goto": "i_sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Фермер! В Валемонте говорят, что лучшие краски — из земли. Я начинаю им верить."
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
+        },
+        {
+          "op": "label",
+          "name": "i_sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Простите, я сегодня плохая компания. Даже эскизы не радуют.",
+          "emotion": "sad"
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
+        },
+        {
+          "op": "label",
+          "name": "i_react"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "{npc.reaction.text}",
+          "emotion": "{npc.reaction.emotion}"
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
+        },
+        {
+          "op": "label",
+          "name": "i_first"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Ирвин Ленц, галерея «Северный свет» в Валемонте. Не пугайтесь папки — там только чужие мечты.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "npc.irvin.met",
+              "value": true
+            },
+            {
+              "status": {
+                "a": "npc.irvin",
+                "b": "player",
+                "set": "acquaintance"
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "i_menu"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.irvin",
+          "emotion": "mood"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Что у вас в папке?",
+              "goto": "i_folder"
+            },
+            {
+              "text": "[Красноречие 4] Вы ведь сами когда-то рисовали?",
+              "condition": {
+                "all": [
+                  {
+                    "skill": {
+                      "id": "eloquence",
+                      "level": 4
+                    }
+                  },
+                  {
+                    "not": {
+                      "secret": "irvin.past"
+                    }
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "eloquenceXp": {
+                    "key": "irvin.past",
+                    "amount": 15
+                  }
+                },
+                {
+                  "secret": "irvin.past"
+                },
+                {
+                  "relationship": {
+                    "to": "npc.irvin",
+                    "stat": "trust",
+                    "delta": 5
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.irvin",
+                    "type": "confided",
+                    "summary": "Рассказал фермеру про брошенную кисть.",
+                    "importance": 0.8,
+                    "valence": 0.4,
+                    "tags": [
+                      "deed"
+                    ]
+                  }
+                }
+              ],
+              "goto": "i_past"
+            },
+            {
+              "text": "До свидания.",
+              "goto": "i_bye"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "i_folder"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Эскизы. Половина — ученические, четверть — гениальные, остальное — Селин. Угадайте, что я везу в Валемонт.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "i_past"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.irvin",
+          "emotion": "surprised"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "…Как вы догадались? Да. Моя первая выставка провалилась, и я больше не взял кисть. Теперь я продаю чужой смелостью то, на что не хватило своей.",
+          "emotion": "sad"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "i_bye"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "До встречи. Если увидите Селин — передайте, что рамы должны быть тёмными."
+        },
+        {
+          "op": "end"
         }
       ]
     }
