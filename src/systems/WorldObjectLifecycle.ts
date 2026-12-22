@@ -47,6 +47,11 @@ export interface WorldObjectsConfig {
   stump: { w: number; h: number };
   /** Камни и сорняки (добыча): тот же модуль, те же подбираемые предметы. */
   resources?: ResourcesConfig;
+  planting?: {
+    species: Record<string, { item: string; days: number; frame: number }>;
+    spacing: number;
+    weedRegrowDays: number;
+  };
 }
 
 export interface ResourceKind {
@@ -102,6 +107,23 @@ export interface TreeState {
   season?: string;
 }
 
+export interface PlantedTree {
+  id: string;
+  mapId: string;
+  entity: string;
+  x: number;
+  y: number;
+  plantedDay: number;
+}
+export type GrowthStage = 'seedling' | 'sapling' | 'mature';
+
+/** 28-day seasons: age is counted in warm days; winter pauses the clock. */
+export function warmGrowthDays(start: number, today: number, cap: number): number {
+  let age = 0;
+  for (let d = start; d < today && age < cap; d++) if (Math.floor((d - 1) / 28) % 4 !== 3) age++;
+  return age;
+}
+
 export interface Pickup {
   id: string;
   mapId: string;
@@ -115,11 +137,12 @@ export type HitResult =
   | { kind: 'none' }
   | { kind: 'damaged'; part: 'tree' | 'log' | 'stump'; hp: number; max: number }
   | { kind: 'felled'; dir: FallDir }
-  | { kind: 'cleared'; part: 'log' | 'stump'; pickup: Pickup; treeGone: boolean }
+  | { kind: 'cleared'; part: 'log' | 'stump'; pickup: Pickup; treeGone: boolean; extraPickups?: Pickup[] }
   | { kind: 'broken'; hp: number; pickups: Pickup[]; stubble?: Stubble };
 
 const PICKUPS_KEY = '__world_pickups';
 const STUBBLE_KEY = '__world_stubble';
+const PLANTINGS_KEY = '__world_plantings';
 
 export interface LifecycleDeps {
   /** Награды объекта (из данных инструмента: yield и bonusYield). */
@@ -151,6 +174,76 @@ export class WorldObjectLifecycle {
 
   private save(id: string, s: TreeState): void {
     this.world.updateEntity(id, { data: { forestry: s } });
+  }
+
+  /** All dynamic trees are persisted separately from the original Tiled map. */
+  plantedTrees(mapId?: string): PlantedTree[] {
+    const list = (this.world.getEntityOverride(PLANTINGS_KEY)?.data?.list as PlantedTree[] | undefined) ?? [];
+    return list.filter(t => (!mapId || t.mapId === mapId) && !this.world.getEntityOverride(t.id)?.removed).map(t => ({ ...t }));
+  }
+
+  plantingSpecies(item: string): string | undefined {
+    return Object.entries(this.config.planting?.species ?? {}).find(([, value]) => value.item === item)?.[0];
+  }
+
+  plantedTree(id: string): PlantedTree | undefined {
+    return this.plantedTrees().find(t => t.id === id);
+  }
+
+  growthStage(id: string, today: number): GrowthStage {
+    const t = this.plantedTree(id);
+    const cfg = t && this.config.planting?.species[t.entity];
+    if (!t || !cfg) return 'mature';
+    const age = warmGrowthDays(t.plantedDay, today, cfg.days);
+    return age >= cfg.days ? 'mature' : age >= Math.ceil(cfg.days / 3) ? 'sapling' : 'seedling';
+  }
+
+  /** Checks and consumes the exact selected sapling only after the plot is legal. */
+  plantTree(item: string, mapId: string, x: number, y: number, today: number, available: () => boolean, consume: () => boolean): PlantedTree | null {
+    const cfg = this.config.planting;
+    const def = this.plantingSpecies(item);
+    if (!cfg || !def || !this.isChoppable(def, mapId) || !Number.isFinite(x) || !Number.isFinite(y) ||
+        !Number.isInteger(today) || today < 1 || Math.floor((today - 1) / 28) % 4 === 3) return null;
+    const all = this.plantedTrees();
+    if (all.some(t => t.mapId === mapId && Math.hypot(t.x - x, t.y - y) < cfg.spacing) || !available() || !consume()) return null;
+    const previous = this.world.getEntityOverride(PLANTINGS_KEY)?.data?.next as number | undefined;
+    const next = (previous ?? 0) + 1;
+    const t: PlantedTree = { id: `planted:${next}`, mapId, entity: def, x, y, plantedDay: today };
+    this.world.updateEntity(PLANTINGS_KEY, { data: { list: [...all, t], next } });
+    return { ...t };
+  }
+
+  /** A young tree can be lifted with the axe; its sapling is returned as a pickup. */
+  removeYoung(id: string, today: number): Pickup | null {
+    const t = this.plantedTree(id);
+    const cfg = t && this.config.planting?.species[t.entity];
+    if (!t || !cfg || this.growthStage(id, today) === 'mature') return null;
+    this.world.updateEntity(id, { removed: true });
+    return this.addPickup({ id: `${id}#sapling`, mapId: t.mapId, item: cfg.item, qty: 1, x: t.x, y: t.y });
+  }
+
+  /** A cut weed can regrow only at its old spot and after the prior loot was collected. */
+  /** Older saves did not store a cut date: start a fresh cooldown on first farm visit. */
+  scheduleOldWeed(id: string, today: number): void {
+    const ov = this.world.getEntityOverride(id);
+    const life = ov?.data?.life as { hits?: number; clearedDay?: number } | undefined;
+    if (ov?.removed && life?.clearedDay === undefined && this.config.planting)
+      this.world.updateEntity(id, { data: { life: { hits: life?.hits ?? 1, cleared: true, clearedDay: today } } });
+  }
+
+  canRegrowWeed(id: string, today: number): boolean {
+    const days = this.config.planting?.weedRegrowDays;
+    const ov = this.world.getEntityOverride(id);
+    const cut = (ov?.data?.life as { clearedDay?: number } | undefined)?.clearedDay;
+    return !!days && !!ov?.removed && cut !== undefined && Number.isInteger(cut) && cut >= 1 && today >= cut &&
+      Math.floor((today - 1) / 28) % 4 !== 3 && warmGrowthDays(cut, today, days) >= days &&
+      !this.pickups().some(p => p.id === `${id}#item.fiber`);
+  }
+
+  regrowWeed(id: string, today: number, available: () => boolean): boolean {
+    if (!this.canRegrowWeed(id, today) || !available()) return false;
+    this.world.updateEntity(id, { removed: false, data: { life: { hits: 0 } } });
+    return true;
   }
 
   /** Коробка пня в мире (центр — точка дерева). */
@@ -187,9 +280,9 @@ export class WorldObjectLifecycle {
    * Удар по стоящему дереву. На последнем ударе дерево сразу логически повалено: в
    * состоянии появляются пень и ствол (направление выбирает сцена — свободное место).
    */
-  hitTree(id: string, defId: string, x: number, y: number, chooseDir: () => FallDir, season: string): HitResult {
+  hitTree(id: string, defId: string, x: number, y: number, chooseDir: () => FallDir, season: string, today?: number): HitResult {
     const sp = this.species(defId);
-    if (!sp) return { kind: 'none' };
+    if (!sp || this.world.getEntityOverride(id)?.removed || (this.plantedTree(id) && (today === undefined || this.growthStage(id, today) !== 'mature'))) return { kind: 'none' };
     const s = this.state(id, defId);
     if (s.felled) return { kind: 'none' };
     s.hp = Math.max(0, s.hp - 1);
@@ -228,10 +321,16 @@ export class WorldObjectLifecycle {
       qty: part === 'log' ? sp.logWood : sp.stumpWood,
       ...at,
     });
+    const extraPickups: Pickup[] = [];
+    const planted = this.plantedTree(id);
+    const seed = planted && this.config.planting?.species[defId];
+    if (seed && part === 'log') extraPickups.push(this.addPickup({
+      id: `${id}#sapling`, mapId, item: seed.item, qty: 1, x: at.x + 8, y: at.y + 2,
+    }));
     this.save(id, s);
     const treeGone = !!(s.log?.cleared && s.stump?.cleared);
     if (treeGone) this.world.updateEntity(id, { removed: true });
-    return { kind: 'cleared', part, pickup, treeGone };
+    return { kind: 'cleared', part, pickup, treeGone, ...(extraPickups.length ? { extraPickups } : {}) };
   }
 
   // ---------- Совместимость ----------
@@ -305,7 +404,7 @@ export class WorldObjectLifecycle {
       this.world.updateEntity(id, { data: { life: { hits } } });
       return { kind: 'damaged', part: 'tree', hp: kind.hp - hits, max: kind.hp };
     }
-    this.world.updateEntity(id, { removed: true, data: { life: { hits, cleared: true } } });
+    this.world.updateEntity(id, { removed: true, data: { life: { hits, cleared: true, ...(kind.cutFramesBySeason ? { clearedDay: today } : {}) } } });
     const offsets = [
       [-5, 1],
       [6, 3],

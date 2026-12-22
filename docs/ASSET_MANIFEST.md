@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 294 из 300.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
+**Готово файлов: 296 из 302.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -323,6 +323,8 @@
 | `item.leek` | item_leek.png | `public/assets/items/item_leek.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Порей | P1 | 3 | готово |
 | `item.seeds_frostroot` | item_seeds_frostroot.png | `public/assets/items/item_seeds_frostroot.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена снежного корня | P1 | 3 | готово |
 | `item.frostroot` | item_frostroot.png | `public/assets/items/item_frostroot.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Снежный корень | P1 | 3 | готово |
+| `item.sapling_oak` | item_sapling_oak.png | `public/assets/items/item_sapling_oak.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Саженец дуба: отдельная иконка из собственного атласа растительности. | P1 | 6 | готово |
+| `item.sapling_pine` | item_sapling_pine.png | `public/assets/items/item_sapling_pine.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Саженец сосны: отдельная иконка из собственного атласа растительности. | P1 | 6 | готово |
 
 ## Освещение и магические эффекты
 

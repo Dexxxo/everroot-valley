@@ -134,6 +134,12 @@ export class WorldObjectView {
     }
   }
 
+  /** Add a newly planted/regrown entity without resetting other animations and pickups. */
+  registerRenewed(e: Entity): void {
+    if (this.forestry.isChoppable(e.def.id, this.mapId)) this.trees.set(e.id, { entity: e });
+    else if (this.forestry.isResource(e.def.id, this.mapId)) this.resources.set(e.id, e);
+  }
+
   /** Камень с трещинами: кадр по числу полученных ударов (целый — прежний рисунок). */
   private showDamage(e: Entity, flash: boolean): void {
     const kind = this.forestry.resourceKind(e.def.id);
@@ -190,7 +196,9 @@ export class WorldObjectView {
     if (this.pickupViews.has(p.id)) return;
     const res = this.forestry.config.resources;
     const fr = res?.pickupFrames[p.item];
-    const s = fr !== undefined ? this.sprite(fr, p.x, p.y + 2, p.y - 1, res!.atlas) : this.sprite(this.forestry.config.frames.woodPickup, p.x, p.y + 2, p.y - 1);
+    const sapling = this.forestry.plantingSpecies(p.item);
+    const s = sapling ? this.sprite(0, p.x, p.y + 2, p.y - 1, p.item) :
+      fr !== undefined ? this.sprite(fr, p.x, p.y + 2, p.y - 1, res!.atlas) : this.sprite(this.forestry.config.frames.woodPickup, p.x, p.y + 2, p.y - 1);
     if (fr !== undefined) s.scale.set(0.75);
     this.pickupViews.set(p.id, s);
     // Падение на землю — только вид: предмет уже лежит в состоянии мира.
@@ -245,7 +253,20 @@ export class WorldObjectView {
       const box = worldCollider(e) ?? { x: e.x - 6, y: e.y - 6, w: 12, h: 6 };
       if (!boxesOverlap(box, front)) continue;
       if (this.falling.has(e.id)) return true; // уже падает — удар уходит в пустоту
-      const r = this.forestry.hitTree(e.id, e.def.id, e.x, e.y, () => this.chooseDir(e, playerDir, playerBox), this.host.season());
+      if (this.forestry.growthStage(e.id, this.host.today()) !== 'mature') {
+        const pickup = this.forestry.removeYoung(e.id, this.host.today());
+        if (pickup) {
+          this.trees.delete(e.id);
+          this.host.entityViews.get(e.id)?.destroy();
+          this.host.entityViews.delete(e.id);
+          this.host.collisions().removeStatic(e.id);
+          this.host.invalidateNav();
+          this.showPickup(pickup, true);
+          this.host.playSfx('sfx.tool_chop');
+        }
+        return true;
+      }
+      const r = this.forestry.hitTree(e.id, e.def.id, e.x, e.y, () => this.chooseDir(e, playerDir, playerBox), this.host.season(), this.host.today());
       this.feedback(e.x, e.y - 18, tv, r);
       return true;
     }
@@ -330,6 +351,7 @@ export class WorldObjectView {
       this.host.invalidateNav();
       this.anims.push({ sprite, t: 0, dur: 0.25, kind: 'fade', baseX: sprite.x, baseY: sprite.y });
       this.showPickup(r.pickup);
+      for (const p of r.extraPickups ?? []) this.showPickup(p, true);
       if (part === 'log') this.host.onCleared();
     }
   }
