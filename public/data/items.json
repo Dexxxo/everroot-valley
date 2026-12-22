@@ -71,6 +71,25 @@
       }
     },
     {
+      "id": "item.tool.hoe_2",
+      "name": "Широкая мотыга",
+      "description": "Вскапывает три клетки в ряд за один взмах. Энергия — за каждую новую грядку.",
+      "icon": "tool.hoe_2",
+      "category": "tool",
+      "maxStack": 1,
+      "basePrice": 0,
+      "use": {
+        "type": "tool",
+        "clip": "tool_swing",
+        "energy": 2,
+        "targets": [],
+        "overlay": "tool.hoe.overlay",
+        "farm": "hoe",
+        "area": 3
+      },
+      "tier": 2
+    },
+    {
       "id": "item.tool.watering_can",
       "name": "Лейка",
       "description": "Поливает грядки. Наберите воды у пруда.",
@@ -86,6 +105,26 @@
         "overlay": "tool.watering_can.overlay",
         "farm": "water"
       }
+    },
+    {
+      "id": "item.tool.watering_can_2",
+      "name": "Большая лейка",
+      "description": "Вмещает 70 порций воды и поливает три клетки в ряд за один взмах. Энергия — за каждую политую клетку.",
+      "icon": "tool.watering_can_2",
+      "category": "tool",
+      "maxStack": 1,
+      "basePrice": 0,
+      "use": {
+        "type": "tool",
+        "clip": "water",
+        "energy": 1,
+        "targets": [],
+        "overlay": "tool.watering_can.overlay",
+        "farm": "water",
+        "area": 3,
+        "capacity": 70
+      },
+      "tier": 2
     },
     {
       "id": "item.tool.axe",
@@ -116,6 +155,38 @@
           ]
         }
       }
+    },
+    {
+      "id": "item.tool.axe_2",
+      "name": "Острый топор",
+      "description": "Каждый удар снимает вдвое больше прочности: дуб падает с трёх ударов, сосна — с двух.",
+      "icon": "tool.axe_2",
+      "category": "tool",
+      "maxStack": 1,
+      "basePrice": 0,
+      "use": {
+        "type": "tool",
+        "clip": "tool_swing",
+        "energy": 2,
+        "targets": [
+          "choppable"
+        ],
+        "skill": "foraging",
+        "xp": 3,
+        "overlay": "tool.axe.overlay",
+        "yield": {
+          "entity.twig": [
+            "item.wood",
+            2
+          ],
+          "entity.stump": [
+            "item.wood",
+            6
+          ]
+        },
+        "power": 2
+      },
+      "tier": 2
     },
     {
       "id": "item.tool.pickaxe",
@@ -158,6 +229,50 @@
           ]
         }
       }
+    },
+    {
+      "id": "item.tool.pickaxe_2",
+      "name": "Закалённая кирка",
+      "description": "Каждый удар снимает вдвое больше прочности: малый камень — с одного удара, валун — с двух.",
+      "icon": "tool.pickaxe_2",
+      "category": "tool",
+      "maxStack": 1,
+      "basePrice": 0,
+      "use": {
+        "type": "tool",
+        "clip": "tool_swing",
+        "energy": 2,
+        "targets": [
+          "breakable"
+        ],
+        "skill": "mining",
+        "xp": 3,
+        "overlay": "tool.pickaxe.overlay",
+        "yield": {
+          "entity.rock_small": [
+            "item.stone",
+            2
+          ],
+          "entity.rock_large": [
+            "item.stone",
+            8
+          ]
+        },
+        "bonusYield": {
+          "entity.rock_small": [
+            "item.quartz",
+            1,
+            0.25
+          ],
+          "entity.rock_large": [
+            "item.quartz",
+            2,
+            0.6
+          ]
+        },
+        "power": 2
+      },
+      "tier": 2
     },
     {
       "id": "item.tool.scythe",

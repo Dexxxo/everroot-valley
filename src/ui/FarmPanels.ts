@@ -86,8 +86,66 @@ export function openShop(game: Game, shopId: string, keeperPresent: () => boolea
     (close) => {
       const gold = h('div', { class: 'shop-gold' });
       const list = h('div', { class: 'shop-list' });
+      const upgrades = h('div', { class: 'shop-list shop-upgrades' });
+      const UPGRADE_FAIL: Record<string, string> = {
+        closed: 'Лавка закрыта',
+        keeper_away: 'Хозяина нет на месте',
+        no_tool: 'Нужен сам инструмент — в сумке или в сундуке',
+        pending: 'Уже заказано — привезут утром',
+        done: 'Уже улучшен',
+        gold: 'Не хватает монет',
+        materials: 'Не хватает материалов в сумке',
+        unknown: 'Такого заказа нет',
+      };
+      const renderUpgrades = () => {
+        const defs = sys.toolUpgrades.all(shopId);
+        if (!defs.length) return upgrades.replaceChildren();
+        const ctx = () => ({
+          gold: s.gold,
+          containers: sys.containers(),
+          bag: s.inventory.slots,
+          shopOpen: sys.shops.isOpenAt(shopId, s.clock.displayMinute, s.calendar.weekday),
+          keeperPresent: keeperPresent(),
+        });
+        upgrades.replaceChildren(
+          h('h3', { text: 'Заказ у городского мастера' }),
+          h('small', { class: 'shop-upgrades-lead', text: 'Старый инструмент остаётся у вас до утра — новый привезут и положат на его место.' }),
+          ...defs.map((d) => {
+            const to = game.content.item(d.to)!;
+            const mats = d.materials.map(([id, q]) => `${game.content.item(id)?.name ?? id} ×${q} (есть ${s.inventory.count(id)})`).join(', ');
+            const chk = sys.toolUpgrades.check(d.id, ctx());
+            const state = !chk.ok && (chk.reason === 'pending' || chk.reason === 'done') ? UPGRADE_FAIL[chk.reason] : '';
+            return h(
+              'div',
+              { class: 'shop-row' },
+              game.assets.has(to.icon) ? h('img', { src: game.assets.url(to.icon), alt: '' }) : h('span'),
+              h('div', { class: 'shop-name' }, h('b', { text: to.name }), h('small', { text: `${d.note} · ${mats}` })),
+              h('div', { class: 'shop-price', text: `${d.price} мон.` }),
+              state
+                ? h('small', { class: 'shop-state', text: state })
+                : h('button', {
+                    class: 'btn small',
+                    type: 'button',
+                    text: 'Заказать',
+                    onclick: () => {
+                      const r = sys.toolUpgrades.order(d.id, ctx(), s.calendar.totalDays);
+                      if (!r.ok) return game.toast(UPGRADE_FAIL[r.reason]);
+                      s.gold -= r.cost;
+                      s.world.setFlag(`tools.ordered.${d.id}`, true);
+                      void game.audio.playSfx('sfx.coins');
+                      game.toast(`Заказано: ${to.name}. Привезут утром.`);
+                      sys.updateQuests();
+                      onChanged();
+                      render();
+                    },
+                  }),
+            );
+          }),
+        );
+      };
       const render = () => {
         gold.textContent = `У вас: ${s.gold} мон.`;
+        renderUpgrades();
         const stock = sys.shops.stock(shopId, sys.hasUnlock);
         list.replaceChildren(
           ...stock.map((entry) => {
@@ -153,6 +211,7 @@ export function openShop(game: Game, shopId: string, keeperPresent: () => boolea
         h('h2', { text: shop.name }),
         h('div', { class: 'shop-hours', text: `Открыто ${shop.hours.open}–${shop.hours.close}` }),
         list,
+        upgrades,
         gold,
         h('div', { class: 'actions' }, h('button', { class: 'btn small', type: 'button', text: 'Уйти', onclick: close })),
       );

@@ -1344,7 +1344,7 @@ export class WorldScene implements Scene {
         } else {
           this.fx.spawn('fx.tool.impact', front.x + 8, front.y + 6, { life: 0.4 });
           // Дерево, ствол и пень фермы — жизненный цикл; остальное — прежняя расчистка.
-          const forestHit = !!this.forest?.hit(front, this.player.motor.facing, this.player.motor.colliderAt(this.player.motor.x, this.player.motor.y), use.targets ?? []);
+          const forestHit = !!this.forest?.hit(front, this.player.motor.facing, this.player.motor.colliderAt(this.player.motor.x, this.player.motor.y), use.targets ?? [], use.power ?? 1);
           if (!forestHit) this.hitDebris(item, front);
         }
         if (use.skill) sys.skills.addXp(use.skill, use.xp ?? 1);

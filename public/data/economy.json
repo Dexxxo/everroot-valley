@@ -246,5 +246,88 @@
         }
       ]
     }
-  ]
+  ],
+  "toolUpgrades": [
+    {
+      "id": "upgrade.watering_can",
+      "from": "item.tool.watering_can",
+      "to": "item.tool.watering_can_2",
+      "shop": "shop.seeds",
+      "price": 350,
+      "materials": [
+        [
+          "item.wood",
+          20
+        ],
+        [
+          "item.stone",
+          15
+        ]
+      ],
+      "days": 1,
+      "note": "70 порций воды, три клетки за взмах"
+    },
+    {
+      "id": "upgrade.hoe",
+      "from": "item.tool.hoe",
+      "to": "item.tool.hoe_2",
+      "shop": "shop.seeds",
+      "price": 300,
+      "materials": [
+        [
+          "item.wood",
+          25
+        ],
+        [
+          "item.stone",
+          10
+        ]
+      ],
+      "days": 1,
+      "note": "Три клетки в ряд за взмах"
+    },
+    {
+      "id": "upgrade.axe",
+      "from": "item.tool.axe",
+      "to": "item.tool.axe_2",
+      "shop": "shop.seeds",
+      "price": 450,
+      "materials": [
+        [
+          "item.stone",
+          20
+        ],
+        [
+          "item.quartz",
+          1
+        ]
+      ],
+      "days": 1,
+      "note": "Удар вдвое сильнее"
+    },
+    {
+      "id": "upgrade.pickaxe",
+      "from": "item.tool.pickaxe",
+      "to": "item.tool.pickaxe_2",
+      "shop": "shop.seeds",
+      "price": 500,
+      "materials": [
+        [
+          "item.wood",
+          25
+        ],
+        [
+          "item.quartz",
+          2
+        ]
+      ],
+      "days": 1,
+      "note": "Удар вдвое сильнее"
+    }
+  ],
+  "toolDeliveryLetter": {
+    "from": "Томас",
+    "title": "Готово: {tool}",
+    "text": "Мастер из города управился быстро — {tool} уже у вас, на месте старого. Старый я отдал ему в переплавку, так что не ищите. Работайте с удовольствием, но и отдыхать не забывайте.\n\nТомас"
+  }
 }

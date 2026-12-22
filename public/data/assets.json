@@ -2220,6 +2220,29 @@
       }
     },
     {
+      "id": "tool.hoe_2",
+      "category": "tools",
+      "path": "assets/tools/tool_hoe_2.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка улучшенного инструмента: широкая мотыга. Тот же силуэт, что у базового, заметно лучше материал (06.8).",
+      "priority": "P1",
+      "stage": 6,
+      "placeholder": {
+        "color": "#8a7a6a"
+      }
+    },
+    {
       "id": "tool.watering_can",
       "category": "tools",
       "path": "assets/tools/tool_watering_can.png",
@@ -2238,6 +2261,29 @@
       "purpose": "Иконка инструмента: лейка. Анимация использования — отдельный лист на этапе 2.",
       "priority": "P2",
       "stage": 2,
+      "placeholder": {
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "tool.watering_can_2",
+      "category": "tools",
+      "path": "assets/tools/tool_watering_can_2.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка улучшенного инструмента: большая лейка. Тот же силуэт, что у базового, заметно лучше материал (06.8).",
+      "priority": "P1",
+      "stage": 6,
       "placeholder": {
         "color": "#8a7a6a"
       }
@@ -2266,6 +2312,29 @@
       }
     },
     {
+      "id": "tool.axe_2",
+      "category": "tools",
+      "path": "assets/tools/tool_axe_2.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка улучшенного инструмента: острый топор. Тот же силуэт, что у базового, заметно лучше материал (06.8).",
+      "priority": "P1",
+      "stage": 6,
+      "placeholder": {
+        "color": "#8a7a6a"
+      }
+    },
+    {
       "id": "tool.pickaxe",
       "category": "tools",
       "path": "assets/tools/tool_pickaxe.png",
@@ -2284,6 +2353,29 @@
       "purpose": "Иконка инструмента: кирка. Анимация использования — отдельный лист на этапе 2.",
       "priority": "P2",
       "stage": 2,
+      "placeholder": {
+        "color": "#8a7a6a"
+      }
+    },
+    {
+      "id": "tool.pickaxe_2",
+      "category": "tools",
+      "path": "assets/tools/tool_pickaxe_2.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка улучшенного инструмента: закалённая кирка. Тот же силуэт, что у базового, заметно лучше материал (06.8).",
+      "priority": "P1",
+      "stage": 6,
       "placeholder": {
         "color": "#8a7a6a"
       }

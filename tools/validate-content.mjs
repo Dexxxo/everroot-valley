@@ -195,6 +195,21 @@ for (const shop of economy.shops) {
   }
   if (shop.keeper && !npcs.some((n) => n.id === shop.keeper)) err(`${shop.id}: нет NPC ${shop.keeper}`);
 }
+// Этап 06.8: улучшения инструментов.
+const upIds = new Set();
+for (const u of economy.toolUpgrades ?? []) {
+  if (upIds.has(u.id)) err(`${u.id}: повтор id улучшения`);
+  upIds.add(u.id);
+  needItem(u.from, u.id);
+  needItem(u.to, u.id);
+  for (const [m, q] of u.materials ?? []) {
+    needItem(m, u.id);
+    if (!Number.isInteger(q) || q <= 0) err(`${u.id}: неверное количество ${m}`);
+  }
+  if (!economy.shops.some((sh) => sh.id === u.shop)) err(`${u.id}: нет лавки ${u.shop}`);
+  if (!Number.isInteger(u.price) || u.price <= 0 || !Number.isInteger(u.days) || u.days < 1) err(`${u.id}: цена и срок — целые положительные`);
+}
+if ((economy.toolUpgrades ?? []).length && !economy.toolDeliveryLetter?.text?.includes('{tool}')) err('toolDeliveryLetter: нужен текст с {tool}');
 const mapIds = new Set(Object.keys(index.maps));
 for (const n of npcs) {
   needAsset(n.sprite, n.id);

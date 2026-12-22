@@ -384,6 +384,12 @@ export interface ItemUse {
   farm?: 'hoe' | 'water';
   /** Удобрение (use.type = fertilizer). */
   fertilizer?: string;
+  /** Улучшение (06.8): клеток за взмах — ряд по направлению взгляда (мотыга, лейка). */
+  area?: number;
+  /** Улучшение (06.8): объём лейки. */
+  capacity?: number;
+  /** Улучшение (06.8): прочности снимает один удар (топор, кирка). */
+  power?: number;
 }
 
 export interface ItemDefinition {
@@ -392,6 +398,8 @@ export interface ItemDefinition {
   description: string;
   icon: string;
   category: 'tool' | 'seed' | 'crop' | 'resource' | 'food' | 'gift' | 'quest' | 'misc' | 'furniture' | 'decor';
+  /** Уровень инструмента (06.8): 2 — улучшенный. */
+  tier?: number;
   maxStack: number;
   basePrice: number;
   tags?: string[];

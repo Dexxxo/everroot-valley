@@ -226,7 +226,11 @@ export class WorldObjectView {
    * Удар топора по области перед героем. Возвращает true, если цель — дерево, пень или
    * ствол жизненного цикла (тогда обычная расчистка не вызывается).
    */
-  hit(front: Box, playerDir: 'left' | 'right' | 'up' | 'down', playerBox: Box, targets: string[] = ['choppable']): boolean {
+  /** Сила текущего удара (улучшенный инструмент снимает больше прочности). */
+  private power = 1;
+
+  hit(front: Box, playerDir: 'left' | 'right' | 'up' | 'down', playerBox: Box, targets: string[] = ['choppable'], power = 1): boolean {
+    this.power = power;
     // Камни и сорняки: тот же модуль; инструмент выбирает по тегам объекта.
     for (const e of this.resources.values()) {
       if (!(e.def.tags ?? []).some((tg) => targets.includes(tg))) continue;
@@ -266,7 +270,7 @@ export class WorldObjectView {
         }
         return true;
       }
-      const r = this.forestry.hitTree(e.id, e.def.id, e.x, e.y, () => this.chooseDir(e, playerDir, playerBox), this.host.season(), this.host.today());
+      const r = this.forestry.hitTree(e.id, e.def.id, e.x, e.y, () => this.chooseDir(e, playerDir, playerBox), this.host.season(), this.host.today(), this.power);
       this.feedback(e.x, e.y - 18, tv, r);
       return true;
     }
@@ -292,7 +296,7 @@ export class WorldObjectView {
   private applyResource(e: Entity): void {
     const kind = this.forestry.resourceKind(e.def.id)!;
     const res = this.forestry.config.resources!;
-    const r = this.forestry.hitResource(e.id, e.def.id, e.x, e.y, this.mapId, this.host.seasonIndex(), this.host.today());
+    const r = this.forestry.hitResource(e.id, e.def.id, e.x, e.y, this.mapId, this.host.seasonIndex(), this.host.today(), this.power);
     const view = this.host.entityViews.get(e.id);
     this.host.playSfx(kind.sfx);
     this.chips(e.x, e.y - 8, 4, res.atlas, res.chipFrame);
@@ -336,7 +340,7 @@ export class WorldObjectView {
 
   private applyPart(tv: TreeViews, part: 'log' | 'stump'): void {
     const e = tv.entity;
-    const r = this.forestry.hitPart(e.id, e.def.id, part, e.x, e.y, this.mapId);
+    const r = this.forestry.hitPart(e.id, e.def.id, part, e.x, e.y, this.mapId, this.power);
     const st = this.forestry.state(e.id, e.def.id);
     const sprite = part === 'log' ? tv.log : tv.stump;
     const at = part === 'log' && st.log ? { x: st.log.x, y: st.log.y - 6 } : { x: e.x, y: e.y - 8 };

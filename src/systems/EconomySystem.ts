@@ -49,6 +49,10 @@ export interface EconomyConfig {
   unsellableCategories: string[];
   shippingSlots: number;
   shops: ShopDefinition[];
+  /** Улучшения инструментов (этап 06.8): заказ в лавке, доставка утром. */
+  toolUpgrades?: import('./ToolUpgradeSystem').ToolUpgradeDefinition[];
+  /** Письмо о доставке улучшения: {tool} — название нового инструмента. */
+  toolDeliveryLetter?: { from: string; title: string; text: string };
 }
 
 export interface ShippingLine {

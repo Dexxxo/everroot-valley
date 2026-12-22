@@ -280,12 +280,12 @@ export class WorldObjectLifecycle {
    * Удар по стоящему дереву. На последнем ударе дерево сразу логически повалено: в
    * состоянии появляются пень и ствол (направление выбирает сцена — свободное место).
    */
-  hitTree(id: string, defId: string, x: number, y: number, chooseDir: () => FallDir, season: string, today?: number): HitResult {
+  hitTree(id: string, defId: string, x: number, y: number, chooseDir: () => FallDir, season: string, today?: number, power = 1): HitResult {
     const sp = this.species(defId);
     if (!sp || this.world.getEntityOverride(id)?.removed || (this.plantedTree(id) && (today === undefined || this.growthStage(id, today) !== 'mature'))) return { kind: 'none' };
     const s = this.state(id, defId);
     if (s.felled) return { kind: 'none' };
-    s.hp = Math.max(0, s.hp - 1);
+    s.hp = Math.max(0, s.hp - Math.max(1, Math.floor(power)));
     if (s.hp > 0) {
       this.save(id, s);
       return { kind: 'damaged', part: 'tree', hp: s.hp, max: sp.hp };
@@ -302,12 +302,12 @@ export class WorldObjectLifecycle {
   }
 
   /** Удар по стволу или пню. Последний удар — дрова на землю (ровно один раз). */
-  hitPart(id: string, defId: string, part: 'log' | 'stump', x: number, y: number, mapId: string): HitResult {
+  hitPart(id: string, defId: string, part: 'log' | 'stump', x: number, y: number, mapId: string, power = 1): HitResult {
     const sp = this.species(defId);
     const s = this.state(id, defId);
     const p = part === 'log' ? s.log : s.stump;
     if (!sp || !s.felled || !p || p.cleared) return { kind: 'none' };
-    p.hp = Math.max(0, p.hp - 1);
+    p.hp = Math.max(0, p.hp - Math.max(1, Math.floor(power)));
     if (p.hp > 0) {
       this.save(id, s);
       return { kind: 'damaged', part, hp: p.hp, max: part === 'log' ? sp.logHp : sp.stumpHp };
@@ -395,11 +395,11 @@ export class WorldObjectLifecycle {
    * земле (id — объект + предмет, повтор не добавляет), бонус — по зерну мира и id объекта
    * (как раньше), у сорняка — стерня до конца дня.
    */
-  hitResource(id: string, defId: string, x: number, y: number, mapId: string, seasonIndex: number, today: number): HitResult {
+  hitResource(id: string, defId: string, x: number, y: number, mapId: string, seasonIndex: number, today: number, power = 1): HitResult {
     const kind = this.resourceKind(defId);
     const ov = this.world.getEntityOverride(id);
     if (!kind || ov?.removed) return { kind: 'none' };
-    const hits = this.hits(id) + 1;
+    const hits = Math.min(kind.hp, this.hits(id) + Math.max(1, Math.floor(power)));
     if (hits < kind.hp) {
       this.world.updateEntity(id, { data: { life: { hits } } });
       return { kind: 'damaged', part: 'tree', hp: kind.hp - hits, max: kind.hp };

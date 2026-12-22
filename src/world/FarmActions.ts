@@ -283,6 +283,29 @@ export class FarmActionController {
         break;
     }
     h.soilChanged(cell);
+    // Улучшенная мотыга и лейка (06.8): тот же взмах обрабатывает ряд клеток по направлению
+    // взгляда. Энергия — за каждую клетку, где действие удалось; неудачные клетки пропускаются молча.
+    const area = Math.max(1, Math.floor(item.use?.area ?? 1));
+    if (area > 1 && (kind === 'hoe' || (kind === 'water' && !h.isWater(cell.x, cell.y)))) {
+      const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[h.player.motor.facing];
+      for (let i = 1; i < area; i++) {
+        const c = { x: cell.x + d[0] * i, y: cell.y + d[1] * i };
+        const cost = farmActionCost(this.cfg, kind, true);
+        if (sys.stats.get('energy') < cost) break;
+        if (kind === 'hoe') {
+          if (!farming.till(mapId, c.x, c.y, h.terrain).ok) continue;
+          sys.bump('farm.tilled');
+          h.fx('fx.soil', c.x * TILE + 8, c.y * TILE + 12);
+        } else {
+          if (farming.can.water <= 0) break;
+          if (!farming.water(mapId, c.x, c.y).ok) continue;
+          sys.bump('farm.watered');
+          h.wobble(c);
+        }
+        spend(cost);
+        h.soilChanged(c);
+      }
+    }
     h.refreshHud();
     sys.updateQuests();
   }

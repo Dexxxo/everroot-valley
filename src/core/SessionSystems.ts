@@ -13,6 +13,7 @@ import { NpcScheduler, type NpcState } from '../systems/NpcScheduler';
 import { SocialSystem, type Meeting, type Presence, type SocialState } from '../systems/SocialSystem';
 import { composeExtensions, EventSystem, type EventsState } from '../systems/EventSystem';
 import { FriendshipSystem, type FriendshipState } from '../systems/FriendshipSystem';
+import { ToolUpgradeSystem } from '../systems/ToolUpgradeSystem';
 import { WorldObjectLifecycle, type Reward } from '../systems/WorldObjectLifecycle';
 import type { ScriptExtension } from '../systems/CutsceneSystem';
 import { evaluateCondition } from '../systems/CutsceneSystem';
@@ -50,6 +51,8 @@ export class SessionSystems {
   readonly friendship: FriendshipSystem;
   /** Объекты мира: деревья, камни, сорняки и предметы на земле (состояние — в WorldState). */
   readonly lifecycle: WorldObjectLifecycle | null;
+  /** Улучшения инструментов: заказ и утренняя доставка. */
+  readonly toolUpgrades: ToolUpgradeSystem;
   /** Расширение сценариев: события + социальная симуляция. */
   readonly extension: ScriptExtension;
   /** Почта: доставленные и прочитанные письма. */
@@ -74,6 +77,7 @@ export class SessionSystems {
     this.prices = new PriceList(content.economy, lookup);
     this.shipping = new ShippingBin(lookup, this.prices, content.economy.shippingSlots);
     this.shops = new ShopSystem(content.economy.shops, lookup);
+    this.toolUpgrades = new ToolUpgradeSystem(content.economy.toolUpgrades, session.world);
     this.shops.hasFlag = (f) => Boolean(session.world.getFlag(f));
     this.shops.season = () => session.calendar.season;
     this.weather = new WeatherSystem(content.weather);
@@ -146,6 +150,7 @@ export class SessionSystems {
         out.push({ item: u.yield[defId][0], qty: u.yield[defId][1] });
         const b = u.bonusYield?.[defId];
         if (b) out.push({ item: b[0], qty: b[1], chance: b[2] });
+        break; // улучшенные инструменты повторяют те же награды — считаем один раз
       }
       return out;
     };
@@ -333,8 +338,39 @@ export class SessionSystems {
     return msg ? { id, from: rem!.from, title: msg.title, text: msg.text } : undefined;
   }
 
+  /** Письмо о доставке улучшенного инструмента: `letter.tool.<улучшение>`. */
+  private toolLetter(id: string): LetterDefinition | undefined {
+    const m = /^letter\.tool\.(.+)$/.exec(id);
+    const d = m && this.toolUpgrades.get(m[1]);
+    const tpl = this.content.economy.toolDeliveryLetter;
+    const name = d && this.content.item(d.to)?.name;
+    return d && tpl && name ? { id, from: tpl.from, title: tpl.title.replace('{tool}', name), text: tpl.text.replace('{tool}', name) } : undefined;
+  }
+
   private letter(id: string): LetterDefinition | undefined {
-    return this.content.letters.find((x) => x.id === id) ?? this.seasonalLetter(id);
+    return this.content.letters.find((x) => x.id === id) ?? this.seasonalLetter(id) ?? this.toolLetter(id);
+  }
+
+  /** Сумка и сундуки игрока. */
+  containers(): (import('../systems/InventorySystem').InventorySlot | null)[][] {
+    return [this.session.inventory.slots, ...this.building.allStorages()];
+  }
+
+  /** Утренняя доставка улучшенных инструментов (часть почты нового дня). */
+  private deliverTools(): LetterDefinition[] {
+    const out: LetterDefinition[] = [];
+    for (const d of this.toolUpgrades.deliver(this.session.calendar.totalDays, this.containers(), this.session.inventory.slots)) {
+      const cap = this.content.item(d.to)?.use?.capacity;
+      if (cap) this.farming.can = { capacity: Math.max(this.farming.can.capacity, cap), water: this.farming.can.water };
+      this.session.world.setFlag(`tools.upgraded.${d.id}`, true);
+      const id = `letter.tool.${d.id}`;
+      const l = this.toolLetter(id);
+      if (l && !this.mail.delivered.includes(id)) {
+        this.mail.delivered.push(id);
+        out.push(l);
+      }
+    }
+    return out;
   }
 
   /** Доставить письма, условия которых выполнены. Возвращает новые. */
@@ -426,7 +462,7 @@ export class SessionSystems {
     this.social.planTown();
     // Задания, открытия, почта.
     this.evaluateUnlocks();
-    const letters = this.deliverMail();
+    const letters = [...this.deliverTools(), ...this.deliverMail()];
     this.updateQuests();
     return { endedDay: ended, sales, growth, seasonChanged, withered, weather, rained, letters, social, events };
   }

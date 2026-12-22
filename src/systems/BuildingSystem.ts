@@ -622,6 +622,11 @@ export class BuildingSystem {
     return { uid, furnitureId, mapId, tx, ty, orientation, state, surfaces: {} };
   }
 
+  /** Все хранилища (сундуки) игрока — для доставки улучшенных инструментов на место старых. */
+  allStorages(): (InventorySlot | null)[][] {
+    return [...this.placed.values()].filter((p) => p.storage).map((p) => p.storage!);
+  }
+
   /** Всё, что вернётся игроку при удалении: сам предмет, декор, содержимое хранилища. */
   private itemsOf(p: PlacedFurniture, def: FurnitureDefinition): [string, number][] {
     const out = new Map<string, number>([[def.itemId, 1]]);
