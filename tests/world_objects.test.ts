@@ -259,3 +259,27 @@ describe('Добыча: камни и сорняки (тот же модуль)'
     expect(L.isResource('entity.stump', M)).toBe(false);
   });
 });
+
+describe('Сейвы промежуточной сборки 06.6 (data.resource)', () => {
+  it('удары, поваленное дерево и добыча на земле переводятся в общий формат один раз', () => {
+    const s = game();
+    const L = s.systems.lifecycle!;
+    s.world.updateEntity('farm:rock_a', { data: { resource: { version: 1, kind: 'rockSmall', hp: 1, logHp: 0, stumpHp: 0, drops: [] } } });
+    s.world.updateEntity('farm:rock_b', { data: { resource: { version: 1, kind: 'rockSmall', hp: 0, logHp: 0, stumpHp: 0, drops: [{ id: 'root:item.stone', item: 'item.stone', quantity: 2, x: 5, y: 6 }] } } });
+    s.world.updateEntity('farm:oak_a', { data: { resource: { version: 1, kind: 'oak', hp: 0, logHp: 0, stumpHp: 3, log: { x: 0, y: 0, vertical: false }, drops: [{ id: 'log:item.wood', item: 'item.wood', quantity: 10, x: 30, y: 0 }] } } });
+    expect(L.adoptLegacy('farm:rock_a', 'entity.rock_small', 0, 0, M)).toBe(false);
+    expect(L.hits('farm:rock_a')).toBe(1);
+    expect(L.adoptLegacy('farm:rock_b', 'entity.rock_small', 0, 0, M)).toBe(true);
+    expect(L.adoptLegacy('farm:oak_a', 'entity.tree_oak', 100, 100, M)).toBe(false);
+    const oak = L.state('farm:oak_a', 'entity.tree_oak');
+    expect(oak).toMatchObject({ felled: true, log: { cleared: true }, stump: { hp: 3 } });
+    expect(L.pickups(M).map((p) => [p.item, p.qty])).toEqual([
+      ['item.stone', 2],
+      ['item.wood', 10],
+    ]);
+    // Повторный перевод ничего не добавляет.
+    L.adoptLegacy('farm:rock_b', 'entity.rock_small', 0, 0, M);
+    L.adoptLegacy('farm:oak_a', 'entity.tree_oak', 100, 100, M);
+    expect(L.pickups(M)).toHaveLength(2);
+  });
+});

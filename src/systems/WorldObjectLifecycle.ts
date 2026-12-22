@@ -234,6 +234,47 @@ export class WorldObjectLifecycle {
     return { kind: 'cleared', part, pickup, treeGone };
   }
 
+  // ---------- Совместимость ----------
+
+  /**
+   * Сейвы промежуточной сборки 06.6 хранили состояние в data.resource (версия 1). Переводит
+   * его в общий формат один раз: удары, поваленное дерево, ствол, пень, предметы на земле.
+   * Возвращает true, если объект после перевода убран с карты.
+   */
+  adoptLegacy(id: string, defId: string, x: number, y: number, mapId: string): boolean {
+    const ov = this.world.getEntityOverride(id);
+    const raw = ov?.data?.resource as
+      | { version?: number; hp?: number; logHp?: number; stumpHp?: number; log?: { vertical?: boolean }; drops?: { id?: string; item?: string; quantity?: number; x?: number; y?: number }[] }
+      | undefined;
+    if (!raw || raw.version !== 1 || ov?.data?.legacyAdopted || ov?.removed) return false;
+    const int = (v: unknown, max: number) => (Number.isInteger(v) ? Math.max(0, Math.min(max, v as number)) : 0);
+    for (const d of Array.isArray(raw.drops) ? raw.drops : []) {
+      if (typeof d?.id !== 'string' || typeof d.item !== 'string' || !Number.isInteger(d.quantity) || (d.quantity ?? 0) <= 0) continue;
+      this.addPickup({ id: `${id}#legacy-${d.id}`, mapId, item: d.item, qty: d.quantity!, x: Number.isFinite(d.x) ? d.x! : x, y: Number.isFinite(d.y) ? d.y! : y });
+    }
+    const sp = this.species(defId);
+    const kind = this.resourceKind(defId);
+    let removed = false;
+    if (sp) {
+      const hp = int(raw.hp, sp.hp);
+      if (hp > 0) this.save(id, { hp });
+      else {
+        const logHp = int(raw.logHp, sp.logHp);
+        const stumpHp = int(raw.stumpHp, sp.stumpHp);
+        const dir: FallDir = raw.log?.vertical ? 'down' : 'right';
+        const place = this.logPlacement(x, y, dir);
+        this.save(id, { hp: 0, felled: true, dir, log: { ...place, hp: logHp, cleared: logHp === 0 }, stump: { hp: stumpHp, cleared: stumpHp === 0 } });
+        removed = logHp === 0 && stumpHp === 0;
+      }
+    } else if (kind) {
+      const hp = int(raw.hp, kind.hp);
+      this.world.updateEntity(id, { data: { life: { hits: kind.hp - hp, ...(hp === 0 ? { cleared: true } : {}) } } });
+      removed = hp === 0;
+    } else removed = int(raw.hp, 1) === 0; // ветка или старый пень
+    this.world.updateEntity(id, { ...(removed ? { removed: true } : {}), data: { legacyAdopted: true } });
+    return removed;
+  }
+
   // ---------- Камни и сорняки ----------
 
   resourceKind(defId: string): ResourceKind | undefined {

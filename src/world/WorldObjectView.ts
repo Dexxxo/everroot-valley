@@ -109,6 +109,14 @@ export class WorldObjectView {
     this.clear();
     this.mapId = mapId;
     for (const e of entities) {
+      // Сейвы промежуточной версии 06.6 (data.resource) переводятся в общий формат один раз.
+      if (this.forestry.adoptLegacy(e.id, e.def.id, e.x, e.y, mapId)) {
+        this.host.entityViews.get(e.id)?.destroy();
+        this.host.entityViews.delete(e.id);
+        this.host.collisions().removeStatic(e.id);
+        this.host.invalidateNav();
+        continue;
+      }
       if (this.forestry.isResource(e.def.id, mapId)) {
         this.resources.set(e.id, e);
         this.showDamage(e, false);
