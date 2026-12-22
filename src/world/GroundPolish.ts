@@ -136,6 +136,12 @@ export interface PolishInput {
   kindOf: (tile: number) => GroundKind;
   /** Тайл травы, который подкладывается под прозрачные декоративные тайлы. */
   underlay: number;
+  /**
+   * Автотайлы дорожек ChatGPT (этап 05.2, FARM_VISUAL_REFRESH.md): семейство тайла → первый
+   * индекс набора из 16 масок (N=1, E=2, S=4, W=8). Края рисуются поверх травы; середина
+   * (маска 15) остаётся исходным тайлом карты — с его вариациями.
+   */
+  pathFamily?: (tile: number) => number | undefined;
 }
 
 /**
@@ -158,6 +164,22 @@ export function polishedCell(p: PolishInput, fringes: FringeCache, tx: number, t
     out.addChild(s);
   };
   if (kind === 'overlay' && p.frames[p.underlay]) put(p.frames[p.underlay], cellHash(tx, ty, 5) > 0.5, true);
+  // Дорожка с автотайлами: маска соседей того же семейства.
+  const base = p.pathFamily?.(tile);
+  if (base !== undefined) {
+    const same = (x: number, y: number) => {
+      const t = at(x, y);
+      return t >= 0 && p.pathFamily!(t) === base;
+    };
+    const mask = (same(tx, ty - 1) ? 1 : 0) | (same(tx + 1, ty) ? 2 : 0) | (same(tx, ty + 1) ? 4 : 0) | (same(tx - 1, ty) ? 8 : 0);
+    if (mask !== 15 && p.frames[base + mask]) {
+      // Под прозрачный край — трава соседа (или основная трава).
+      const nb = [at(tx, ty - 1), at(tx + 1, ty), at(tx, ty + 1), at(tx - 1, ty)].find((t) => t >= 0 && p.kindOf(t) === 'grass');
+      put(p.frames[nb ?? p.underlay] ?? p.frames[p.underlay], cellHash(tx, ty, 5) > 0.5, true);
+      put(p.frames[base + mask], false, true);
+      return true;
+    }
+  }
   // Траву и землю можно отражать; камень и воду — тоже (рисунок симметричный), остальное как есть.
   const flippable = kind === 'grass' || kind === 'soft' || kind === 'water';
   put(p.frames[tile], flippable && cellHash(tx, ty, 1) > 0.5, kind !== 'other');

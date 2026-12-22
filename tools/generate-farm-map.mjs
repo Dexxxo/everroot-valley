@@ -269,6 +269,23 @@ for (let y = FIELD.y0; y <= FIELD.y1; y++)
   }
 
 // ---------- Зоны ----------
+// ---------- Этап 05.2: малый декор ChatGPT (FARM_VISUAL_REFRESH.md) ----------
+// Добавляется в конец списка: имена и номера прежних объектов не меняются. Только на
+// свободные клетки, вне дорожек и старого поля. Сезонные деревья пока не ставим —
+// у них нет сезонных кадров (нужен четырёхсезонный атлас, как у остальных деревьев).
+// Места выбраны по карте вручную: трава, вне дорожек, поля (x 24–52, y 18–38) и проходов.
+for (const [entity, tx, ty, w] of [
+  ['entity.farm_well', 24, 9, 3],
+  ['entity.farm_planter', 11, 10, 2],
+  ['entity.farm_wheelbarrow', 21, 17, 2],
+  ['entity.farm_wildflowers', 10, 13, 2],
+  ['entity.farm_wildflowers', 30, 13, 2],
+  ['entity.farm_wildflowers', 6, 17, 2],
+]) {
+  detail[idx(tx, ty)] = -1;
+  place(entity, tx, ty, w % 2 ? {} : { px: tx * TS });
+}
+
 const zones = [
   { name: 'spawn.house_door', type: 'spawn', x: HOUSE.anchorX - 8, y: HOUSE.anchorY + 6, width: 16, height: 16, facing: 'down' },
   { name: 'spawn.from_settlement', type: 'spawn', x: (W - 4) * TS, y: 21 * TS, width: 16, height: 16, facing: 'left' },

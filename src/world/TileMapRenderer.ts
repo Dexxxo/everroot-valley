@@ -49,6 +49,16 @@ export class TileMapRenderer {
     const kinds = new Map([...names].map(([id, n]) => [id, groundKind(n)]));
     const underlay = [...names].find(([, n]) => n === 'grass_a')?.[0] ?? -1;
     const groundIndex = map.layers.findIndex((l) => l.name.toLowerCase() === 'ground');
+    // Автотайлы дорожек есть только в готовом тайлсете фермы (индексы 32–47 камень, 48–63 грунт).
+    const autotiles = this.assets.isFinal(map.tileset.assetId) && frames.length >= 64;
+    const STONE = new Set(['stone_path_a', 'stone_path_b']);
+    const DIRT = new Set(['dirt', 'dirt_road', 'path_edge_grass']);
+    const pathFamily = autotiles
+      ? (t: number) => {
+          const n = names.get(t) ?? '';
+          return STONE.has(n) ? 32 : DIRT.has(n) ? 48 : undefined;
+        }
+      : undefined;
     const polish = underlay >= 0 && groundIndex >= 0;
     if (polish && this.fringeKey !== map.tileset.assetId) {
       this.fringes?.destroy();
@@ -58,7 +68,7 @@ export class TileMapRenderer {
     for (const [li, layer] of map.layers.entries()) {
       const input: PolishInput | null =
         polish && li === groundIndex
-          ? { width: map.width, height: map.height, tileSize: ts, data: layer.data, frames, kindOf: (t) => kinds.get(t) ?? 'other', underlay }
+          ? { width: map.width, height: map.height, tileSize: ts, data: layer.data, frames, kindOf: (t) => kinds.get(t) ?? 'other', underlay, pathFamily }
           : null;
       if (layer.pass === 'hidden' || !layer.data.some((t) => t >= 0)) continue;
       const target = layer.pass === 'above' ? this.above : layer.pass === 'aboveRoom' ? this.aboveRoom : this.below;

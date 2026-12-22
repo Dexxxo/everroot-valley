@@ -6153,6 +6153,144 @@
       "placeholder": {
         "color": "#c88a5a"
       }
+    },
+    {
+      "id": "decor.farm_blush_tree_spring",
+      "category": "decor",
+      "path": "assets/decor/farm_blush_tree_spring.png",
+      "width": 48,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (FARM_VISUAL_REFRESH.md). Весеннее цветущее дерево (один кадр). На карту — когда появится четырёхсезонный атлас.",
+      "priority": "P2",
+      "stage": 5,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "decor.farm_apple_tree_summer",
+      "category": "decor",
+      "path": "assets/decor/farm_apple_tree_summer.png",
+      "width": 48,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (FARM_VISUAL_REFRESH.md). Летняя яблоня (заготовка для сада; на весеннюю карту не ставится).",
+      "priority": "P2",
+      "stage": 5,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "decor.farm_wheelbarrow",
+      "category": "decor",
+      "path": "assets/decor/farm_wheelbarrow.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (FARM_VISUAL_REFRESH.md). Тачка — декор у поля. Коллизия — колесо и ручки.",
+      "priority": "P2",
+      "stage": 5,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "decor.farm_wildflowers",
+      "category": "decor",
+      "path": "assets/decor/farm_wildflowers.png",
+      "width": 32,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (FARM_VISUAL_REFRESH.md). Полевые цветы — низкий декор без коллизии.",
+      "priority": "P2",
+      "stage": 5,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "decor.farm_well",
+      "category": "decor",
+      "path": "assets/decor/farm_well.png",
+      "width": 48,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (FARM_VISUAL_REFRESH.md). Колодец — пока декор (лейку наполняют у пруда). Коллизия — каменное основание.",
+      "priority": "P2",
+      "stage": 5,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "decor.farm_planter",
+      "category": "decor",
+      "path": "assets/decor/farm_planter.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (FARM_VISUAL_REFRESH.md). Ящик-клумба у крыльца. Коллизия — основание.",
+      "priority": "P2",
+      "stage": 5,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
     }
   ]
 }

@@ -831,6 +831,61 @@
       "tags": [
         "festival"
       ]
+    },
+    {
+      "id": "entity.farm_well",
+      "name": "Колодец",
+      "sprite": "decor.farm_well",
+      "collider": {
+        "x": -20,
+        "y": -14,
+        "w": 40,
+        "h": 12
+      },
+      "interaction": {
+        "prompt": "Заглянуть в колодец",
+        "range": 22,
+        "script": "dialogue.farm.well"
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.farm_planter",
+      "name": "Клумба",
+      "sprite": "decor.farm_planter",
+      "collider": {
+        "x": -14,
+        "y": -8,
+        "w": 28,
+        "h": 7
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.farm_wheelbarrow",
+      "name": "Тачка",
+      "sprite": "decor.farm_wheelbarrow",
+      "collider": {
+        "x": -13,
+        "y": -8,
+        "w": 26,
+        "h": 7
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.farm_wildflowers",
+      "name": "Полевые цветы",
+      "sprite": "decor.farm_wildflowers",
+      "tags": [
+        "decor"
+      ]
     }
   ]
 }

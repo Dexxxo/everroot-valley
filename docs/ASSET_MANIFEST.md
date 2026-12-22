@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 233 из 245.** Отсутствуют: P0 — 1, P1 — 5, P2 — 6, P3 — 0.
+**Готово файлов: 240 из 251.** Отсутствуют: P0 — 0, P1 — 5, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -173,7 +173,7 @@
 | `wall.plaster_cream` | wall_plaster_cream.png | `public/assets/tiles/walls/wall_plaster_cream.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | левый верх (0, 0) | — | Обои «Светлая штукатурка»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали. | P0 | 2 | готово |
 | `wall.wood_panel` | wall_wood_panel.png | `public/assets/tiles/walls/wall_wood_panel.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | левый верх (0, 0) | — | Обои «Деревянные панели»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали. | P1 | 2 | готово |
 | `wall.floral` | wall_floral.png | `public/assets/tiles/walls/wall_floral.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | левый верх (0, 0) | — | Обои «Обои с цветами»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали. | P1 | 2 | готово |
-| `tiles.soil` | soil_autotile.png | `public/assets/tiles/soil_autotile.png` | 128×64 | PNG (nearest) | да | 32 | 16×16 | левый верх (0, 0) | — | Вспаханная земля, автотайлы: две сетки 4×4 по 16×16. Столбцы 0–3 — сухая земля, столбцы 4–7 — политая (темнее, влажный блеск). Номер варианта = маска соседей N=1, E=2, S=4, W=8; столбец = маска % 4, строка = маска ÷ 4. Вариант 0 — одиночная клетка со всех сторон закруглена, 15 — середина сплошной грядки без краёв. Край — там, где нет соседа: мягкий бортик земли к траве. Рисуется поверх травы, поэтому края прозрачные. | P0 | 3 | заглушка |
+| `tiles.soil` | soil_autotile.png | `public/assets/tiles/soil_autotile.png` | 128×64 | PNG (nearest) | да | 32 | 16×16 | левый верх (0, 0) | — | Вспаханная земля, автотайлы: две сетки 4×4 по 16×16. Столбцы 0–3 — сухая земля, столбцы 4–7 — политая (темнее, влажный блеск). Номер варианта = маска соседей N=1, E=2, S=4, W=8; столбец = маска % 4, строка = маска ÷ 4. Вариант 0 — одиночная клетка со всех сторон закруглена, 15 — середина сплошной грядки без краёв. Край — там, где нет соседа: мягкий бортик земли к траве. Рисуется поверх травы, поэтому края прозрачные. | P0 | 3 | готово |
 
 ## Здания и мебель
 
@@ -382,6 +382,38 @@
 | 29 | 13, 1 | reeds | да | grass |
 | 30 | 14, 1 | dirt_road | нет | dirt |
 | 31 | 15, 1 | path_edge_grass | нет | dirt |
+| 32 | 0, 2 | stone_path_edge_0 | нет | stone |
+| 33 | 1, 2 | stone_path_edge_1 | нет | stone |
+| 34 | 2, 2 | stone_path_edge_2 | нет | stone |
+| 35 | 3, 2 | stone_path_edge_3 | нет | stone |
+| 36 | 4, 2 | stone_path_edge_4 | нет | stone |
+| 37 | 5, 2 | stone_path_edge_5 | нет | stone |
+| 38 | 6, 2 | stone_path_edge_6 | нет | stone |
+| 39 | 7, 2 | stone_path_edge_7 | нет | stone |
+| 40 | 8, 2 | stone_path_edge_8 | нет | stone |
+| 41 | 9, 2 | stone_path_edge_9 | нет | stone |
+| 42 | 10, 2 | stone_path_edge_10 | нет | stone |
+| 43 | 11, 2 | stone_path_edge_11 | нет | stone |
+| 44 | 12, 2 | stone_path_edge_12 | нет | stone |
+| 45 | 13, 2 | stone_path_edge_13 | нет | stone |
+| 46 | 14, 2 | stone_path_edge_14 | нет | stone |
+| 47 | 15, 2 | stone_path_edge_15 | нет | stone |
+| 48 | 0, 3 | dirt_path_edge_0 | нет | dirt |
+| 49 | 1, 3 | dirt_path_edge_1 | нет | dirt |
+| 50 | 2, 3 | dirt_path_edge_2 | нет | dirt |
+| 51 | 3, 3 | dirt_path_edge_3 | нет | dirt |
+| 52 | 4, 3 | dirt_path_edge_4 | нет | dirt |
+| 53 | 5, 3 | dirt_path_edge_5 | нет | dirt |
+| 54 | 6, 3 | dirt_path_edge_6 | нет | dirt |
+| 55 | 7, 3 | dirt_path_edge_7 | нет | dirt |
+| 56 | 8, 3 | dirt_path_edge_8 | нет | dirt |
+| 57 | 9, 3 | dirt_path_edge_9 | нет | dirt |
+| 58 | 10, 3 | dirt_path_edge_10 | нет | dirt |
+| 59 | 11, 3 | dirt_path_edge_11 | нет | dirt |
+| 60 | 12, 3 | dirt_path_edge_12 | нет | dirt |
+| 61 | 13, 3 | dirt_path_edge_13 | нет | dirt |
+| 62 | 14, 3 | dirt_path_edge_14 | нет | dirt |
+| 63 | 15, 3 | dirt_path_edge_15 | нет | dirt |
 
 ## Раскладка тайлсета интерьера `tiles.interior`
 
