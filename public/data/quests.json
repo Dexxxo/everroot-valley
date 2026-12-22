@@ -342,6 +342,33 @@
           }
         ]
       }
+    },
+    {
+      "id": "quest.festival.soup",
+      "title": "Суп для ярмарки",
+      "giver": "npc.thomas",
+      "description": "Томас варит на ярмарке общий суп из первой весенней репы. Ему не хватает пяти штук.",
+      "availableWhen": {
+        "flag": "festival.spring_harvest.soup_asked"
+      },
+      "objectives": [
+        {
+          "id": "q",
+          "text": "Отдать Томасу 5 репы на ярмарке",
+          "check": {
+            "flag": "festival.spring_harvest.soup_done"
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 60,
+        "xp": [
+          {
+            "skill": "farming",
+            "amount": 15
+          }
+        ]
+      }
     }
   ]
 }

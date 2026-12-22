@@ -31,7 +31,7 @@
         },
         "shop_door_out": {
           "map": "map.settlement",
-          "x": 352,
+          "x": 363,
           "y": 270,
           "facing": "up"
         },
@@ -341,7 +341,7 @@
         },
         "seedshop_out": {
           "map": "map.settlement",
-          "x": 352,
+          "x": 363,
           "y": 270,
           "facing": "up"
         },

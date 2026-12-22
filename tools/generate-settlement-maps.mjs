@@ -86,6 +86,11 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
     // Этап 04.2: мастерская Фариса и мольберт Селин.
     point('settlement:jeweler', 'entity.jeweler_workshop', 42 * TS, 16 * TS),
     point('settlement:easel', 'entity.easel', 29 * TS, 20 * TS + 10),
+    // Этап 05: садовый комплект ChatGPT на площади (фонтан, скамейки у мест обеда, фонари).
+    point('settlement:fountain', 'entity.garden_fountain', 20 * TS, 25 * TS),
+    point('settlement:bench_a', 'entity.garden_bench', 25 * TS, 21 * TS + 12),
+    point('settlement:lantern_w', 'entity.garden_lantern', 17 * TS, 18 * TS + 8),
+    point('settlement:lantern_e', 'entity.garden_lantern', 38 * TS + 8, 18 * TS + 8),
   ];
   const trees = [[6, 6], [14, 5], [19, 6], [41, 6], [47, 9], [43, 19], [6, 27], [12, 26], [38, 27], [44, 25], [30, 5]];
   trees.forEach(([x, y], i) => objects.push(point(`settlement:tree_${i}`, i % 3 === 0 ? 'entity.tree_pine' : i % 3 === 1 ? 'entity.tree_oak' : 'entity.tree_blossom', x * TS + 8, y * TS + 12)));
@@ -93,7 +98,7 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
 
   const zones = [
     zone('spawn.from_farm', 'spawn', 3 * TS, 21 * TS + 4, 16, 16, { facing: 'right' }),
-    zone('spawn.shop_door', 'spawn', 22 * TS - 8, 16 * TS + 8, 16, 12, { facing: 'down' }),
+    zone('spawn.shop_door', 'spawn', 22 * TS + 3, 16 * TS + 8, 16, 12, { facing: 'down' }),
     zone('spawn.arden_door', 'spawn', 42 * TS - 6, 16 * TS + 8, 16, 12, { facing: 'down' }),
     zone('exit.farm', 'exit', 0, 20 * TS, TS, 4 * TS, { target: 'map.farm', spawn: 'spawn.from_settlement', facing: 'left' }),
   ];

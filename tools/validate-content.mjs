@@ -249,6 +249,38 @@ for (const r of social.residents) {
     if (!x.text || !x.when) err(`${r.id}/${x.id}: реакции нужны text и when`);
   }
 }
+// Этап 05: календарь событий.
+{
+  const ev = data(index.stage5.events);
+  const entityIds = new Set(data('entities.json').entities.map((e) => e.id));
+  const npcDefs = new Map(data('npcs.json').npcs.map((n) => [n.id, n]));
+  const letterIds = new Set(data('mail.json').letters.map((l) => l.id));
+  const seen = new Set();
+  for (const f of ev.festivals) {
+    if (seen.has(f.id)) err(`событие ${f.id}: повтор id`);
+    seen.add(f.id);
+    if (!mapIds.has(f.map)) err(`${f.id}: неизвестная карта ${f.map}`);
+    if (!['spring', 'summer', 'autumn', 'winter'].includes(f.date.season) || f.date.day < 1 || f.date.day > 28) err(`${f.id}: неверная дата`);
+    if (f.invitation?.letter && !letterIds.has(f.invitation.letter)) err(`${f.id}: письмо ${f.invitation.letter} не найдено`);
+    for (const d of f.decorations ?? []) if (!entityIds.has(d.entity)) err(`${f.id}: декор ${d.entity} не найден`);
+    for (const sc of f.scenes ?? []) if (!scriptIds.has(sc.script)) err(`${f.id}: сценарий ${sc.script} не найден`);
+    if (f.contest) {
+      if (!scriptIds.has(f.contest.script)) err(`${f.id}: сценарий конкурса ${f.contest.script} не найден`);
+      for (const list of Object.values(f.contest.rewards)) for (const e of list) if (e.giveItem) needItem(e.giveItem.item, `${f.id} награда`);
+    }
+    for (const [npc, block] of Object.entries(f.npcs ?? {})) {
+      const def = npcDefs.get(npc);
+      if (!def) { err(`${f.id}: житель ${npc} не найден`); continue; }
+      const nodes = { ...def.nodes, ...(block.nodes ?? {}) };
+      for (const [a, b] of block.links ?? []) if (!nodes[a] || !nodes[b]) err(`${f.id}/${npc}: связь с неизвестным узлом ${a}–${b}`);
+      for (const e of block.schedule) if (!nodes[e.node]) err(`${f.id}/${npc}: в расписании неизвестный узел ${e.node}`);
+    }
+  }
+  for (const e of ev.encounters) {
+    if (!mapIds.has(e.map)) err(`${e.id}: неизвестная карта ${e.map}`);
+    if (!scriptIds.has(e.script)) err(`${e.id}: сценарий ${e.script} не найден`);
+  }
+}
 // Локализация: ключи сезонов и дней недели
 const ru = data('locale/ru.json');
 for (const k of ['season.spring', 'season.summer', 'season.autumn', 'season.winter', ...Array.from({ length: 7 }, (_, i) => `weekday.short.${i}`)])

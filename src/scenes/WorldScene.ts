@@ -1,3 +1,4 @@
+import { qualityOf } from '../systems/InventorySystem';
 import { Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js';
 import type { Game, Scene } from '../Game';
 import { EntityManager, worldCollider, type Entity } from '../core/EntityManager';
@@ -245,7 +246,9 @@ export class WorldScene implements Scene {
     this.map = map;
     TileMapRenderer.registerTilesetPlaceholder(game.assets, map);
     const spriteIds = new Set<string>([map.tileset.assetId]);
-    for (const o of map.objects) spriteIds.add(this.entities.getDefinition(o.entity).sprite);
+    // Праздник (этап 05): декор появляется на карте на весь день события.
+    const objects = [...map.objects, ...this.sys.events.decorationsFor(mapId)];
+    for (const o of objects) spriteIds.add(this.entities.getDefinition(o.entity).sprite);
     for (const l of map.lights) spriteIds.add(l.asset);
     await game.assets.load([...spriteIds]);
 
@@ -289,8 +292,8 @@ export class WorldScene implements Scene {
     this.entities.clearMap(mapId);
     for (const view of this.entityViews.values()) view.destroy();
     this.entityViews.clear();
-    for (const o of map.objects) {
-      if (this.session.world.getEntityOverride(o.id)?.removed) continue;
+    for (const o of objects) {
+      if (this.session.world.getEntityOverride(String(o.id))?.removed) continue;
       const e = this.entities.spawn({ id: o.id, defId: o.entity, mapId, x: o.x, y: o.y });
       const box = worldCollider(e);
       if (box) this.collisions.addStatic(e.id, box);
@@ -452,9 +455,26 @@ export class WorldScene implements Scene {
   private async talkTo(id: string): Promise<void> {
     const def = this.sys.npcs.definition(id);
     if (!def) return;
+    // Судья конкурса с подходящим урожаем в руке: сначала — приём экспоната (важнее подарка).
+    const fest = this.sys.events.today();
+    if (fest?.contest?.judgeCast === id && this.sys.events.contestOpen(fest.id) && !this.sys.events.contestEntry(fest.id)) {
+      const inv = this.session.inventory;
+      const slot = inv.slots[inv.selected];
+      if (slot && this.sys.events.scoreFor(fest.id, slot.itemId, qualityOf(slot)) !== null) {
+        this.npcs.setTalking(id, true, { x: this.player.motor.x, y: this.player.motor.y });
+        try {
+          await this.contestInteract(fest.id);
+        } finally {
+          this.npcs.setTalking(id, false);
+        }
+        return;
+      }
+    }
     const s = this.session;
     const today = s.calendar.totalDays;
-    const shop = this.sys.shops.all().find((x) => x.keeper === id);
+    // Продавец может держать несколько лавок (мастерская, палатка на ярмарке): берём ту, где он сейчас.
+    const shops = this.sys.shops.all().filter((x) => x.keeper === id);
+    const shop = shops.find((x) => this.keeperPresent(x.id)) ?? shops[0];
     // Реакция на поступки игрока и события (память жителя) — первая реплика разговора.
     const reaction = this.sys.social.pickReaction(id);
     s.extraVars = {
@@ -548,6 +568,17 @@ export class WorldScene implements Scene {
   private async checkChapters(): Promise<void> {
     if (this.time < this.chapterCheckAt || this.modal !== 'none' || !['idle', 'moving'].includes(this.player.state.state) || this.farm.busy) return;
     this.chapterCheckAt = this.time + 0.5;
+    // Сцены праздника и уникальные встречи (этап 05): отмечаются до запуска — не повторятся после загрузки.
+    const scene = this.sys.events.pendingScene(this.map.id, this.session.clock.displayMinute);
+    if (scene) {
+      this.sys.events.markScene(scene.id);
+      this.game.toast(scene.title);
+      await this.runDialogue(scene.script);
+      this.sys.updateQuests();
+      this.hud.refreshQuests();
+      this.hud.renderToolbar();
+      return;
+    }
     const pend = this.sys.social.pendingChapter(this.map.id, this.session.clock.displayMinute);
     if (!pend) return;
     this.sys.social.markChapter(pend.chapter.id);
@@ -556,6 +587,56 @@ export class WorldScene implements Scene {
     this.sys.updateQuests();
     this.hud.refreshQuests();
     this.npcs.sync(this.map.id, this.collisions);
+  }
+
+  /** Стол конкурса: с подходящим предметом в руке — предложить его, иначе — сценарий судьи. */
+  private async contestInteract(festivalId: string): Promise<void> {
+    const ev = this.sys.events;
+    const f = ev.get(festivalId);
+    if (!f?.contest) return;
+    const inv = this.session.inventory;
+    const slot = inv.slots[inv.selected];
+    const quality = qualityOf(slot);
+    if (slot && !ev.contestEntry(festivalId) && ev.contestOpen(festivalId) && ev.scoreFor(festivalId, slot.itemId, quality) !== null) {
+      const item = this.game.content.item(slot.itemId)!;
+      const qName = this.game.content.economy.qualities.find((q) => q.id === quality)?.name ?? '';
+      const who = f.contest.judgeCast;
+      this.game.content.scripts.add([
+        {
+          id: 'dialogue.festival.contest.offer',
+          mode: 'dialogue',
+          steps: [
+            ...(who ? [{ op: 'show', character: who, slot: 'right', emotion: 'mood' }] : []),
+            { op: 'say', character: who ?? null, text: `${item.name}, качество «${qName}». Выставляете? Принимаю только один экспонат.` },
+            {
+              op: 'choice',
+              options: [
+                { text: `Выставить: ${item.name} (${qName})`, effects: [{ action: 'contestSubmit', args: { festival: festivalId } }], goto: 'ok' },
+                { text: 'Подумаю ещё', goto: 'end' },
+              ],
+            },
+            { op: 'label', name: 'ok' },
+            { op: 'say', character: who ?? null, text: 'Записал. Итоги — в четыре, у этого же стола. Не опаздывайте.', emotion: 'happy' },
+            { op: 'label', name: 'end' },
+          ],
+        } as never,
+      ]);
+      await this.runDialogue('dialogue.festival.contest.offer');
+      return;
+    }
+    await this.runDialogue(f.contest.script);
+  }
+
+  /** Принять экспонат: предмет уходит из сумки только если конкурс его принял. */
+  private submitContest(festivalId: string): void {
+    const inv = this.session.inventory;
+    const slot = inv.slots[inv.selected];
+    if (!slot) return;
+    const r = this.sys.events.submit(festivalId, slot.itemId, qualityOf(slot));
+    if ('error' in r) return;
+    inv.removeAt(inv.selected, 1);
+    this.hud.renderToolbar();
+    this.game.toast('Экспонат принят');
   }
 
   private keeperPresent(shopId: string): boolean {
@@ -998,6 +1079,10 @@ export class WorldScene implements Scene {
       else this.openShopPanel(shopId);
       return;
     }
+    if (def.action === 'festival_contest') {
+      await this.contestInteract(String(def.args?.festival ?? ''));
+      return;
+    }
     if (def.action === 'read_mail') {
       await this.player.playAction({ clip: 'interact' });
       if (await this.readMail()) return;
@@ -1292,6 +1377,7 @@ export class WorldScene implements Scene {
       const ctx = s.scriptContext(async (action, args) => {
         if (action === 'sleep') this.pendingSleep = true;
         else if (action === 'openShop' || action === 'gift') this.pendingAction = { action, args };
+        else if (action === 'contestSubmit') this.submitContest(String((args as { festival?: string }).festival ?? ''));
         else if (action === 'takeItem') {
           const a = args as { item: string; qty: number };
           if (!s.inventory.remove(a.item, a.qty)) console.warn('[World] takeItem: не хватает предметов', a);
@@ -1336,6 +1422,7 @@ export class WorldScene implements Scene {
     if (report.rained > 0) this.game.toast(`${w?.label ?? 'Дождь'}: грядки политы`);
     else if (w && report.weather !== 'sunny') this.game.toast(w.label);
     if (report.letters.length) this.game.toast('В почтовом ящике письмо');
+    for (const n of report.events ?? []) this.game.toast(n);
     if (report.withered > 0) this.game.toast('Новый сезон: часть растений увяла');
   }
 

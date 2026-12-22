@@ -60,6 +60,11 @@
           "item": "item.furniture.chest_wood",
           "price": 120,
           "requires": "unlock.blueprint.chest"
+        },
+        {
+          "item": "item.fertilizer_quality",
+          "price": 40,
+          "requiresFlag": "festival.spring_harvest.top3"
         }
       ]
     },
@@ -81,6 +86,46 @@
           "item": "item.pendant_quartz",
           "price": 320,
           "requiresFlag": "arc.fs.exhibition_local"
+        }
+      ]
+    },
+    {
+      "id": "shop.festival_jeweler",
+      "name": "Палатка Фариса на ярмарке",
+      "keeper": "npc.faris",
+      "keeperNode": "fest_stall",
+      "hours": {
+        "open": "09:00",
+        "close": "18:00"
+      },
+      "stock": [
+        {
+          "item": "item.festival_brooch",
+          "price": 120
+        },
+        {
+          "item": "item.ring_copper",
+          "price": 90
+        },
+        {
+          "item": "item.pendant_quartz",
+          "price": 160
+        }
+      ]
+    },
+    {
+      "id": "shop.festival_lanterns",
+      "name": "Фонарики Фариса",
+      "keeper": "npc.faris",
+      "keeperNode": "fest_lantern",
+      "hours": {
+        "open": "17:00",
+        "close": "23:00"
+      },
+      "stock": [
+        {
+          "item": "item.paper_lantern",
+          "price": 40
         }
       ]
     }

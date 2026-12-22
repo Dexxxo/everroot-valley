@@ -5461,6 +5461,673 @@
         "kind": "humanoid",
         "color": "#4a5a7a"
       }
+    },
+    {
+      "id": "decor.garden_fountain",
+      "category": "decor",
+      "path": "assets/decor/garden_fountain.png",
+      "width": 64,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Каменный фонтан площади. Коллизия — нижняя часть бассейна.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "decor.garden_bench",
+      "category": "decor",
+      "path": "assets/decor/garden_bench.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Садовая скамейка. Коллизия — ножки и сиденье.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "decor.garden_lantern",
+      "category": "decor",
+      "path": "assets/decor/garden_lantern.png",
+      "width": 16,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Садовый фонарь на столбе. Коллизия — основание.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "decor.garden_flowerbed",
+      "category": "decor",
+      "path": "assets/decor/garden_flowerbed.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Клумба с цветами в каменном бордюре.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "decor.garden_hedge",
+      "category": "decor",
+      "path": "assets/decor/garden_hedge.png",
+      "width": 32,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Подстриженная живая изгородь.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "decor.garden_arch",
+      "category": "decor",
+      "path": "assets/decor/garden_arch.png",
+      "width": 64,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Садовая арка с вьющимися цветами. Коллизия — колонны.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#6a8a4a"
+      }
+    },
+    {
+      "id": "furniture.arden_double_bed.down",
+      "category": "furniture",
+      "path": "assets/furniture/arden_double_bed_down.png",
+      "width": 48,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Двуспальная кровать Арденов. Жилой интерьер Арденов (верхний этаж) — на карту позже.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "furniture.arden_wardrobe.down",
+      "category": "furniture",
+      "path": "assets/furniture/arden_wardrobe_down.png",
+      "width": 32,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Платяной шкаф Арденов. Жилой интерьер Арденов (верхний этаж) — на карту позже.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "furniture.arden_fireplace.down",
+      "category": "furniture",
+      "path": "assets/furniture/arden_fireplace_down.png",
+      "width": 48,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Камин гостиной Арденов (статичный). Жилой интерьер Арденов (верхний этаж) — на карту позже.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "furniture.arden_armchair.down",
+      "category": "furniture",
+      "path": "assets/furniture/arden_armchair_down.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Кресло у камина. Жилой интерьер Арденов (верхний этаж) — на карту позже.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "furniture.arden_writing_desk.down",
+      "category": "furniture",
+      "path": "assets/furniture/arden_writing_desk_down.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Письменный стол. Жилой интерьер Арденов (верхний этаж) — на карту позже.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "furniture.arden_rug.down",
+      "category": "furniture",
+      "path": "assets/furniture/arden_rug_down.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Ковёр (напольный декор, без коллизии). Жилой интерьер Арденов (верхний этаж) — на карту позже.",
+      "priority": "P2",
+      "stage": 4,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "festival.stall_jewelry",
+      "category": "decor",
+      "path": "assets/festival/stall_jewelry.png",
+      "width": 64,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ярмарка весеннего урожая (этап 05). Торговая палатка ювелира Фариса: полосатый тент (бордовый и кремовый), под ним прилавок с тёмно-синим бархатом, два бюста с ожерельями, шкатулка. Передняя стойка не выше 24 px от низа — над ней видно продавца, стоящего сбоку. Без людей. Вид 3/4 сверху, низ по центру — точка привязки; коллизия — нижние 12 px.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#c88a5a"
+      }
+    },
+    {
+      "id": "festival.art_display",
+      "category": "decor",
+      "path": "assets/festival/art_display.png",
+      "width": 64,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ярмарка весеннего урожая (этап 05). Выставочный стенд Селин: деревянная перегородка, обтянутая льняной тканью, три картины в тёмных рамах (пейзажи долины: мельница, горы, весенний луг), под ними табличка без текста. Коллизия — нижние 8 px.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#c88a5a"
+      }
+    },
+    {
+      "id": "festival.contest_table",
+      "category": "decor",
+      "path": "assets/festival/contest_table.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ярмарка весеннего урожая (этап 05). Стол судьи конкурса урожая: скатерть в зелёно-белую клетку, весы, корзинка с лентами трёх цветов (золото, серебро, бронза), блокнот. Судья (Томас) стоит сверху, за столом. Коллизия — нижние 10 px.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#c88a5a"
+      }
+    },
+    {
+      "id": "festival.produce_crate",
+      "category": "decor",
+      "path": "assets/festival/produce_crate.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ярмарка весеннего урожая (этап 05). Два деревянных ящика с урожаем (репа, редис, горох) на тюке сена. Коллизия — нижние 10 px.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#c88a5a"
+      }
+    },
+    {
+      "id": "festival.bunting",
+      "category": "decor",
+      "path": "assets/festival/bunting.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ярмарка весеннего урожая (этап 05). Гирлянда треугольных флажков между двумя тонкими столбиками: весенние цвета (кремовый, мятный, розовый, жёлтый). Столбики по краям — единственная коллизия (4×4 у основания каждого).",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#c88a5a"
+      }
+    },
+    {
+      "id": "festival.banner_spring",
+      "category": "decor",
+      "path": "assets/festival/banner_spring.png",
+      "width": 32,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ярмарка весеннего урожая (этап 05). Стойка-баннер у входа на площадь: ткань с эмблемой колоса и цветка, без букв (надписи переводятся отдельно). Коллизия — основание 8×4.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#c88a5a"
+      }
+    },
+    {
+      "id": "festival.flower_tub",
+      "category": "decor",
+      "path": "assets/festival/flower_tub.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ярмарка весеннего урожая (этап 05). Деревянная кадка с тюльпанами и первоцветами. Коллизия — нижние 8 px.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#c88a5a"
+      }
+    },
+    {
+      "id": "festival.picnic_table",
+      "category": "furniture",
+      "path": "assets/festival/picnic_table.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ярмарка весеннего урожая (этап 05). Праздничный стол с угощением: пироги, кувшин морса, кружки. Коллизия — нижние 10 px.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#c88a5a"
+      }
+    },
+    {
+      "id": "festival.hay_bench",
+      "category": "furniture",
+      "path": "assets/festival/hay_bench.png",
+      "width": 48,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 24,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ярмарка весеннего урожая (этап 05). Скамья из тюка сена с пледом. Коллизия — нижние 8 px.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#c88a5a"
+      }
+    },
+    {
+      "id": "festival.lantern_string",
+      "category": "decor",
+      "path": "assets/festival/lantern_string.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Летний вечер фонарей (этап 05). Гирлянда бумажных фонариков между двумя столбиками; фонарики тёплого цвета, ночью подсвечиваются системой освещения (рисовать без свечения). Коллизия — столбики.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#c88a5a"
+      }
+    },
+    {
+      "id": "item.festival_ribbon_gold",
+      "category": "items",
+      "path": "assets/items/item_festival_ribbon_gold.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка: золотая розетка-лента «1 место» с колоском. 16×16.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#e0c080"
+      }
+    },
+    {
+      "id": "item.festival_ribbon_silver",
+      "category": "items",
+      "path": "assets/items/item_festival_ribbon_silver.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка: серебряная розетка-лента «2 место». 16×16.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#e0c080"
+      }
+    },
+    {
+      "id": "item.festival_ribbon_bronze",
+      "category": "items",
+      "path": "assets/items/item_festival_ribbon_bronze.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка: бронзовая розетка-лента «3 место». 16×16.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#e0c080"
+      }
+    },
+    {
+      "id": "item.festival_brooch",
+      "category": "items",
+      "path": "assets/items/item_festival_brooch.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка: брошь «Первоцвет» — медь и жёлтый камень. 16×16.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#e0c080"
+      }
+    },
+    {
+      "id": "item.painting_spring_meadow",
+      "category": "items",
+      "path": "assets/items/item_painting_spring_meadow.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка: маленькая картина в раме — весенний луг. 16×16.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#e0c080"
+      }
+    },
+    {
+      "id": "item.fertilizer_quality",
+      "category": "items",
+      "path": "assets/items/item_fertilizer_quality.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка: мешочек хорошего удобрения (зелёная завязка). 16×16.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#e0c080"
+      }
+    },
+    {
+      "id": "item.paper_lantern",
+      "category": "items",
+      "path": "assets/items/item_paper_lantern.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Иконка: бумажный фонарик тёплого цвета. 16×16.",
+      "priority": "P1",
+      "stage": 5,
+      "placeholder": {
+        "color": "#e0c080"
+      }
     }
   ]
 }

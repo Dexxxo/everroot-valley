@@ -1,0 +1,928 @@
+{
+  "version": 1,
+  "scripts": [
+    {
+      "id": "dialogue.festival.spring.opening",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Площадь не узнать: флажки, цветы в кадках, палатки. Пахнет пирогами и свежей землёй."
+        },
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "center",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Жители Эвервуда! Ярмарка весеннего урожая открыта!"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Конкурс урожая судит Томас — несите ему лучшее с грядок до половины четвёртого. В четыре — награды."
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "festival.spring_harvest.entered"
+          },
+          "goto": "o_end"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "{player.name}! Рад, что ты пришёл{g:|а}. Возьми в руки свою лучшую культуру и подойди к столу Томаса.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "label",
+          "name": "o_end"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "festival.spring_harvest.visited",
+              "value": true
+            },
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": 1
+              }
+            }
+          ]
+        },
+        {
+          "op": "hide",
+          "character": "npc.village_head"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.festival.spring.contest",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "mood"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "contest": {
+              "festival": "festival.spring_harvest",
+              "entered": true
+            }
+          },
+          "goto": "c_in"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "contest": {
+              "festival": "festival.spring_harvest",
+              "open": false
+            }
+          },
+          "goto": "c_closed"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Конкурс урожая. Правила простые: одна культура с ваших грядок. Смотрю на качество — обычное, хорошее, отличное или исключительное."
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Возьмите экспонат в руки и подойдите ко мне. Один раз — так что выбирайте с умом.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "c_in"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "{festival.item} у меня, под тканью. Итоги — в четыре. Не уговаривайте, подсказок не даю."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "c_closed"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Приём закрыт. Конкурс есть конкурс — в следующем году приходите пораньше.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.festival.spring.ceremony",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Звонит колокольчик. Вокруг стола Томаса собирается весь город."
+        },
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Итак. Конкурс урожая. Я пробовал, взвешивал, нюхал и ругался. Результаты такие."
+        },
+        {
+          "op": "if",
+          "condition": {
+            "not": {
+              "contest": {
+                "festival": "festival.spring_harvest",
+                "entered": true
+              }
+            }
+          },
+          "goto": "r_none"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "contest": {
+              "festival": "festival.spring_harvest",
+              "rank": 1
+            }
+          },
+          "goto": "r_1"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "contest": {
+              "festival": "festival.spring_harvest",
+              "rank": 2
+            }
+          },
+          "goto": "r_2"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "contest": {
+              "festival": "festival.spring_harvest",
+              "rank": 3
+            }
+          },
+          "goto": "r_3"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Первое место — {festival.winner}. {player.name}, ваш экспонат хорош, но в этот раз до призов не дотянул. Земля у вас молодая — дайте ей год.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "festivalAwards": "festival.spring_harvest"
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "r_end"
+        },
+        {
+          "op": "label",
+          "name": "r_1"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Первое место… {player.name}! {festival.item} — лучшее, что я видел за десять ярмарок. Не зазнавайтесь.",
+          "emotion": "happy"
+        },
+        {
+          "op": "narrate",
+          "text": "Аплодисменты. Кто-то из детей свистит. {festival.runnerUp} мрачно жмёт вам руку."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "festivalAwards": "festival.spring_harvest"
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "r_end"
+        },
+        {
+          "op": "label",
+          "name": "r_2"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Второе место — {player.name}. Первое — {festival.winner}, но разрыв был маленький. Очень маленький.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "festivalAwards": "festival.spring_harvest"
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "r_end"
+        },
+        {
+          "op": "label",
+          "name": "r_3"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Третье место — {player.name}. Для первой весны на старой ферме — достойно.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "festivalAwards": "festival.spring_harvest"
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "r_end"
+        },
+        {
+          "op": "label",
+          "name": "r_none"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Первое место — {festival.winner}! Остальным — спасибо за смелость."
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "{player.name}, а вы почему без экспоната? В следующий раз — жду.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "label",
+          "name": "r_end"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "log": {
+                "npc": [
+                  "npc.thomas"
+                ],
+                "text": "Были на церемонии конкурса урожая.",
+                "importance": 1
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.thomas",
+                "stat": "affection",
+                "delta": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "hide",
+          "character": "npc.thomas"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.festival.art_stand",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Три картины в тёмных рамах: мельница на рассвете, горы, которых нет в долине, и весенний луг — такой яркий, что хочется зажмуриться."
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "festival.spring_harvest.painting_bought"
+          },
+          "goto": "a_bought"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Купить «Весенний луг» (200 з.)",
+              "condition": {
+                "var": "player.gold",
+                "gte": 200
+              },
+              "goto": "a_buy",
+              "effects": [
+                {
+                  "gold": -200
+                },
+                {
+                  "giveItem": {
+                    "item": "item.painting_spring_meadow"
+                  }
+                },
+                {
+                  "set": "festival.spring_harvest.painting_bought",
+                  "value": true
+                },
+                {
+                  "relationship": {
+                    "to": "npc.selin",
+                    "stat": "affection",
+                    "delta": 6
+                  }
+                },
+                {
+                  "relationship": {
+                    "to": "npc.selin",
+                    "stat": "respect",
+                    "delta": 5
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.selin",
+                    "type": "player_bought_painting",
+                    "summary": "Фермер купил{g:|а} мой «Весенний луг» на ярмарке.",
+                    "importance": 0.8,
+                    "valence": 0.8,
+                    "tags": [
+                      "festival",
+                      "art"
+                    ]
+                  }
+                },
+                {
+                  "log": {
+                    "npc": [
+                      "npc.selin"
+                    ],
+                    "text": "Купили картину «Весенний луг».",
+                    "importance": 1
+                  }
+                },
+                {
+                  "mood": {
+                    "npc": "npc.selin",
+                    "mood": "joyful",
+                    "days": 2
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Просто полюбоваться",
+              "goto": "a_end"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "a_buy"
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "right",
+          "emotion": "surprised"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Правда? Первая проданная картина! Я… повешу пустую раму на это место. На память.",
+          "emotion": "happy"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "a_bought"
+        },
+        {
+          "op": "narrate",
+          "text": "На месте «Весеннего луга» висит пустая рама с запиской: «Продано. Спасибо»."
+        },
+        {
+          "op": "label",
+          "name": "a_end"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.festival.banner",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Колос и цветок на зелёной ткани. Ярмарка весеннего урожая, с девяти до шести."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.festival.picnic",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "if",
+          "condition": {
+            "flag": "festival.picnic.ate"
+          },
+          "goto": "p_again"
+        },
+        {
+          "op": "narrate",
+          "text": "Пирог с ревенём ещё тёплый. Кто-то наливает вам морса и не спрашивает, кто вы."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "festival.picnic.ate",
+              "value": true
+            },
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": 1
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "p_again"
+        },
+        {
+          "op": "narrate",
+          "text": "Пирогов почти не осталось. Совесть не позволяет взять третий."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.festival.summer.lanterns",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Стемнело. Над площадью поднимаются первые фонарики — один, второй, десяток."
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "status": {
+                      "a": "npc.selin",
+                      "b": "player",
+                      "is": "close_friend"
+                    }
+                  },
+                  {
+                    "status": {
+                      "a": "npc.selin",
+                      "b": "player",
+                      "is": "friend"
+                    }
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "flag": "arc.fs.selin_left"
+                    },
+                    {
+                      "flag": "arc.fs.selin_away"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "goto": "l_selin"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "any": [
+              {
+                "status": {
+                  "a": "npc.faris",
+                  "b": "player",
+                  "is": "close_friend"
+                }
+              },
+              {
+                "status": {
+                  "a": "npc.faris",
+                  "b": "player",
+                  "is": "friend"
+                }
+              }
+            ]
+          },
+          "goto": "l_faris"
+        },
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Жена всегда загадывала одно и то же. Я так и не узнал что. Запускайте, {player.name}, — не стойте с фонариком, как я."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "lantern_night",
+                "summary": "Отпускали фонарики с фермером.",
+                "importance": 0.6,
+                "valence": 0.6,
+                "tags": [
+                  "festival"
+                ]
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.thomas",
+                "stat": "affection",
+                "delta": 4
+              }
+            },
+            {
+              "set": "festival.summer_lanterns.with",
+              "value": "npc.thomas"
+            }
+          ]
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "l_selin"
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "right",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Вы пришли! Держите край — фонарик надо отпускать вдвоём, иначе желание не долетит."
+        },
+        {
+          "op": "narrate",
+          "text": "Фонарик медленно уходит вверх, к остальным. Селин не говорит, что загадала, но улыбается до конца вечера."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "lantern_night",
+                "summary": "Загадали желание вдвоём на вечере фонарей.",
+                "importance": 0.9,
+                "valence": 0.9,
+                "tags": [
+                  "festival"
+                ]
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.selin",
+                "stat": "affection",
+                "delta": 6
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.selin",
+                "stat": "trust",
+                "delta": 4
+              }
+            },
+            {
+              "set": "festival.summer_lanterns.with",
+              "value": "npc.selin"
+            }
+          ]
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "l_faris"
+        },
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Клеил их всю неделю. Ворчал. А теперь смотрю — и не жалко ни одного вечера."
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Загадайте что-нибудь толковое. Не богатство — оно и так придёт к тем, кто работает.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "lantern_night",
+                "summary": "Отпускали фонарики с фермером.",
+                "importance": 0.8,
+                "valence": 0.8,
+                "tags": [
+                  "festival"
+                ]
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.faris",
+                "stat": "affection",
+                "delta": 6
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.faris",
+                "stat": "trust",
+                "delta": 3
+              }
+            },
+            {
+              "set": "festival.summer_lanterns.with",
+              "value": "npc.faris"
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.encounter.selin_sketch",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "У фонтана, на краю площади, сидит Селин с альбомом на коленях. Увидев вас, она торопливо переворачивает страницу."
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "right",
+          "emotion": "surprised"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Вы рано! Я… рисую утро. Свет сейчас самый честный."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Можно посмотреть?",
+              "goto": "s_look"
+            },
+            {
+              "text": "Не буду мешать.",
+              "goto": "s_leave",
+              "effects": [
+                {
+                  "relationship": {
+                    "to": "npc.selin",
+                    "stat": "respect",
+                    "delta": 3
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "s_look"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "relationship": {
+              "to": "npc.selin",
+              "stat": "trust",
+              "gte": 40
+            }
+          },
+          "goto": "s_trust"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Не сегодня. Простите. Это… личное.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "s_trust"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Только никому, ладно? Это руки Фариса. Каждое утро, двадцать лет. Он не знает.",
+          "emotion": "sad"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "secret": "selin.sketches"
+            },
+            {
+              "relationship": {
+                "to": "npc.selin",
+                "stat": "trust",
+                "delta": 6
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "shared_secret",
+                "summary": "Показала фермеру альбом с руками Фариса.",
+                "importance": 0.5,
+                "valence": 0.9,
+                "tags": [
+                  "secret"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.selin"
+                ],
+                "text": "Селин показала вам свой утренний альбом.",
+                "importance": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "s_leave"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Спасибо. Вы понимаете больше, чем говорите.",
+          "emotion": "happy"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.encounter.thomas_ribbon",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Над прилавком Томаса, рядом с весами, приколота ваша лента с ярмарки."
+        },
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Не смотрите так. Это реклама: «Здесь покупал семена призёр ярмарки»."
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "И раз уж вы теперь призёр — для вас есть хорошее удобрение по моему рецепту. Другим не продаю.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "pinned_ribbon",
+                "summary": "Повесил ленту фермера над прилавком.",
+                "importance": 0.7,
+                "valence": 0.6,
+                "tags": [
+                  "festival"
+                ]
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.thomas",
+                "stat": "affection",
+                "delta": 3
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    }
+  ]
+}

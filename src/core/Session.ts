@@ -151,6 +151,7 @@ export class GameSession {
       time: { minute: this.clock.displayMinute },
       season: this.calendar.season,
       inv: this.inventoryVars(),
+      festival: this.systems?.events.vars(this.profile.name) ?? {},
       social: { gossip: this.systems?.social.latestGossip() ?? 'Ничего особенного не слышно.' },
       ...this.extraVars,
     };
@@ -165,7 +166,7 @@ export class GameSession {
       vars: this.scriptVars(),
       today: this.calendar.totalDays,
       onAction,
-      extension: this.systems?.social,
+      extension: this.systems?.extension,
     };
   }
 }

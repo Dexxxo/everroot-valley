@@ -115,8 +115,8 @@ describe('Социальная модель', () => {
   });
   it('репутация ограничена ±100', () => {
     const r = new ReputationSystem();
-    r.adjust('community.everroot', 250);
-    expect(r.get('community.everroot')).toBe(100);
+    r.adjust('evervud', 250);
+    expect(r.get('evervud')).toBe(100);
   });
   it('прогноз погоды детерминирован', () => {
     const defs = [

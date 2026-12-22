@@ -59,6 +59,11 @@
       "id": "fertilizer.basic",
       "item": "item.fertilizer_basic",
       "qualityBonus": 0.1
+    },
+    {
+      "id": "fertilizer.quality",
+      "item": "item.fertilizer_quality",
+      "qualityBonus": 0.25
     }
   ],
   "crops": [

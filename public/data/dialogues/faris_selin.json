@@ -3108,6 +3108,25 @@
         {
           "op": "if",
           "condition": {
+            "all": [
+              {
+                "festival": {
+                  "id": "festival.spring_harvest",
+                  "open": true
+                }
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "f_fest"
+        },
+        {
+          "op": "if",
+          "condition": {
             "var": "npc.talkedToday"
           },
           "goto": "f_menu"
@@ -3419,6 +3438,24 @@
           "op": "end"
         },
         {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_fest"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Ярмарка! Шесть брошей «Первоцвет» — и ни одной лишней. Берите, пока Томас не скупил все для своей вывески.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
           "op": "label",
           "name": "f_menu"
         },
@@ -3430,6 +3467,24 @@
         {
           "op": "choice",
           "options": [
+            {
+              "text": "Покажите украшения с ярмарки.",
+              "condition": {
+                "festival": {
+                  "id": "festival.spring_harvest",
+                  "open": true
+                }
+              },
+              "effects": [
+                {
+                  "action": "openShop",
+                  "args": {
+                    "shop": "shop.festival_jeweler"
+                  }
+                }
+              ],
+              "goto": "f_bye_quiet"
+            },
             {
               "text": "Покажите украшения.",
               "effects": [
@@ -3925,6 +3980,25 @@
         {
           "op": "if",
           "condition": {
+            "all": [
+              {
+                "festival": {
+                  "id": "festival.spring_harvest",
+                  "open": true
+                }
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "s_fest"
+        },
+        {
+          "op": "if",
+          "condition": {
             "var": "npc.talkedToday"
           },
           "goto": "s_menu"
@@ -4207,6 +4281,24 @@
         },
         {
           "op": "end"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_fest"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Видели мои картины? Я впервые показываю их всем сразу. Коленки дрожат, как у школьницы.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
         },
         {
           "op": "label",
@@ -4615,6 +4707,25 @@
         {
           "op": "if",
           "condition": {
+            "all": [
+              {
+                "festival": {
+                  "id": "festival.spring_harvest",
+                  "open": true
+                }
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "i_fest"
+        },
+        {
+          "op": "if",
+          "condition": {
             "mood": {
               "npc": "npc.irvin",
               "is": [
@@ -4687,6 +4798,24 @@
               }
             }
           ]
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
+        },
+        {
+          "op": "label",
+          "name": "i_fest"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Сельская ярмарка, а «Весенний луг» Селин я бы повесил в Валемонте на главной стене. Не говорите ей — зазнается.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
         },
         {
           "op": "label",

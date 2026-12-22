@@ -159,6 +159,16 @@
         {
           "op": "if",
           "condition": {
+            "festival": {
+              "id": "festival.spring_harvest",
+              "open": true
+            }
+          },
+          "goto": "t_fest"
+        },
+        {
+          "op": "if",
+          "condition": {
             "var": "npc.talkedToday"
           },
           "goto": "menu"
@@ -510,6 +520,199 @@
         },
         {
           "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "t_fest"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "contest": {
+              "festival": "festival.spring_harvest",
+              "entered": true
+            }
+          },
+          "goto": "t_fest_in"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Ярмарка, {player.name}! Где ваш экспонат? Стол конкурса — вот он, перед вами.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "t_fest_menu"
+        },
+        {
+          "op": "label",
+          "name": "t_fest_in"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Ваш экспонат под тканью. Не спрашивайте — всё равно не скажу."
+        },
+        {
+          "op": "label",
+          "name": "t_fest_menu"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Как участвовать в конкурсе?",
+              "goto": "t_rules"
+            },
+            {
+              "text": "Вам нужна помощь?",
+              "condition": {
+                "not": {
+                  "flag": "festival.spring_harvest.soup_asked"
+                }
+              },
+              "goto": "t_soup",
+              "effects": [
+                {
+                  "set": "festival.spring_harvest.soup_asked",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "Вот пять репок для супа.",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "festival.spring_harvest.soup_asked"
+                  },
+                  {
+                    "not": {
+                      "flag": "festival.spring_harvest.soup_done"
+                    }
+                  },
+                  {
+                    "var": "inv.item.turnip",
+                    "gte": 5
+                  }
+                ]
+              },
+              "goto": "t_soup_done",
+              "effects": [
+                {
+                  "action": "takeItem",
+                  "args": {
+                    "item": "item.turnip",
+                    "qty": 5
+                  }
+                },
+                {
+                  "set": "festival.spring_harvest.soup_done",
+                  "value": true
+                },
+                {
+                  "reputation": {
+                    "community": "evervud",
+                    "delta": 5
+                  }
+                },
+                {
+                  "relationship": {
+                    "to": "npc.thomas",
+                    "stat": "affection",
+                    "delta": 5
+                  }
+                },
+                {
+                  "relationship": {
+                    "to": "npc.thomas",
+                    "stat": "trust",
+                    "delta": 3
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.thomas",
+                    "type": "player_help",
+                    "summary": "Фермер выручил{g:|а} репой для ярмарочного супа.",
+                    "importance": 0.6,
+                    "valence": 0.7,
+                    "tags": [
+                      "festival",
+                      "deed"
+                    ]
+                  }
+                },
+                {
+                  "log": {
+                    "npc": [
+                      "npc.thomas"
+                    ],
+                    "text": "Помогли Томасу с ярмарочным супом.",
+                    "importance": 1
+                  }
+                }
+              ]
+            },
+            {
+              "text": "До встречи.",
+              "goto": "t_fest_bye"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "t_rules"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Одна культура, в руки — и ко мне. Качество решает. До половины четвёртого.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "t_fest_menu"
+        },
+        {
+          "op": "label",
+          "name": "t_soup"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Помощь? Вообще-то да. Варю общий суп, а репы не хватает. Пять штук — и я ваш должник.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "t_fest_menu"
+        },
+        {
+          "op": "label",
+          "name": "t_soup_done"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Вот это сосед. Первая тарелка — ваша. Не спорьте.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "t_fest_menu"
+        },
+        {
+          "op": "label",
+          "name": "t_fest_bye"
+        },
+        {
+          "op": "hide",
+          "character": "npc.thomas"
+        },
+        {
+          "op": "end"
         }
       ]
     },
@@ -577,6 +780,16 @@
         },
         {
           "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.settlement.fountain",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Вода тихо журчит в каменной чаше. На дне блестят монетки — кто-то из Эвервуда загадывал желания задолго до вас."
         }
       ]
     }

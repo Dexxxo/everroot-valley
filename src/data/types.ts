@@ -218,7 +218,7 @@ export type Direction = FacingDirection;
 // ---------- Сценарии (визуальная новелла + диалоги) ----------
 
 export type Condition =
-  | { flag: string; equals?: unknown; exists?: boolean }
+  | { flag: string; equals?: unknown; exists?: boolean; gte?: number }
   | { var: string; equals?: unknown; in?: unknown[]; gte?: number; lt?: number }
   | { relationship: { from?: string; to: string; stat: RelationshipStat; gte?: number; lte?: number } }
   | SocialCondition

@@ -11,6 +11,8 @@ import { PriceList, ShippingBin, ShopSystem, type EconomyState, type ShippingRec
 import { WeatherSystem, type WeatherKind, type WeatherState } from '../systems/WeatherSystem';
 import { NpcScheduler, type NpcState } from '../systems/NpcScheduler';
 import { SocialSystem, type SocialState } from '../systems/SocialSystem';
+import { composeExtensions, EventSystem, type EventsState } from '../systems/EventSystem';
+import type { ScriptExtension } from '../systems/CutsceneSystem';
 import { evaluateCondition } from '../systems/CutsceneSystem';
 import type { LetterDefinition } from './Content';
 import { addTo } from '../systems/InventorySystem';
@@ -40,6 +42,10 @@ export class SessionSystems {
   readonly quests: QuestTracker;
   /** Социальная симуляция (этап 04.2). */
   readonly social: SocialSystem;
+  /** Календарь городских событий (этап 05). */
+  readonly events: EventSystem;
+  /** Расширение сценариев: события + социальная симуляция. */
+  readonly extension: ScriptExtension;
   /** Почта: доставленные и прочитанные письма. */
   mail = { delivered: [] as string[], read: [] as string[] };
   /** Последний завершённый день (сквозной номер) — защита от повторной обработки. */
@@ -85,6 +91,25 @@ export class SessionSystems {
       setFlag: (k, v) => session.world.setFlag(k, v as never),
       scriptContext: () => session.scriptContext(),
     });
+    this.events = new EventSystem(content.events, {
+      scheduler: this.npcs,
+      calendar: () => ({ totalDays: session.calendar.totalDays, season: session.calendar.season, day: session.calendar.day, year: session.calendar.year }),
+      minute: () => session.clock.displayMinute,
+      seed: () => this.weather.seed,
+      flag: (k) => session.world.getFlag(k),
+      setFlag: (k, v) => session.world.setFlag(k, v as never),
+      item: (id) => content.item(id),
+      giveItem: (id, qty, quality) => session.inventory.add(id, qty, quality as never) === 0,
+      addGold: (n) => (session.gold += n),
+      setMood: (npc, mood, days) => this.social.setMood(npc, mood as never, days),
+      birthdays: () =>
+        content.social.residents
+          .filter((r) => r.birthday)
+          .map((r) => ({ npc: r.id, name: r.name, season: r.birthday.season, day: r.birthday.day, known: !r.metFlag || Boolean(session.world.getFlag(r.metFlag)) })),
+      scriptContext: () => session.scriptContext(),
+    });
+    this.extension = composeExtensions(this.events, this.social);
+    this.npcs.scheduleOverride = (id) => this.events.scheduleFor(id);
 
     // Универсальные обработчики эффектов заклинаний.
     this.spells.registerHandler('apply_status', (e) => void this.effects.apply(String(e.status), `spell`));
@@ -145,6 +170,7 @@ export class SessionSystems {
         this.social.seedRelations();
       },
     );
+    hook<EventsState>('events', () => this.events.serialize(), (d) => this.events.deserialize(d), () => this.events.reset());
     hook<{ lastEnded: number }>('day', () => ({ ...this.day }), (d) => (this.day = { lastEnded: d.lastEnded ?? 0 }), () => (this.day = { lastEnded: 0 }));
   }
 
@@ -257,13 +283,15 @@ export class SessionSystems {
     this.reservations.releaseActor('player');
     // Жители живут своей жизнью: встречи, ссоры, примирения, новые дружбы — без игрока.
     const social = await this.social.dailyTick();
+    // Городские события: приглашения, итоги вчерашнего праздника, дни рождения.
+    const events = await this.events.dailyTick();
     // Жители просыпаются дома.
     this.npcs.startDay(s.clock.displayMinute);
     // Задания, открытия, почта.
     this.evaluateUnlocks();
     const letters = this.deliverMail();
     this.updateQuests();
-    return { endedDay: ended, sales, growth, seasonChanged, withered, weather, rained, letters, social };
+    return { endedDay: ended, sales, growth, seasonChanged, withered, weather, rained, letters, social, events };
   }
   facts(): UnlockFacts {
     const s = this.session;
@@ -297,4 +325,5 @@ export interface DayReport {
   letters: LetterDefinition[];
   /** Автономные события жителей за ночь. */
   social: string[];
+  events: string[];
 }

@@ -420,6 +420,74 @@
       "tags": [
         "jewelry"
       ]
+    },
+    {
+      "id": "item.festival_ribbon_gold",
+      "name": "Золотая лента ярмарки",
+      "description": "Первое место на ярмарке весеннего урожая. Томас вручал её с таким лицом, будто отдаёт собственную медаль.",
+      "icon": "item.festival_ribbon_gold",
+      "category": "quest",
+      "maxStack": 9,
+      "basePrice": 0
+    },
+    {
+      "id": "item.festival_ribbon_silver",
+      "name": "Серебряная лента ярмарки",
+      "description": "Второе место на ярмарке весеннего урожая.",
+      "icon": "item.festival_ribbon_silver",
+      "category": "quest",
+      "maxStack": 9,
+      "basePrice": 0
+    },
+    {
+      "id": "item.festival_ribbon_bronze",
+      "name": "Бронзовая лента ярмарки",
+      "description": "Третье место на ярмарке весеннего урожая.",
+      "icon": "item.festival_ribbon_bronze",
+      "category": "quest",
+      "maxStack": 9,
+      "basePrice": 0
+    },
+    {
+      "id": "item.festival_brooch",
+      "name": "Брошь «Первоцвет»",
+      "description": "Фарис сделал всего шесть таких к ярмарке. Хороший подарок.",
+      "icon": "item.festival_brooch",
+      "category": "gift",
+      "maxStack": 9,
+      "basePrice": 120
+    },
+    {
+      "id": "item.painting_spring_meadow",
+      "name": "Картина «Весенний луг»",
+      "description": "Работа Селин с ярмарки. Пахнет льняным маслом и немного — мёдом.",
+      "icon": "item.painting_spring_meadow",
+      "category": "gift",
+      "maxStack": 1,
+      "basePrice": 200
+    },
+    {
+      "id": "item.fertilizer_quality",
+      "name": "Хорошее удобрение",
+      "description": "Рецепт Томаса для победителей ярмарки: внесите до посадки — шанс хорошего урожая заметно выше.",
+      "icon": "item.fertilizer_quality",
+      "category": "misc",
+      "maxStack": 999,
+      "basePrice": 15,
+      "use": {
+        "type": "fertilizer",
+        "clip": "plant",
+        "fertilizer": "fertilizer.quality"
+      }
+    },
+    {
+      "id": "item.paper_lantern",
+      "name": "Бумажный фонарик",
+      "description": "С летнего вечера фонарей. Его отпускают в небо с желанием — или дарят тому, с кем хочется загадать одно желание на двоих.",
+      "icon": "item.paper_lantern",
+      "category": "gift",
+      "maxStack": 9,
+      "basePrice": 40
     }
   ]
 }

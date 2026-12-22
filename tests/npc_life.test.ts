@@ -314,7 +314,7 @@ describe('Постепенная дружба, конфликты и репут�
 
   it('репутация в Эвервуде замечается жителями', () => {
     const s = GameSession.newGame(content, profile);
-    s.reputation.adjust('community.everroot', 35);
+    s.reputation.adjust('evervud', 35);
     expect(s.systems.social.pickReaction(S)?.id).toBe('selin.r.reputation');
   });
 

@@ -4,7 +4,8 @@
     "cutscenes/intro.json",
     "dialogues/farm.json",
     "dialogues/settlement.json",
-    "dialogues/faris_selin.json"
+    "dialogues/faris_selin.json",
+    "dialogues/festival.json"
   ],
   "maps": {
     "map.farm": "maps/farm.tmj",
@@ -107,5 +108,8 @@
   },
   "stage4": {
     "social": "social.json"
+  },
+  "stage5": {
+    "events": "events.json"
   }
 }

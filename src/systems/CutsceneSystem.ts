@@ -249,6 +249,7 @@ export function evaluateCondition(c: Condition, ctx: ScriptContext): boolean {
     const has = ctx.world.hasFlag(c.flag);
     if (c.exists !== undefined) return c.exists === has;
     if (c.equals !== undefined) return ctx.world.getFlag(c.flag) === c.equals;
+    if (c.gte !== undefined) return Number(ctx.world.getFlag(c.flag) ?? 0) >= c.gte;
     return Boolean(ctx.world.getFlag(c.flag));
   }
   if ('var' in c) {

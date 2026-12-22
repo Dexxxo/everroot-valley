@@ -89,6 +89,8 @@ export class NpcScheduler {
   private readonly driven = new Set<string>();
   /** Проверка условий вариантов расписания (задаёт сессия). */
   conditionCheck: (c: unknown) => boolean = () => false;
+  /** Временный распорядок на день (праздник): если вернул записи, они важнее вариантов. */
+  scheduleOverride: (id: string) => NpcScheduleEntry[] | undefined = () => undefined;
 
   constructor(defs: NpcDefinitionData[]) {
     for (const d of defs) {
@@ -115,7 +117,7 @@ export class NpcScheduler {
   /** Узел, где NPC должен быть в эту минуту (последняя запись расписания не позже minute). */
   goalAt(id: string, minute: number): { node: string; activity?: string } {
     const d = this.defs.get(id)!;
-    const schedule = d.variants?.find((v) => this.conditionCheck(v.when))?.schedule ?? d.schedule;
+    const schedule = this.scheduleOverride(id) ?? d.variants?.find((v) => this.conditionCheck(v.when))?.schedule ?? d.schedule;
     let best: NpcScheduleEntry | undefined;
     for (const e of schedule) {
       if (e.when !== undefined && !this.conditionCheck(e.when)) continue;

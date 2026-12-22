@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 182 из 215.** Отсутствуют: P0 — 10, P1 — 13, P2 — 10, P3 — 0.
+**Готово файлов: 200 из 244.** Отсутствуют: P0 — 9, P1 — 28, P2 — 7, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -196,10 +196,10 @@
 | `furniture.door_wood.down` | door_wood_down.png | `public/assets/furniture/door_wood_down.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | down | Мебель «Деревянная дверь», ориентация down: в стене, вид спереди; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | готово |
 | `furniture.door_wood.left` | door_wood_left.png | `public/assets/furniture/door_wood_left.png` | 32×32 | PNG (nearest) | да | 2 | 16×32 | низ по центру (8, 32) | left | Мебель «Деревянная дверь», ориентация left: в боковой стене; кадры: закрыта, открыта. Кадр 16×32, точка привязки — низ по центру занимаемой площади. | P0 | 2 | готово |
 | `furniture.sofa_two.down` | sofa_two_down.png | `public/assets/furniture/sofa_two_down.png` | 48×32 | PNG (nearest) | да | 1 | 48×32 | низ по центру (24, 32) | down | Мебель «Диван на двоих (модель данных, этап 3)», ориентация down: два независимых места. Кадр 48×32, точка привязки — низ по центру занимаемой площади. | P2 | 2 | готово |
-| `building.shop` | shop_seeds.png | `public/assets/buildings/shop_seeds.png` | 96×96 | PNG (nearest) | да | 1 | 96×96 | низ по центру (48, 96) | — | Семенная лавка Томаса в Эвервуде: одноэтажный дом с витриной, вывеской с ростком и навесом над дверью, ящики с рассадой у входа. Дверь по центру нижнего края. Основание 6×3 тайла, крыша выше. | P0 | 3 | заглушка |
-| `building.house_thomas` | house_thomas.png | `public/assets/buildings/house_thomas.png` | 80×96 | PNG (nearest) | да | 1 | 80×96 | низ по центру (40, 96) | — | Дом Томаса в Эвервуде: аккуратный жилой дом, дверь по центру нижнего края. Стиль как у building.house_old, но ухоженный. | P1 | 3 | заглушка |
-| `building.house_village_a` | house_village_a.png | `public/assets/buildings/house_village_a.png` | 80×96 | PNG (nearest) | да | 1 | 80×96 | низ по центру (40, 96) | — | Пустующий дом поселения (будущий житель): заколоченные окна, табличка «Сдаётся». Дверь по центру нижнего края. | P2 | 3 | заглушка |
-| `building.house_village_b` | house_village_b.png | `public/assets/buildings/house_village_b.png` | 96×80 | PNG (nearest) | да | 1 | 96×80 | низ по центру (48, 80) | — | Будущая постройка Эвервуда: строительные леса, доски, мешки — дом ещё строится. | P2 | 3 | заглушка |
+| `building.shop` | shop_seeds.png | `public/assets/buildings/shop_seeds.png` | 96×96 | PNG (nearest) | да | 1 | 96×96 | низ по центру (48, 96) | — | Семенная лавка Томаса в Эвервуде: одноэтажный дом с витриной, вывеской с ростком и навесом над дверью, ящики с рассадой у входа. Дверь по центру нижнего края. Основание 6×3 тайла, крыша выше. | P0 | 3 | готово |
+| `building.house_thomas` | house_thomas.png | `public/assets/buildings/house_thomas.png` | 80×96 | PNG (nearest) | да | 1 | 80×96 | низ по центру (40, 96) | — | Дом Томаса в Эвервуде: аккуратный жилой дом, дверь по центру нижнего края. Стиль как у building.house_old, но ухоженный. | P1 | 3 | готово |
+| `building.house_village_a` | house_village_a.png | `public/assets/buildings/house_village_a.png` | 80×96 | PNG (nearest) | да | 1 | 80×96 | низ по центру (40, 96) | — | Пустующий дом поселения (будущий житель): заколоченные окна, табличка «Сдаётся». Дверь по центру нижнего края. | P2 | 3 | готово |
+| `building.house_village_b` | house_village_b.png | `public/assets/buildings/house_village_b.png` | 96×80 | PNG (nearest) | да | 1 | 96×80 | низ по центру (48, 80) | — | Будущая постройка Эвервуда: строительные леса, доски, мешки — дом ещё строится. | P2 | 3 | готово |
 | `building.jeweler` | arden_jewelry_studio.png | `public/assets/buildings/arden_jewelry_studio.png` | 112×112 | PNG (nearest) | да | 1 | 112×112 | низ по центру (56, 112) | — | Ювелирная лавка Фариса и студия Селин (дом Арденов) в Эвервуде: витрина с украшениями, вывеска с камнем, слева мастерская, справа студия с навесом и мольбертом. Дверь около x=58 нижнего края. | P0 | 4 | готово |
 | `building.arden_manor` | arden_manor.png | `public/assets/buildings/arden_manor.png` | 160×144 | PNG (nearest) | да | 1 | 160×144 | низ по центру (80, 144) | — | Особняк Арденов для будущего богатого квартала Эвервуда. Вход около x=90 нижнего края. Пока не размещён на карте (квартал — следующий этап). | P2 | 4 | готово |
 
@@ -266,6 +266,13 @@
 | `item.quartz` | item_quartz.png | `public/assets/items/item_quartz.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: кварц — прозрачный кристалл. 16×16. | P1 | 4 | заглушка |
 | `item.ring_copper` | item_ring_copper.png | `public/assets/items/item_ring_copper.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: медное колечко. 16×16. | P1 | 4 | заглушка |
 | `item.pendant_quartz` | item_pendant_quartz.png | `public/assets/items/item_pendant_quartz.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: кулон: кварц в серебре на цепочке. 16×16. | P1 | 4 | заглушка |
+| `item.festival_ribbon_gold` | item_festival_ribbon_gold.png | `public/assets/items/item_festival_ribbon_gold.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: золотая розетка-лента «1 место» с колоском. 16×16. | P1 | 5 | заглушка |
+| `item.festival_ribbon_silver` | item_festival_ribbon_silver.png | `public/assets/items/item_festival_ribbon_silver.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: серебряная розетка-лента «2 место». 16×16. | P1 | 5 | заглушка |
+| `item.festival_ribbon_bronze` | item_festival_ribbon_bronze.png | `public/assets/items/item_festival_ribbon_bronze.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: бронзовая розетка-лента «3 место». 16×16. | P1 | 5 | заглушка |
+| `item.festival_brooch` | item_festival_brooch.png | `public/assets/items/item_festival_brooch.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: брошь «Первоцвет» — медь и жёлтый камень. 16×16. | P1 | 5 | заглушка |
+| `item.painting_spring_meadow` | item_painting_spring_meadow.png | `public/assets/items/item_painting_spring_meadow.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: маленькая картина в раме — весенний луг. 16×16. | P1 | 5 | заглушка |
+| `item.fertilizer_quality` | item_fertilizer_quality.png | `public/assets/items/item_fertilizer_quality.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: мешочек хорошего удобрения (зелёная завязка). 16×16. | P1 | 5 | заглушка |
+| `item.paper_lantern` | item_paper_lantern.png | `public/assets/items/item_paper_lantern.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: бумажный фонарик тёплого цвета. 16×16. | P1 | 5 | заглушка |
 
 ## Освещение и магические эффекты
 

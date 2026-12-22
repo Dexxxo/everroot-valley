@@ -157,7 +157,68 @@
           "text": "Лавку Томас открыл вместе с женой. Она уехала к сестре на побережье «на одно лето» девять лет назад и не вернулась. Он до сих пор держит на прилавке её весы."
         }
       ],
-      "reactions": []
+      "reactions": [
+        {
+          "id": "thomas.r.fest_win",
+          "when": {
+            "remembers": {
+              "npc": "npc.thomas",
+              "type": "player_festival",
+              "tag": "win"
+            }
+          },
+          "text": "Чемпион пришёл! Только цены для вас не снижу — у меня принципы.",
+          "emotion": "happy",
+          "priority": 8
+        },
+        {
+          "id": "thomas.r.fest_place",
+          "when": {
+            "remembers": {
+              "npc": "npc.thomas",
+              "type": "player_festival",
+              "tag": "place"
+            }
+          },
+          "text": "Призёр ярмарки у моего прилавка. Приятно, не скрою.",
+          "emotion": "happy",
+          "priority": 7
+        },
+        {
+          "id": "thomas.r.fest_entry",
+          "when": {
+            "all": [
+              {
+                "remembers": {
+                  "npc": "npc.thomas",
+                  "type": "player_festival_entry"
+                }
+              },
+              {
+                "not": {
+                  "flag": "festival.spring_harvest.top3"
+                }
+              }
+            ]
+          },
+          "text": "До призов вы в этот раз не дотянули, но выставиться не побоялись. В следующем году — жду.",
+          "emotion": "thoughtful",
+          "priority": 5
+        },
+        {
+          "id": "thomas.r.soup",
+          "when": {
+            "remembers": {
+              "npc": "npc.thomas",
+              "type": "player_help",
+              "tag": "festival"
+            }
+          },
+          "text": "Суп тогда вышел отменный. Ваша репа, моя соль — хорошая команда.",
+          "emotion": "happy",
+          "priority": 6
+        }
+      ]
     },
     {
       "id": "npc.faris",
@@ -390,7 +451,7 @@
           "id": "faris.r.reputation",
           "when": {
             "reputation": {
-              "community": "community.everroot",
+              "community": "evervud",
               "gte": 30
             }
           },
@@ -423,6 +484,18 @@
           "text": "Для вас — особая цена: бесплатно. Шучу. Но чай за верстаком — всегда.",
           "emotion": "happy",
           "priority": 5
+        },
+        {
+          "id": "faris.r.lanterns",
+          "when": {
+            "remembers": {
+              "npc": "npc.faris",
+              "type": "lantern_night"
+            }
+          },
+          "text": "Хорошая была ночь. Я сохранил один фонарик — висит над верстаком.",
+          "emotion": "happy",
+          "priority": 6
         }
       ]
     },
@@ -646,7 +719,7 @@
           "id": "selin.r.reputation",
           "when": {
             "reputation": {
-              "community": "community.everroot",
+              "community": "evervud",
               "gte": 30
             }
           },
@@ -666,6 +739,30 @@
           "text": "Я начала новый холст и первым делом подумала: надо показать вам. Это что-то значит, правда?",
           "emotion": "happy",
           "priority": 5
+        },
+        {
+          "id": "selin.r.painting",
+          "when": {
+            "remembers": {
+              "npc": "npc.selin",
+              "type": "player_bought_painting"
+            }
+          },
+          "text": "Как там мой «Луг»? Ему тепло у вас? Глупый вопрос, знаю.",
+          "emotion": "happy",
+          "priority": 7
+        },
+        {
+          "id": "selin.r.lanterns",
+          "when": {
+            "remembers": {
+              "npc": "npc.selin",
+              "type": "lantern_night"
+            }
+          },
+          "text": "Я всё ещё не скажу, что загадала. Но, кажется, начинает сбываться.",
+          "emotion": "happy",
+          "priority": 7
         }
       ]
     },
@@ -766,6 +863,15 @@
           "priority": 5,
           "once": false,
           "cooldown": 7
+        },
+        {
+          "id": "irvin.r.painting",
+          "when": {
+            "flag": "festival.spring_harvest.painting_bought"
+          },
+          "text": "Это вы увели «Весенний луг» у меня из-под носа? Я собирался сделать Селин предложение… о покупке, разумеется.",
+          "emotion": "surprised",
+          "priority": 8
         }
       ]
     }

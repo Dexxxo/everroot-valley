@@ -87,6 +87,7 @@ export function openJournal(game: Game, onClose: () => void, onCast: (spellId: s
       const body = h('div');
       const tabs: [string, () => HTMLElement[]][] = [
         ['Жители', () => residentsTab(game)],
+        ['Календарь', () => calendarTab(game)],
         [
           'Навыки',
           () =>
@@ -193,7 +194,6 @@ export function openDebug(game: Game, actions: DebugAction[], onClose: () => voi
   );
 }
 
-const SEASON_NAMES: Record<string, string> = { spring: 'весны', summer: 'лета', autumn: 'осени', winter: 'зимы' };
 const TIER_NAMES: Record<string, string> = { love: 'Обожает', like: 'Нравится', neutral: 'Всё равно', dislike: 'Не нравится', hate: 'Терпеть не может' };
 const STAT_NAMES: [string, string][] = [
   ['trust', 'Доверие'],
@@ -203,6 +203,35 @@ const STAT_NAMES: [string, string][] = [
 ];
 
 /** Дневник: жители, с которыми игрок знаком. Неизвестные тайны и сведения скрыты. */
+const SEASON_NAMES: Record<string, string> = { spring: 'весны', summer: 'лета', autumn: 'осени', winter: 'зимы' };
+const SEASON_TITLES: Record<string, string> = { spring: 'Весна', summer: 'Лето', autumn: 'Осень', winter: 'Зима' };
+const KIND_ICON: Record<string, string> = { festival: '🎪', fair: '🎪', exhibition: '🖼', birthday: '🎂' };
+
+/** Календарь сезона (этап 05): праздники, выставки, дни рождения знакомых. Неизвестное не раскрывается. */
+function calendarTab(game: Game): HTMLElement[] {
+  const s = game.session!;
+  const season = s.calendar.season;
+  const entries = s.systems.events.calendarFor(season);
+  const grid = h('div', { class: 'cal-grid' });
+  for (let d = 1; d <= 28; d++) {
+    const here = entries.filter((e) => e.day === d);
+    const cell = h('div', { class: `cal-day${d === s.calendar.day ? ' today' : ''}${here.length ? ' has' : ''}`, title: here.map((e) => e.name).join(', ') }, h('b', { text: String(d) }));
+    for (const e of here) cell.append(h('span', { class: `cal-mark ${e.status}`, text: KIND_ICON[e.kind] ?? '•' }));
+    grid.append(cell);
+  }
+  const list = h('ul', { class: 'cal-list' });
+  for (const e of entries) {
+    const when = e.day === s.calendar.day ? 'сегодня' : e.day < s.calendar.day ? 'прошло' : `через ${e.day - s.calendar.day} дн.`;
+    const note = e.status === 'scheduled' ? 'вы приглашены' : e.status === 'done' ? 'состоялось' : e.status === 'locked' ? 'пока не для вас' : '';
+    list.append(h('li', { class: e.status }, h('span', { text: `${e.day}. ${KIND_ICON[e.kind] ?? ''} ${e.name}` }), h('small', { text: [when, note].filter(Boolean).join(' · ') })));
+  }
+  return [
+    h('h3', { text: `${SEASON_TITLES[season] ?? season}, год ${s.calendar.year}` }),
+    grid,
+    entries.length ? list : h('p', { class: 'hint', text: 'В этом сезоне пока ничего не намечено. Приглашения приходят по почте.' }),
+  ];
+}
+
 function residentsTab(game: Game): HTMLElement[] {
   const s = game.session!;
   const social = s.systems.social;

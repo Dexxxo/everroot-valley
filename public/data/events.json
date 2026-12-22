@@ -1,0 +1,1016 @@
+{
+  "version": 1,
+  "festivals": [
+    {
+      "id": "festival.spring_harvest",
+      "name": "Ярмарка весеннего урожая",
+      "kind": "fair",
+      "description": "Весь Эвервуд выносит на площадь лучшее, что вырастил за весну. Томас судит конкурс урожая, Фарис открывает палатку, Селин показывает картины.",
+      "date": {
+        "season": "spring",
+        "day": 24
+      },
+      "hours": {
+        "start": "09:00",
+        "end": "18:00"
+      },
+      "map": "map.settlement",
+      "availableWhen": {
+        "flag": "farm.harvested_any"
+      },
+      "invitation": {
+        "daysBefore": 3,
+        "letter": "letter.festival.spring_harvest"
+      },
+      "decorations": [
+        {
+          "entity": "entity.festival_banner",
+          "x": 264,
+          "y": 330
+        },
+        {
+          "entity": "entity.festival_banner",
+          "x": 264,
+          "y": 380
+        },
+        {
+          "entity": "entity.festival_contest_table",
+          "x": 336,
+          "y": 300
+        },
+        {
+          "entity": "entity.festival_produce",
+          "x": 292,
+          "y": 300
+        },
+        {
+          "entity": "entity.festival_produce",
+          "x": 380,
+          "y": 300
+        },
+        {
+          "entity": "entity.festival_stall_jewelry",
+          "x": 456,
+          "y": 300
+        },
+        {
+          "entity": "entity.festival_art_display",
+          "x": 552,
+          "y": 300
+        },
+        {
+          "entity": "entity.festival_flower_tub",
+          "x": 300,
+          "y": 334
+        },
+        {
+          "entity": "entity.festival_flower_tub",
+          "x": 620,
+          "y": 334
+        },
+        {
+          "entity": "entity.festival_bunting",
+          "x": 488,
+          "y": 402
+        },
+        {
+          "entity": "entity.festival_bunting",
+          "x": 552,
+          "y": 402
+        },
+        {
+          "entity": "entity.festival_bunting",
+          "x": 616,
+          "y": 402
+        },
+        {
+          "entity": "entity.garden_flowerbed",
+          "x": 460,
+          "y": 398
+        },
+        {
+          "entity": "entity.festival_picnic",
+          "x": 604,
+          "y": 368
+        },
+        {
+          "entity": "entity.festival_hay_bench",
+          "x": 604,
+          "y": 392
+        }
+      ],
+      "npcs": {
+        "npc.thomas": {
+          "nodes": {
+            "fest_judge": {
+              "map": "map.settlement",
+              "x": 336,
+              "y": 282,
+              "facing": "down"
+            },
+            "fest_square": {
+              "map": "map.settlement",
+              "x": 470,
+              "y": 372,
+              "facing": "left"
+            }
+          },
+          "links": [
+            [
+              "home_door",
+              "fest_judge",
+              "walk"
+            ],
+            [
+              "fest_judge",
+              "fest_square",
+              "walk"
+            ],
+            [
+              "home_door",
+              "fest_square",
+              "walk"
+            ]
+          ],
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "home",
+              "activity": "rest"
+            },
+            {
+              "at": "08:30",
+              "node": "fest_judge",
+              "activity": "judge"
+            },
+            {
+              "at": "12:30",
+              "node": "fest_square",
+              "activity": "lunch"
+            },
+            {
+              "at": "13:15",
+              "node": "fest_judge",
+              "activity": "judge"
+            },
+            {
+              "at": "18:00",
+              "node": "fest_square",
+              "activity": "rest"
+            },
+            {
+              "at": "19:30",
+              "node": "home",
+              "activity": "rest"
+            }
+          ]
+        },
+        "npc.faris": {
+          "nodes": {
+            "fest_stall": {
+              "map": "map.settlement",
+              "x": 414,
+              "y": 308,
+              "facing": "down"
+            }
+          },
+          "links": [
+            [
+              "door_out",
+              "fest_stall",
+              "walk"
+            ],
+            [
+              "fest_stall",
+              "bench",
+              "walk"
+            ],
+            [
+              "fest_stall",
+              "square",
+              "walk"
+            ]
+          ],
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "home",
+              "activity": "rest"
+            },
+            {
+              "at": "08:30",
+              "node": "fest_stall",
+              "activity": "trade"
+            },
+            {
+              "at": "13:00",
+              "node": "bench",
+              "activity": "lunch"
+            },
+            {
+              "at": "13:45",
+              "node": "fest_stall",
+              "activity": "trade"
+            },
+            {
+              "at": "18:00",
+              "node": "square",
+              "activity": "rest"
+            },
+            {
+              "at": "19:30",
+              "node": "home",
+              "activity": "rest"
+            }
+          ]
+        },
+        "npc.selin": {
+          "when": {
+            "not": {
+              "flag": "arc.fs.selin_left"
+            }
+          },
+          "nodes": {
+            "fest_art": {
+              "map": "map.settlement",
+              "x": 598,
+              "y": 306,
+              "facing": "down"
+            },
+            "fest_square": {
+              "map": "map.settlement",
+              "x": 560,
+              "y": 372,
+              "facing": "right"
+            }
+          },
+          "links": [
+            [
+              "door_out",
+              "fest_art",
+              "walk"
+            ],
+            [
+              "fest_art",
+              "bench",
+              "walk"
+            ],
+            [
+              "fest_art",
+              "fest_square",
+              "walk"
+            ],
+            [
+              "door_out",
+              "fest_square",
+              "walk"
+            ]
+          ],
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "home",
+              "activity": "rest"
+            },
+            {
+              "at": "09:00",
+              "node": "fest_art",
+              "activity": "present"
+            },
+            {
+              "at": "13:00",
+              "node": "bench",
+              "activity": "lunch"
+            },
+            {
+              "at": "13:45",
+              "node": "fest_art",
+              "activity": "present"
+            },
+            {
+              "at": "18:00",
+              "node": "fest_square",
+              "activity": "rest"
+            },
+            {
+              "at": "19:00",
+              "node": "home",
+              "activity": "rest"
+            }
+          ]
+        },
+        "npc.irvin": {
+          "when": {
+            "any": [
+              {
+                "flag": "arc.fs.compromise"
+              },
+              {
+                "flag": "arc.fs.side",
+                "equals": "selin"
+              }
+            ]
+          },
+          "nodes": {
+            "fest_review": {
+              "map": "map.settlement",
+              "x": 552,
+              "y": 328,
+              "facing": "up"
+            }
+          },
+          "links": [
+            [
+              "road",
+              "fest_review",
+              "walk"
+            ],
+            [
+              "fest_review",
+              "square",
+              "walk"
+            ]
+          ],
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "valemont"
+            },
+            {
+              "at": "10:30",
+              "node": "fest_review",
+              "activity": "review"
+            },
+            {
+              "at": "13:00",
+              "node": "square",
+              "activity": "rest"
+            },
+            {
+              "at": "14:00",
+              "node": "fest_review",
+              "activity": "review"
+            },
+            {
+              "at": "16:30",
+              "node": "valemont"
+            }
+          ]
+        }
+      },
+      "scenes": [
+        {
+          "id": "opening",
+          "from": "09:00",
+          "to": "12:00",
+          "map": "map.settlement",
+          "script": "dialogue.festival.spring.opening"
+        },
+        {
+          "id": "ceremony",
+          "from": "16:00",
+          "to": "18:00",
+          "map": "map.settlement",
+          "script": "dialogue.festival.spring.ceremony"
+        }
+      ],
+      "contest": {
+        "name": "Конкурс урожая",
+        "judge": "Томас",
+        "judgeCast": "npc.thomas",
+        "script": "dialogue.festival.spring.contest",
+        "opens": "09:00",
+        "closes": "15:30",
+        "categories": [
+          "crop"
+        ],
+        "qualityMultiplier": [
+          1,
+          1.5,
+          2.2,
+          3.2
+        ],
+        "itemBonus": {
+          "item.peas": 10
+        },
+        "rivals": [
+          {
+            "name": "Марта с мельницы",
+            "score": [
+              45,
+              70
+            ]
+          },
+          {
+            "name": "Старик Бо",
+            "score": [
+              55,
+              85
+            ]
+          },
+          {
+            "name": "Лина и Ян",
+            "score": [
+              70,
+              100
+            ]
+          }
+        ],
+        "rewards": {
+          "1": [
+            {
+              "gold": 300
+            },
+            {
+              "giveItem": {
+                "item": "item.festival_ribbon_gold"
+              }
+            },
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": 15
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.thomas",
+                "stat": "respect",
+                "delta": 12
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.thomas",
+                "stat": "trust",
+                "delta": 5
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "player_festival",
+                "summary": "Фермер выиграл{g:|а} конкурс урожая на ярмарке.",
+                "importance": 0.9,
+                "valence": 0.8,
+                "tags": [
+                  "festival",
+                  "win"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.thomas"
+                ],
+                "text": "Первое место на конкурсе урожая.",
+                "importance": 2
+              }
+            },
+            {
+              "mood": {
+                "npc": "npc.thomas",
+                "mood": "joyful",
+                "days": 1
+              }
+            }
+          ],
+          "2": [
+            {
+              "gold": 150
+            },
+            {
+              "giveItem": {
+                "item": "item.festival_ribbon_silver"
+              }
+            },
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": 8
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.thomas",
+                "stat": "respect",
+                "delta": 7
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "player_festival",
+                "summary": "Фермер взял{g:|а} второе место на конкурсе урожая.",
+                "importance": 0.7,
+                "valence": 0.6,
+                "tags": [
+                  "festival",
+                  "place"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.thomas"
+                ],
+                "text": "Второе место на конкурсе урожая.",
+                "importance": 1
+              }
+            }
+          ],
+          "3": [
+            {
+              "gold": 75
+            },
+            {
+              "giveItem": {
+                "item": "item.festival_ribbon_bronze"
+              }
+            },
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": 4
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.thomas",
+                "stat": "respect",
+                "delta": 4
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "player_festival",
+                "summary": "Фермер взял{g:|а} третье место на конкурсе урожая.",
+                "importance": 0.6,
+                "valence": 0.5,
+                "tags": [
+                  "festival",
+                  "place"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.thomas"
+                ],
+                "text": "Третье место на конкурсе урожая.",
+                "importance": 1
+              }
+            }
+          ],
+          "participation": [
+            {
+              "reputation": {
+                "community": "evervud",
+                "delta": 2
+              }
+            },
+            {
+              "giveItem": {
+                "item": "item.fertilizer_basic",
+                "qty": 5
+              }
+            },
+            {
+              "relationship": {
+                "to": "npc.thomas",
+                "stat": "trust",
+                "delta": 2
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "player_festival_entry",
+                "summary": "Фермер выставил{g:|а} урожай на конкурс.",
+                "importance": 0.4,
+                "valence": 0.3,
+                "tags": [
+                  "festival"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "onEnd": [
+        {
+          "log": {
+            "npc": [
+              "npc.thomas",
+              "npc.faris",
+              "npc.selin"
+            ],
+            "text": "Прошла ярмарка весеннего урожая.",
+            "importance": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "exhibition.selin_summer",
+      "name": "Выставка Селин на площади",
+      "kind": "exhibition",
+      "description": "Первая выставка Селин — в Эвервуде, а не в Валемонте. Рамы делал Фарис.",
+      "date": {
+        "season": "summer",
+        "day": 6
+      },
+      "hours": {
+        "start": "10:00",
+        "end": "17:00"
+      },
+      "map": "map.settlement",
+      "availableWhen": {
+        "flag": "arc.fs.compromise"
+      },
+      "invitation": {
+        "daysBefore": 3
+      },
+      "decorations": [
+        {
+          "entity": "entity.festival_art_display",
+          "x": 552,
+          "y": 300
+        },
+        {
+          "entity": "entity.festival_bunting",
+          "x": 552,
+          "y": 402
+        },
+        {
+          "entity": "entity.festival_bunting",
+          "x": 616,
+          "y": 402
+        },
+        {
+          "entity": "entity.festival_flower_tub",
+          "x": 620,
+          "y": 334
+        }
+      ],
+      "npcs": {
+        "npc.selin": {
+          "nodes": {
+            "fest_art": {
+              "map": "map.settlement",
+              "x": 598,
+              "y": 306,
+              "facing": "down"
+            }
+          },
+          "links": [
+            [
+              "door_out",
+              "fest_art",
+              "walk"
+            ],
+            [
+              "fest_art",
+              "bench",
+              "walk"
+            ]
+          ],
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "home",
+              "activity": "rest"
+            },
+            {
+              "at": "09:30",
+              "node": "fest_art",
+              "activity": "present"
+            },
+            {
+              "at": "17:30",
+              "node": "home",
+              "activity": "rest"
+            }
+          ]
+        },
+        "npc.irvin": {
+          "nodes": {
+            "fest_review": {
+              "map": "map.settlement",
+              "x": 552,
+              "y": 328,
+              "facing": "up"
+            }
+          },
+          "links": [
+            [
+              "road",
+              "fest_review",
+              "walk"
+            ],
+            [
+              "fest_review",
+              "square",
+              "walk"
+            ]
+          ],
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "valemont"
+            },
+            {
+              "at": "11:00",
+              "node": "fest_review",
+              "activity": "review"
+            },
+            {
+              "at": "15:00",
+              "node": "valemont"
+            }
+          ]
+        }
+      },
+      "onEnd": [
+        {
+          "reputation": {
+            "community": "evervud",
+            "delta": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "festival.summer_lanterns",
+      "name": "Летний вечер фонарей",
+      "kind": "festival",
+      "description": "В самую короткую ночь лета жители отпускают в небо бумажные фонарики. Говорят, желание, загаданное вдвоём, сбывается.",
+      "date": {
+        "season": "summer",
+        "day": 20
+      },
+      "hours": {
+        "start": "18:00",
+        "end": "23:30"
+      },
+      "map": "map.settlement",
+      "availableWhen": {
+        "flag": "festival.spring_harvest.done"
+      },
+      "invitation": {
+        "daysBefore": 3,
+        "letter": "letter.festival.summer_lanterns"
+      },
+      "decorations": [
+        {
+          "entity": "entity.festival_lanterns",
+          "x": 296,
+          "y": 402
+        },
+        {
+          "entity": "entity.festival_lanterns",
+          "x": 488,
+          "y": 402
+        },
+        {
+          "entity": "entity.festival_lanterns",
+          "x": 552,
+          "y": 402
+        },
+        {
+          "entity": "entity.festival_lanterns",
+          "x": 616,
+          "y": 402
+        },
+        {
+          "entity": "entity.festival_lantern_stall",
+          "x": 456,
+          "y": 300
+        },
+        {
+          "entity": "entity.festival_hay_bench",
+          "x": 540,
+          "y": 338
+        },
+        {
+          "entity": "entity.festival_picnic",
+          "x": 604,
+          "y": 368
+        }
+      ],
+      "npcs": {
+        "npc.thomas": {
+          "nodes": {
+            "fest_square": {
+              "map": "map.settlement",
+              "x": 470,
+              "y": 372,
+              "facing": "left"
+            }
+          },
+          "links": [
+            [
+              "home_door",
+              "fest_square",
+              "walk"
+            ]
+          ],
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "home",
+              "activity": "rest"
+            },
+            {
+              "at": "08:30",
+              "node": "counter",
+              "activity": "work"
+            },
+            {
+              "at": "18:00",
+              "node": "fest_square",
+              "activity": "rest"
+            },
+            {
+              "at": "23:45",
+              "node": "home",
+              "activity": "rest"
+            }
+          ]
+        },
+        "npc.faris": {
+          "nodes": {
+            "fest_lantern": {
+              "map": "map.settlement",
+              "x": 414,
+              "y": 308,
+              "facing": "down"
+            }
+          },
+          "links": [
+            [
+              "door_out",
+              "fest_lantern",
+              "walk"
+            ],
+            [
+              "fest_lantern",
+              "square",
+              "walk"
+            ]
+          ],
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "home",
+              "activity": "rest"
+            },
+            {
+              "at": "07:50",
+              "node": "workshop",
+              "activity": "work"
+            },
+            {
+              "at": "17:00",
+              "node": "fest_lantern",
+              "activity": "trade"
+            },
+            {
+              "at": "23:45",
+              "node": "home",
+              "activity": "rest"
+            }
+          ]
+        },
+        "npc.selin": {
+          "when": {
+            "not": {
+              "any": [
+                {
+                  "flag": "arc.fs.selin_left"
+                },
+                {
+                  "flag": "arc.fs.selin_away"
+                }
+              ]
+            }
+          },
+          "nodes": {
+            "fest_square": {
+              "map": "map.settlement",
+              "x": 560,
+              "y": 372,
+              "facing": "right"
+            }
+          },
+          "links": [
+            [
+              "door_out",
+              "fest_square",
+              "walk"
+            ]
+          ],
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "home",
+              "activity": "rest"
+            },
+            {
+              "at": "09:30",
+              "node": "easel",
+              "activity": "paint"
+            },
+            {
+              "at": "18:00",
+              "node": "fest_square",
+              "activity": "rest"
+            },
+            {
+              "at": "23:45",
+              "node": "home",
+              "activity": "rest"
+            }
+          ]
+        }
+      },
+      "scenes": [
+        {
+          "id": "lanterns",
+          "from": "20:30",
+          "to": "23:00",
+          "map": "map.settlement",
+          "script": "dialogue.festival.summer.lanterns"
+        }
+      ],
+      "onEnd": [
+        {
+          "log": {
+            "npc": [
+              "npc.thomas",
+              "npc.faris",
+              "npc.selin"
+            ],
+            "text": "Отпускали фонарики в летнюю ночь.",
+            "importance": 1
+          }
+        }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "enc.selin_dawn_sketch",
+      "title": "Рассветный набросок",
+      "map": "map.settlement",
+      "from": "06:00",
+      "to": "09:30",
+      "availableWhen": {
+        "all": [
+          {
+            "flag": "festival.spring_harvest.done"
+          },
+          {
+            "any": [
+              {
+                "status": {
+                  "a": "npc.selin",
+                  "b": "player",
+                  "is": "friend"
+                }
+              },
+              {
+                "status": {
+                  "a": "npc.selin",
+                  "b": "player",
+                  "is": "close_friend"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "flag": "arc.fs.selin_left"
+            }
+          }
+        ]
+      },
+      "script": "dialogue.encounter.selin_sketch"
+    },
+    {
+      "id": "enc.thomas_ribbon",
+      "title": "Лента над прилавком",
+      "map": "map.shop",
+      "from": "09:00",
+      "to": "18:00",
+      "availableWhen": {
+        "flag": "festival.spring_harvest.top3"
+      },
+      "script": "dialogue.encounter.thomas_ribbon"
+    }
+  ]
+}
