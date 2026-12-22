@@ -99,6 +99,10 @@
     "dailyTalkXp": 4,
     "maxPerDay": 24
   },
+  "dailyTalk": {
+    "affection": 1,
+    "trust": 1
+  },
   "residents": [
     {
       "id": "npc.thomas",
@@ -208,6 +212,191 @@
           "title": "Неотправленное письмо",
           "text": "В ящике верстака Фарис хранит письмо, которое не отправил двадцать лет назад: его звали учиться в столичную мастерскую, а он остался ради семьи. Он боится, что Селин уедет так, как когда-то мог уехать он."
         }
+      ],
+      "reactions": [
+        {
+          "id": "faris.r.compromise",
+          "when": {
+            "remembers": {
+              "npc": "npc.faris",
+              "type": "player_compromise"
+            }
+          },
+          "text": "Выставка на площади — ваша затея. До сих пор не решил, благодарить вас или ворчать. Пожалуй, благодарить.",
+          "priority": 9,
+          "emotion": "happy"
+        },
+        {
+          "id": "faris.r.sided_selin",
+          "when": {
+            "remembers": {
+              "npc": "npc.faris",
+              "type": "player_sided",
+              "valence": "negative"
+            }
+          },
+          "text": "«Поезжайте», значит. Я запомнил, кто что говорил в тот вечер.",
+          "priority": 9,
+          "emotion": "angry"
+        },
+        {
+          "id": "faris.r.sided_faris",
+          "when": {
+            "remembers": {
+              "npc": "npc.faris",
+              "type": "player_sided",
+              "valence": "positive"
+            }
+          },
+          "text": "Вы тогда сказали то, чего я сам не смог. Спасибо. Хотя Селин на вас, кажется, дуется.",
+          "priority": 9,
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "faris.r.support",
+          "when": {
+            "remembers": {
+              "npc": "npc.faris",
+              "type": "player_support"
+            }
+          },
+          "text": "Вы зашли летом, когда ко мне никто не заходил. Такое не забывают.",
+          "priority": 8,
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "faris.r.frames",
+          "when": {
+            "remembers": {
+              "npc": "npc.faris",
+              "type": "player_help",
+              "tag": "frames"
+            }
+          },
+          "text": "Рамы вышли крепкие — дуб вы выбрали хороший. Селин уже примеряет к ним холсты.",
+          "priority": 7,
+          "emotion": "happy"
+        },
+        {
+          "id": "faris.r.gift_love",
+          "when": {
+            "remembers": {
+              "npc": "npc.faris",
+              "type": "gift",
+              "tag": "love",
+              "withinDays": 7
+            }
+          },
+          "text": "Тот камень я поставил в оправу. Не продаю — пусть лежит на витрине и напоминает.",
+          "priority": 6,
+          "emotion": "happy"
+        },
+        {
+          "id": "faris.r.gift_hate",
+          "when": {
+            "remembers": {
+              "npc": "npc.faris",
+              "type": "gift",
+              "tag": "hate",
+              "withinDays": 5
+            }
+          },
+          "text": "Удобрения, к слову, я храню не в мастерской. Намёк понятен?",
+          "priority": 6,
+          "emotion": "angry",
+          "once": false,
+          "cooldown": 10
+        },
+        {
+          "id": "faris.r.separation",
+          "when": {
+            "remembers": {
+              "npc": "npc.faris",
+              "type": "separation",
+              "about": "npc.selin"
+            }
+          },
+          "text": "Дома тихо. Работаю больше — так легче.",
+          "priority": 5,
+          "emotion": "sad",
+          "once": false,
+          "cooldown": 7
+        },
+        {
+          "id": "faris.r.friends",
+          "when": {
+            "any": [
+              {
+                "status": {
+                  "a": "npc.faris",
+                  "b": "player",
+                  "is": "friend"
+                }
+              },
+              {
+                "status": {
+                  "a": "npc.faris",
+                  "b": "player",
+                  "is": "close_friend"
+                }
+              }
+            ]
+          },
+          "text": "Для друзей мастерская открыта и после закрытия. Только стучите погромче — я за верстаком не слышу.",
+          "priority": 4,
+          "emotion": "happy"
+        },
+        {
+          "id": "faris.r.cold",
+          "when": {
+            "all": [
+              {
+                "relationship": {
+                  "to": "npc.faris",
+                  "stat": "resentment",
+                  "gte": 30
+                }
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "status": {
+                        "a": "npc.faris",
+                        "b": "player",
+                        "is": "friend"
+                      }
+                    },
+                    {
+                      "status": {
+                        "a": "npc.faris",
+                        "b": "player",
+                        "is": "close_friend"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "text": "Давайте по делу. Сегодня у меня нет настроения на разговоры.",
+          "priority": 3,
+          "emotion": "angry",
+          "once": false,
+          "cooldown": 5
+        },
+        {
+          "id": "faris.r.reputation",
+          "when": {
+            "reputation": {
+              "community": "community.everroot",
+              "gte": 30
+            }
+          },
+          "text": "О вас в городе говорят хорошее. Я слушаю — но верю своим глазам. Пока глаза согласны.",
+          "priority": 2,
+          "emotion": "neutral"
+        }
       ]
     },
     {
@@ -265,6 +454,178 @@
           "id": "selin.sketches",
           "title": "Альбом с набросками",
           "text": "Каждое утро Селин рисует руки Фариса над верстаком. Целый альбом, который она никому не показывает — даже ему."
+        }
+      ],
+      "reactions": [
+        {
+          "id": "selin.r.compromise",
+          "when": {
+            "remembers": {
+              "npc": "npc.selin",
+              "type": "player_compromise"
+            }
+          },
+          "text": "Это вы придумали выставку здесь. Я бы до такого не додумалась — я думала только о том, как сбежать.",
+          "priority": 9,
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.r.sided_selin",
+          "when": {
+            "remembers": {
+              "npc": "npc.selin",
+              "type": "player_sided",
+              "valence": "positive"
+            }
+          },
+          "text": "Вы единственн{g:ый|ая}, кто сказал «поезжайте» вслух. Мне это было нужно.",
+          "priority": 9,
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.r.sided_faris",
+          "when": {
+            "remembers": {
+              "npc": "npc.selin",
+              "type": "player_sided",
+              "valence": "negative"
+            }
+          },
+          "text": "«Семья важнее», да? Я не сержусь. Почти.",
+          "priority": 9,
+          "emotion": "angry"
+        },
+        {
+          "id": "selin.r.support",
+          "when": {
+            "remembers": {
+              "npc": "npc.selin",
+              "type": "player_support"
+            }
+          },
+          "text": "Кисть снова в руке. Это вы её туда вернули, знаете?",
+          "priority": 8,
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "selin.r.gift_love",
+          "when": {
+            "remembers": {
+              "npc": "npc.selin",
+              "type": "gift",
+              "tag": "love",
+              "withinDays": 7
+            }
+          },
+          "text": "Ваш подарок стоит у меня на подоконнике. Я уже дважды его нарисовала.",
+          "priority": 6,
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.r.gift_hate",
+          "when": {
+            "remembers": {
+              "npc": "npc.selin",
+              "type": "gift",
+              "tag": "hate",
+              "withinDays": 5
+            }
+          },
+          "text": "Я ценю внимание. Правда. Но больше так не надо.",
+          "priority": 6,
+          "emotion": "thoughtful",
+          "once": false,
+          "cooldown": 10
+        },
+        {
+          "id": "selin.r.separation",
+          "when": {
+            "remembers": {
+              "npc": "npc.selin",
+              "type": "separation",
+              "about": "npc.faris"
+            }
+          },
+          "text": "Странно просыпаться без запаха канифоли. Я думала, буду рада.",
+          "priority": 5,
+          "emotion": "sad",
+          "once": false,
+          "cooldown": 7
+        },
+        {
+          "id": "selin.r.friends",
+          "when": {
+            "any": [
+              {
+                "status": {
+                  "a": "npc.selin",
+                  "b": "player",
+                  "is": "friend"
+                }
+              },
+              {
+                "status": {
+                  "a": "npc.selin",
+                  "b": "player",
+                  "is": "close_friend"
+                }
+              }
+            ]
+          },
+          "text": "Знаете, вы теперь есть на одной из моих картин. Маленькая фигурка у мельницы. Не ищите — не найдёте.",
+          "priority": 4,
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.r.cold",
+          "when": {
+            "all": [
+              {
+                "relationship": {
+                  "to": "npc.selin",
+                  "stat": "resentment",
+                  "gte": 30
+                }
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "status": {
+                        "a": "npc.selin",
+                        "b": "player",
+                        "is": "friend"
+                      }
+                    },
+                    {
+                      "status": {
+                        "a": "npc.selin",
+                        "b": "player",
+                        "is": "close_friend"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "text": "Простите, я сейчас работаю. Давайте коротко.",
+          "priority": 3,
+          "emotion": "thoughtful",
+          "once": false,
+          "cooldown": 5
+        },
+        {
+          "id": "selin.r.reputation",
+          "when": {
+            "reputation": {
+              "community": "community.everroot",
+              "gte": 30
+            }
+          },
+          "text": "Томас говорит, вы лучший фермер, что был в долине. Он, правда, так говорит про всех, кто покупает у него семена.",
+          "priority": 2,
+          "emotion": "happy"
         }
       ]
     },

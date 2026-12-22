@@ -15,6 +15,16 @@ import type { AnimationClip, FacingDirection, FrameLayout } from '../data/types'
  */
 export type AnimationEventHandler = (event: string, clip: string) => void;
 
+/**
+ * Слить базовую раскладку с раскладками дополнительных листов: клипы дополнительного листа
+ * получают поле sheet = ID его ассета. Имена клипов базового листа не перекрываются.
+ */
+export function mergeLayouts(base: FrameLayout, extras: { asset: string; layout: FrameLayout }[]): FrameLayout {
+  const animations = { ...base.animations };
+  for (const x of extras) for (const [name, clip] of Object.entries(x.layout.animations)) if (!(name in animations)) animations[name] = { ...clip, sheet: x.asset };
+  return { ...base, animations };
+}
+
 export class AnimationController {
   private clipName = '';
   private clip: AnimationClip | null = null;
@@ -37,6 +47,11 @@ export class AnimationController {
 
   get finished(): boolean {
     return this.finishedFlag;
+  }
+
+  /** Дополнительный лист текущего клипа (undefined — базовый лист). */
+  get sheet(): string | undefined {
+    return this.clip?.sheet;
   }
 
   get interruptible(): boolean {

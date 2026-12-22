@@ -261,8 +261,8 @@ describe('История Фариса и Селин', () => {
     at(s, 30); // лето
     expect(sys.npcs.goalAt(S, 600).node).toBe('away');
     expect(sys.npcs.goalAt(F, 900).node).toBe('home'); // мастерская закрыта после обеда
-    at(s, 57); // осень: вернулась
-    expect(sys.npcs.goalAt(S, 600).node).toBe('easel');
+    at(s, 57); // осень: вернулась (в дождь пишет в студии, этап 04.3)
+    expect(sys.npcs.goalAt(S, 600).node).toBe(['rain', 'storm', 'snow'].includes(sys.weatherToday) ? 'studio_easel' : 'easel');
   });
 
   it('решение осенью принимают сами персонажи; итог меняет статусы и эпилог', async () => {

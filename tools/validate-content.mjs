@@ -188,6 +188,24 @@ for (const n of npcs) {
   needAsset(n.sprite, n.id);
   if (!scriptIds.has(n.dialogue)) err(`${n.id}: нет сценария ${n.dialogue}`);
   for (const [k, node] of Object.entries(n.nodes)) if (!mapIds.has(node.map)) err(`${n.id}: узел ${k} на неизвестной карте ${node.map}`);
+  // Этап 04.3: дополнительные листы и занятия.
+  const layoutOf = (id) => manifest.layouts.find((l) => l.id === manifest.assets.find((a) => a.id === id)?.layout);
+  const clips = new Set(Object.keys(layoutOf(n.sprite)?.animations ?? {}));
+  for (const sh of n.sheets ?? []) {
+    needAsset(sh, n.id);
+    const l = layoutOf(sh);
+    if (!l) err(`${n.id}: у листа ${sh} нет раскладки`);
+    else {
+      const base = layoutOf(n.sprite);
+      if (base && (l.frameWidth !== base.frameWidth || l.frameHeight !== base.frameHeight || l.pivot.join() !== base.pivot.join())) err(`${n.id}: лист ${sh} не совпадает с базовым по кадру или точке ног`);
+      Object.keys(l.animations).forEach((c) => clips.add(c));
+    }
+  }
+  const usedActivities = new Set([n.schedule, ...(n.variants ?? []).map((v) => v.schedule)].flat().map((e) => e.activity).filter(Boolean));
+  for (const [act, def] of Object.entries(n.activities ?? {})) {
+    if (!clips.has(def.clip)) err(`${n.id}: занятие ${act} использует неизвестный клип ${def.clip}`);
+    if (!usedActivities.has(act)) err(`${n.id}: занятие ${act} не встречается в расписании`);
+  }
 }
 const questIds = new Set(data('quests.json').quests.map((q) => q.id));
 for (const q of data('quests.json').quests) {
@@ -223,6 +241,14 @@ for (const b of index.scripts.map((p) => data(p)))
       return '';
     });
 
+for (const r of social.residents) {
+  const seen = new Set();
+  for (const x of r.reactions ?? []) {
+    if (seen.has(x.id)) err(`${r.id}: повтор реакции ${x.id}`);
+    seen.add(x.id);
+    if (!x.text || !x.when) err(`${r.id}/${x.id}: реакции нужны text и when`);
+  }
+}
 // Локализация: ключи сезонов и дней недели
 const ru = data('locale/ru.json');
 for (const k of ['season.spring', 'season.summer', 'season.autumn', 'season.winter', ...Array.from({ length: 7 }, (_, i) => `weekday.short.${i}`)])

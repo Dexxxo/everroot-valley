@@ -57,6 +57,23 @@ export interface ResidentData {
   secrets?: { id: string; title: string; text: string }[];
   /** Житель виден в дневнике после флага (знакомство). */
   metFlag?: string;
+  /** Реакции на поступки игрока и события: первая реплика разговора (этап 04.3). */
+  reactions?: ReactionData[];
+}
+
+/**
+ * Реакция жителя: если условие выполнено (память о поступке, флаг сюжета, отношения,
+ * репутация), разговор начинается с этой реплики. once — один раз; cooldown — не чаще,
+ * чем раз в N дней. Выбирается реакция с наибольшим priority.
+ */
+export interface ReactionData {
+  id: string;
+  when: unknown;
+  text: string;
+  emotion?: string;
+  priority?: number;
+  once?: boolean;
+  cooldown?: number;
 }
 
 export interface InitialRelation {
@@ -140,6 +157,8 @@ export interface SocialConfig {
     tiers: Record<GiftTier, { stats: Partial<Record<RelationshipStat, number>>; mood?: string; line: string }>;
   };
   eloquence: { skill: string; dailyTalkXp: number; maxPerDay: number };
+  /** Первый разговор дня с жителем: маленький шаг к дружбе (этап 04.3). Раз в день — без гринда. */
+  dailyTalk?: Partial<Record<RelationshipStat, number>>;
   residents: ResidentData[];
   relations: InitialRelation[];
   decisions: DecisionKind[];
@@ -178,9 +197,12 @@ export interface SocialState {
   /** Решения жителей: flag → результат (для дневника и отладки). */
   decisions: Record<string, boolean>;
   seeded: boolean;
+  /** Показанные реакции: id → день (этап 04.3). */
+  reactions: Record<string, number>;
 }
 
 const emptyState = (): SocialState => ({
+  reactions: {},
   moods: {},
   gifts: {},
   known: {},
@@ -203,12 +225,23 @@ export interface SocialDeps {
   skills: SkillSystem;
   item: (id: string) => ItemDefinition | undefined;
   /** Сквозной день, сезон, день сезона. */
-  calendar: () => { totalDays: number; season: string; day: number };
+  calendar: () => { totalDays: number; season: string; day: number; weekday?: number; weather?: string };
   seed: () => number;
   flag: (k: string) => unknown;
   setFlag: (k: string, v: unknown) => void;
   /** Контекст сценариев (для автономных событий и проверки условий). */
   scriptContext: () => ScriptContext;
+}
+
+export interface RememberQuery {
+  npc: string;
+  type?: string | string[];
+  tag?: string;
+  /** О ком воспоминание: player (по умолчанию) или id жителя. */
+  about?: string;
+  valence?: 'positive' | 'negative';
+  minSalience?: number;
+  withinDays?: number;
 }
 
 export class SocialSystem implements ScriptExtension {
@@ -389,6 +422,7 @@ export class SocialSystem implements ScriptExtension {
     if (st.day !== this.today) this.state.eloquenceToday = { day: this.today, xp: 0, talked: [] };
     if (this.state.eloquenceToday.talked.includes(npc)) return 0;
     this.state.eloquenceToday.talked.push(npc);
+    for (const [k, v] of Object.entries(this.config.dailyTalk ?? {})) this.deps.relationships.adjust(npc, PLAYER_ID, k as RelationshipStat, v!, this.today);
     return this.grantEloquence(this.config.eloquence.dailyTalkXp);
   }
 
@@ -499,6 +533,53 @@ export class SocialSystem implements ScriptExtension {
     return fired;
   }
 
+  // ---------- Память и реакции (этап 04.3) ----------
+
+  /** Помнит ли житель такой поступок (с учётом затухания значимости). */
+  remembers(q: RememberQuery): boolean {
+    const subject = q.about === undefined || q.about === 'player' ? PLAYER_ID : q.about;
+    const types = q.type === undefined ? [undefined] : Array.isArray(q.type) ? q.type : [q.type];
+    const min = q.minSalience ?? 0.05;
+    for (const type of types) {
+      const list = this.deps.memory.recall(q.npc, this.today, { subject, type, tag: q.tag });
+      if (
+        list.some(
+          (e) =>
+            this.deps.memory.salience(e, this.today) >= min &&
+            (q.valence === undefined || (q.valence === 'positive' ? e.valence > 0 : e.valence < 0)) &&
+            (q.withinDays === undefined || this.today - e.day <= q.withinDays),
+        )
+      )
+        return true;
+    }
+    return false;
+  }
+
+  /** Реакция, с которой житель начнёт разговор сегодня (не помечает показанной). */
+  pickReaction(npc: string): ReactionData | undefined {
+    const res = this.residentsById.get(npc);
+    if (!res?.reactions?.length) return undefined;
+    const ctx = this.deps.scriptContext();
+    const ok = res.reactions.filter((r) => {
+      const last = this.state.reactions[r.id];
+      if (last !== undefined) {
+        if (r.once !== false) return false;
+        if (this.today - last < (r.cooldown ?? 1)) return false;
+      }
+      try {
+        return evaluateCondition(r.when as never, ctx);
+      } catch {
+        return false;
+      }
+    });
+    ok.sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
+    return ok[0];
+  }
+
+  markReaction(id: string): void {
+    this.state.reactions[id] = this.today;
+  }
+
   // ---------- Расширение сценариев ----------
 
   condition(c: Record<string, unknown>, ctx: ScriptContext): boolean | undefined {
@@ -525,6 +606,22 @@ export class SocialSystem implements ScriptExtension {
       const want = c.season as string | string[];
       const cur = this.deps.calendar().season;
       return Array.isArray(want) ? want.includes(cur) : want === cur;
+    }
+    if ('weekday' in c) {
+      const want = c.weekday as number | number[];
+      const cur = this.deps.calendar().weekday ?? 0;
+      return Array.isArray(want) ? want.includes(cur) : want === cur;
+    }
+    if ('weather' in c) {
+      const want = c.weather as string | string[];
+      const cur = this.deps.calendar().weather ?? 'sunny';
+      return Array.isArray(want) ? want.includes(cur) : want === cur;
+    }
+    if ('remembers' in c) return this.remembers(c.remembers as RememberQuery);
+    if ('reputation' in c) {
+      const r = c.reputation as { community: string; gte?: number; lt?: number };
+      const v = this.deps.reputation.get(r.community);
+      return (r.gte === undefined || v >= r.gte) && (r.lt === undefined || v < r.lt);
     }
     if ('minDay' in c) return this.today >= (c.minDay as number);
     if ('seasonDay' in c) return this.deps.calendar().day >= (c.seasonDay as number);

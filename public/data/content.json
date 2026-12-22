@@ -10,7 +10,8 @@
     "map.farm": "maps/farm.tmj",
     "map.farmhouse": "maps/farmhouse.tmj",
     "map.settlement": "maps/settlement.tmj",
-    "map.shop": "maps/shop.tmj"
+    "map.shop": "maps/shop.tmj",
+    "map.arden_house": "maps/arden_house.tmj"
   },
   "newGame": {
     "introScript": "cutscene.intro",

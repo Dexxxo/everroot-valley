@@ -11,6 +11,7 @@ export type CharacterState =
   | 'usingTool'
   | 'casting'
   | 'sitting'
+  | 'working'
   | 'sleeping'
   | 'dialogue'
   | 'cutscene'
@@ -36,6 +37,7 @@ export const STATE_RULES: Record<CharacterState, StateRules> = {
   usingTool: { canMove: false, canAct: false, cancelOnMove: false, pausesTime: false },
   casting: { canMove: false, canAct: false, cancelOnMove: false, pausesTime: false },
   sitting: { canMove: true, canAct: true, cancelOnMove: true, pausesTime: false },
+  working: { canMove: true, canAct: true, cancelOnMove: true, pausesTime: false },
   sleeping: { canMove: false, canAct: false, cancelOnMove: false, pausesTime: false },
   dialogue: { canMove: false, canAct: false, cancelOnMove: false, pausesTime: true },
   cutscene: { canMove: false, canAct: false, cancelOnMove: false, pausesTime: true },

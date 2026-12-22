@@ -395,6 +395,32 @@
                     "flag": "arc.fs.selin_goes",
                     "bonus": 0.25
                   }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.selin",
+                    "type": "player_sided",
+                    "summary": "Фермер встал{g:|а} на мою сторону: «Поезжайте».",
+                    "importance": 0.8,
+                    "valence": 0.7,
+                    "tags": [
+                      "deed",
+                      "side"
+                    ]
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.faris",
+                    "type": "player_sided",
+                    "summary": "Фермер советовал Селин уехать.",
+                    "importance": 0.8,
+                    "valence": -0.5,
+                    "tags": [
+                      "deed",
+                      "side"
+                    ]
+                  }
                 }
               ],
               "goto": "c2_after"
@@ -437,6 +463,32 @@
                     "kind": "go_to_city",
                     "flag": "arc.fs.selin_goes",
                     "bonus": -0.25
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.faris",
+                    "type": "player_sided",
+                    "summary": "Фермер сказал{g:|а}: семья важнее.",
+                    "importance": 0.8,
+                    "valence": 0.6,
+                    "tags": [
+                      "deed",
+                      "side"
+                    ]
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.selin",
+                    "type": "player_sided",
+                    "summary": "Фермер решил{g:|а}, что выставка — ерунда рядом с семьёй.",
+                    "importance": 0.8,
+                    "valence": -0.5,
+                    "tags": [
+                      "deed",
+                      "side"
+                    ]
                   }
                 }
               ],
@@ -512,6 +564,32 @@
                     "kind": "go_to_city",
                     "flag": "arc.fs.selin_goes",
                     "bonus": 0
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.faris",
+                    "type": "player_neutral",
+                    "summary": "Фермер не стал вмешиваться в наш спор.",
+                    "importance": 0.4,
+                    "valence": 0.1,
+                    "tags": [
+                      "deed",
+                      "side"
+                    ]
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.selin",
+                    "type": "player_neutral",
+                    "summary": "Фермер промолчал{g:|а}, когда мы спорили.",
+                    "importance": 0.4,
+                    "valence": 0.0,
+                    "tags": [
+                      "deed",
+                      "side"
+                    ]
                   }
                 }
               ],
@@ -3000,7 +3078,7 @@
           "op": "show",
           "character": "npc.faris",
           "slot": "right",
-          "emotion": "neutral"
+          "emotion": "mood"
         },
         {
           "op": "if",
@@ -3010,6 +3088,22 @@
             }
           },
           "goto": "f_first"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "var": "npc.reaction.text"
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "f_react"
         },
         {
           "op": "if",
@@ -3137,6 +3231,20 @@
         },
         {
           "op": "label",
+          "name": "f_react"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "{npc.reaction.text}",
+          "emotion": "{npc.reaction.emotion}"
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
           "name": "f_first"
         },
         {
@@ -3161,13 +3269,90 @@
           ]
         },
         {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_friend"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.faris.friend_ok"
+          },
+          "goto": "f_friend_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Вы хороший человек. Но я к людям привыкаю медленно. Дайте мне время.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "f_friend_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Знаете, я не со всеми так разговариваю. Считайте, что у вас в Эвервуде есть друг. Ворчливый, но друг.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.faris",
+                "b": "player",
+                "set": "friend"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "friendship",
+                "summary": "Подружились с фермером.",
+                "importance": 0.8,
+                "valence": 0.8,
+                "tags": [
+                  "deed",
+                  "friendship"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.faris"
+                ],
+                "text": "Вы стали друзьями.",
+                "importance": 2
+              }
+            },
+            {
+              "eloquenceXp": {
+                "key": "friend.npc.faris",
+                "amount": 15
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        },
+        {
           "op": "label",
           "name": "f_menu"
         },
         {
           "op": "emotion",
           "character": "npc.faris",
-          "emotion": "neutral"
+          "emotion": "mood"
         },
         {
           "op": "choice",
@@ -3223,6 +3408,19 @@
                     "text": "Привезли дуб для рам к выставке.",
                     "importance": 1
                   }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.faris",
+                    "type": "player_help",
+                    "summary": "Фермер привёз{g:|ла} дуб для рам к выставке.",
+                    "importance": 0.6,
+                    "valence": 0.7,
+                    "tags": [
+                      "deed",
+                      "frames"
+                    ]
+                  }
                 }
               ],
               "goto": "f_frames",
@@ -3239,6 +3437,75 @@
                   {
                     "var": "inv.item.wood",
                     "gte": 20
+                  }
+                ]
+              }
+            },
+            {
+              "text": "Вот кварц для кольца.",
+              "effects": [
+                {
+                  "action": "takeItem",
+                  "args": {
+                    "item": "item.quartz",
+                    "qty": 3
+                  }
+                },
+                {
+                  "set": "arc.fs.quartz_given",
+                  "value": true
+                },
+                {
+                  "relationship": {
+                    "to": "npc.faris",
+                    "stat": "trust",
+                    "delta": 4
+                  }
+                },
+                {
+                  "relationship": {
+                    "to": "npc.faris",
+                    "stat": "affection",
+                    "delta": 3
+                  }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.faris",
+                    "type": "player_help",
+                    "summary": "Фермер нашёл{g:|ла} кварц для кольца Селин.",
+                    "importance": 0.7,
+                    "valence": 0.8,
+                    "tags": [
+                      "deed",
+                      "quartz"
+                    ]
+                  }
+                },
+                {
+                  "log": {
+                    "npc": [
+                      "npc.faris"
+                    ],
+                    "text": "Принесли кварц для нового кольца Селин.",
+                    "importance": 1
+                  }
+                }
+              ],
+              "goto": "f_quartz",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "quest.started.quest.fs.quartz"
+                  },
+                  {
+                    "not": {
+                      "flag": "arc.fs.quartz_given"
+                    }
+                  },
+                  {
+                    "var": "inv.item.quartz",
+                    "gte": 3
                   }
                 ]
               }
@@ -3295,10 +3562,80 @@
               "goto": "f_news"
             },
             {
+              "text": "Кажется, мы с вами подружились?",
+              "effects": [
+                {
+                  "decide": {
+                    "npc": "npc.faris",
+                    "about": "player",
+                    "kind": "befriend",
+                    "flag": "npc.faris.friend_ok"
+                  }
+                }
+              ],
+              "goto": "f_friend",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "npc.faris.met"
+                  },
+                  {
+                    "not": {
+                      "status": {
+                        "a": "npc.faris",
+                        "b": "player",
+                        "is": "friend"
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "status": {
+                        "a": "npc.faris",
+                        "b": "player",
+                        "is": "close_friend"
+                      }
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.faris",
+                      "stat": "affection",
+                      "gte": 35
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.faris",
+                      "stat": "trust",
+                      "gte": 25
+                    }
+                  }
+                ]
+              }
+            },
+            {
               "text": "До встречи.",
               "goto": "f_bye"
             }
           ]
+        },
+        {
+          "op": "label",
+          "name": "f_quartz"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.faris",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Три камня, и все чистые. Селин не узнает до зимы — договорились?"
+        },
+        {
+          "op": "end"
         },
         {
           "op": "label",
@@ -3439,7 +3776,7 @@
           "op": "show",
           "character": "npc.selin",
           "slot": "left",
-          "emotion": "neutral"
+          "emotion": "mood"
         },
         {
           "op": "if",
@@ -3449,6 +3786,22 @@
             }
           },
           "goto": "s_first"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "var": "npc.reaction.text"
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "s_react"
         },
         {
           "op": "if",
@@ -3549,6 +3902,20 @@
         },
         {
           "op": "label",
+          "name": "s_react"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "{npc.reaction.text}",
+          "emotion": "{npc.reaction.emotion}"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
           "name": "s_first"
         },
         {
@@ -3573,13 +3940,90 @@
           ]
         },
         {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_friend"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.selin.friend_ok"
+          },
+          "goto": "s_friend_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Мне с вами легко… но давайте не будем торопиться. Я ещё присматриваюсь.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "s_friend_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Друзья? Конечно! Я уже давно так считаю — просто ждала, кто скажет первым.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.selin",
+                "b": "player",
+                "set": "friend"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "friendship",
+                "summary": "Подружились с фермером.",
+                "importance": 0.8,
+                "valence": 0.8,
+                "tags": [
+                  "deed",
+                  "friendship"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.selin"
+                ],
+                "text": "Вы стали друзьями.",
+                "importance": 2
+              }
+            },
+            {
+              "eloquenceXp": {
+                "key": "friend.npc.selin",
+                "amount": 15
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        },
+        {
           "op": "label",
           "name": "s_menu"
         },
         {
           "op": "emotion",
           "character": "npc.selin",
-          "emotion": "neutral"
+          "emotion": "mood"
         },
         {
           "op": "choice",
@@ -3616,6 +4060,59 @@
             {
               "text": "Что нового в Эвервуде?",
               "goto": "s_news"
+            },
+            {
+              "text": "Кажется, мы с вами подружились?",
+              "effects": [
+                {
+                  "decide": {
+                    "npc": "npc.selin",
+                    "about": "player",
+                    "kind": "befriend",
+                    "flag": "npc.selin.friend_ok"
+                  }
+                }
+              ],
+              "goto": "s_friend",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "npc.selin.met"
+                  },
+                  {
+                    "not": {
+                      "status": {
+                        "a": "npc.selin",
+                        "b": "player",
+                        "is": "friend"
+                      }
+                    }
+                  },
+                  {
+                    "not": {
+                      "status": {
+                        "a": "npc.selin",
+                        "b": "player",
+                        "is": "close_friend"
+                      }
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.selin",
+                      "stat": "affection",
+                      "gte": 35
+                    }
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.selin",
+                      "stat": "trust",
+                      "gte": 25
+                    }
+                  }
+                ]
+              }
             },
             {
               "text": "До встречи.",
@@ -3720,6 +4217,125 @@
         },
         {
           "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.arden.closed",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Дверь заперта. На табличке: «Ардены. Ювелирная лавка и студия. С 8:00 до 19:30»."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.arden.workbench",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "if",
+          "condition": {
+            "secret": "faris.letter"
+          },
+          "goto": "letter"
+        },
+        {
+          "op": "narrate",
+          "text": "Лупа, надфили, крохотные тиски. Под лампой — недошлифованный камень. Ящик верстака закрыт на ключ."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "letter"
+        },
+        {
+          "op": "narrate",
+          "text": "Ящик верстака закрыт. Теперь вы знаете, что там лежит письмо, — и не трогаете его."
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.arden.studio_easel",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "if",
+          "condition": {
+            "flag": "arc.fs.selin_left"
+          },
+          "goto": "gone"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "flag": "arc.fs.selin_stays"
+              },
+              {
+                "not": {
+                  "flag": "arc.fs.selin_paints_again"
+                }
+              }
+            ]
+          },
+          "goto": "blank"
+        },
+        {
+          "op": "narrate",
+          "text": "Горы, которых нет в долине. Селин пишет их по памяти — или по мечте."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "blank"
+        },
+        {
+          "op": "narrate",
+          "text": "На большом холсте — горы, начатые давно. Краска на палитре засохла."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "gone"
+        },
+        {
+          "op": "narrate",
+          "text": "Холст повёрнут к стене."
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.arden.pigments",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Баночки с пигментами подписаны аккуратным почерком: «охра с холма», «синий из Валемонта», «зелень после дождя»."
+        }
+      ]
+    },
+    {
+      "id": "dialogue.arden.inner_door",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Лестница наверх, в жилые комнаты Арденов. Без приглашения туда не стоит."
         }
       ]
     }

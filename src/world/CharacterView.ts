@@ -1,4 +1,4 @@
-import { Container, Sprite } from 'pixi.js';
+import { Container, Sprite, Texture } from 'pixi.js';
 import type { AssetManager } from '../core/AssetManager';
 
 /**
@@ -37,9 +37,14 @@ export class CharacterView extends Container {
 
   private overlayId: string | null = null;
 
-  setFrame(column: number, row: number): void {
+  /**
+   * Кадр. sheet — дополнительный лист (рабочий цикл и т. п.): он целиком заменяет стопку
+   * слоёв на время клипа, предметы в руках уже нарисованы в нём.
+   */
+  setFrame(column: number, row: number, sheet?: string): void {
     for (let i = 0; i < this.sprites.length; i++) {
-      this.sprites[i].texture = this.assets.frameAt(this.ids[i], column, row);
+      if (sheet) this.sprites[i].texture = i === 0 ? this.assets.frameAt(sheet, column, row) : Texture.EMPTY;
+      else this.sprites[i].texture = this.assets.frameAt(this.ids[i], column, row);
     }
   }
 }

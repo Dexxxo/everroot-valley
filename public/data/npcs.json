@@ -97,20 +97,32 @@
       "dialogue": "dialogue.faris.talk",
       "nodes": {
         "home": {
-          "map": "map.settlement",
-          "x": 672,
-          "y": 252,
+          "map": "map.arden_house",
+          "x": 136,
+          "y": 74,
           "hidden": true
+        },
+        "stairs": {
+          "map": "map.arden_house",
+          "x": 136,
+          "y": 76,
+          "facing": "up"
         },
         "workshop": {
-          "map": "map.settlement",
-          "x": 672,
-          "y": 252,
-          "hidden": true
+          "map": "map.arden_house",
+          "x": 100,
+          "y": 92,
+          "facing": "left"
         },
-        "door": {
+        "door_in": {
+          "map": "map.arden_house",
+          "x": 128,
+          "y": 150,
+          "facing": "up"
+        },
+        "door_out": {
           "map": "map.settlement",
-          "x": 672,
+          "x": 674,
           "y": 270,
           "facing": "down"
         },
@@ -119,22 +131,48 @@
           "x": 392,
           "y": 356,
           "facing": "down"
+        },
+        "square": {
+          "map": "map.settlement",
+          "x": 520,
+          "y": 360,
+          "facing": "left"
         }
       },
       "links": [
         [
           "home",
+          "stairs",
+          "door"
+        ],
+        [
+          "stairs",
           "workshop",
           "walk"
         ],
         [
           "workshop",
-          "door",
+          "door_in",
+          "walk"
+        ],
+        [
+          "door_in",
+          "door_out",
           "door"
         ],
         [
-          "door",
+          "door_out",
           "bench",
+          "walk"
+        ],
+        [
+          "door_out",
+          "square",
+          "walk"
+        ],
+        [
+          "bench",
+          "square",
           "walk"
         ]
       ],
@@ -145,9 +183,25 @@
           "activity": "rest"
         },
         {
-          "at": "08:00",
+          "at": "07:50",
           "node": "workshop",
           "activity": "work"
+        },
+        {
+          "at": "10:00",
+          "node": "bench",
+          "activity": "rest",
+          "when": {
+            "weekday": 6
+          }
+        },
+        {
+          "at": "12:00",
+          "node": "workshop",
+          "activity": "work",
+          "when": {
+            "weekday": 6
+          }
         },
         {
           "at": "13:00",
@@ -155,12 +209,41 @@
           "activity": "lunch"
         },
         {
+          "at": "13:00",
+          "node": "workshop",
+          "activity": "work",
+          "when": {
+            "weather": [
+              "rain",
+              "storm",
+              "snow"
+            ]
+          }
+        },
+        {
           "at": "14:00",
           "node": "workshop",
           "activity": "work"
         },
         {
-          "at": "19:00",
+          "at": "18:00",
+          "node": "square",
+          "activity": "rest"
+        },
+        {
+          "at": "18:00",
+          "node": "workshop",
+          "activity": "work",
+          "when": {
+            "weather": [
+              "rain",
+              "storm",
+              "snow"
+            ]
+          }
+        },
+        {
+          "at": "19:30",
           "node": "home",
           "activity": "rest"
         }
@@ -195,7 +278,16 @@
             }
           ]
         }
-      ]
+      ],
+      "sheets": [
+        "npc.faris.work_jewelry"
+      ],
+      "activities": {
+        "work": {
+          "clip": "work",
+          "label": "работает за верстаком"
+        }
+      }
     },
     {
       "id": "npc.selin",
@@ -206,14 +298,32 @@
       "dialogue": "dialogue.selin.talk",
       "nodes": {
         "home": {
-          "map": "map.settlement",
-          "x": 672,
-          "y": 252,
+          "map": "map.arden_house",
+          "x": 136,
+          "y": 74,
           "hidden": true
         },
-        "door": {
+        "stairs": {
+          "map": "map.arden_house",
+          "x": 136,
+          "y": 76,
+          "facing": "up"
+        },
+        "studio_easel": {
+          "map": "map.arden_house",
+          "x": 164,
+          "y": 108,
+          "facing": "right"
+        },
+        "door_in": {
+          "map": "map.arden_house",
+          "x": 128,
+          "y": 150,
+          "facing": "up"
+        },
+        "door_out": {
           "map": "map.settlement",
-          "x": 672,
+          "x": 674,
           "y": 270,
           "facing": "down"
         },
@@ -222,6 +332,30 @@
           "x": 444,
           "y": 330,
           "facing": "right"
+        },
+        "bench": {
+          "map": "map.settlement",
+          "x": 410,
+          "y": 356,
+          "facing": "down"
+        },
+        "seedshop_out": {
+          "map": "map.settlement",
+          "x": 352,
+          "y": 270,
+          "facing": "up"
+        },
+        "seedshop_in": {
+          "map": "map.shop",
+          "x": 112,
+          "y": 134,
+          "facing": "up"
+        },
+        "seedshop_shelf": {
+          "map": "map.shop",
+          "x": 184,
+          "y": 100,
+          "facing": "up"
         },
         "away": {
           "map": "map.settlement",
@@ -245,16 +379,56 @@
       "links": [
         [
           "home",
-          "door",
+          "stairs",
           "door"
         ],
         [
-          "door",
+          "stairs",
+          "studio_easel",
+          "walk"
+        ],
+        [
+          "studio_easel",
+          "door_in",
+          "walk"
+        ],
+        [
+          "door_in",
+          "door_out",
+          "door"
+        ],
+        [
+          "door_out",
           "easel",
           "walk"
         ],
         [
-          "door",
+          "easel",
+          "bench",
+          "walk"
+        ],
+        [
+          "door_out",
+          "bench",
+          "walk"
+        ],
+        [
+          "easel",
+          "seedshop_out",
+          "walk"
+        ],
+        [
+          "seedshop_out",
+          "seedshop_in",
+          "door"
+        ],
+        [
+          "seedshop_in",
+          "seedshop_shelf",
+          "walk"
+        ],
+        [
+          "door_out",
           "away",
           "door"
         ],
@@ -281,7 +455,80 @@
           "activity": "paint"
         },
         {
-          "at": "16:00",
+          "at": "09:30",
+          "node": "studio_easel",
+          "activity": "paint",
+          "when": {
+            "weather": [
+              "rain",
+              "storm",
+              "snow"
+            ]
+          }
+        },
+        {
+          "at": "13:00",
+          "node": "bench",
+          "activity": "lunch"
+        },
+        {
+          "at": "13:00",
+          "node": "studio_easel",
+          "activity": "paint",
+          "when": {
+            "weather": [
+              "rain",
+              "storm",
+              "snow"
+            ]
+          }
+        },
+        {
+          "at": "14:00",
+          "node": "studio_easel",
+          "activity": "paint"
+        },
+        {
+          "at": "15:30",
+          "node": "seedshop_shelf",
+          "activity": "browse",
+          "when": {
+            "weekday": [
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "at": "16:15",
+          "node": "studio_easel",
+          "activity": "paint",
+          "when": {
+            "weekday": [
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "at": "17:00",
+          "node": "bench",
+          "activity": "rest"
+        },
+        {
+          "at": "17:00",
+          "node": "studio_easel",
+          "activity": "paint",
+          "when": {
+            "weather": [
+              "rain",
+              "storm",
+              "snow"
+            ]
+          }
+        },
+        {
+          "at": "19:00",
           "node": "home",
           "activity": "rest"
         }
@@ -318,6 +565,47 @@
         },
         {
           "when": {
+            "all": [
+              {
+                "flag": "arc.fs.selin_stays"
+              },
+              {
+                "not": {
+                  "flag": "arc.fs.selin_paints_again"
+                }
+              }
+            ]
+          },
+          "schedule": [
+            {
+              "at": "00:00",
+              "node": "home",
+              "activity": "rest"
+            },
+            {
+              "at": "10:00",
+              "node": "bench",
+              "activity": "rest"
+            },
+            {
+              "at": "14:00",
+              "node": "studio_easel",
+              "activity": "still"
+            },
+            {
+              "at": "17:00",
+              "node": "bench",
+              "activity": "rest"
+            },
+            {
+              "at": "19:00",
+              "node": "home",
+              "activity": "rest"
+            }
+          ]
+        },
+        {
+          "when": {
             "flag": "arc.fs.selin_studio"
           },
           "schedule": [
@@ -332,13 +620,32 @@
               "activity": "paint"
             },
             {
-              "at": "16:00",
+              "at": "13:00",
+              "node": "bench",
+              "activity": "lunch"
+            },
+            {
+              "at": "14:00",
+              "node": "easel",
+              "activity": "paint"
+            },
+            {
+              "at": "17:00",
               "node": "studio_home",
               "activity": "rest"
             }
           ]
         }
-      ]
+      ],
+      "sheets": [
+        "npc.selin.work_painting"
+      ],
+      "activities": {
+        "paint": {
+          "clip": "work",
+          "label": "пишет картину"
+        }
+      }
     }
   ]
 }

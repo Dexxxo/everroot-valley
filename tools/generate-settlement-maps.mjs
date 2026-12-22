@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * Этап 03: стартовая часть Эвервуда (map.settlement) и интерьер семенной лавки (map.shop).
+ * Этап 04.3: интерьер лавки-студии Арденов (map.arden_house) — мастерская Фариса и студия Селин.
  * Как и остальные карты, генерируется один раз и дальше правится в Tiled.
  *
  *   npm run map:settlement
@@ -93,6 +94,7 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
   const zones = [
     zone('spawn.from_farm', 'spawn', 3 * TS, 21 * TS + 4, 16, 16, { facing: 'right' }),
     zone('spawn.shop_door', 'spawn', 22 * TS - 8, 16 * TS + 8, 16, 12, { facing: 'down' }),
+    zone('spawn.arden_door', 'spawn', 42 * TS - 6, 16 * TS + 8, 16, 12, { facing: 'down' }),
     zone('exit.farm', 'exit', 0, 20 * TS, TS, 4 * TS, { target: 'map.farm', spawn: 'spawn.from_settlement', facing: 'left' }),
   ];
   const map = makeMap({
@@ -158,4 +160,65 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
   map.nextobjectid = oid;
   writeFileSync(resolve(root, 'public/data/maps/shop.tmj'), JSON.stringify(map));
   console.log(`shop.tmj: ${W}×${H}`);
+}
+
+// ---------------- Лавка и студия Арденов (этап 04.3) ----------------
+{
+  const W = 16;
+  const H = 11;
+  const DOOR = [7, 8];
+  const blank = () => new Array(W * H).fill(-1);
+  const ground = blank();
+  const walls = blank();
+  const windows = blank();
+  const doors = blank();
+  const set = (a, x, y, t) => (a[y * W + x] = t);
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      if (x === 0 || x === W - 1) set(walls, x, y, IT.wall_side);
+      else if (y === 0) set(walls, x, y, IT.wall_top);
+      else if (y >= 1 && y <= 3) set(walls, x, y, IT.wall_face);
+      else if (y === H - 1) {
+        if (DOOR.includes(x)) {
+          set(doors, x, y, IT.door_mat);
+          set(ground, x, y, IT.threshold);
+        } else set(walls, x, y, IT.wall_top);
+      } else set(ground, x, y, IT.floor_base);
+    }
+  for (const x of [3, 11]) set(windows, x, 2, IT.window);
+  let oid = 1;
+  const o = (name, type, x, y, w, h, props = {}) => ({ id: oid++, name, type, x, y, width: w, height: h, rotation: 0, visible: true, ...(w === 0 ? { point: true } : {}), properties: Object.entries(props).map(([k, v]) => prop(k, v)) });
+  const ent = (name, entity, x, y) => ({ ...o(name, entity, x, y, 0, 0), properties: [prop('entity', entity)] });
+  const map = makeMap({
+    id: 'map.arden_house', name: 'Лавка и студия Арденов', W, H, tileset: 'interior_tileset.tsj',
+    props: [prop('indoor', true)],
+    layers: [
+      tileLayer('Ground', ground, W, H),
+      tileLayer('Walls', walls, W, H),
+      tileLayer('Windows', windows, W, H),
+      tileLayer('Doors', doors, W, H),
+      group('Entities', [
+        // Мастерская Фариса (слева): верстак у стены, витрина для покупателей у входа.
+        ent('arden:workbench', 'entity.arden_workbench', 4 * TS, 6 * TS),
+        ent('arden:display', 'entity.arden_display', 3 * TS + 8, 8 * TS + 8),
+        // Студия Селин (справа): мольберт у окна, шкаф с красками у стены.
+        ent('arden:easel', 'entity.arden_artist_easel', 11 * TS + 8, 7 * TS),
+        ent('arden:pigments', 'entity.arden_pigment_shelf', 13 * TS + 12, 5 * TS),
+        // Дверь на лестницу в жилые комнаты.
+        ent('arden:inner_door', 'entity.arden_inner_door', 8 * TS + 8, 4 * TS),
+      ]),
+      group('Zones', [
+        o('spawn.entry', 'spawn', 7 * TS + 4, 9 * TS, 16, 8, { facing: 'up' }),
+        o('exit.settlement', 'exit', DOOR[0] * TS, (H - 1) * TS + 6, 2 * TS, 10, { target: 'map.settlement', spawn: 'spawn.arden_door', facing: 'down' }),
+        o('room.main', 'room', 1 * TS, 4 * TS, 14 * TS, 6 * TS, { floor: 'floor.wood_oak', wallpaper: 'wall.wood_panel', wallTop: 1, wallBottom: 4 }),
+      ]),
+      group('Lighting', [
+        o('arden:window_l', 'light', 3 * TS + 8, 4 * TS + 4, 0, 0, { asset: 'light.window_glow', radius: 36, when: 'day', color: '#fff2d0' }),
+        o('arden:window_r', 'light', 12 * TS + 8, 4 * TS + 4, 0, 0, { asset: 'light.window_glow', radius: 44, when: 'day', color: '#fff2d0' }),
+      ]),
+    ],
+  });
+  map.nextobjectid = oid;
+  writeFileSync(resolve(root, 'public/data/maps/arden_house.tmj'), JSON.stringify(map));
+  console.log(`arden_house.tmj: ${W}×${H}`);
 }

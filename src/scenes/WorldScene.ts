@@ -455,10 +455,13 @@ export class WorldScene implements Scene {
     const s = this.session;
     const today = s.calendar.totalDays;
     const shop = this.sys.shops.all().find((x) => x.keeper === id);
+    // Реакция на поступки игрока и события (память жителя) — первая реплика разговора.
+    const reaction = this.sys.social.pickReaction(id);
     s.extraVars = {
       npc: {
         talkedToday: s.world.getFlag(`${id}.lastTalkDay`) === today,
         atCounter: !!shop && this.keeperPresent(shop.id),
+        reaction: reaction ? { text: reaction.text, emotion: reaction.emotion ?? 'mood' } : null,
       },
     };
     this.npcs.setTalking(id, true, { x: this.player.motor.x, y: this.player.motor.y });
@@ -471,6 +474,7 @@ export class WorldScene implements Scene {
       if (giftable) gifted = await this.offerGift(id, item!.id);
       if (!gifted) {
         this.sys.social.dailyTalk(id);
+        if (reaction) this.sys.social.markReaction(reaction.id);
         await this.runDialogue(def.dialogue);
       }
     } finally {
@@ -519,7 +523,7 @@ export class WorldScene implements Scene {
     }
     const slot = this.session.inventory.selected;
     if (!this.session.inventory.removeAt(slot, 1)) this.session.inventory.remove(itemId, 1);
-    await this.player.playAction({ clip: 'interact' });
+    await Promise.all([this.player.playAction({ clip: 'interact' }), this.npcs.gesture(npc)]);
     const emotion = { love: 'happy', like: 'happy', neutral: 'neutral', dislike: 'thoughtful', hate: 'angry' }[r.tier];
     lib.add([
       {

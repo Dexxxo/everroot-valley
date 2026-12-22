@@ -79,7 +79,7 @@ export class SessionSystems {
       reputation: session.reputation,
       skills: this.skills,
       item: (id) => content.item(id),
-      calendar: () => ({ totalDays: session.calendar.totalDays, season: session.calendar.season, day: session.calendar.day }),
+      calendar: () => ({ totalDays: session.calendar.totalDays, season: session.calendar.season, day: session.calendar.day, weekday: session.calendar.weekday, weather: this.weather.forecast(session.calendar.totalDays, session.calendar.season) }),
       seed: () => this.weather.seed,
       flag: (k) => session.world.getFlag(k),
       setFlag: (k, v) => session.world.setFlag(k, v as never),

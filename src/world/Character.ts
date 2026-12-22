@@ -137,7 +137,7 @@ export class Character {
     this.view.position.set(Math.round(p.x), Math.round(p.y));
     this.view.zIndex = p.y;
     const f = this.anim.frame;
-    this.view.setFrame(f.column, f.row);
+    this.view.setFrame(f.column, f.row, this.anim.sheet);
   }
 
   private completeAction(): void {

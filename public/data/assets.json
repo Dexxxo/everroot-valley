@@ -340,6 +340,40 @@
           ]
         }
       }
+    },
+    {
+      "id": "humanoid_work_32x48",
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        16,
+        44
+      ],
+      "description": "Дополнительный лист рабочего цикла NPC (этап 04.3): клип work, 6 кадров на направление (строки: вниз, влево, вправо, вверх), столбцы 6–7 пусты. Тот же кадр 32×48 и точка ног (16,44), что у humanoid_32x48. Предметы в руках нарисованы в кадрах. Подключается к жителю через sheets в npcs.json; цикл не двигает NPC и не меняет коллизию.",
+      "planned": [],
+      "animations": {
+        "work": {
+          "rows": {
+            "down": 0,
+            "left": 1,
+            "right": 2,
+            "up": 3
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 6,
+          "loop": true,
+          "interruptible": true
+        }
+      }
     }
   ],
   "assets": [
@@ -4704,6 +4738,98 @@
       }
     },
     {
+      "id": "furniture.arden_jeweler_workbench.down",
+      "category": "furniture",
+      "path": "assets/furniture/arden_jeweler_workbench_down.png",
+      "width": 48,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Верстак ювелира Фариса: инструменты, лупа, камни, лампа. Вид сверху под углом, ориентация down; точка привязки — низ по центру.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "furniture.arden_jewelry_display.down",
+      "category": "furniture",
+      "path": "assets/furniture/arden_jewelry_display_down.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Витрина ювелирной лавки Арденов с украшениями на бюстах. Ориентация down.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "furniture.arden_artist_easel.down",
+      "category": "furniture",
+      "path": "assets/furniture/arden_artist_easel_down.png",
+      "width": 32,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Большой мольберт Селин в студии: холст с горным пейзажем, банка кистей, палитра. Ориентация down.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
+      "id": "furniture.arden_pigment_shelf.down",
+      "category": "furniture",
+      "path": "assets/furniture/arden_pigment_shelf_down.png",
+      "width": 32,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Шкаф художественных принадлежностей Селин: банки пигментов, книги, свёртки. Ориентация down.",
+      "priority": "P1",
+      "stage": 4,
+      "placeholder": {
+        "color": "#8a6a4a"
+      }
+    },
+    {
       "id": "item.quartz",
       "category": "items",
       "path": "assets/items/item_quartz.png",
@@ -4798,6 +4924,31 @@
       }
     },
     {
+      "id": "npc.faris.work_jewelry",
+      "category": "npc",
+      "path": "assets/characters/npc/faris/faris_work.png",
+      "width": 256,
+      "height": 192,
+      "format": "png",
+      "transparent": true,
+      "frames": 32,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Фарис за работой ювелира: цикл 6 кадров на направление — рассматривает камень, лупа, шлифовка. Раскладка humanoid_work_32x48.",
+      "priority": "P1",
+      "stage": 4,
+      "layout": "humanoid_work_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#6f5a8a"
+      }
+    },
+    {
       "id": "npc.selin.base",
       "category": "npc",
       "path": "assets/characters/npc/selin/selin_base.png",
@@ -4817,6 +4968,31 @@
       "priority": "P0",
       "stage": 4,
       "layout": "humanoid_32x48",
+      "placeholder": {
+        "kind": "humanoid",
+        "color": "#6f5a8a"
+      }
+    },
+    {
+      "id": "npc.selin.work_painting",
+      "category": "npc",
+      "path": "assets/characters/npc/selin/selin_work.png",
+      "width": 256,
+      "height": 192,
+      "format": "png",
+      "transparent": true,
+      "frames": 32,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "filter": "nearest",
+      "purpose": "Селин пишет картину: цикл 6 кадров на направление — палитра, мазки кистью. Раскладка humanoid_work_32x48.",
+      "priority": "P1",
+      "stage": 4,
+      "layout": "humanoid_work_32x48",
       "placeholder": {
         "kind": "humanoid",
         "color": "#6f5a8a"

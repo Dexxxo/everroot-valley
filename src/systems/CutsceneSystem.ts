@@ -41,6 +41,22 @@ export interface ScriptContext {
 export interface ScriptExtension {
   condition(c: Record<string, unknown>, ctx: ScriptContext): boolean | undefined;
   effect(e: Record<string, unknown>, ctx: ScriptContext): boolean | Promise<boolean>;
+  /** Эмоция портрета по настроению персонажа (для emotion: "mood"). */
+  moodEmotion?(character: string): string;
+}
+
+/**
+ * Эмоция шага сценария: "mood" — по текущему настроению персонажа, "{npc.reaction.emotion}" —
+ * из переменных. Пустая строка или неизвестное значение превращаются в neutral в презентере.
+ */
+export function resolveEmotion(emotion: string | undefined, character: string, ctx: ScriptContext): Emotion | undefined {
+  if (!emotion) return undefined;
+  if (emotion === 'mood') return (ctx.extension?.moodEmotion?.(character) ?? 'neutral') as Emotion;
+  if (emotion.includes('{')) {
+    const v = interpolate(emotion, ctx.vars);
+    return (v.includes('{') || !v ? 'neutral' : v) as Emotion;
+  }
+  return emotion as Emotion;
 }
 
 export interface ChoiceView {
@@ -160,19 +176,19 @@ export class ScriptRunner {
         await p.illustration(null, step.transition ?? 'fade', step.duration ?? 600);
         return;
       case 'show':
-        await p.show(step.character, step.slot, step.emotion ?? 'neutral', step.outfit, step.transition ?? 'fade');
+        await p.show(step.character, step.slot, resolveEmotion(step.emotion, step.character, ctx) ?? 'neutral', step.outfit, step.transition ?? 'fade');
         return;
       case 'hide':
         await p.hide(step.character, step.transition ?? 'fade');
         return;
       case 'emotion':
-        await p.emotion(step.character, step.emotion);
+        await p.emotion(step.character, resolveEmotion(step.emotion, step.character, ctx) ?? 'neutral');
         return;
       case 'outfit':
         await p.outfit(step.character, step.outfit);
         return;
       case 'say':
-        if (step.emotion) await p.emotion(step.character, step.emotion);
+        if (step.emotion) await p.emotion(step.character, resolveEmotion(step.emotion, step.character, ctx)!);
         await p.say(step.character, interpolate(step.text, ctx.vars));
         return;
       case 'narrate':

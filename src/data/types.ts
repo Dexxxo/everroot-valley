@@ -83,6 +83,11 @@ export interface AnimationClip {
   events?: AnimationEventDef[];
   /** Можно ли прервать клип ручным движением. */
   interruptible?: boolean;
+  /**
+   * Клип из дополнительного листа (этап 04.3): ID ассета, чьи кадры показываются вместо
+   * базового листа (например, рабочий цикл ювелира). Заполняется при слиянии раскладок.
+   */
+  sheet?: string;
 }
 
 export interface FrameLayout {

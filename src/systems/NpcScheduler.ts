@@ -26,6 +26,19 @@ export interface NpcScheduleEntry {
   at: string;
   node: string;
   activity?: string;
+  /**
+   * Условие записи (день недели, погода, сюжет): если не выполнено, запись пропускается
+   * и продолжается предыдущее занятие. Язык условий — общий язык сценариев.
+   */
+  when?: unknown;
+}
+
+/** Как житель выглядит, когда занят делом в узле расписания. */
+export interface NpcActivityDef {
+  /** Клип (базового или дополнительного листа). */
+  clip: string;
+  /** Подпись для дневника и отладки: «работает за верстаком». */
+  label?: string;
 }
 
 export interface NpcDefinitionData {
@@ -48,6 +61,10 @@ export interface NpcDefinitionData {
   variants?: { when: unknown; schedule: NpcScheduleEntry[] }[];
   /** Сценарий разговора. */
   dialogue: string;
+  /** Дополнительные листы анимаций (ID ассетов): их клипы добавляются к базовому листу. */
+  sheets?: string[];
+  /** Занятия расписания → поза/цикл на месте. Неописанные занятия — обычная стойка. */
+  activities?: Record<string, NpcActivityDef>;
 }
 
 export interface NpcState {
@@ -101,6 +118,7 @@ export class NpcScheduler {
     const schedule = d.variants?.find((v) => this.conditionCheck(v.when))?.schedule ?? d.schedule;
     let best: NpcScheduleEntry | undefined;
     for (const e of schedule) {
+      if (e.when !== undefined && !this.conditionCheck(e.when)) continue;
       const t = parseHHMM(e.at);
       if (t <= minute && (!best || t >= parseHHMM(best.at))) best = e;
     }
@@ -224,6 +242,14 @@ export class NpcScheduler {
       }
     }
     return events;
+  }
+
+  /** Описание занятия, которым житель занят сейчас (если он на месте и оно описано). */
+  activityDef(id: string): NpcActivityDef | undefined {
+    const s = this.states.get(id);
+    if (!s || s.route.length || !s.activity) return undefined;
+    if (s.node !== s.goal) return undefined;
+    return this.defs.get(id)?.activities?.[s.activity];
   }
 
   /** Продавец на рабочем месте и никуда не идёт. */

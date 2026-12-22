@@ -392,15 +392,20 @@
         "h": 38
       },
       "interaction": {
-        "prompt": "Мастерская Фариса",
+        "prompt": "Войти в лавку Арденов",
         "range": 20,
         "offset": [
           2,
           4
         ],
-        "action": "open_shop",
-        "args": {
-          "shop": "shop.jeweler"
+        "transition": {
+          "map": "map.arden_house",
+          "spawn": "spawn.entry"
+        },
+        "hours": {
+          "open": "08:00",
+          "close": "19:30",
+          "closedScript": "dialogue.arden.closed"
         }
       },
       "tags": [
@@ -422,6 +427,115 @@
         "prompt": "Посмотреть картину",
         "range": 18,
         "script": "dialogue.easel.look"
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.arden_workbench",
+      "name": "Верстак Фариса",
+      "sprite": "furniture.arden_jeweler_workbench.down",
+      "collider": {
+        "x": -22,
+        "y": -16,
+        "w": 44,
+        "h": 14
+      },
+      "interaction": {
+        "prompt": "Посмотреть на верстак",
+        "range": 18,
+        "offset": [
+          0,
+          2
+        ],
+        "script": "dialogue.arden.workbench"
+      },
+      "tags": [
+        "furniture",
+        "work"
+      ]
+    },
+    {
+      "id": "entity.arden_display",
+      "name": "Витрина",
+      "sprite": "furniture.arden_jewelry_display.down",
+      "collider": {
+        "x": -22,
+        "y": -12,
+        "w": 44,
+        "h": 10
+      },
+      "interaction": {
+        "prompt": "Витрина",
+        "range": 20,
+        "offset": [
+          0,
+          2
+        ],
+        "action": "open_shop",
+        "args": {
+          "shop": "shop.jeweler"
+        }
+      },
+      "tags": [
+        "shop",
+        "counter"
+      ]
+    },
+    {
+      "id": "entity.arden_artist_easel",
+      "name": "Мольберт в студии",
+      "sprite": "furniture.arden_artist_easel.down",
+      "collider": {
+        "x": -10,
+        "y": -8,
+        "w": 20,
+        "h": 6
+      },
+      "interaction": {
+        "prompt": "Посмотреть картину",
+        "range": 18,
+        "script": "dialogue.arden.studio_easel"
+      },
+      "tags": [
+        "furniture",
+        "work"
+      ]
+    },
+    {
+      "id": "entity.arden_pigment_shelf",
+      "name": "Шкаф с красками",
+      "sprite": "furniture.arden_pigment_shelf.down",
+      "collider": {
+        "x": -14,
+        "y": -10,
+        "w": 28,
+        "h": 8
+      },
+      "interaction": {
+        "prompt": "Рассмотреть краски",
+        "range": 18,
+        "script": "dialogue.arden.pigments"
+      },
+      "tags": [
+        "furniture"
+      ]
+    },
+    {
+      "id": "entity.arden_inner_door",
+      "name": "Дверь наверх",
+      "sprite": "furniture.door_wood.down",
+      "collider": {
+        "x": -8,
+        "y": -4,
+        "w": 16,
+        "h": 4
+      },
+      "interaction": {
+        "prompt": "Дверь в жилые комнаты",
+        "range": 18,
+        "script": "dialogue.arden.inner_door"
       },
       "tags": [
         "decor"
