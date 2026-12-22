@@ -260,12 +260,20 @@ function residentCard(game: Game, id: string): HTMLElement[] {
   const knownItems = Object.entries(known);
   const others = social.residents
     .filter((o) => o.id !== id && (!o.metFlag || s.world.getFlag(o.metFlag)))
-    .map((o) => ({ o, st: social.statusesOf(id, o.id).filter((x) => x !== 'stranger') }))
+    .map((o) => ({ o, st: social.knownStatusesOf(id, o.id).filter((x) => x !== 'stranger') }))
     .filter((x) => x.st.length);
   const chapters = s.content.social.arcs.flatMap((a) => a.chapters.filter((c) => social.chapterSeen(c.id) && a.residents.includes(id)).map((c) => ({ a, c })));
   const secrets = r.secrets ?? [];
   const known_ = secrets.filter((x) => social.state.secrets.includes(x.id));
   const log = social.logFor(id).slice(-8).reverse();
+  // Этап 06.2: что житель ценит (общая подсказка) и известные герою нерешённые недоразумения.
+  // Никаких шкал готовности и точных условий — только открытые сведения.
+  const fr = s.systems.friendship;
+  const values = fr.profile(id)?.values;
+  const conflicts = fr.openConflicts(id).map((c) => {
+    const state = c.apologyAccepted ? 'извинения приняты, но дело ещё не исправлено' : s.calendar.totalDays - c.openedDay < fr.config.repair.minDaysAfterConflict ? 'пока не готов(а) это обсуждать' : 'можно спокойно поговорить';
+    return `${c.summary ?? 'Недоразумение'} — ${state}.`;
+  });
   return [
     h(
       'div',
@@ -289,6 +297,8 @@ function residentCard(game: Game, id: string): HTMLElement[] {
         return h('div', { class: `skill-row res-stat ${k}` }, h('span', { text: name }), h('div', { class: 'skill-bar' }, h('i', { style: `width:${Math.round(pct)}%` })));
       }),
     ),
+    ...(values ? [h('p', { class: 'hint', text: `Что важно: ${values}` })] : []),
+    ...(conflicts.length ? [h('h4', { text: 'Не решено' }), ...conflicts.map((t) => h('p', { text: t }))] : []),
     h('h4', { text: 'Известные предпочтения' }),
     knownItems.length
       ? h('p', {}, knownItems.map(([item, tier]) => `${TIER_NAMES[tier]}: ${game.content.item(item)?.name ?? item}`).join(' · '))

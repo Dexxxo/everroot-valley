@@ -804,6 +804,20 @@
                 "text": "Ссора из-за письма из Валемонта. Вы предложили выставку в Эвервуде — оба согласились.",
                 "importance": 2
               }
+            },
+            {
+              "deed": {
+                "npc": "npc.faris",
+                "type": "respectful_resolution",
+                "event": "fs.ch2.compromise"
+              }
+            },
+            {
+              "deed": {
+                "npc": "npc.selin",
+                "type": "respectful_resolution",
+                "event": "fs.ch2.compromise"
+              }
             }
           ]
         },
@@ -1084,6 +1098,28 @@
                     "mood": "joyful",
                     "days": 2
                   }
+                },
+                {
+                  "memory": {
+                    "owner": "npc.faris",
+                    "type": "creative_talk",
+                    "summary": "Фермер сказал{g:|а}, что рамы — тоже искусство.",
+                    "importance": 0.6,
+                    "valence": 0.6,
+                    "tags": [
+                      "craft",
+                      "frames"
+                    ],
+                    "event": "fs.ch3a.frames"
+                  }
+                },
+                {
+                  "deed": {
+                    "npc": "npc.faris",
+                    "type": "creative_exchange",
+                    "event": "fs.ch3a.frames",
+                    "legacy": true
+                  }
                 }
               ],
               "goto": "c3a_frames"
@@ -1332,6 +1368,17 @@
                   "npc.village_head"
                 ],
                 "scope": "public"
+              }
+            },
+            {
+              "deed": {
+                "npc": [
+                  "npc.thomas",
+                  "npc.village_head",
+                  "npc.irvin"
+                ],
+                "type": "public_contribution",
+                "event": "fs.exhibition"
               }
             }
           ]
@@ -1810,7 +1857,16 @@
                 "type": "player_support",
                 "summary": "Фермер вернул{g:|а} мне кисть.",
                 "importance": 0.8,
-                "valence": 0.8
+                "valence": 0.8,
+                "event": "fs.ch3c.brush"
+              }
+            },
+            {
+              "deed": {
+                "npc": "npc.selin",
+                "type": "creative_exchange",
+                "event": "fs.ch3c.brush",
+                "legacy": true
               }
             }
           ]
@@ -3206,6 +3262,25 @@
           "condition": {
             "all": [
               {
+                "conflictOpen": {
+                  "npc": "npc.faris",
+                  "apologized": false
+                }
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "f_tense"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
                 "var": "npc.line.text"
               },
               {
@@ -3670,7 +3745,16 @@
                     "tags": [
                       "deed",
                       "frames"
-                    ]
+                    ],
+                    "event": "faris.frames"
+                  }
+                },
+                {
+                  "deed": {
+                    "npc": "npc.faris",
+                    "type": "help_completed",
+                    "event": "faris.frames",
+                    "legacy": true
                   }
                 }
               ],
@@ -3730,7 +3814,8 @@
                     "tags": [
                       "deed",
                       "quartz"
-                    ]
+                    ],
+                    "event": "faris.quartz"
                   }
                 },
                 {
@@ -3740,6 +3825,14 @@
                     ],
                     "text": "Принесли кварц для нового кольца Селин.",
                     "importance": 1
+                  }
+                },
+                {
+                  "deed": {
+                    "npc": "npc.faris",
+                    "type": "help_completed",
+                    "event": "faris.quartz",
+                    "legacy": true
                   }
                 }
               ],
@@ -3816,10 +3909,9 @@
               "text": "Кажется, мы с вами подружились?",
               "effects": [
                 {
-                  "decide": {
+                  "friendOffer": {
                     "npc": "npc.faris",
-                    "about": "player",
-                    "kind": "befriend",
+                    "goal": "friend",
                     "flag": "npc.faris.friend_ok"
                   }
                 }
@@ -3831,35 +3923,9 @@
                     "flag": "npc.faris.met"
                   },
                   {
-                    "not": {
-                      "status": {
-                        "a": "npc.faris",
-                        "b": "player",
-                        "is": "friend"
-                      }
-                    }
-                  },
-                  {
-                    "not": {
-                      "status": {
-                        "a": "npc.faris",
-                        "b": "player",
-                        "is": "close_friend"
-                      }
-                    }
-                  },
-                  {
-                    "relationship": {
-                      "to": "npc.faris",
-                      "stat": "affection",
-                      "gte": 35
-                    }
-                  },
-                  {
-                    "relationship": {
-                      "to": "npc.faris",
-                      "stat": "trust",
-                      "gte": 25
+                    "friendReady": {
+                      "npc": "npc.faris",
+                      "goal": "friend"
                     }
                   }
                 ]
@@ -3869,10 +3935,9 @@
               "text": "Вы для меня теперь очень близкий друг.",
               "effects": [
                 {
-                  "decide": {
+                  "friendOffer": {
                     "npc": "npc.faris",
-                    "about": "player",
-                    "kind": "close_friendship",
+                    "goal": "close_friend",
                     "flag": "npc.faris.close_ok"
                   }
                 }
@@ -3881,35 +3946,34 @@
               "condition": {
                 "all": [
                   {
-                    "status": {
-                      "a": "npc.faris",
-                      "b": "player",
-                      "is": "friend"
-                    }
+                    "flag": "npc.faris.met"
                   },
                   {
-                    "relationship": {
-                      "to": "npc.faris",
-                      "stat": "affection",
-                      "gte": 65
-                    }
-                  },
-                  {
-                    "relationship": {
-                      "to": "npc.faris",
-                      "stat": "trust",
-                      "gte": 55
-                    }
-                  },
-                  {
-                    "relationship": {
-                      "to": "npc.faris",
-                      "stat": "respect",
-                      "gte": 30
+                    "friendReady": {
+                      "npc": "npc.faris",
+                      "goal": "close_friend"
                     }
                   }
                 ]
               }
+            },
+            {
+              "text": "Я хотел{g:|а} поговорить о том, что тогда случилось.",
+              "condition": {
+                "conflictOpen": {
+                  "npc": "npc.faris",
+                  "canRequest": true
+                }
+              },
+              "effects": [
+                {
+                  "apologize": {
+                    "npc": "npc.faris",
+                    "flag": "npc.faris.apology_ok"
+                  }
+                }
+              ],
+              "goto": "f_apology"
             },
             {
               "text": "До встречи.",
@@ -4062,6 +4126,55 @@
         },
         {
           "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "f_apology"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.faris.apology_ok"
+          },
+          "goto": "f_apology_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Мне пока нужно время.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_apology_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Принято. Но слова словами — посмотрим по делу.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_tense"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Сначала разберёмся, что было сделано.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
         }
       ]
     },
@@ -4118,6 +4231,25 @@
             ]
           },
           "goto": "s_fest"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "conflictOpen": {
+                  "npc": "npc.selin",
+                  "apologized": false
+                }
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "s_tense"
         },
         {
           "op": "if",
@@ -4518,10 +4650,9 @@
               "text": "Кажется, мы с вами подружились?",
               "effects": [
                 {
-                  "decide": {
+                  "friendOffer": {
                     "npc": "npc.selin",
-                    "about": "player",
-                    "kind": "befriend",
+                    "goal": "friend",
                     "flag": "npc.selin.friend_ok"
                   }
                 }
@@ -4533,35 +4664,9 @@
                     "flag": "npc.selin.met"
                   },
                   {
-                    "not": {
-                      "status": {
-                        "a": "npc.selin",
-                        "b": "player",
-                        "is": "friend"
-                      }
-                    }
-                  },
-                  {
-                    "not": {
-                      "status": {
-                        "a": "npc.selin",
-                        "b": "player",
-                        "is": "close_friend"
-                      }
-                    }
-                  },
-                  {
-                    "relationship": {
-                      "to": "npc.selin",
-                      "stat": "affection",
-                      "gte": 35
-                    }
-                  },
-                  {
-                    "relationship": {
-                      "to": "npc.selin",
-                      "stat": "trust",
-                      "gte": 25
+                    "friendReady": {
+                      "npc": "npc.selin",
+                      "goal": "friend"
                     }
                   }
                 ]
@@ -4571,10 +4676,9 @@
               "text": "Вы для меня теперь очень близкий друг.",
               "effects": [
                 {
-                  "decide": {
+                  "friendOffer": {
                     "npc": "npc.selin",
-                    "about": "player",
-                    "kind": "close_friendship",
+                    "goal": "close_friend",
                     "flag": "npc.selin.close_ok"
                   }
                 }
@@ -4583,35 +4687,34 @@
               "condition": {
                 "all": [
                   {
-                    "status": {
-                      "a": "npc.selin",
-                      "b": "player",
-                      "is": "friend"
-                    }
+                    "flag": "npc.selin.met"
                   },
                   {
-                    "relationship": {
-                      "to": "npc.selin",
-                      "stat": "affection",
-                      "gte": 65
-                    }
-                  },
-                  {
-                    "relationship": {
-                      "to": "npc.selin",
-                      "stat": "trust",
-                      "gte": 55
-                    }
-                  },
-                  {
-                    "relationship": {
-                      "to": "npc.selin",
-                      "stat": "respect",
-                      "gte": 30
+                    "friendReady": {
+                      "npc": "npc.selin",
+                      "goal": "close_friend"
                     }
                   }
                 ]
               }
+            },
+            {
+              "text": "Я хотел{g:|а} поговорить о том, что тогда случилось.",
+              "condition": {
+                "conflictOpen": {
+                  "npc": "npc.selin",
+                  "canRequest": true
+                }
+              },
+              "effects": [
+                {
+                  "apologize": {
+                    "npc": "npc.selin",
+                    "flag": "npc.selin.apology_ok"
+                  }
+                }
+              ],
+              "goto": "s_apology"
             },
             {
               "text": "До встречи.",
@@ -4724,6 +4827,55 @@
         },
         {
           "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "s_apology"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.selin.apology_ok"
+          },
+          "goto": "s_apology_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Я пока не готова вернуться к этому разговору.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_apology_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Спасибо, что сказали. Мне правда было важно это услышать.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_tense"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Давайте выслушаем друг друга, не перебивая.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
         }
       ]
     },
@@ -4899,6 +5051,25 @@
             ]
           },
           "goto": "i_fest"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "conflictOpen": {
+                  "npc": "npc.irvin",
+                  "apologized": false
+                }
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "i_tense"
         },
         {
           "op": "if",
@@ -5103,9 +5274,87 @@
                     "event": "npc.irvin.confided",
                     "scope": "private"
                   }
+                },
+                {
+                  "deed": {
+                    "npc": "npc.irvin",
+                    "type": "creative_exchange",
+                    "event": "npc.irvin.confided",
+                    "legacy": true
+                  }
                 }
               ],
               "goto": "i_past"
+            },
+            {
+              "text": "Кажется, мы с вами подружились?",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "npc.irvin.met"
+                  },
+                  {
+                    "friendReady": {
+                      "npc": "npc.irvin",
+                      "goal": "friend"
+                    }
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "friendOffer": {
+                    "npc": "npc.irvin",
+                    "goal": "friend",
+                    "flag": "npc.irvin.friend_ok"
+                  }
+                }
+              ],
+              "goto": "i_friend"
+            },
+            {
+              "text": "Вы для меня теперь очень близкий друг.",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "npc.irvin.met"
+                  },
+                  {
+                    "friendReady": {
+                      "npc": "npc.irvin",
+                      "goal": "close_friend"
+                    }
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "friendOffer": {
+                    "npc": "npc.irvin",
+                    "goal": "close_friend",
+                    "flag": "npc.irvin.close_ok"
+                  }
+                }
+              ],
+              "goto": "i_close"
+            },
+            {
+              "text": "Я хотел{g:|а} поговорить о том, что тогда случилось.",
+              "condition": {
+                "conflictOpen": {
+                  "npc": "npc.irvin",
+                  "canRequest": true
+                }
+              },
+              "effects": [
+                {
+                  "apologize": {
+                    "npc": "npc.irvin",
+                    "flag": "npc.irvin.apology_ok"
+                  }
+                }
+              ],
+              "goto": "i_apology"
             },
             {
               "text": "До свидания.",
@@ -5155,6 +5404,193 @@
         },
         {
           "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "i_friend"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.irvin.friend_ok"
+          },
+          "goto": "i_friend_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Я в Эвервуде гость. Дружбу не подписывают за один приезд — давайте ещё поговорим.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
+        },
+        {
+          "op": "label",
+          "name": "i_friend_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Друзья — да. В Валемонте это слово стоит дороже любой картины, имейте в виду.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.irvin",
+                "b": "player",
+                "set": "friend"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.irvin",
+                "type": "friendship",
+                "summary": "Подружились с фермером.",
+                "importance": 0.8,
+                "valence": 0.8,
+                "tags": [
+                  "deed",
+                  "friendship"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.irvin"
+                ],
+                "text": "Вы стали друзьями.",
+                "importance": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
+        },
+        {
+          "op": "label",
+          "name": "i_close"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.irvin.close_ok"
+          },
+          "goto": "i_close_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Вы мне симпатичны. Но близость — это договорённость, которую я привык проверять временем.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
+        },
+        {
+          "op": "label",
+          "name": "i_close_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Хорошо. Вы — тот, кому я покажу свои старые холсты. Таких людей двое, теперь трое.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.irvin",
+                "b": "player",
+                "set": "close_friend"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.irvin",
+                "type": "close_friendship",
+                "summary": "Фермер стал близким другом.",
+                "importance": 0.9,
+                "valence": 0.9,
+                "tags": [
+                  "deed",
+                  "friendship"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.irvin"
+                ],
+                "text": "Вы стали близкими друзьями.",
+                "importance": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
+        },
+        {
+          "op": "label",
+          "name": "i_apology"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.irvin.apology_ok"
+          },
+          "goto": "i_apology_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Предлагаю отложить обсуждение.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
+        },
+        {
+          "op": "label",
+          "name": "i_apology_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Извинения приняты. Остальное покажут договорённости.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
+        },
+        {
+          "op": "label",
+          "name": "i_tense"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "Предлагаю вернуться к фактам.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
         }
       ]
     }

@@ -254,6 +254,35 @@ for (const r of social.residents) {
   if ((r.smallTalk ?? []).length && !(r.smallTalk ?? []).some((l) => !Object.keys(l.when).length)) err(`${r.id}: нет запасной реплики (пустое when)`);
   for (const t of ['love', 'like', 'neutral', 'dislike', 'hate']) if (r.giftFeedback && !r.giftFeedback[t]?.text) err(`${r.id}: нет отклика на подарок ${t}`);
 }
+// Этап 06.2: профили отношений и значимые поступки.
+const fr = social.friendship;
+if (fr) {
+  const evIds = new Set(fr.events.map((e) => e.id));
+  for (const r of social.residents) {
+    const pr = fr.profiles[r.id];
+    if (!pr) { err(`${r.id}: нет профиля отношений (friendship.profiles)`); continue; }
+    for (const g of ['friend', 'close']) for (const k of ['minTrust', 'minRespect', 'minAffection', 'maxResentment', 'minDaysSinceMet', 'minMeaningfulDays', 'minDistinctPositiveCategories']) if (typeof pr[g]?.[k] !== 'number') err(`${r.id}: ${g}.${k} не задан`);
+    for (const k of ['disagreement', 'repairCompleted', 'needsTime', 'apologyAccepted']) if (!pr.cues?.[k]) err(`${r.id}: нет реплики ${k}`);
+  }
+  for (const id of Object.keys(fr.profiles)) if (!residentIds.has(id)) err(`friendship: профиль неизвестного жителя ${id}`);
+  for (const l of fr.legacy ?? []) if (!evIds.has(l.deed) || !residentIds.has(l.owner)) err(`friendship.legacy: ${l.owner}/${l.deed}`);
+  const deeds = [];
+  const scan = (o, where) => {
+    if (Array.isArray(o)) o.forEach((x) => scan(x, where));
+    else if (o && typeof o === 'object') {
+      if (o.deed) deeds.push([o.deed, where]);
+      for (const v of Object.values(o)) scan(v, where);
+    }
+  };
+  for (const b of index.scripts.map((p) => data(p))) for (const sc of b.scripts) scan(sc, sc.id);
+  scan(data('events.json'), 'events.json');
+  scan(social.autonomous, 'social.autonomous');
+  for (const [d, where] of deeds) {
+    if (!evIds.has(d.type)) err(`${where}: неизвестный значимый поступок ${d.type}`);
+    for (const n of [d.npc].flat()) if (!residentIds.has(n)) err(`${where}: поступок для неизвестного жителя ${n}`);
+    if (!d.event) err(`${where}: у поступка ${d.type} нет id события`);
+  }
+}
 if (lineNotes.length) console.log(`Реплики без подходящего места/занятия (не выберутся): ${lineNotes.join('; ')}`);
 for (const ev of social.autonomous) {
   for (const id of ev.pair) if (!residentIds.has(id)) err(`${ev.id}: неизвестный житель ${id}`);

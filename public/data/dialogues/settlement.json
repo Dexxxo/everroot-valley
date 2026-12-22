@@ -219,6 +219,25 @@
         {
           "op": "if",
           "condition": {
+            "all": [
+              {
+                "conflictOpen": {
+                  "npc": "npc.thomas",
+                  "apologized": false
+                }
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "t_tense"
+        },
+        {
+          "op": "if",
+          "condition": {
             "var": "npc.line.text"
           },
           "goto": "t_line"
@@ -462,6 +481,76 @@
               "goto": "gossip"
             },
             {
+              "text": "Кажется, мы с вами подружились?",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "npc.thomas.met"
+                  },
+                  {
+                    "friendReady": {
+                      "npc": "npc.thomas",
+                      "goal": "friend"
+                    }
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "friendOffer": {
+                    "npc": "npc.thomas",
+                    "goal": "friend",
+                    "flag": "npc.thomas.friend_ok"
+                  }
+                }
+              ],
+              "goto": "t_friend"
+            },
+            {
+              "text": "Вы для меня теперь очень близкий друг.",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "npc.thomas.met"
+                  },
+                  {
+                    "friendReady": {
+                      "npc": "npc.thomas",
+                      "goal": "close_friend"
+                    }
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "friendOffer": {
+                    "npc": "npc.thomas",
+                    "goal": "close_friend",
+                    "flag": "npc.thomas.close_ok"
+                  }
+                }
+              ],
+              "goto": "t_close"
+            },
+            {
+              "text": "Я хотел{g:|а} поговорить о том, что тогда случилось.",
+              "condition": {
+                "conflictOpen": {
+                  "npc": "npc.thomas",
+                  "canRequest": true
+                }
+              },
+              "effects": [
+                {
+                  "apologize": {
+                    "npc": "npc.thomas",
+                    "flag": "npc.thomas.apology_ok"
+                  }
+                }
+              ],
+              "goto": "t_apology"
+            },
+            {
               "text": "До встречи.",
               "goto": "bye"
             }
@@ -554,6 +643,14 @@
                 ],
                 "event": "quest.thomas_shelf",
                 "scope": "shareable"
+              }
+            },
+            {
+              "deed": {
+                "npc": "npc.thomas",
+                "type": "help_completed",
+                "event": "quest.thomas_shelf",
+                "legacy": true
               }
             }
           ]
@@ -752,6 +849,21 @@
                     "text": "Помогли Томасу с ярмарочным супом.",
                     "importance": 1
                   }
+                },
+                {
+                  "deed": {
+                    "npc": "npc.thomas",
+                    "type": "help_completed",
+                    "event": "festival.spring_harvest.soup",
+                    "legacy": true
+                  }
+                },
+                {
+                  "deed": {
+                    "npc": "npc.village_head",
+                    "type": "public_contribution",
+                    "event": "festival.spring_harvest.soup"
+                  }
                 }
               ]
             },
@@ -813,6 +925,193 @@
         },
         {
           "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "t_friend"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.thomas.friend_ok"
+          },
+          "goto": "t_friend_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Мы хорошо ладим. Но я к людям привыкаю не сразу — давайте не торопиться.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "t_friend_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Друзья? Раз уж вы спросили — да. Только скидок всё равно не будет.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.thomas",
+                "b": "player",
+                "set": "friend"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "friendship",
+                "summary": "Подружились с фермером.",
+                "importance": 0.8,
+                "valence": 0.8,
+                "tags": [
+                  "deed",
+                  "friendship"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.thomas"
+                ],
+                "text": "Вы стали друзьями.",
+                "importance": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "t_close"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.thomas.close_ok"
+          },
+          "goto": "t_close_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Вы мне дороги, правда. Но таких, как говорится, ближе некуда, у меня по пальцам пересчитать. Дайте время.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "t_close_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Если однажды понадобится помощь — в любое время, даже когда лавка закрыта. Вот так.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.thomas",
+                "b": "player",
+                "set": "close_friend"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "close_friendship",
+                "summary": "Фермер стал близким другом.",
+                "importance": 0.9,
+                "valence": 0.9,
+                "tags": [
+                  "deed",
+                  "friendship"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.thomas"
+                ],
+                "text": "Вы стали близкими друзьями.",
+                "importance": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "t_apology"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.thomas.apology_ok"
+          },
+          "goto": "t_apology_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Давайте оставим разговор на потом.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "t_apology_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Ладно. Слова — это начало. Посмотрим, как пойдёт дальше.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "t_tense"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Дайте закончить работу, а потом обсудим.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "menu"
         }
       ]
     },
@@ -980,6 +1279,25 @@
             }
           },
           "goto": "o_fest"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "all": [
+              {
+                "conflictOpen": {
+                  "npc": "npc.village_head",
+                  "apologized": false
+                }
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "o_tense"
         },
         {
           "op": "if",
@@ -1397,7 +1715,8 @@
                     "tags": [
                       "promise",
                       "town"
-                    ]
+                    ],
+                    "event": "quest.olden.walk"
                   }
                 },
                 {
@@ -1414,6 +1733,14 @@
                     "key": "olden.walk",
                     "amount": 10
                   }
+                },
+                {
+                  "deed": {
+                    "npc": "npc.village_head",
+                    "type": "promise_kept",
+                    "event": "quest.olden.walk",
+                    "legacy": true
+                  }
                 }
               ]
             },
@@ -1426,49 +1753,66 @@
                     "flag": "npc.village_head.met"
                   },
                   {
-                    "not": {
-                      "status": {
-                        "a": "npc.village_head",
-                        "b": "player",
-                        "is": "friend"
-                      }
-                    }
-                  },
-                  {
-                    "not": {
-                      "status": {
-                        "a": "npc.village_head",
-                        "b": "player",
-                        "is": "close_friend"
-                      }
-                    }
-                  },
-                  {
-                    "relationship": {
-                      "to": "npc.village_head",
-                      "stat": "affection",
-                      "gte": 35
-                    }
-                  },
-                  {
-                    "relationship": {
-                      "to": "npc.village_head",
-                      "stat": "trust",
-                      "gte": 30
+                    "friendReady": {
+                      "npc": "npc.village_head",
+                      "goal": "friend"
                     }
                   }
                 ]
               },
               "effects": [
                 {
-                  "decide": {
+                  "friendOffer": {
                     "npc": "npc.village_head",
-                    "about": "player",
-                    "kind": "befriend",
+                    "goal": "friend",
                     "flag": "npc.village_head.friend_ok"
                   }
                 }
               ]
+            },
+            {
+              "text": "Вы для меня теперь очень близкий друг.",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "npc.village_head.met"
+                  },
+                  {
+                    "friendReady": {
+                      "npc": "npc.village_head",
+                      "goal": "close_friend"
+                    }
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "friendOffer": {
+                    "npc": "npc.village_head",
+                    "goal": "close_friend",
+                    "flag": "npc.village_head.close_ok"
+                  }
+                }
+              ],
+              "goto": "o_close"
+            },
+            {
+              "text": "Я хотел{g:|а} поговорить о том, что тогда случилось.",
+              "condition": {
+                "conflictOpen": {
+                  "npc": "npc.village_head",
+                  "canRequest": true
+                }
+              },
+              "effects": [
+                {
+                  "apologize": {
+                    "npc": "npc.village_head",
+                    "flag": "npc.village_head.apology_ok"
+                  }
+                }
+              ],
+              "goto": "o_apology"
             },
             {
               "text": "До свидания.",
@@ -1621,6 +1965,124 @@
         },
         {
           "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "o_close"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.village_head.close_ok"
+          },
+          "goto": "o_close_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Близкий друг — строка, которую я пишу раз в несколько лет. Пусть пока полежит черновиком.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_close_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Записываю чернилами и подчёркиваю. Если понадобится совет — моя дверь для вас открыта.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "status": {
+                "a": "npc.village_head",
+                "b": "player",
+                "set": "close_friend"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "close_friendship",
+                "summary": "Фермер стал близким другом.",
+                "importance": 0.9,
+                "valence": 0.9,
+                "tags": [
+                  "deed",
+                  "friendship"
+                ]
+              }
+            },
+            {
+              "log": {
+                "npc": [
+                  "npc.village_head"
+                ],
+                "text": "Вы стали близкими друзьями.",
+                "importance": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_apology"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.village_head.apology_ok"
+          },
+          "goto": "o_apology_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "К разговору можно вернуться позже.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_apology_yes"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Хорошо, что вы пришли сами. Запишу и это — но дело ещё не закрыто.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_tense"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Нужно спокойно выяснить, что произошло.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
         }
       ]
     },

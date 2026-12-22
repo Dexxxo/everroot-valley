@@ -336,7 +336,7 @@ describe('Жизнь без игрока', () => {
     const soc = s.systems.social;
     expect(soc.logFor(T).some((l) => l.text.includes('друзьями'))).toBe(false);
     expect(soc.logFor(T, true).some((l) => l.text.includes('друзьями'))).toBe(true);
-    soc.hearGossip(soc.gossipFor(T)!);
+    soc.hearGossip(soc.state.gossip.find((g) => g.eventId?.startsWith('auto.thomas_faris.friends'))!);
     expect(soc.logFor(T).some((l) => l.text.includes('друзьями'))).toBe(true);
   });
 

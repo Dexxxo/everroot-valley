@@ -12,6 +12,7 @@ import { WeatherSystem, type WeatherKind, type WeatherState } from '../systems/W
 import { NpcScheduler, type NpcState } from '../systems/NpcScheduler';
 import { SocialSystem, type Meeting, type Presence, type SocialState } from '../systems/SocialSystem';
 import { composeExtensions, EventSystem, type EventsState } from '../systems/EventSystem';
+import { FriendshipSystem, type FriendshipState } from '../systems/FriendshipSystem';
 import type { ScriptExtension } from '../systems/CutsceneSystem';
 import { evaluateCondition } from '../systems/CutsceneSystem';
 import type { LetterDefinition } from './Content';
@@ -44,6 +45,8 @@ export class SessionSystems {
   readonly social: SocialSystem;
   /** Календарь городских событий (этап 05). */
   readonly events: EventSystem;
+  /** Развитие отношений героя с жителями: значимые поступки, дружба, конфликты (этап 06.2). */
+  readonly friendship: FriendshipSystem;
   /** Расширение сценариев: события + социальная симуляция. */
   readonly extension: ScriptExtension;
   /** Почта: доставленные и прочитанные письма. */
@@ -111,7 +114,16 @@ export class SessionSystems {
           .map((r) => ({ npc: r.id, name: r.name, season: r.birthday.season, day: r.birthday.day, known: !r.metFlag || Boolean(session.world.getFlag(r.metFlag)) })),
       scriptContext: () => session.scriptContext(),
     });
-    this.extension = composeExtensions(this.events, this.social);
+    this.friendship = new FriendshipSystem(content.social.friendship ?? { events: [], offerRetryDays: 7, repair: { minDaysAfterConflict: 2, minDaysBetweenRequests: 7, acceptedApologyDelta: {}, acceptedDecision: 'reconcile_small', decay: { afterQuietDays: 3, everyDays: 3, amount: 1 } }, profiles: {} }, {
+      relationships: session.relationships,
+      memory: session.memory,
+      today: () => session.calendar.totalDays,
+      decide: (npc, kind) => this.social.decide(npc, PLAYER_ID, kind),
+      residents: () => this.social.residents,
+      flag: (k) => session.world.getFlag(k),
+      setFlag: (k, v) => session.world.setFlag(k, v as never),
+    });
+    this.extension = composeExtensions(this.events, this.social, this.friendship);
     this.npcs.scheduleOverride = (id) => this.events.scheduleFor(id);
 
     // Универсальные обработчики эффектов заклинаний.
@@ -174,6 +186,7 @@ export class SessionSystems {
         this.social.seedRelations();
       },
     );
+    hook<FriendshipState>('friendship', () => this.friendship.serialize(), (d) => this.friendship.deserialize(d), () => this.friendship.reset());
     hook<EventsState>('events', () => this.events.serialize(), (d) => this.events.deserialize(d), () => this.events.reset());
     hook<{ lastEnded: number }>('day', () => ({ ...this.day }), (d) => (this.day = { lastEnded: d.lastEnded ?? 0 }), () => (this.day = { lastEnded: 0 }));
   }
@@ -350,6 +363,8 @@ export class SessionSystems {
     const social = await this.social.dailyTick();
     // Городские события: приглашения, итоги вчерашнего праздника, дни рождения.
     const events = await this.events.dailyTick();
+    // Отношения героя: учесть поступки, о которых жители узнали за день; мягкое затухание обиды.
+    this.friendship.dailyTick();
     // Жители просыпаются дома.
     this.npcs.startDay(s.clock.displayMinute);
     // Задания, открытия, почта.

@@ -295,7 +295,21 @@ describe('Постепенная дружба, конфликты и репут�
       expect(s.relationships.stage(S, PLAYER_ID)).not.toBe('friend');
     }
     expect(days).toBeGreaterThan(10); // не за один вечер
-    const p = await play(s, 'dialogue.selin.talk', ['Кажется, мы с вами подружились']);
+    // Этап 06.2: одних разговоров и подарков мало — нужны значимые поступки, о которых Селин знает.
+    let p = await play(s, 'dialogue.selin.talk', ['До']);
+    expect(p.offered[0]).not.toContain('Кажется, мы с вами подружились?');
+    expect(s.systems.friendship.readiness(S, 'friend').missing).toEqual(expect.arrayContaining(['meaningful_days', 'categories']));
+    deedFor(s, S, 'creative_exchange', 'test.selin.sketch');
+    s.calendar.advanceDay();
+    deedFor(s, S, 'respectful_resolution', 'test.selin.talk');
+    s.relationships.adjust(S, PLAYER_ID, 'respect', 12); // уважение из авторских сцен истории Арденов
+    for (let i = 0; i < 30 && !s.systems.friendship.readiness(S, 'friend').ready; i++) s.calendar.advanceDay();
+    p = await play(s, 'dialogue.selin.talk', ['Кажется, мы с вами подружились']);
+    for (let i = 0; i < 6 && s.relationships.stage(S, PLAYER_ID) !== 'friend'; i++) {
+      // Отказ Селин уважается: следующая попытка — не раньше чем через 7 дней.
+      for (let k = 0; k < 7; k++) s.calendar.advanceDay();
+      p = await play(s, 'dialogue.selin.talk', ['Кажется, мы с вами подружились']);
+    }
     expect(p.offered[0]).toContain('Кажется, мы с вами подружились?');
     expect(s.relationships.stage(S, PLAYER_ID)).toBe('friend');
     expect(soc.remembers({ npc: S, type: 'friendship' })).toBe(true);
@@ -331,6 +345,12 @@ describe('Постепенная дружба, конфликты и репут�
   });
 });
 
+/** Значимый поступок, о котором житель знает (этап 06.2). */
+function deedFor(s: GameSession, npc: string, type: string, event: string) {
+  s.memory.record({ owner: npc, type: 'test_deed', summary: event, subjects: [PLAYER_ID], importance: 0.6, valence: 0.6, tags: [], day: s.calendar.totalDays, eventId: event, scope: 'private' });
+  return s.systems.friendship.deed(npc, type, event);
+}
+
 describe('Все статусы достижимы событиями (этап 04.2, дополнение)', () => {
   it('близкие друзья с героем — отдельное событие после дружбы, при высоком доверии', async () => {
     const s = GameSession.newGame(content, profile);
@@ -344,7 +364,17 @@ describe('Все статусы достижимы событиями (этап 
     rel.adjust(F, PLAYER_ID, 'affection', 40);
     rel.adjust(F, PLAYER_ID, 'trust', 40);
     rel.adjust(F, PLAYER_ID, 'respect', 50);
+    // Этап 06.2: близкая дружба — после четырёх значимых дней в трёх категориях и 34 дней знакомства.
+    for (const [i, t] of (['help_completed', 'creative_exchange', 'respectful_resolution', 'help_completed'] as const).entries()) {
+      deedFor(s, F, t, `test.faris.${i}`);
+      s.calendar.advanceDay();
+    }
+    for (let i = 0; i < 40 && !s.systems.friendship.readiness(F, 'close_friend').ready; i++) s.calendar.advanceDay();
     p = await play(s, 'dialogue.faris.talk', ['Вы для меня теперь очень близкий друг']);
+    for (let i = 0; i < 6 && rel.stage(F, PLAYER_ID) !== 'close_friend'; i++) {
+      for (let k = 0; k < 7; k++) s.calendar.advanceDay();
+      p = await play(s, 'dialogue.faris.talk', ['Вы для меня теперь очень близкий друг']);
+    }
     expect(p.offered[0]).toContain('Вы для меня теперь очень близкий друг.');
     expect(rel.stage(F, PLAYER_ID)).toBe('close_friend');
     expect(s.systems.social.pickReaction(F)?.id).toBe('faris.r.close');

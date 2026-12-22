@@ -139,6 +139,21 @@ requestAnimationFrame
 
 Новый житель = запись в `social.json` (характер, ценности, вкусы, тайны, день рождения), `cast.json` (портреты), при необходимости `npcs.json` (маршрут) и сценарии. Движок не меняется.
 
+### Развитие отношений героя (этап 06.2)
+
+`FriendshipSystem` (`src/systems/FriendshipSystem.ts`) — третье расширение сценариев (`composeExtensions(events, social, friendship)`), сохраняется в ключе `friendship`.
+
+- **Поступок.** `deed(npc, type, event, {legacy, conflictId})` начисляет только при `memory.byEvent(npc, event)`. Без этого поступок уходит в `pending` и учитывается в `dailyTick`, когда житель узнает. `legacy` — авторская сцена уже изменила шкалы, засчитывается только отметка `день|категория`.
+- **Готовность.** `readiness(npc, goal)` → `{ready, missing}`: статус, серьёзные дела, пороги профиля, `metDay`, отметки, пауза после отказа.
+  - В сценарии это условие `friendReady` и эффект `friendOffer`: решение `befriend` / `close_friendship`, итог дня хранится в `offers`.
+  - Статус ставит сама сцена.
+- **Дела.** `conflicts[]` — отдельные дела.
+  - Условие `conflictOpen {canRequest | apologized}`.
+  - Эффект `apologize` (решение `reconcile_small`, дельта один раз, дело не закрывается).
+  - Закрывают дело `deed repair_completed` с `conflict` и `conflictResolve`.
+- **День.** `dailyTick()` после событий дня: знакомства, ожидающие поступки, затухание обиды (идемпотентно в пределах дня).
+- **Миграция.** `reset()` для сейва без ключа берёт `metDay` из памяти и засчитывает поступки по таблице `friendship.legacy`.
+
 ### Знания и встречи (этап 06.1)
 
 - **Кто что знает.** Глобальный флаг — факт мира. Знание жителя — его запись в `MemorySystem` с `eventId`. Реакции, которые зависят от поступка героя, проверяют память (`remembers`, `knows`), а не флаг.

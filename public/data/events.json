@@ -496,7 +496,8 @@
                 "tags": [
                   "festival",
                   "win"
-                ]
+                ],
+                "event": "festival.spring_harvest.contest"
               }
             },
             {
@@ -526,6 +527,14 @@
                   "town",
                   "place"
                 ]
+              }
+            },
+            {
+              "deed": {
+                "npc": "npc.thomas",
+                "type": "public_contribution",
+                "event": "festival.spring_harvest.contest",
+                "legacy": true
               }
             }
           ],
@@ -561,7 +570,8 @@
                 "tags": [
                   "festival",
                   "place"
-                ]
+                ],
+                "event": "festival.spring_harvest.contest"
               }
             },
             {
@@ -584,6 +594,14 @@
                   "town",
                   "place"
                 ]
+              }
+            },
+            {
+              "deed": {
+                "npc": "npc.thomas",
+                "type": "public_contribution",
+                "event": "festival.spring_harvest.contest",
+                "legacy": true
               }
             }
           ],
@@ -619,7 +637,8 @@
                 "tags": [
                   "festival",
                   "place"
-                ]
+                ],
+                "event": "festival.spring_harvest.contest"
               }
             },
             {
@@ -642,6 +661,14 @@
                   "town",
                   "place"
                 ]
+              }
+            },
+            {
+              "deed": {
+                "npc": "npc.thomas",
+                "type": "public_contribution",
+                "event": "festival.spring_harvest.contest",
+                "legacy": true
               }
             }
           ],
@@ -674,7 +701,16 @@
                 "valence": 0.3,
                 "tags": [
                   "festival"
-                ]
+                ],
+                "event": "festival.spring_harvest.contest"
+              }
+            },
+            {
+              "deed": {
+                "npc": "npc.thomas",
+                "type": "public_contribution",
+                "event": "festival.spring_harvest.contest",
+                "legacy": true
               }
             }
           ]

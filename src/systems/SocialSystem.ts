@@ -233,6 +233,8 @@ export interface SocialConfig {
   ties: TieData[];
   autonomous: AutonomousEvent[];
   arcs: ArcData[];
+  /** Развитие отношений героя с жителями (этап 06.2). */
+  friendship?: import('./FriendshipSystem').FriendshipConfig;
 }
 
 // ---------- Состояние ----------
@@ -287,6 +289,8 @@ export interface SocialState {
   lines?: Record<string, { recent: string[]; lastDay: number; rot: number }>;
   /** Транзакция дня: выполненные шаги закрытого дня (повтор и сбой не дублируют эффекты). */
   dayTx?: { day: number; done: string[] };
+  /** Статусы, поставленные событием без героя: скрыты в дневнике до слуха (этап 06.2). */
+  hiddenStatuses?: { a: string; b: string; status: string; eventId: string }[];
 }
 
 const emptyState = (): SocialState => ({
@@ -450,6 +454,17 @@ export class SocialSystem implements ScriptExtension {
 
   statusLabel(status: string): string {
     return this.config.statusLabels[status] ?? status;
+  }
+
+  /** Статусы a к b, известные герою: без тех, что поставлены неуслышанным событием (этап 06.2). */
+  knownStatusesOf(a: string, b: string): string[] {
+    const hidden = (this.state.hiddenStatuses ?? []).filter((h) => (h.a === a && h.b === b) || (h.a === b && h.b === a)).map((h) => h.status);
+    if (!hidden.length) return this.statusesOf(a, b);
+    // Неуслышанная ступень показывается предыдущей; неуслышанная метка не показывается.
+    const prev: Record<string, string> = { friend: 'acquaintance', close_friend: 'friend', couple: 'acquaintance', engaged: 'couple', married: 'engaged' };
+    return this.statusesOf(a, b)
+      .map((s) => (hidden.includes(s) ? (prev[s] ?? '') : s))
+      .filter((s, i, arr) => s && arr.indexOf(s) === i);
   }
 
   /** Отношение a к b: ступень + метки. */
@@ -637,6 +652,7 @@ export class SocialSystem implements ScriptExtension {
   /** Герой услышал слух: открываются скрытые записи дневника об этом событии. */
   hearGossip(g: GossipEntry): void {
     g.heard = true;
+    if (g.eventId) this.state.hiddenStatuses = (this.state.hiddenStatuses ?? []).filter((h) => h.eventId !== g.eventId);
     if (g.eventId) for (const l of this.state.log) if (l.eventId === g.eventId) l.hidden = false;
   }
 
@@ -969,6 +985,8 @@ export class SocialSystem implements ScriptExtension {
       };
       for (const st of s.clear ?? []) rel.clearStatus(pid(s.a), pid(s.b), st);
       if (s.set) rel.setStatus(pid(s.a), pid(s.b), s.set);
+      // Смена статуса без героя (автономное событие) не видна в дневнике, пока он не услышит.
+      if (s.set && this.activeEvent) (this.state.hiddenStatuses ??= []).push({ a: pid(s.a), b: pid(s.b), status: s.set, eventId: this.activeEvent });
       return true;
     }
     if ('mood' in e) {
