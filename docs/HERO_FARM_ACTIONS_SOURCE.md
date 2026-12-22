@@ -1,0 +1,8 @@
+# Farmer plant / harvest — source art (candidate)
+Original two source sheets, 6 columns × 8 rows, 48 poses per hero. These are deliberately NOT public/assets runtime sheets.
+- docs/art/hero_male_farm_actions_source.png — 1087×1447 RGBA
+- docs/art/hero_female_farm_actions_source.png — 1087×1446 RGBA
+- First four rows planting down, left, right, up; last four harvest same directions. Source pose silhouettes differ slightly from base; compare to approved base at 1×/3×, preserve exact base idle and final stance. Some alpha fringe and varying frame position may need cleanup; do not use sheet by simply uniformly resizing the whole PNG.
+- Claude: segment each cell individually, keep consistent feet pivot at (16,44) in the 32×48 output, normalize body size against actual standing sprite, nearest-neighbor with hard pixel edges. 256×384 final sheet with 8 columns (last two transparent); use existing asset paths from ASSET_REQUESTS.md and ANIMATION_SPEC.md §4. Keep boots fixed, hands directed at target tile, no drifting. Match action event at frame index 3; if generated planting contact appears late, reorder/refine action pose, not event timing. Do not create static baked crop outside the hero's hands; harvest icon uses actual item. No changes to base 256×1632.
+- QA: verify 48 nonempty frames, 16 empty columns/cells, same pivots, each direction, no gray fringe, no frame clipping, both skins match original palette, actual plant/harvest spends resources once on contact, save-load and keyboard/touch. If art cannot be aligned without visible changes to identity, leave fallback and report exact issue; request revised source. Do not claim assets integrated until verified.
+- Farmwear overlays and trade/shipping report panels remain outstanding.

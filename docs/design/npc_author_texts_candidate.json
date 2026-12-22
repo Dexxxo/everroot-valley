@@ -1,0 +1,309 @@
+{
+  "status": "design_candidate_not_runtime",
+  "baseline": "b793f10a5481d8012b74a67b5485af4429f443db",
+  "instructions": "Селекторы по ID и метке, не по индексу; old нужен для проверки конфликта. Переписать только text/summary/gossip, не условия, действия или разрешения знания. Не дублировать альтернативы из 06.3. Патч встраивает Claude.",
+  "replacements": [
+    {
+      "path": "public/data/dialogues/settlement.json",
+      "select": {
+        "scriptId": "dialogue.thomas.talk",
+        "afterLabel": "t_friend",
+        "op": "say",
+        "character": "npc.thomas",
+        "field": "text"
+      },
+      "old": "Мы хорошо ладим. Но я к людям привыкаю не сразу — давайте не торопиться.",
+      "new": "Мало знакомы пока. Я не тороплю ни семена, ни людей. Давайте ещё повидаемся."
+    },
+    {
+      "path": "public/data/dialogues/settlement.json",
+      "select": {
+        "scriptId": "dialogue.thomas.talk",
+        "afterLabel": "t_friend_yes",
+        "op": "say",
+        "character": "npc.thomas",
+        "field": "text"
+      },
+      "old": "Друзья? Раз уж вы спросили — да. Только скидок всё равно не будет.",
+      "new": "С вами можно иметь дело не только у прилавка. Да, пожалуй, мы друзья."
+    },
+    {
+      "path": "public/data/dialogues/settlement.json",
+      "select": {
+        "scriptId": "dialogue.thomas.talk",
+        "afterLabel": "t_close",
+        "op": "say",
+        "character": "npc.thomas",
+        "field": "text"
+      },
+      "old": "Вы мне дороги, правда. Но таких, как говорится, ближе некуда, у меня по пальцам пересчитать. Дайте время.",
+      "new": "Серьёзные слова. Давайте сперва дадим им немного времени, как хорошему урожаю."
+    },
+    {
+      "path": "public/data/dialogues/settlement.json",
+      "select": {
+        "scriptId": "dialogue.thomas.talk",
+        "afterLabel": "t_close_yes",
+        "op": "say",
+        "character": "npc.thomas",
+        "field": "text"
+      },
+      "old": "Если однажды понадобится помощь — в любое время, даже когда лавка закрыта. Вот так.",
+      "new": "Помните, как в первый раз пришли за семенами? Теперь я жду не покупателя, а старого друга."
+    },
+    {
+      "path": "public/data/dialogues/settlement.json",
+      "select": {
+        "scriptId": "dialogue.village_head.talk",
+        "afterLabel": "o_friend",
+        "op": "say",
+        "character": "npc.village_head",
+        "field": "text"
+      },
+      "old": "Друзья — слово, которое я записываю в книгу не сразу. Дайте мне ещё сезон.",
+      "new": "Знакомство у нас хорошее. Но дружбу я не назначаю распоряжением. Пусть вырастет сама."
+    },
+    {
+      "path": "public/data/dialogues/settlement.json",
+      "select": {
+        "scriptId": "dialogue.village_head.talk",
+        "afterLabel": "o_friend_yes",
+        "op": "say",
+        "character": "npc.village_head",
+        "field": "text"
+      },
+      "old": "Пожалуй, да. Записываю: «друг». Чернилами, не карандашом.",
+      "new": "Знаете, я стал радоваться, когда вижу вас на площади. Так что да — друзья."
+    },
+    {
+      "path": "public/data/dialogues/settlement.json",
+      "select": {
+        "scriptId": "dialogue.village_head.talk",
+        "afterLabel": "o_close",
+        "op": "say",
+        "character": "npc.village_head",
+        "field": "text"
+      },
+      "old": "Близкий друг — строка, которую я пишу раз в несколько лет. Пусть пока полежит черновиком.",
+      "new": "Много лет веду летопись и знаю цену таким словам. Пока оставим эту строку пустой."
+    },
+    {
+      "path": "public/data/dialogues/settlement.json",
+      "select": {
+        "scriptId": "dialogue.village_head.talk",
+        "afterLabel": "o_close_yes",
+        "op": "say",
+        "character": "npc.village_head",
+        "field": "text"
+      },
+      "old": "Записываю чернилами и подчёркиваю. Если понадобится совет — моя дверь для вас открыта.",
+      "new": "В летописи города есть официальные имена. А есть люди, которых вспоминаешь с благодарностью. Вы — из вторых."
+    },
+    {
+      "path": "public/data/dialogues/faris_selin.json",
+      "select": {
+        "scriptId": "dialogue.irvin.talk",
+        "afterLabel": "i_friend",
+        "op": "say",
+        "character": "npc.irvin",
+        "field": "text"
+      },
+      "old": "Я в Эвервуде гость. Дружбу не подписывают за один приезд — давайте ещё поговорим.",
+      "new": "В Валемонте многие путают знакомство с дружбой. Мне хотелось бы не повторять их ошибку."
+    },
+    {
+      "path": "public/data/dialogues/faris_selin.json",
+      "select": {
+        "scriptId": "dialogue.irvin.talk",
+        "afterLabel": "i_friend_yes",
+        "op": "say",
+        "character": "npc.irvin",
+        "field": "text"
+      },
+      "old": "Друзья — да. В Валемонте это слово стоит дороже любой картины, имейте в виду.",
+      "new": "Я привык обсуждать с людьми картины. С вами интересно говорить и обо всём остальном. Согласен."
+    },
+    {
+      "path": "public/data/dialogues/faris_selin.json",
+      "select": {
+        "scriptId": "dialogue.irvin.talk",
+        "afterLabel": "i_close",
+        "op": "say",
+        "character": "npc.irvin",
+        "field": "text"
+      },
+      "old": "Вы мне симпатичны. Но близость — это договорённость, которую я привык проверять временем.",
+      "new": "Это больше, чем хороший разговор. Я предпочёл бы судить по тому, как мы понимаем друг друга со временем."
+    },
+    {
+      "path": "public/data/dialogues/faris_selin.json",
+      "select": {
+        "scriptId": "dialogue.irvin.talk",
+        "afterLabel": "i_close_yes",
+        "op": "say",
+        "character": "npc.irvin",
+        "field": "text"
+      },
+      "old": "Хорошо. Вы — тот, кому я покажу свои старые холсты. Таких людей двое, теперь трое.",
+      "new": "В галерее есть каталог для гостей, а есть рабочая тетрадь, где не всё идеально. С вами я бы с удовольствием обсудил и её."
+    },
+    {
+      "path": "public/data/social.json",
+      "select": {
+        "jsonPath": "friendship.profiles['npc.thomas'].cues.apologyAccepted"
+      },
+      "old": "Ладно. Слова — это начало. Посмотрим, как пойдёт дальше.",
+      "new": "Ладно, разговор состоялся. Теперь давайте решим, что можно поправить."
+    },
+    {
+      "path": "public/data/social.json",
+      "select": {
+        "jsonPath": "friendship.profiles['npc.faris'].cues.apologyAccepted"
+      },
+      "old": "Принято. Но слова словами — посмотрим по делу.",
+      "new": "Хорошо, что вы пришли и сказали это прямо. Осталось найти решение."
+    },
+    {
+      "path": "public/data/social.json",
+      "select": {
+        "jsonPath": "friendship.profiles['npc.selin'].cues.apologyAccepted"
+      },
+      "old": "Спасибо, что сказали. Мне правда было важно это услышать.",
+      "new": "Спасибо, что выслушали меня. Я готова обсудить, как исправить случившееся."
+    },
+    {
+      "path": "public/data/social.json",
+      "select": {
+        "jsonPath": "friendship.profiles['npc.irvin'].cues.apologyAccepted"
+      },
+      "old": "Извинения приняты. Остальное покажут договорённости.",
+      "new": "Извинения принимаю. Теперь обсудим, как исправить последствия."
+    },
+    {
+      "path": "public/data/social.json",
+      "select": {
+        "jsonPath": "friendship.profiles['npc.village_head'].cues.apologyAccepted"
+      },
+      "old": "Хорошо, что вы пришли сами. Запишу и это — но дело ещё не закрыто.",
+      "new": "Вы признали, что произошло. Это важная строка, но дело ещё не закрыто."
+    },
+    {
+      "path": "public/data/social.json",
+      "select": {
+        "autonomousId": "auto.thomas_olden.assortment",
+        "effectIndex": 1,
+        "effectType": "memory",
+        "field": "summary"
+      },
+      "old": "Обсуждали с Томасом, какие семена завезти к следующему сезону.",
+      "new": "С Томасом сверили список семян: нужны и быстрые культуры, и те, что переживут сухую неделю."
+    },
+    {
+      "path": "public/data/social.json",
+      "select": {
+        "autonomousId": "auto.thomas_olden.assortment",
+        "effectIndex": 2,
+        "effectType": "log",
+        "field": "text"
+      },
+      "old": "Ольден переждал дождь в лавке Томаса: вдвоём спорили, какие семена завезти к следующему сезону.",
+      "new": "Ольден и Томас разложили на прилавке каталоги семян. Один ратовал за надёжность, второй — за выбор."
+    },
+    {
+      "path": "public/data/social.json",
+      "select": {
+        "autonomousId": "auto.thomas_olden.assortment",
+        "field": "gossip"
+      },
+      "old": "Говорят, Ольден с Томасом полдня просидели над каталогом семян, пока шёл дождь.",
+      "new": "В лавке обсуждали семена на новый сезон. Похоже, Томас и Ольден готовят обновление ассортимента.",
+      "guard": "Не сообщать герою без допустимого источника 06.1; private memory не передаётся. Если источника нет, подавить gossip."
+    },
+    {
+      "path": "public/data/social.json",
+      "select": {
+        "autonomousId": "auto.faris_thomas.sign",
+        "effectIndex": 1,
+        "effectType": "memory",
+        "field": "summary"
+      },
+      "old": "Фарис предложил поправить буквы на вывеске лавки.",
+      "new": "Фарис посоветовал выделить буквы вывески, чтобы её было видно с площади."
+    },
+    {
+      "path": "public/data/social.json",
+      "select": {
+        "autonomousId": "auto.faris_thomas.sign",
+        "effectIndex": 2,
+        "effectType": "log",
+        "field": "text"
+      },
+      "old": "Вечером на площади Фарис долго разглядывал вывеску Томаса и предложил поправить буквы.",
+      "new": "Фарис прищурился, глядя на вывеску. Томас предложил ему сначала выбрать красивый шрифт, а потом взять кисть."
+    },
+    {
+      "path": "public/data/social.json",
+      "select": {
+        "autonomousId": "auto.faris_thomas.sign",
+        "field": "gossip"
+      },
+      "old": "Фарис, говорят, снова критиковал вывеску семенной лавки. Томас делает вид, что не слышит.",
+      "new": "Томас с Фарисом затеяли спор о вывеске. Интересно, кто в итоге возьмёт кисть.",
+      "guard": "Не сообщать герою без допустимого источника 06.1; private memory не передаётся. Если источника нет, подавить gossip."
+    }
+  ],
+  "addSmallTalk": [
+    {
+      "resident": "npc.thomas",
+      "line": {
+        "id": "thomas.small.17",
+        "topic": "evening",
+        "when": {
+          "node": "plaza",
+          "period": "evening"
+        },
+        "text": "После закрытия лавки у меня наконец есть время посчитать не выручку, а облака.",
+        "emotion": "happy"
+      }
+    },
+    {
+      "resident": "npc.thomas",
+      "line": {
+        "id": "thomas.small.18",
+        "topic": "evening",
+        "when": {
+          "node": "plaza",
+          "period": "evening"
+        },
+        "text": "Вечером площадь другая. С утра все спешат, а сейчас даже фонари будто не торопятся.",
+        "emotion": "thoughtful"
+      }
+    },
+    {
+      "resident": "npc.thomas",
+      "line": {
+        "id": "thomas.small.19",
+        "topic": "evening",
+        "when": {
+          "node": "plaza",
+          "period": "evening"
+        },
+        "text": "Без списков и каталогов тоже можно провести четверть часа. Попробуйте как-нибудь.",
+        "emotion": "neutral"
+      }
+    },
+    {
+      "resident": "npc.thomas",
+      "line": {
+        "id": "thomas.small.20",
+        "topic": "evening",
+        "when": {
+          "node": "plaza",
+          "period": "evening"
+        },
+        "text": "Вон тот угол площади хорош для скамейки. Не всё в городе должно приносить выручку.",
+        "emotion": "thoughtful"
+      }
+    }
+  ]
+}
