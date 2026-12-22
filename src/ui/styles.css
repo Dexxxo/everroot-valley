@@ -1757,6 +1757,40 @@ body.touch .touch-controls {
   translate: -50% 0;
 }
 
+/* Реплики жителей рядом (этап 06.3): над панелью инструментов, не перехватывает ввод. */
+.ambient-talk {
+  position: fixed;
+  left: 50%;
+  bottom: calc(118px + var(--safe-bottom, 0px));
+  translate: -50% 8px;
+  max-width: min(560px, 80vw);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--cream);
+  background: rgba(51, 26, 20, 0.78);
+  opacity: 0;
+  transition:
+    opacity 250ms ease,
+    translate 250ms ease;
+  z-index: 55;
+  pointer-events: none;
+  text-align: center;
+}
+
+.ambient-talk.on {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (max-height: 480px) {
+  .ambient-talk {
+    bottom: calc(84px + var(--safe-bottom, 0px));
+    font-size: 13px;
+  }
+}
+
 /* ---------- Пометка технической сборки ---------- */
 .stub-root {
   position: fixed;

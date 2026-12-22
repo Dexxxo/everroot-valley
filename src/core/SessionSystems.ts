@@ -96,6 +96,15 @@ export class SessionSystems {
       meetings: () => this.meetingsForTick(),
       present: (npc) => this.presenceAt(npc),
       playerAt: () => ({ map: session.mapId, x: session.position.x, y: session.position.y }),
+      scheduled: (npc, minute) => {
+        const p = this.presenceAt(npc, minute);
+        return p && { ...p, activity: this.npcs.goalAt(npc, minute).activity };
+      },
+      actual: (npc) => {
+        const st = this.npcs.state(npc);
+        return st && { node: st.node, activity: st.activity, map: st.map, x: st.x, y: st.y, hidden: st.hidden, moving: st.route.length > 0 };
+      },
+      festivalsToday: () => (this.events ? this.events.config.festivals.filter((f) => this.events.isToday(f.id)).map((f) => f.id) : []),
     });
     this.events = new EventSystem(content.events, {
       scheduler: this.npcs,
@@ -342,6 +351,8 @@ export class SessionSystems {
     }
     // Встречи жителей за этот день — до смены календаря (расписание, погода, праздник дня).
     this.dayMeetings = { day: ended, list: this.computeMeetings() };
+    // Живые встречи 06.3: состоявшиеся подтверждаются, недоигранные отменяются (без перемотки).
+    await this.social.townFinish(s.clock.displayMinute);
     // Рост с учётом полива.
     const growth = this.farming.growDay();
     // Календарь и сезон.
@@ -367,6 +378,8 @@ export class SessionSystems {
     this.friendship.dailyTick();
     // Жители просыпаются дома.
     this.npcs.startDay(s.clock.displayMinute);
+    // План встреч нового дня — по его расписанию, погоде и праздникам.
+    this.social.planTown();
     // Задания, открытия, почта.
     this.evaluateUnlocks();
     const letters = this.deliverMail();

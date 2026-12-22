@@ -230,7 +230,7 @@ const LINE_KEYS = { activity: null, node: null, season: ['spring', 'summer', 'au
 const lineIds = new Set();
 const lineNotes = [];
 const npcsData = data('npcs.json');
-const eventNpcBlocks = (data('events.json').events ?? []).flatMap((e) => Object.entries(e.npcs ?? {}));
+const eventNpcBlocks = (data('events.json').festivals ?? []).flatMap((e) => Object.entries(e.npcs ?? {}));
 for (const r of social.residents) {
   const npcDef = npcsData.npcs.find((n) => n.id === r.id);
   const acts = new Set((npcDef ? [npcDef.schedule, ...(npcDef.variants ?? []).map((v) => v.schedule)].flat() : []).map((e) => e.activity).filter(Boolean));
@@ -283,6 +283,31 @@ if (fr) {
     if (!d.event) err(`${where}: у поступка ${d.type} нет id события`);
   }
 }
+// Этап 06.3: встречи жителей по расписаниям.
+const tl = social.townLife;
+if (tl) {
+  const festIds = new Set((data('events.json').festivals ?? []).map((f) => f.id));
+  const autoIds = new Set(social.autonomous.map((a) => a.id));
+  if (!decisionIds.has(tl.decision)) err(`townLife: нет вида решения ${tl.decision}`);
+  const seenT = new Set();
+  for (const t of tl.templates) {
+    if (seenT.has(t.id)) err(`townLife: повтор шаблона ${t.id}`);
+    seenT.add(t.id);
+    if (t.actors.length !== 2) err(`${t.id}: нужно ровно два участника`);
+    for (const a of t.actors) {
+      if (!residentIds.has(a.npc)) err(`${t.id}: неизвестный житель ${a.npc}`);
+      const def = npcsData.npcs.find((n) => n.id === a.npc);
+      const evNodes = new Set(eventNpcBlocks.filter(([id]) => id === a.npc).flatMap(([, b]) => Object.keys(b.nodes ?? {})));
+      for (const n of a.nodes) if (def && !def.nodes[n] && !evNodes.has(n)) err(`${t.id}: у ${a.npc} нет узла ${n}`);
+    }
+    if (t.festival && !festIds.has(t.festival)) err(`${t.id}: неизвестный праздник ${t.festival}`);
+    if (t.extendsExisting && !autoIds.has(t.extendsExisting)) err(`${t.id}: нет события ${t.extendsExisting}`);
+    for (const l of t.lines) if (!t.actors.some((a) => a.npc === l.speaker)) err(`${t.id}: реплика не участника ${l.speaker}`);
+    for (const e of t.effects) for (const v of Object.values(e.delta)) if (Math.abs(v) > tl.policy.maxDeltaPerDirectionPerEvent) err(`${t.id}: сдвиг больше ${tl.policy.maxDeltaPerDirectionPerEvent}`);
+    if (hhmm(t.window.start) + t.window.durationMinutes > hhmm(t.window.end)) err(`${t.id}: окно короче встречи`);
+  }
+}
+function hhmm(x) { const [h, m] = x.split(':').map(Number); return h * 60 + m; }
 if (lineNotes.length) console.log(`Реплики без подходящего места/занятия (не выберутся): ${lineNotes.join('; ')}`);
 for (const ev of social.autonomous) {
   for (const id of ev.pair) if (!residentIds.has(id)) err(`${ev.id}: неизвестный житель ${id}`);

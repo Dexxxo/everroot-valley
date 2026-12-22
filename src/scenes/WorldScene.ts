@@ -497,6 +497,9 @@ export class WorldScene implements Scene {
         line: line ? { id: line.id, text: interpolate(line.text, ctx.vars), emotion: line.emotion } : null,
       },
     };
+    // Разговор с героем прерывает встречу жителей (этап 06.3) и не даёт её начать.
+    this.sys.social.busy.add(id);
+    for (const p of this.sys.social.townInterrupt(id)) this.npcs.setTalking(p.a === id ? p.b : p.a, false);
     this.npcs.setTalking(id, true, { x: this.player.motor.x, y: this.player.motor.y });
     try {
       // Подарок: предмет в руке и житель с профилем — сначала спросить.
@@ -511,6 +514,7 @@ export class WorldScene implements Scene {
       }
     } finally {
       this.npcs.setTalking(id, false);
+      this.sys.social.busy.delete(id);
       s.extraVars = {};
       s.world.setFlag(`${id}.lastTalkDay`, today);
       this.sys.updateQuests();
@@ -891,7 +895,38 @@ export class WorldScene implements Scene {
     if (regen.mana) sys.stats.restore('mana', regen.mana);
     sys.magic.tick(10);
     if (minute % 60 === 0) sys.evaluateUnlocks();
+    void this.townTick(minute);
     this.hud.update(this.lighting.phaseAt(this.session.clock.displayMinute));
+  }
+
+  /** Встречи жителей (этап 06.3): не останавливают время; герой видит их, если рядом. */
+  private townShown = new Set<string>();
+  private async townTick(minute: number): Promise<void> {
+    const r = await this.sys.social.townTick(minute);
+    for (const p of r.started) {
+      if (this.sys.npcs.state(p.a)?.map !== this.map.id) continue;
+      const a = this.sys.npcs.state(p.a)!;
+      const b = this.sys.npcs.state(p.b)!;
+      this.npcs.setTalking(p.a, true, { x: b.x, y: b.y });
+      this.npcs.setTalking(p.b, true, { x: a.x, y: a.y });
+      if (p.witnessed) void this.showTownLines(p.id, p.template);
+    }
+    for (const p of [...r.completed, ...r.cancelled]) {
+      this.npcs.setTalking(p.a, false);
+      this.npcs.setTalking(p.b, false);
+    }
+  }
+
+  /** Короткая сцена между жителями — ненавязчивыми подписями, без окна диалога. */
+  private async showTownLines(planId: string, template: string): Promise<void> {
+    if (this.townShown.has(planId)) return;
+    this.townShown.add(planId);
+    for (const l of this.sys.social.townLines(template)) {
+      if (this.modal !== 'none') return;
+      const name = this.sys.social.resident(l.speaker)?.name ?? '';
+      this.game.ambient(name, l.text, 2600);
+      await new Promise((res) => window.setTimeout(res, 2800));
+    }
   }
 
   private checkZones(): void {

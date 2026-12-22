@@ -233,6 +233,8 @@ export interface SocialConfig {
   ties: TieData[];
   autonomous: AutonomousEvent[];
   arcs: ArcData[];
+  /** Самостоятельная жизнь города: встречи жителей по расписаниям (этап 06.3). */
+  townLife?: TownLifeConfig;
   /** Развитие отношений героя с жителями (этап 06.2). */
   friendship?: import('./FriendshipSystem').FriendshipConfig;
 }
@@ -247,6 +249,79 @@ export interface SocialLogEntry {
   /** Событие без героя: скрыто в дневнике, пока герой о нём не услышит (этап 06.1). */
   hidden?: boolean;
   eventId?: string;
+}
+
+/** Этап 06.3: шаблон встречи двух жителей по их настоящему расписанию. */
+export interface TownTemplate {
+  id: string;
+  title: string;
+  actors: { npc: string; nodes: string[]; activities: string[] }[];
+  window: { start: string; end: string; durationMinutes: number };
+  mode: 'nearby' | 'appointment';
+  priority: number;
+  chance: number;
+  cooldownDays: number;
+  scope: 'private' | 'shareable';
+  effects: { from: string; to: string; delta: Partial<Record<RelationshipStat, number>> }[];
+  lines: { speaker: string; emotion?: string; text: string }[];
+  summary: string;
+  weather?: string[];
+  weekdays?: number[];
+  festival?: string;
+  maxDistance: number;
+  requiresStatusAny?: string[];
+  requiresNoUnresolvedSeriousConflict?: boolean;
+  /** Другое представление уже действующего автономного события: его эффекты, id, история и пауза. */
+  extendsExisting?: string;
+  /** Выключен до реальной поддержки (партия в шашки). */
+  enabled?: boolean;
+}
+
+export interface TownLifeConfig {
+  policy: { ordinaryDailyCap: number; ordinaryPerNpcDailyCap: number; ordinaryPerPairDailyCap: number; minCooldownDays: number; maxDeltaPerDirectionPerEvent: number };
+  /** Решение жителя «поговорить сейчас» (нейтральное, не сюжетное). */
+  decision: string;
+  /** Встреча видна герою, если он на той же карте не дальше этого (px). */
+  witnessRadius: number;
+  templates: TownTemplate[];
+}
+
+export type TownPlanStatus = 'planned' | 'active' | 'completed' | 'cancelled';
+
+export interface TownPlan {
+  /** Устойчивый id события: шаблон (или продолжаемое событие) + абсолютный день. */
+  id: string;
+  template: string;
+  a: string;
+  b: string;
+  start: number;
+  end: number;
+  duration: number;
+  status: TownPlanStatus;
+  startedAt?: number;
+  witnessed?: boolean;
+  reason?: string;
+}
+
+/** Где житель по расписанию в заданную минуту (с вариантами, погодой и праздником дня). */
+export interface ScheduledSpot {
+  node: string;
+  activity?: string;
+  map: string;
+  x: number;
+  y: number;
+  hidden: boolean;
+}
+
+/** Где житель фактически сейчас (симуляция расписания). */
+export interface ActualSpot extends ScheduledSpot {
+  moving: boolean;
+}
+
+export interface TownTickResult {
+  started: TownPlan[];
+  completed: TownPlan[];
+  cancelled: TownPlan[];
 }
 
 export interface GossipEntry {
@@ -289,6 +364,8 @@ export interface SocialState {
   lines?: Record<string, { recent: string[]; lastDay: number; rot: number }>;
   /** Транзакция дня: выполненные шаги закрытого дня (повтор и сбой не дублируют эффекты). */
   dayTx?: { day: number; done: string[] };
+  /** Встречи жителей текущего дня и последние дни шаблонов (этап 06.3). */
+  town?: { day: number; plans: TownPlan[]; last: Record<string, number> };
   /** Статусы, поставленные событием без героя: скрыты в дневнике до слуха (этап 06.2). */
   hiddenStatuses?: { a: string; b: string; status: string; eventId: string }[];
 }
@@ -335,6 +412,12 @@ export interface SocialDeps {
   present?: (npc: string) => Presence | undefined;
   /** Где герой сейчас. */
   playerAt?: () => { map: string; x: number; y: number };
+  /** Этап 06.3: место жителя по расписанию в минуту текущего дня. */
+  scheduled?: (npc: string, minute: number) => ScheduledSpot | undefined;
+  /** Этап 06.3: фактическое место жителя сейчас. */
+  actual?: (npc: string) => ActualSpot | undefined;
+  /** Этап 06.3: праздники сегодня. */
+  festivalsToday?: () => string[];
 }
 
 export interface RememberQuery {
@@ -715,6 +798,8 @@ export class SocialSystem implements ScriptExtension {
         const ra = this.residentsById.get(tie.a);
         const rb = this.residentsById.get(tie.b);
         if (!ra || !rb || !this.met(tie.a, tie.b)) continue;
+        // Встреча 06.3 этой пары уже дала свой небольшой сдвиг — без второго дрейфа.
+        if (this.townMetPair(tie.a, tie.b, t - 1)) continue;
         const compat = compatibility(ra.personality, rb.personality);
         for (const [from, to] of [
           [tie.a, tie.b],
@@ -732,10 +817,16 @@ export class SocialSystem implements ScriptExtension {
     // 2. Автономные события.
     const fired: string[] = [];
     const ctx = this.deps.scriptContext();
+    const presented = new Set((this.config.townLife?.templates ?? []).map((x) => x.extendsExisting).filter(Boolean));
+    const pairKey = (p: [string, string]) => [...p].sort().join('|');
     for (const ev of this.config.autonomous) {
       const key = `auto:${ev.id}`;
       if (step(key)) continue;
       if (!tx.done.includes(`${key}:begin`)) {
+        // Событие, которое показывается живой встречей 06.3, проходит только там.
+        if (presented.has(ev.id)) continue;
+        // У одной пары за день не больше одного события (ссора и примирение не совпадут).
+        if (this.config.autonomous.some((x) => x !== ev && tx.done.includes(`auto:${x.id}:begin`) && pairKey(x.pair) === pairKey(ev.pair))) continue;
         const last = this.state.autonomous[ev.id];
         if (last !== undefined && (ev.once || t - last < (ev.cooldownDays ?? 1))) continue;
         if (ev.when && !evaluateCondition(ev.when, ctx)) continue;
@@ -801,6 +892,237 @@ export class SocialSystem implements ScriptExtension {
       for (const g of this.state.gossip) if (g.knownBy && g.scope !== 'private' && g.knownBy.includes(from) && !g.knownBy.includes(to)) g.knownBy.push(to);
     }
     return n;
+  }
+
+  // ---------- Жизнь города: встречи жителей по расписаниям (этап 06.3) ----------
+
+  /** Жители, занятые разговором с героем: встреча с ними не начинается и прерывается. */
+  readonly busy = new Set<string>();
+
+  private townState(): NonNullable<SocialState['town']> {
+    return (this.state.town ??= { day: 0, plans: [], last: {} });
+  }
+
+  /** Пара действительно провела встречу 06.3 в этот день. */
+  townMetPair(a: string, b: string, day: number): boolean {
+    const st = this.state.town;
+    return !!st && st.day === day && st.plans.some((p) => p.status === 'completed' && ((p.a === a && p.b === b) || (p.a === b && p.b === a)));
+  }
+
+  /** Серьёзная размолвка пары: обида ≥ 30 в любую сторону или раздельная жизнь. */
+  private pairStrained(a: string, b: string): boolean {
+    const rel = this.deps.relationships;
+    return (rel.peek(a, b)?.stats.resentment ?? 0) >= 30 || (rel.peek(b, a)?.stats.resentment ?? 0) >= 30 || rel.has(a, b, 'separated' as RelationshipStatus) || rel.has(a, b, 'ex' as RelationshipStatus);
+  }
+
+  private lastOf(t: TownTemplate): number | undefined {
+    const st = this.townState();
+    const own = st.last[t.id];
+    const ext = t.extendsExisting ? this.state.autonomous[t.extendsExisting] : undefined;
+    return [own, ext].filter((x): x is number => x !== undefined).sort((x, y) => y - x)[0];
+  }
+
+  private spotFits(spot: ScheduledSpot | undefined, actor: TownTemplate['actors'][number]): spot is ScheduledSpot {
+    return !!spot && !spot.hidden && actor.nodes.includes(spot.node) && (!actor.activities.length || actor.activities.includes(spot.activity ?? ''));
+  }
+
+  /**
+   * План встреч на сегодня: по шаблонам и настоящему расписанию (варианты, погода, праздник).
+   * Окно должно вмещать встречу целиком, оба на своих местах, на одной карте и рядом; оба
+   * согласны (нейтральное решение), бросок по шаблону и дню. Обычных — не больше 2 в день,
+   * 1 на жителя и пару; пауза шаблона. Праздник подавляет обычные встречи. Ничего не начисляет.
+   */
+  planTown(): TownPlan[] {
+    const cfg = this.config.townLife;
+    const st = this.townState();
+    const day = this.today;
+    if (st.day === day) return st.plans;
+    st.day = day;
+    st.plans = [];
+    if (!cfg || !this.deps.scheduled) return st.plans;
+    const cal = this.deps.calendar();
+    const fests = this.deps.festivalsToday?.() ?? [];
+    const seed = this.deps.seed();
+    const cands: TownPlan[] = [];
+    const prio = new Map<string, number>();
+    for (const t of cfg.templates) {
+      if (t.enabled === false || t.mode !== 'nearby' || t.actors.length !== 2) continue;
+      if (t.festival ? !fests.includes(t.festival) : fests.length > 0) continue;
+      if (t.weather && !t.weather.includes(cal.weather ?? "")) continue;
+      if (t.weekdays && !t.weekdays.includes(cal.weekday ?? -1)) continue;
+      const [A, B] = t.actors;
+      if (!this.residentsById.has(A.npc) || !this.residentsById.has(B.npc)) continue;
+      if (t.requiresStatusAny && !t.requiresStatusAny.some((s) => this.deps.relationships.has(A.npc, B.npc, s as RelationshipStatus))) continue;
+      if (t.requiresNoUnresolvedSeriousConflict && this.pairStrained(A.npc, B.npc)) continue;
+      const last = this.lastOf(t);
+      const cd = Math.max(t.cooldownDays, cfg.policy.minCooldownDays);
+      if (last !== undefined && day - last < cd) continue;
+      if (hashRoll(seed, `town|${t.id}|${day}`) > t.chance) continue;
+      const from = hhmm(t.window.start);
+      const to = hhmm(t.window.end);
+      const dur = t.window.durationMinutes;
+      let slot = -1;
+      for (let m = from; m + dur <= to && slot < 0; m += 2) {
+        const ok = [m, m + dur].every((x) => {
+          const a = this.deps.scheduled!(A.npc, x);
+          const b = this.deps.scheduled!(B.npc, x);
+          return this.spotFits(a, A) && this.spotFits(b, B) && a.map === b.map && Math.hypot(a.x - b.x, a.y - b.y) <= t.maxDistance;
+        });
+        if (ok) slot = m;
+      }
+      if (slot < 0) continue;
+      if (!(this.decide(A.npc, B.npc, cfg.decision) && this.decide(B.npc, A.npc, cfg.decision))) continue;
+      const id = `${t.extendsExisting ?? t.id}@${day}`;
+      cands.push({ id, template: t.id, a: A.npc, b: B.npc, start: slot, end: to, duration: dur, status: 'planned' });
+      prio.set(t.id, t.priority);
+    }
+    cands.sort((x, y) => (prio.get(y.template)! - prio.get(x.template)!) || x.template.localeCompare(y.template));
+    const perNpc = new Map<string, number>();
+    const pairs = new Set<string>();
+    const ids = new Set<string>();
+    let ordinary = 0;
+    for (const c of cands) {
+      const t = cfg.templates.find((x) => x.id === c.template)!;
+      const pk = [c.a, c.b].sort().join('|');
+      if (ids.has(c.id) || pairs.has(pk)) continue;
+      if ((perNpc.get(c.a) ?? 0) >= cfg.policy.ordinaryPerNpcDailyCap || (perNpc.get(c.b) ?? 0) >= cfg.policy.ordinaryPerNpcDailyCap) continue;
+      if (!t.festival && ordinary >= cfg.policy.ordinaryDailyCap) continue;
+      if (!t.festival) ordinary++;
+      ids.add(c.id);
+      pairs.add(pk);
+      perNpc.set(c.a, (perNpc.get(c.a) ?? 0) + 1);
+      perNpc.set(c.b, (perNpc.get(c.b) ?? 0) + 1);
+      st.plans.push(c);
+    }
+    return st.plans;
+  }
+
+  /** Оба участника фактически на местах, не в пути, не заняты разговором с героем. */
+  private townReady(p: TownPlan, t: TownTemplate): boolean {
+    const [A, B] = t.actors;
+    const a = this.deps.actual?.(p.a);
+    const b = this.deps.actual?.(p.b);
+    if (!a || !b || a.moving || b.moving || this.busy.has(p.a) || this.busy.has(p.b)) return false;
+    return this.spotFits(a, A) && this.spotFits(b, B) && a.map === b.map && Math.hypot(a.x - b.x, a.y - b.y) <= t.maxDistance;
+  }
+
+  /**
+   * Ход часов (каждые 10 игровых минут): начать запланированные встречи, если оба на месте;
+   * завершить по прошествии времени; отменить, если окно прошло, кто-то ушёл или герой
+   * заговорил с участником. Итог подтверждается только при завершении.
+   */
+  async townTick(minute: number): Promise<TownTickResult> {
+    const res: TownTickResult = { started: [], completed: [], cancelled: [] };
+    const cfg = this.config.townLife;
+    if (!cfg) return res;
+    const plans = this.planTown();
+    for (const p of plans) {
+      const t = cfg.templates.find((x) => x.id === p.template);
+      if (!t) continue;
+      if (p.status === 'planned' && minute >= p.start) {
+        if (minute > p.end) this.cancelTown(p, 'missed', res);
+        else if (this.townReady(p, t)) {
+          p.status = 'active';
+          p.startedAt = minute;
+          const at = this.deps.playerAt?.();
+          const sa = this.deps.actual?.(p.a);
+          p.witnessed = !!at && !!sa && at.map === sa.map && Math.hypot(at.x - sa.x, at.y - sa.y) <= cfg.witnessRadius;
+          res.started.push(p);
+        }
+      }
+      if (p.status === 'active' && p.startedAt !== minute) {
+        // Время встречи вышло — итог (расписание держало обоих на месте всё окно);
+        // раньше срока кто-то ушёл — встреча не состоялась.
+        if (minute >= p.startedAt! + p.duration) {
+          await this.completeTown(p, t);
+          res.completed.push(p);
+        } else if (!this.townReady(p, t)) this.cancelTown(p, 'interrupted', res);
+      }
+    }
+    return res;
+  }
+
+  private cancelTown(p: TownPlan, reason: string, res?: TownTickResult): void {
+    p.status = 'cancelled';
+    p.reason = reason;
+    res?.cancelled.push(p);
+  }
+
+  /** Герой заговорил с жителем: его встреча прерывается без последствий. */
+  townInterrupt(npc: string): TownPlan[] {
+    const out: TownPlan[] = [];
+    for (const p of this.state.town?.plans ?? []) if (p.status === 'active' && (p.a === npc || p.b === npc)) this.cancelTown(p, 'interrupted'), out.push(p);
+    return out;
+  }
+
+  /**
+   * Конец дня (до смены календаря): идущая встреча, которой хватило времени, завершается;
+   * остальные отменяются — время не перематывается, несостоявшееся не становится новостью.
+   */
+  async townFinish(minute: number): Promise<void> {
+    const cfg = this.config.townLife;
+    const st = this.state.town;
+    if (!cfg || !st || st.day !== this.today) return;
+    for (const p of st.plans) {
+      if (p.status === 'active' && minute >= p.startedAt! + p.duration) await this.completeTown(p, cfg.templates.find((x) => x.id === p.template)!);
+      else if (p.status === 'planned' || p.status === 'active') this.cancelTown(p, 'day_ended');
+    }
+  }
+
+  /**
+   * Итог встречи — ровно один раз на id события: маленький сдвиг (не больше 1 в каждую
+   * сторону) или эффекты продолжаемого авторского события, память участников, запись
+   * дневника (скрыта, если герой не видел), слух — только если разговор не личный.
+   */
+  private async completeTown(p: TownPlan, t: TownTemplate): Promise<void> {
+    const st = this.townState();
+    if (p.status === 'completed') return;
+    p.status = 'completed';
+    st.last[t.id] = this.today;
+    const ext = t.extendsExisting ? this.config.autonomous.find((x) => x.id === t.extendsExisting) : undefined;
+    this.activeEvent = p.witnessed ? null : p.id;
+    try {
+      if (ext) {
+        // Тот же id, история, пауза и эффекты действующего события — без второго начисления.
+        if (this.state.autonomous[ext.id] !== this.today) {
+          this.state.autonomous[ext.id] = this.today;
+          await applyEffects(ext.effects, this.deps.scriptContext());
+        }
+      } else {
+        const cap = this.config.townLife!.policy.maxDeltaPerDirectionPerEvent;
+        for (const e of t.effects)
+          for (const [s, v] of Object.entries(e.delta)) this.deps.relationships.adjust(e.from, e.to, s as RelationshipStat, Math.max(-cap, Math.min(cap, v ?? 0)), this.today);
+        this.addLog([p.a, p.b], t.summary, 1);
+      }
+    } finally {
+      this.activeEvent = null;
+    }
+    for (const [owner, other] of [
+      [p.a, p.b],
+      [p.b, p.a],
+    ])
+      this.deps.memory.record({
+        owner,
+        type: 'town_talk',
+        summary: t.summary,
+        subjects: [other],
+        importance: 0.2,
+        valence: 0.2,
+        tags: ['town', t.id],
+        day: this.today,
+        eventId: p.id,
+        sourceKind: 'participant',
+        scope: t.scope === 'private' ? 'private' : 'shareable',
+      });
+    if (t.scope !== 'private' && !this.state.gossip.some((g) => g.eventId === p.id)) {
+      this.state.gossip.push({ day: this.today, text: ext?.gossip ?? t.summary, eventId: p.id, knownBy: [p.a, p.b], scope: 'shareable', heard: !!p.witnessed });
+      if (this.state.gossip.length > 30) this.state.gossip.shift();
+    }
+  }
+
+  /** Реплики встречи для показа (сцена решает, видит ли их герой). */
+  townLines(templateId: string): TownTemplate['lines'] {
+    return this.config.townLife?.templates.find((x) => x.id === templateId)?.lines ?? [];
   }
 
   // ---------- Память и реакции (этап 04.3) ----------

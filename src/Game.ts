@@ -40,6 +40,7 @@ export class Game {
   readonly ui: HTMLElement;
   private readonly fadeEl: HTMLElement;
   private readonly toastEl: HTMLElement;
+  private readonly ambientEl: HTMLElement;
   private stubBadge!: StubBadge;
   private scene: Scene | null = null;
   private switching = false;
@@ -63,6 +64,7 @@ export class Game {
     this.ui = h('div', { class: 'ui-root', id: 'ui' });
     this.fadeEl = h('div', { class: 'screen-fade' });
     this.toastEl = h('div', { class: 'toast', role: 'status', 'aria-live': 'polite' });
+    this.ambientEl = h('div', { class: 'ambient-talk', 'aria-live': 'polite' });
   }
 
   async boot(): Promise<void> {
@@ -82,7 +84,7 @@ export class Game {
     this.app.ticker.stop();
     const canvas = this.app.canvas;
     canvas.classList.add('game-canvas');
-    this.mount.append(canvas, this.ui, this.fadeEl, this.toastEl);
+    this.mount.append(canvas, this.ui, this.fadeEl, this.toastEl, this.ambientEl);
 
     await Promise.all([loadLocale(this.base), this.content.load(), this.assets.init(), this.audio.init()]);
     this.fixedStep = this.content.character.loop.fixedStep;
@@ -146,6 +148,18 @@ export class Game {
     this.fadeEl.dataset.color = to === 'white' ? 'white' : 'black';
     this.fadeEl.classList.toggle('on', to !== 'clear');
     await sleep(ms + 20);
+  }
+
+  /** Реплика жителей рядом (этап 06.3): подпись внизу экрана, время не останавливается. */
+  ambient(speaker: string, text: string, ms = 2600): void {
+    const el = this.ambientEl;
+    el.replaceChildren();
+    const b = document.createElement('b');
+    b.textContent = `${speaker}: `;
+    el.append(b, document.createTextNode(text));
+    el.classList.add('on');
+    window.clearTimeout((el as any)._t);
+    (el as any)._t = window.setTimeout(() => el.classList.remove('on'), ms);
   }
 
   toast(text: string, ms = 2200): void {
