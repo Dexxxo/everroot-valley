@@ -1,0 +1,180 @@
+{
+  "status": "candidate_not_runtime",
+  "assetId": "veg.tree_lifecycle",
+  "path": "assets/vegetation/seasons/tree_lifecycle.png",
+  "size": [
+    256,
+    256
+  ],
+  "frame": [
+    64,
+    64
+  ],
+  "grid": [
+    4,
+    4
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "filter": "nearest",
+  "frames": [
+    {
+      "name": "oak_stump",
+      "frameIndex": 0,
+      "exportVisibleSize": [
+        28,
+        23
+      ]
+    },
+    {
+      "name": "oak_log_h",
+      "frameIndex": 1,
+      "exportVisibleSize": [
+        60,
+        27
+      ]
+    },
+    {
+      "name": "oak_log_v",
+      "frameIndex": 2,
+      "exportVisibleSize": [
+        30,
+        53
+      ]
+    },
+    {
+      "name": "oak_sapling",
+      "frameIndex": 3,
+      "exportVisibleSize": [
+        19,
+        21
+      ]
+    },
+    {
+      "name": "pine_stump",
+      "frameIndex": 4,
+      "exportVisibleSize": [
+        27,
+        25
+      ]
+    },
+    {
+      "name": "pine_log_h",
+      "frameIndex": 5,
+      "exportVisibleSize": [
+        60,
+        23
+      ]
+    },
+    {
+      "name": "pine_log_v",
+      "frameIndex": 6,
+      "exportVisibleSize": [
+        30,
+        57
+      ]
+    },
+    {
+      "name": "pine_sapling",
+      "frameIndex": 7,
+      "exportVisibleSize": [
+        19,
+        27
+      ]
+    },
+    {
+      "name": "wood_pickup",
+      "frameIndex": 8,
+      "exportVisibleSize": [
+        21,
+        18
+      ]
+    },
+    {
+      "name": "wood_split",
+      "frameIndex": 9,
+      "exportVisibleSize": [
+        21,
+        18
+      ]
+    },
+    {
+      "name": "wood_chips",
+      "frameIndex": 10,
+      "exportVisibleSize": [
+        26,
+        16
+      ]
+    },
+    {
+      "name": "fallen_branch",
+      "frameIndex": 11,
+      "exportVisibleSize": [
+        42,
+        29
+      ]
+    },
+    {
+      "name": "oak_stump_snow",
+      "frameIndex": 12,
+      "exportVisibleSize": [
+        30,
+        24
+      ]
+    },
+    {
+      "name": "pine_stump_snow",
+      "frameIndex": 13,
+      "exportVisibleSize": [
+        28,
+        25
+      ]
+    },
+    {
+      "name": "log_h_snow",
+      "frameIndex": 14,
+      "exportVisibleSize": [
+        60,
+        27
+      ]
+    },
+    {
+      "name": "log_v_snow",
+      "frameIndex": 15,
+      "exportVisibleSize": [
+        30,
+        53
+      ]
+    }
+  ],
+  "selection": {
+    "oak": {
+      "stump": 0,
+      "horizontal": 1,
+      "vertical": 2,
+      "sapling": 3,
+      "winterStump": 12
+    },
+    "pine": {
+      "stump": 4,
+      "horizontal": 5,
+      "vertical": 6,
+      "sapling": 7,
+      "winterStump": 13
+    },
+    "woodPickup": 8,
+    "splitWood": 9,
+    "woodChips": 10,
+    "fallenBranch": 11,
+    "winterHorizontal": 14,
+    "winterVertical": 15
+  },
+  "notes": [
+    "Frames have common bottom-center anchor; visible footprint is much smaller than 64x64 frame.",
+    "Left/right horizontal orientation can use flipX; north/south both use the vertical projection, with position chosen by renderer. Never rotate the vertical projection by a flat 90 degrees.",
+    "Winter uses shared snowy trunk art, stump species remains distinct. Non-winter frames reused in spring/summer/autumn.",
+    "Saplings art only until growth and planting are implemented."
+  ]
+}

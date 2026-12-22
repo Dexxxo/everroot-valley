@@ -1,0 +1,36 @@
+{
+  "status": "candidate_not_runtime",
+  "baseAtlasBlob": "58804fe1c99d585a6924e899e73d60daceceb4e3",
+  "seasonOrder": ["spring", "summer", "autumn", "winter"],
+  "terrain": {
+    "tileSize": [16, 16],
+    "size": [256, 128],
+    "firstGidUnchanged": true,
+    "baseAsset": "tiles.farm",
+    "textures": {
+      "spring": "assets/tiles/seasons/farm_spring.png",
+      "summer": "assets/tiles/seasons/farm_summer.png",
+      "autumn": "assets/tiles/seasons/farm_autumn.png",
+      "winter": "assets/tiles/seasons/farm_winter.png"
+    },
+    "alteredIndices": [0,1,2,3,4,5,6,7,10,11,12,13,14,15,20,21,26,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63],
+    "separateSoilUnchanged": true
+  },
+  "vegetation": [
+    {"id":"veg.seasonal.oak_broad","path":"assets/vegetation/seasons/oak_broad.png","size":[256,64],"frame":[64,64],"anchor":[0.5,1]},
+    {"id":"veg.seasonal.orchard_apple","path":"assets/vegetation/seasons/orchard_apple.png","size":[224,64],"frame":[56,64],"anchor":[0.5,1]},
+    {"id":"veg.seasonal.spruce_full","path":"assets/vegetation/seasons/spruce_full.png","size":[192,64],"frame":[48,64],"anchor":[0.5,1]},
+    {"id":"veg.seasonal.berry_shrub","path":"assets/vegetation/seasons/berry_shrub.png","size":[192,32],"frame":[48,32],"anchor":[0.5,1]}
+  ],
+  "forestry": {
+    "candidateBalanceOnly": true,
+    "treeTypes": [
+      {"entity":"entity.tree_oak","hp":5,"logHp":2,"stumpHp":3,"logWood":10,"stumpWood":3},
+      {"entity":"entity.tree_pine","hp":4,"logHp":2,"stumpHp":3,"logWood":8,"stumpWood":2}
+    ],
+    "states": ["standing","damaged","falling","felled","log_chopped","stump_removed"],
+    "rewardItem": "item.wood",
+    "fallDurationMs": 700,
+    "protectNonChoppable": true
+  }
+}
