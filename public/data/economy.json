@@ -39,6 +39,14 @@
       },
       "stock": [
         {
+          "item": "item.sapling_oak",
+          "price": 30
+        },
+        {
+          "item": "item.sapling_pine",
+          "price": 25
+        },
+        {
           "item": "item.seeds_turnip",
           "price": 20,
           "seasons": [

@@ -7390,6 +7390,46 @@
       "purpose": "Добыча: малый и большой камень (целый, трещина, глубокая трещина, осыпь), камень/кварц/волокно на земле, осколки, стерня сорняков по сезонам. 4×4 кадра 32×32.",
       "priority": "P0",
       "stage": 1
+    },
+    {
+      "id": "item.sapling_oak",
+      "category": "items",
+      "path": "assets/items/item_sapling_oak.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Саженец дуба: отдельная иконка из собственного атласа растительности.",
+      "priority": "P1",
+      "stage": 6
+    },
+    {
+      "id": "item.sapling_pine",
+      "category": "items",
+      "path": "assets/items/item_sapling_pine.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Саженец сосны: отдельная иконка из собственного атласа растительности.",
+      "priority": "P1",
+      "stage": 6
     }
   ]
 }

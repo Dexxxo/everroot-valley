@@ -280,7 +280,7 @@ export class WorldScene implements Scene {
     const spriteIds = new Set<string>([map.tileset.assetId]);
     if (map.tileset.assetId === 'tiles.farm' && !map.indoor) spriteIds.add(`tiles.farm.${this.session.calendar.season}`);
     // Праздник (этап 05): декор появляется на карте на весь день события.
-    const objects = [...map.objects, ...this.sys.events.decorationsFor(mapId)];
+    const objects = [...map.objects, ...this.sys.events.decorationsFor(mapId), ...(this.sys.lifecycle?.plantedTrees(mapId) ?? [])];
     for (const o of objects) spriteIds.add(this.entities.getDefinition(o.entity).sprite);
     for (const l of map.lights) spriteIds.add(l.asset);
     await game.assets.load([...spriteIds]);
@@ -335,6 +335,7 @@ export class WorldScene implements Scene {
     }
     this.forest?.rebuild(mapId, this.entities.byMap(mapId));
     this.furniture.rebuild(mapId, this.collisions);
+    this.regrowFarmWeeds();
     this.nav.invalidate();
     this.farmLayer.rebuild(mapId);
     this.npcs.sync(mapId, this.collisions);
@@ -346,7 +347,7 @@ export class WorldScene implements Scene {
     this.waterTiles = [];
     for (let y = 0; y < map.height; y++)
       for (let x = 0; x < map.width; x++) if (surfaceAt(map, x * ts + 8, y * ts + 8) === 'water') this.waterTiles.push({ x: x * ts + 8, y: y * ts + 8 });
-    this.treeTops = [...this.entities.byMap(mapId)].filter((e) => e.def.tags?.includes('tree')).map((e) => ({ x: e.x, y: e.y - 40 }));
+    this.treeTops = [...this.entities.byMap(mapId)].filter((e) => e.def.tags?.includes('tree') && this.entityViews.has(e.id) && this.sys.lifecycle?.growthStage(e.id, this.session.calendar.totalDays) !== 'seedling' && this.sys.lifecycle?.growthStage(e.id, this.session.calendar.totalDays) !== 'sapling').map((e) => ({ x: e.x, y: e.y - 40 }));
 
     this.camera = new CameraController(map.width * ts, map.height * ts);
     this.camera.smoothing = game.content.character.camera.smoothing;
@@ -801,10 +802,14 @@ export class WorldScene implements Scene {
     const tags = e.def.tags ?? [];
     if (frames.length === 4 && tags.some((tg) => SEASONAL_TAGS.includes(tg))) frame = this.session.calendar.seasonIndex;
     else if (frames.length > 1 && tags.includes('debris')) frame = hashString(e.id) % frames.length;
-    const sprite = new Sprite(frames[frame]);
+    const lifecycle = this.sys.lifecycle;
+    const stage = lifecycle?.growthStage(e.id, this.session.calendar.totalDays) ?? 'mature';
+    const planting = lifecycle?.config.planting?.species[e.def.id];
+    const young = stage !== 'mature' && !!planting && !!lifecycle;
+    const sprite = new Sprite(young && lifecycle && planting ? assets.frames(lifecycle.config.atlas)[planting.frame] : frames[frame]);
     sprite.anchor.set(entry.anchor[0], entry.anchor[1]);
-    sprite.width = entry.frameWidth;
-    sprite.height = entry.frameHeight;
+    sprite.width = young ? (stage === 'seedling' ? 48 : 76) : entry.frameWidth;
+    sprite.height = young ? sprite.width : entry.frameHeight;
     sprite.position.set(Math.round(e.x), Math.round(e.y));
     sprite.zIndex = e.y;
     this.objectLayer.addChild(sprite);
@@ -1288,6 +1293,10 @@ export class WorldScene implements Scene {
       return;
     }
     const sys = this.sys;
+    if (sys.lifecycle?.plantingSpecies(item.id)) {
+      await this.plantSapling(item, this.farm.frontCell());
+      return;
+    }
     if (FarmActionController.kindOf(item)) {
       await this.farm.use(item, this.session.inventory.selected);
       return;
@@ -1344,6 +1353,91 @@ export class WorldScene implements Scene {
       },
     });
     if (use.overlay && view) view.setOverlay(null);
+  }
+
+  /** Grass only: never replace a road, cultivated crop, furniture or doorway. */
+  private grassPlot(cx: number, cy: number): boolean {
+    const names = this.tileNames(cx, cy);
+    return names.length > 0 && names.every(n => n.startsWith('grass_') || n === 'tall_grass' || n === 'clover' || n.startsWith('flowers_'))
+      && !this.sys.farming.cell(this.map.id, cx, cy)?.tilled;
+  }
+
+  private spawnRenewed(id: string, entity: string, x: number, y: number): void {
+    const e = this.entities.spawn({ id, defId: entity, mapId: this.map.id, x, y });
+    const box = worldCollider(e);
+    if (box) this.collisions.addStatic(id, box);
+    this.entityViews.set(id, this.createEntityView(e));
+    this.forest?.registerRenewed(e);
+    this.nav.invalidate();
+  }
+
+  /** Only original weed plots regrow, never across crops or construction. */
+  private regrowFarmWeeds(): void {
+    const lifecycle = this.sys.lifecycle;
+    if (!lifecycle || !this.forest || this.map.id !== 'map.farm') return;
+    for (const o of this.map.objects) {
+      if (o.entity !== 'entity.weeds') continue;
+      lifecycle.scheduleOldWeed(o.id, this.session.calendar.totalDays);
+      if (!lifecycle.canRegrowWeed(o.id, this.session.calendar.totalDays)) continue;
+      const c = this.entities.getDefinition(o.entity).collider!;
+      const box = { x: o.x + c.x, y: o.y + c.y, w: c.w, h: c.h };
+      const cx = Math.floor(o.x / 16), cy = Math.floor((o.y - 1) / 16);
+      if (lifecycle.regrowWeed(o.id, this.session.calendar.totalDays, () =>
+        this.grassPlot(cx, cy) && this.freeForLog(box, o.id))) this.spawnRenewed(o.id, o.entity, o.x, o.y);
+    }
+  }
+
+  /** Planting follows the same reach, action event and exact slot contract as crops. */
+  private async plantSapling(item: ItemDefinition, cell: { x: number; y: number }, slot = this.session.inventory.selected, approach = true): Promise<void> {
+    const lifecycle = this.sys.lifecycle;
+    const defId = lifecycle?.plantingSpecies(item.id);
+    if (!lifecycle || !defId || !this.forest || this.modal !== 'none' || this.player.busy || this.farm.busy) return;
+    if (this.map.id !== 'map.farm') return this.game.toast('Сажать деревья можно только на своей ферме');
+    if (this.session.calendar.season === 'winter') return this.game.toast('Зимой деревья отдыхают. Посадите саженец весной.');
+    const ts = this.map.tileSize;
+    const x = cell.x * ts + ts / 2, y = cell.y * ts + ts - 4;
+    const c = this.entities.getDefinition(defId).collider!;
+    const box = { x: x + c.x, y: y + c.y, w: c.w, h: c.h };
+    const spacing = lifecycle.config.planting!.spacing;
+    const free = () => this.grassPlot(cell.x, cell.y) && this.freeForLog(box, '') &&
+      !this.entities.byMap(this.map.id).some(e => e.def.tags?.includes('tree') &&
+        !this.session.world.getEntityOverride(e.id)?.removed && Math.hypot(e.x - x, e.y - y) < spacing);
+    if (!free()) return this.game.toast('Нужен свободный участок травы, вдали от деревьев и грядок');
+    if (!this.farm.inReach(cell)) {
+      if (!approach) return this.game.toast('Подойдите ближе к участку');
+      const m = this.player.motor;
+      const candidates = [
+        { x: x - ts, y }, { x: x + ts, y }, { x, y: y - ts }, { x, y: y + ts },
+      ].sort((a, b) => Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y));
+      for (const p of candidates) {
+        const path = this.nav.findPath({ x: m.x, y: m.y }, p);
+        if (path) { this.startAuto(path, () => void this.plantSapling(item, cell, slot, false)); return; }
+      }
+      return this.game.toast('Туда не подойти');
+    }
+    const m = this.player.motor;
+    if (boxesOverlap(m.colliderAt(m.x, m.y), box)) return this.game.toast('Отойдите на соседнюю клетку');
+    const dx = x - m.x, dy = y - m.y;
+    this.player.face(Math.abs(dx) > Math.abs(dy) ? dx < 0 ? 'left' : 'right' : dy < 0 ? 'up' : 'down');
+    let applied = false;
+    await this.player.playAction({
+      clip: this.farm.clipFor('plant'), state: 'interacting',
+      onEvent: (event) => {
+        if (applied || event !== 'item_attach') return;
+        applied = true;
+        if (this.map.id !== 'map.farm') return;
+        const inv = this.session.inventory;
+        const planted = lifecycle.plantTree(item.id, this.map.id, x, y, this.session.calendar.totalDays,
+          () => free() && !boxesOverlap(m.colliderAt(m.x, m.y), box) && this.farm.inReach(cell),
+          () => inv.slots[slot]?.itemId === item.id && inv.removeAt(slot, 1));
+        if (!planted) { this.game.toast('Посадить здесь не получилось'); return; }
+        this.spawnRenewed(planted.id, planted.entity, x, y);
+        this.fx.spawn('fx.soil', x, y, { life: 0.4 });
+        void this.game.audio.playSfx('sfx.harvest');
+        this.game.toast(`Посажен ${item.name.toLowerCase()}. Рост в тёплые дни: ${lifecycle.config.planting!.species[defId].days}.`);
+        this.hud.renderToolbar();
+      },
+    });
   }
 
   /** Смена сезона без смены карты: подгрузить сезонный тайлсет и перестроить рисунок земли. */
@@ -1488,6 +1582,10 @@ export class WorldScene implements Scene {
       return;
     }
     const item = this.selectedItem();
+    if (e.pointerType === 'mouse' && e.button === 0 && item && this.sys.lifecycle?.plantingSpecies(item.id)) {
+      void this.plantSapling(item, this.cellAt(p));
+      return;
+    }
     if (e.pointerType === 'mouse' && e.button === 0 && FarmActionController.kindOf(item)) {
       void this.farm.use(item!, this.session.inventory.selected, this.cellAt(p));
       return;

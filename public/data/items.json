@@ -820,6 +820,38 @@
       "tags": [
         "vegetable"
       ]
+    },
+    {
+      "id": "item.sapling_oak",
+      "name": "Саженец дуба",
+      "description": "Посадите на свободную траву фермы. Взрослое дерево через 12 тёплых дней. Зимой рост остановлен.",
+      "icon": "item.sapling_oak",
+      "category": "seed",
+      "maxStack": 99,
+      "basePrice": 15,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      },
+      "tags": [
+        "tree_sapling"
+      ]
+    },
+    {
+      "id": "item.sapling_pine",
+      "name": "Саженец сосны",
+      "description": "Посадите на свободную траву фермы. Взрослое дерево через 10 тёплых дней. Зимой рост остановлен.",
+      "icon": "item.sapling_pine",
+      "category": "seed",
+      "maxStack": 99,
+      "basePrice": 12,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      },
+      "tags": [
+        "tree_sapling"
+      ]
     }
   ]
 }
