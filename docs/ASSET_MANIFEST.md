@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 284 из 290.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
+**Готово файлов: 293 из 299.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -177,6 +177,10 @@
 | `wall.wood_panel` | wall_wood_panel.png | `public/assets/tiles/walls/wall_wood_panel.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | левый верх (0, 0) | — | Обои «Деревянные панели»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали. | P1 | 2 | готово |
 | `wall.floral` | wall_floral.png | `public/assets/tiles/walls/wall_floral.png` | 32×48 | PNG (nearest) | да | 1 | 32×48 | левый верх (0, 0) | — | Обои «Обои с цветами»: полоса стены 32×48 (3 тайла высотой), повторяется по горизонтали. | P1 | 2 | готово |
 | `tiles.soil` | soil_autotile.png | `public/assets/tiles/soil_autotile.png` | 128×64 | PNG (nearest) | да | 32 | 16×16 | левый верх (0, 0) | — | Вспаханная земля, автотайлы: две сетки 4×4 по 16×16. Столбцы 0–3 — сухая земля, столбцы 4–7 — политая (темнее, влажный блеск). Номер варианта = маска соседей N=1, E=2, S=4, W=8; столбец = маска % 4, строка = маска ÷ 4. Вариант 0 — одиночная клетка со всех сторон закруглена, 15 — середина сплошной грядки без краёв. Край — там, где нет соседа: мягкий бортик земли к траве. Рисуется поверх травы, поэтому края прозрачные. | P0 | 3 | готово |
+| `tiles.farm.spring` | farm_spring.png | `public/assets/tiles/seasons/farm_spring.png` | 256×128 | PNG (nearest) | да | 128 | 16×16 | левый верх (0, 0) | — | Сезонный вариант тайлсета фермы и города: spring. Индексы 0–127 совпадают с tiles.farm. | P2 | 1 | готово |
+| `tiles.farm.summer` | farm_summer.png | `public/assets/tiles/seasons/farm_summer.png` | 256×128 | PNG (nearest) | да | 128 | 16×16 | левый верх (0, 0) | — | Сезонный вариант тайлсета фермы и города: summer. Индексы 0–127 совпадают с tiles.farm. | P2 | 1 | готово |
+| `tiles.farm.autumn` | farm_autumn.png | `public/assets/tiles/seasons/farm_autumn.png` | 256×128 | PNG (nearest) | да | 128 | 16×16 | левый верх (0, 0) | — | Сезонный вариант тайлсета фермы и города: autumn. Индексы 0–127 совпадают с tiles.farm. | P2 | 1 | готово |
+| `tiles.farm.winter` | farm_winter.png | `public/assets/tiles/seasons/farm_winter.png` | 256×128 | PNG (nearest) | да | 128 | 16×16 | левый верх (0, 0) | — | Сезонный вариант тайлсета фермы и города: winter. Индексы 0–127 совпадают с tiles.farm. | P2 | 1 | готово |
 
 ## Здания и мебель
 
@@ -240,6 +244,11 @@
 | `crop.buckwheat` | buckwheat.png | `public/assets/crops/buckwheat.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Гречиха: тонкие разветвлённые стебли с бело-розовыми цветами и бурыми зёрнами; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
 | `crop.leek` | leek.png | `public/assets/crops/leek.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Порей: морозостойкая зелень с толстым белым стеблем; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
 | `crop.frostroot` | frostroot.png | `public/assets/crops/frostroot.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Снежный корень: вымышленный бело-голубой корнеплод с сизыми листьями, без магии; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
+| `veg.tree_lifecycle` | tree_lifecycle.png | `public/assets/vegetation/seasons/tree_lifecycle.png` | 256×256 | PNG (nearest) | да | 16 | 64×64 | низ по центру (32, 64) | — | Лесозаготовка: пни, лежащие стволы (гор./верт.), саженцы (на будущее), дрова, щепки; зимние пни и стволы. 4×4 кадра 64×64. | P0 | 1 | готово |
+| `veg.seasonal.oak_broad` | oak_broad.png | `public/assets/vegetation/seasons/oak_broad.png` | 256×64 | PNG (nearest) | да | 4 | 64×64 | низ по центру (32, 64) | — | Раскидистый дуб (декор), 4 сезона. | P0 | 1 | готово |
+| `veg.seasonal.orchard_apple` | orchard_apple.png | `public/assets/vegetation/seasons/orchard_apple.png` | 224×64 | PNG (nearest) | да | 4 | 56×64 | низ по центру (28, 64) | — | Яблоня (декор, без сбора), 4 сезона. | P0 | 1 | готово |
+| `veg.seasonal.spruce_full` | spruce_full.png | `public/assets/vegetation/seasons/spruce_full.png` | 192×64 | PNG (nearest) | да | 4 | 48×64 | низ по центру (24, 64) | — | Густая ель (декор), 4 сезона. | P0 | 1 | готово |
+| `veg.seasonal.berry_shrub` | berry_shrub.png | `public/assets/vegetation/seasons/berry_shrub.png` | 192×32 | PNG (nearest) | да | 4 | 48×32 | низ по центру (24, 32) | — | Ягодный куст (декор, без сбора), 4 сезона. | P0 | 1 | готово |
 
 ## Инструменты
 

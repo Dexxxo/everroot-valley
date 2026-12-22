@@ -32,6 +32,8 @@ import { ActionBuffer } from '../world/CharacterStateMachine';
 import { CharacterView } from '../world/CharacterView';
 import { applyTileCollisions, findZone, loadTiledMap, surfaceAt, type TileMapData } from '../world/TileMap';
 import { TileMapRenderer } from '../world/TileMapRenderer';
+import { ForestryView } from '../world/ForestryView';
+import type { Pickup } from '../systems/ForestrySystem';
 import { FurnitureLayer, FxLayer, LightLayer, RoomRenderer, mapLightSources, registerSoftPlaceholders, type LightSource } from '../world/WorldLayers';
 import { CutsceneScene } from './CutsceneScene';
 
@@ -72,6 +74,11 @@ export class WorldScene implements Scene {
   private readonly tinted = new Container();
   private readonly objectLayer = new Container();
   private farmLayer!: FarmLayer;
+  /** Лесозаготовка: удары, падение, пень, ствол, дрова на земле. */
+  private forest: ForestryView | null = null;
+  private fullBagToastAt = -10;
+  /** Сезон, с которым построены тайлы текущей карты. */
+  private tileSeason = '';
   private npcs!: NpcController;
   private farm!: FarmActionController;
   /** Действие сцены, отложенное до конца диалога (открыть лавку). */
@@ -159,11 +166,35 @@ export class WorldScene implements Scene {
     this.entities.registerDefinitions(game.content.entities);
     registerSoftPlaceholders(game.assets);
     this.tileRenderer = new TileMapRenderer(game.app.renderer, game.assets);
+    // Сезонные тайлсеты: та же карта и те же индексы, другой рисунок (только улица).
+    this.tileRenderer.resolveAsset = (id) => {
+      const seasonal = `${id}.${this.session.calendar.season}`;
+      return id === 'tiles.farm' && !this.map?.indoor && game.assets.has(seasonal) && game.assets.isFinal(seasonal) ? seasonal : id;
+    };
     this.rooms = new RoomRenderer(game.assets, this.sys.building);
     this.furniture = new FurnitureLayer(game.assets, this.sys.building, this.objectLayer);
     this.lights = new LightLayer(game.assets);
     this.fx = new FxLayer(game.assets);
     this.farmLayer = new FarmLayer(game.assets, this.sys.farming, this.objectLayer, () => this.map?.tileset.assetId ?? 'tiles.farm');
+    if (this.sys.forestry) {
+      const scene = this;
+      this.forest = new ForestryView(this.sys.forestry, {
+        assets: game.assets,
+        objectLayer: this.objectLayer,
+        entityViews: this.entityViews,
+        collisions: () => scene.collisions,
+        invalidateNav: () => scene.nav.invalidate(),
+        season: () => scene.session.calendar.season,
+        seasonIndex: () => scene.session.calendar.seasonIndex,
+        playSfx: (id) => void game.audio.playSfx(id),
+        freeForLog: (box, own) => scene.freeForLog(box, own),
+        onLogCleared: () => {
+          // Расчистка участка: одно дерево — один раз (когда разрублен ствол).
+          scene.session.world.incrementFlag('debris.cleared');
+          scene.hud.refreshQuests();
+        },
+      });
+    }
     this.npcs = new NpcController(game.assets, this.sys.npcs, this.objectLayer, game.content.character.movement);
 
     const hero = game.content.hero(s.profile.hero);
@@ -171,7 +202,7 @@ export class WorldScene implements Scene {
     const layers = [hero.baseSprite, ...outfit.spriteLayers];
     const fxIds = game.assets.idsWhere((e) => e.id.startsWith('fx.') || e.id.startsWith('light.'));
     const toolOverlays = game.content.items.map((i) => i.use?.overlay).filter(Boolean) as string[];
-    await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', 'weather.rain', 'weather.cloud_shadow', `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
+    await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...(this.forest?.assetIds() ?? []), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', 'weather.rain', 'weather.cloud_shadow', `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
 
     this.worldLayer.addChild(this.tinted, this.lights.root, this.overlayLayer);
     this.overlayLayer.addChild(this.debugLayer);
@@ -246,6 +277,7 @@ export class WorldScene implements Scene {
     this.map = map;
     TileMapRenderer.registerTilesetPlaceholder(game.assets, map);
     const spriteIds = new Set<string>([map.tileset.assetId]);
+    if (map.tileset.assetId === 'tiles.farm' && !map.indoor) spriteIds.add(`tiles.farm.${this.session.calendar.season}`);
     // Праздник (этап 05): декор появляется на карте на весь день события.
     const objects = [...map.objects, ...this.sys.events.decorationsFor(mapId)];
     for (const o of objects) spriteIds.add(this.entities.getDefinition(o.entity).sprite);
@@ -257,6 +289,7 @@ export class WorldScene implements Scene {
     this.player.motor.collisions = this.collisions;
     this.nav = new NavigationSystem(this.collisions, (x, y) => this.player.motor.colliderAt(x, y));
     this.tileRenderer.build(map);
+    this.tileSeason = this.session.calendar.season;
 
     // Строительство: участки, комнаты и начальная мебель из данных карты.
     const ts = map.tileSize;
@@ -299,6 +332,7 @@ export class WorldScene implements Scene {
       if (box) this.collisions.addStatic(e.id, box);
       this.entityViews.set(e.id, this.createEntityView(e));
     }
+    this.forest?.rebuild(mapId, this.entities.byMap(mapId));
     this.furniture.rebuild(mapId, this.collisions);
     this.nav.invalidate();
     this.farmLayer.rebuild(mapId);
@@ -716,6 +750,7 @@ export class WorldScene implements Scene {
 
   private unloadMap(): void {
     this.farmLayer.clear();
+    this.forest?.clear();
     this.npcs.clear();
     this.furniture.destroy(this.collisions);
     this.fx.clear();
@@ -826,6 +861,7 @@ export class WorldScene implements Scene {
     const input = this.game.input;
     this.time += dt;
     this.fx.update(dt);
+    if (this.map && this.tileSeason && this.tileSeason !== s.calendar.season) void this.refreshSeasonTiles();
 
     if (this.modal === 'none') {
       void this.checkChapters();
@@ -1297,7 +1333,9 @@ export class WorldScene implements Scene {
           void this.game.audio.playSfx('sfx.water_pour');
         } else {
           this.fx.spawn('fx.tool.impact', front.x + 8, front.y + 6, { life: 0.4 });
-          this.hitDebris(item, front);
+          // Дерево, ствол и пень фермы — жизненный цикл; остальное — прежняя расчистка.
+          const forestHit = (use.targets ?? []).includes('choppable') && !!this.forest?.hit(front, this.player.motor.facing, this.player.motor.colliderAt(this.player.motor.x, this.player.motor.y));
+          if (!forestHit) this.hitDebris(item, front);
         }
         if (use.skill) sys.skills.addXp(use.skill, use.xp ?? 1);
         this.session.world.setFlag('tool.used', true);
@@ -1305,6 +1343,47 @@ export class WorldScene implements Scene {
       },
     });
     if (use.overlay && view) view.setOverlay(null);
+  }
+
+  /** Смена сезона без смены карты: подгрузить сезонный тайлсет и перестроить рисунок земли. */
+  private async refreshSeasonTiles(): Promise<void> {
+    const season = this.session.calendar.season;
+    this.tileSeason = season;
+    if (this.map.tileset.assetId !== 'tiles.farm' || this.map.indoor) return;
+    await this.game.assets.load([`tiles.farm.${season}`]);
+    if (this.session.calendar.season === season) this.tileRenderer.build(this.map);
+  }
+
+  /** Подобрать дрова: сколько влезло — в сумку, остаток остаётся на земле. */
+  private collectPickup(p: Pickup): void {
+    const r = this.sys.forestry!.collect(p.id, (item, qty) => this.session.inventory.add(item, qty));
+    const name = this.game.content.item(p.item)?.name ?? p.item;
+    if (r.taken > 0) {
+      this.game.toast(`+${r.taken} ${name}${r.left ? ` (ещё ${r.left} на земле)` : ''}`);
+      void this.game.audio.playSfx('sfx.harvest');
+      this.hud.renderToolbar();
+      this.sys.updateQuests();
+      this.hud.refreshQuests();
+    } else if (this.time - this.fullBagToastAt > 3) {
+      this.fullBagToastAt = this.time;
+      this.game.toast('Сумка полна — дрова остаются на земле');
+    }
+  }
+
+  /** Можно ли положить упавший ствол: в пределах карты, без стен и объектов, переходов, грядок, людей. */
+  private freeForLog(box: Box, ownId: string): boolean {
+    const map = this.map;
+    const ts = map.tileSize;
+    if (box.x < ts || box.y < ts || box.x + box.w > (map.width - 1) * ts || box.y + box.h > (map.height - 1) * ts) return false;
+    if (this.collisions.isBlockedIgnoring(box, new Set([ownId]))) return false;
+    if (map.zones.some((z) => (z.type === 'exit' || z.type === 'spawn' || z.type === 'trigger') && boxesOverlap(z.box, box))) return false;
+    for (let ty = Math.floor(box.y / ts); ty <= Math.floor((box.y + box.h - 1) / ts); ty++)
+      for (let tx = Math.floor(box.x / ts); tx <= Math.floor((box.x + box.w - 1) / ts); tx++) if (this.sys.farming.cell(map.id, tx, ty)?.tilled) return false;
+    for (const n of this.sys.npcs.all()) {
+      const st = this.sys.npcs.state(n.id);
+      if (st && st.map === map.id && !st.hidden && boxesOverlap({ x: st.x - 8, y: st.y - 8, w: 16, h: 10 }, box)) return false;
+    }
+    return true;
   }
 
   private frontBox(dist: number): Box {
@@ -1319,6 +1398,8 @@ export class WorldScene implements Scene {
     if (!targets.length) return;
     const hit = this.entities.byMap(this.map.id).find((e) => {
       if (!(e.def.tags ?? []).some((tg) => targets.includes(tg))) return false;
+      // Рубимые деревья — только через жизненный цикл; в городе деревья под защитой.
+      if (this.sys.forestry?.species(e.def.id)) return false;
       const c = worldCollider(e) ?? { x: e.x - 6, y: e.y - 6, w: 12, h: 6 };
       return boxesOverlap(c, front);
     });
@@ -1852,6 +1933,7 @@ export class WorldScene implements Scene {
     this.npcs.render(alpha);
     const p = this.player.motor.interpolated(alpha);
     this.farmLayer.update(frameDt, p.x, p.y);
+    this.forest?.update(frameDt, p, (pk) => this.collectPickup(pk));
     this.updateWeather(frameDt);
     this.shadow.position.set(Math.round(p.x), Math.round(p.y));
     this.shadow.zIndex = p.y - 0.2;

@@ -710,5 +710,55 @@
         "text": "До весны пять дней. Убери порей и снежный корень до смены сезона. На полках снова будут весенние семена. — Томас"
       }
     ]
+  },
+  "forestry": {
+    "atlas": "veg.tree_lifecycle",
+    "frames": {
+      "woodPickup": 8,
+      "woodChips": 10,
+      "winterHorizontal": 14,
+      "winterVertical": 15
+    },
+    "rewardItem": "item.wood",
+    "fallDurationMs": 700,
+    "maps": [
+      "map.farm"
+    ],
+    "log": {
+      "length": 44,
+      "thickness": 10
+    },
+    "stump": {
+      "w": 16,
+      "h": 9
+    },
+    "species": {
+      "entity.tree_oak": {
+        "hp": 5,
+        "logHp": 2,
+        "logWood": 10,
+        "stumpHp": 3,
+        "stumpWood": 3,
+        "frames": {
+          "stump": 0,
+          "horizontal": 1,
+          "vertical": 2,
+          "winterStump": 12
+        }
+      },
+      "entity.tree_pine": {
+        "hp": 4,
+        "logHp": 2,
+        "logWood": 8,
+        "stumpHp": 3,
+        "stumpWood": 2,
+        "frames": {
+          "stump": 4,
+          "horizontal": 5,
+          "vertical": 6,
+          "winterStump": 13
+        }
+      }
+    }
   }
 }

@@ -7190,6 +7190,186 @@
       "placeholder": {
         "color": "#75874e"
       }
+    },
+    {
+      "id": "tiles.farm.spring",
+      "category": "tiles",
+      "path": "assets/tiles/seasons/farm_spring.png",
+      "width": 256,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 128,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Сезонный вариант тайлсета фермы и города: spring. Индексы 0–127 совпадают с tiles.farm.",
+      "priority": "P2",
+      "stage": 1
+    },
+    {
+      "id": "tiles.farm.summer",
+      "category": "tiles",
+      "path": "assets/tiles/seasons/farm_summer.png",
+      "width": 256,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 128,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Сезонный вариант тайлсета фермы и города: summer. Индексы 0–127 совпадают с tiles.farm.",
+      "priority": "P2",
+      "stage": 1
+    },
+    {
+      "id": "tiles.farm.autumn",
+      "category": "tiles",
+      "path": "assets/tiles/seasons/farm_autumn.png",
+      "width": 256,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 128,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Сезонный вариант тайлсета фермы и города: autumn. Индексы 0–127 совпадают с tiles.farm.",
+      "priority": "P2",
+      "stage": 1
+    },
+    {
+      "id": "tiles.farm.winter",
+      "category": "tiles",
+      "path": "assets/tiles/seasons/farm_winter.png",
+      "width": 256,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 128,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Сезонный вариант тайлсета фермы и города: winter. Индексы 0–127 совпадают с tiles.farm.",
+      "priority": "P2",
+      "stage": 1
+    },
+    {
+      "id": "veg.tree_lifecycle",
+      "category": "vegetation",
+      "path": "assets/vegetation/seasons/tree_lifecycle.png",
+      "width": 256,
+      "height": 256,
+      "format": "png",
+      "transparent": true,
+      "frames": 16,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Лесозаготовка: пни, лежащие стволы (гор./верт.), саженцы (на будущее), дрова, щепки; зимние пни и стволы. 4×4 кадра 64×64.",
+      "priority": "P0",
+      "stage": 1
+    },
+    {
+      "id": "veg.seasonal.oak_broad",
+      "category": "vegetation",
+      "path": "assets/vegetation/seasons/oak_broad.png",
+      "width": 256,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Раскидистый дуб (декор), 4 сезона.",
+      "priority": "P0",
+      "stage": 1
+    },
+    {
+      "id": "veg.seasonal.orchard_apple",
+      "category": "vegetation",
+      "path": "assets/vegetation/seasons/orchard_apple.png",
+      "width": 224,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 56,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Яблоня (декор, без сбора), 4 сезона.",
+      "priority": "P0",
+      "stage": 1
+    },
+    {
+      "id": "veg.seasonal.spruce_full",
+      "category": "vegetation",
+      "path": "assets/vegetation/seasons/spruce_full.png",
+      "width": 192,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Густая ель (декор), 4 сезона.",
+      "priority": "P0",
+      "stage": 1
+    },
+    {
+      "id": "veg.seasonal.berry_shrub",
+      "category": "vegetation",
+      "path": "assets/vegetation/seasons/berry_shrub.png",
+      "width": 192,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ягодный куст (декор, без сбора), 4 сезона.",
+      "priority": "P0",
+      "stage": 1
     }
   ]
 }

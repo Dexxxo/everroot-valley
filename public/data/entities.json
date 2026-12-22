@@ -895,6 +895,66 @@
       "tags": [
         "decor"
       ]
+    },
+    {
+      "id": "entity.tree_oak_broad",
+      "name": "Раскидистый дуб",
+      "sprite": "veg.seasonal.oak_broad",
+      "collider": {
+        "x": -7,
+        "y": -9,
+        "w": 14,
+        "h": 8
+      },
+      "tags": [
+        "tree",
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.tree_apple",
+      "name": "Яблоня",
+      "sprite": "veg.seasonal.orchard_apple",
+      "collider": {
+        "x": -6,
+        "y": -9,
+        "w": 12,
+        "h": 8
+      },
+      "tags": [
+        "tree",
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.tree_spruce",
+      "name": "Ель",
+      "sprite": "veg.seasonal.spruce_full",
+      "collider": {
+        "x": -6,
+        "y": -9,
+        "w": 12,
+        "h": 8
+      },
+      "tags": [
+        "tree",
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.berry_shrub",
+      "name": "Ягодный куст",
+      "sprite": "veg.seasonal.berry_shrub",
+      "collider": {
+        "x": -10,
+        "y": -7,
+        "w": 20,
+        "h": 6
+      },
+      "tags": [
+        "bush",
+        "decor"
+      ]
     }
   ]
 }

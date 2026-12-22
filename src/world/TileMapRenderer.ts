@@ -38,9 +38,16 @@ export class TileMapRenderer {
     );
   }
 
+  /**
+   * Подмена рисунка тайлсета (сезоны): логические индексы, коллизии и поверхности остаются
+   * от исходного тайлсета, меняется только текстура.
+   */
+  resolveAsset: (assetId: string) => string = (id) => id;
+
   build(map: TileMapData): void {
     this.destroyContent();
-    const frames = this.assets.frames(map.tileset.assetId);
+    const assetId = this.resolveAsset(map.tileset.assetId);
+    const frames = this.assets.frames(assetId);
     const ts = map.tileSize;
     const pxW = map.width * ts;
     const pxH = map.height * ts;
@@ -50,7 +57,7 @@ export class TileMapRenderer {
     const underlay = [...names].find(([, n]) => n === 'grass_a')?.[0] ?? -1;
     const groundIndex = map.layers.findIndex((l) => l.name.toLowerCase() === 'ground');
     // Автотайлы дорожек есть только в готовом тайлсете фермы (индексы 32–47 камень, 48–63 грунт).
-    const autotiles = this.assets.isFinal(map.tileset.assetId) && frames.length >= 64;
+    const autotiles = this.assets.isFinal(assetId) && frames.length >= 64;
     const STONE = new Set(['stone_path_a', 'stone_path_b']);
     const DIRT = new Set(['dirt', 'dirt_road', 'path_edge_grass']);
     const pathFamily = autotiles
@@ -60,10 +67,10 @@ export class TileMapRenderer {
         }
       : undefined;
     const polish = underlay >= 0 && groundIndex >= 0;
-    if (polish && this.fringeKey !== map.tileset.assetId) {
+    if (polish && this.fringeKey !== assetId) {
       this.fringes?.destroy();
       this.fringes = new FringeCache(this.renderer, ts);
-      this.fringeKey = map.tileset.assetId;
+      this.fringeKey = assetId;
     }
     for (const [li, layer] of map.layers.entries()) {
       const input: PolishInput | null =

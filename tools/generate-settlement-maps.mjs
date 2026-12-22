@@ -116,6 +116,14 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
   const trees = [[6, 6], [14, 5], [19, 6], [41, 6], [47, 9], [43, 19], [6, 27], [12, 26], [38, 27], [44, 25], [30, 5]];
   trees.forEach(([x, y], i) => objects.push(point(`settlement:tree_${i}`, i % 3 === 0 ? 'entity.tree_pine' : i % 3 === 1 ? 'entity.tree_oak' : 'entity.tree_blossom', x * TS + 8, y * TS + 12)));
   [[18, 12], [29, 12], [39, 22], [14, 25]].forEach(([x, y], i) => objects.push(point(`settlement:bush_${i}`, 'entity.bush', x * TS + 8, y * TS + 12)));
+  // Живое окружение: декоративные сезонные деревья и кусты (не рубятся, без сбора).
+  [
+    ['settlement:decor_oak_broad', 'entity.tree_oak_broad', 24, 4],
+    ['settlement:decor_apple', 'entity.tree_apple', 10, 5],
+    ['settlement:decor_spruce', 'entity.tree_spruce', 36, 5],
+    ['settlement:decor_berry_a', 'entity.berry_shrub', 34, 8],
+    ['settlement:decor_berry_b', 'entity.berry_shrub', 13, 9],
+  ].forEach(([id, ent, x, y]) => objects.push(point(id, ent, x * TS + 8, y * TS + 12)));
 
   const zones = [
     zone('spawn.from_farm', 'spawn', 3 * TS, 21 * TS + 4, 16, 16, { facing: 'right' }),
