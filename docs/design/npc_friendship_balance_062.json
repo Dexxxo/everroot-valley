@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed_balance_reference_not_runtime",
+  "sourceCommit": "5d71af33080dc7a0b185fbed696664d636f2402d",
+  "scope": "non-romantic friendship, respect, conflict repair; preserve existing NPC authored story arcs",
+  "baseline": {
+    "dailyTalk": {
+      "trust": 1,
+      "respect": 0,
+      "affection": 1,
+      "resentment": 0
+    },
+    "gift": {
+      "perDay": 1,
+      "perWeek": 2,
+      "birthdayMultiplier": 4,
+      "tiers": {
+        "love": {
+          "trust": 2,
+          "respect": 0,
+          "affection": 8,
+          "resentment": -3
+        },
+        "like": {
+          "trust": 1,
+          "respect": 0,
+          "affection": 4,
+          "resentment": 0
+        },
+        "neutral": {
+          "trust": 0,
+          "respect": 0,
+          "affection": 1,
+          "resentment": 0
+        },
+        "dislike": {
+          "trust": 0,
+          "respect": 0,
+          "affection": -3,
+          "resentment": 2
+        },
+        "hate": {
+          "trust": -2,
+          "respect": 0,
+          "affection": -8,
+          "resentment": 6
+        }
+      }
+    }
+  },
+  "rules": {
+    "rounding": "sign(x)*floor(abs(x)+0.5)",
+    "clamp": {
+      "trust": [
+        -100,
+        100
+      ],
+      "respect": [
+        -100,
+        100
+      ],
+      "affection": [
+        -100,
+        100
+      ],
+      "resentment": [
+        0,
+        100
+      ]
+    },
+    "meaningfulMilestones": {
+      "source": "distinct positive non-gift authored events known by this NPC",
+      "maxOneMilestoneCreditPerCategoryPerDay": true,
+      "giftCounts": false,
+      "dailyTalkCounts": false,
+      "repairCounts": false
+    },
+    "decision": {
+      "friend": "befriend",
+      "closeFriend": "close_friendship",
+      "readyDoesNotSetStatus": true,
+      "explicitAcceptanceRequired": true,
+      "respectDecline": true,
+      "retryCooldownDays": 7
+    },
+    "repair": {
+      "minDaysAfterConflict": 2,
+      "minDaysBetweenRequests": 7,
+      "apologyAloneDelta": {
+        "trust": 0,
+        "respect": 0,
+        "affection": 0,
+        "resentment": 0
+      },
+      "acceptedApologyDelta": {
+        "trust": 1,
+        "respect": 0,
+        "affection": 0,
+        "resentment": -2
+      },
+      "acceptedDecision": "reconcile_small",
+      "requiresSpecificKnownConflict": true,
+      "noRepeatRewards": true,
+      "gentleResentmentDecay": {
+        "afterQuietDays": 3,
+        "everyDays": 3,
+        "amount": 1,
+        "requiresNoUnresolvedSeriousConflict": true,
+        "neverAddTrustOrRespect": true
+      },
+      "note": "The gift resentment decrease remains as baseline; it never marks a conflict resolved."
+    }
+  },
+  "eventCatalog": [
+    {
+      "id": "help_completed",
+      "category": "help",
+      "baseDelta": {
+        "trust": 3,
+        "respect": 4,
+        "affection": 2,
+        "resentment": -1
+      },
+      "description": "Подтверждённая помощь; не повторное открытие окна и не каждое действие инструментом.",
+      "countsTowardMilestone": true,
+      "oncePerEvent": true
+    },
+    {
+      "id": "promise_kept",
+      "category": "reliability",
+      "baseDelta": {
+        "trust": 5,
+        "respect": 3,
+        "affection": 2,
+        "resentment": -2
+      },
+      "description": "Выполненное добровольно принятое поручение с согласованным значимым сроком.",
+      "countsTowardMilestone": true,
+      "oncePerEvent": true
+    },
+    {
+      "id": "public_contribution",
+      "category": "community",
+      "baseDelta": {
+        "trust": 2,
+        "respect": 4,
+        "affection": 2,
+        "resentment": 0
+      },
+      "description": "Известный жителю результат общественного дела или ярмарки; не за присутствие в каждом кадре.",
+      "countsTowardMilestone": true,
+      "oncePerEvent": true
+    },
+    {
+      "id": "creative_exchange",
+      "category": "creative",
+      "baseDelta": {
+        "trust": 2,
+        "respect": 3,
+        "affection": 3,
+        "resentment": 0
+      },
+      "description": "Осмысленное обсуждение работы или обмен профессиональными идеями, заданное авторской сценой.",
+      "countsTowardMilestone": true,
+      "oncePerEvent": true
+    },
+    {
+      "id": "respectful_resolution",
+      "category": "consideration",
+      "baseDelta": {
+        "trust": 3,
+        "respect": 2,
+        "affection": 2,
+        "resentment": -2
+      },
+      "description": "В конкретной сцене стороны самостоятельно согласовали мирный выход; не универсальная кнопка похвалы.",
+      "countsTowardMilestone": true,
+      "oncePerEvent": true
+    },
+    {
+      "id": "promise_broken",
+      "category": "reliability",
+      "baseDelta": {
+        "trust": -6,
+        "respect": -4,
+        "affection": -2,
+        "resentment": 6
+      },
+      "description": "Срок явно принятого обещания истёк, и имеется проверяемое нарушение; не за простое отсутствие игрока.",
+      "countsTowardMilestone": false,
+      "oncePerEvent": true
+    },
+    {
+      "id": "disrespectful_choice",
+      "category": "consideration",
+      "baseDelta": {
+        "trust": -3,
+        "respect": -5,
+        "affection": -2,
+        "resentment": 5
+      },
+      "description": "Явная грубая реплика, адресованная присутствующему жителю, в авторской сцене.",
+      "countsTowardMilestone": false,
+      "oncePerEvent": true
+    },
+    {
+      "id": "false_accusation_confirmed",
+      "category": "community",
+      "baseDelta": {
+        "trust": -5,
+        "respect": -5,
+        "affection": -3,
+        "resentment": 7
+      },
+      "description": "Авторская сцена установила ошибочность высказанного обвинения. Не наказывать за проверку фактов или нейтральный вопрос.",
+      "countsTowardMilestone": false,
+      "oncePerEvent": true
+    },
+    {
+      "id": "repair_completed",
+      "category": "repair",
+      "baseDelta": {
+        "trust": 3,
+        "respect": 2,
+        "affection": 1,
+        "resentment": -4
+      },
+      "description": "Завершено согласованное исправление последствий; применяется один раз к конкретному делу.",
+      "countsTowardMilestone": false,
+      "oncePerEvent": true
+    }
+  ],
+  "residents": [
+    {
+      "npc": "npc.thomas",
+      "categoryMultipliers": {
+        "help": 1.2,
+        "reliability": 1.3,
+        "community": 1.0,
+        "creative": 0.8,
+        "consideration": 1.0,
+        "repair": 1.1
+      },
+      "friendGate": {
+        "minTrust": 20,
+        "minRespect": 15,
+        "minAffection": 12,
+        "maxResentment": 12,
+        "minDaysSinceMet": 9,
+        "minMeaningfulDays": 2,
+        "minDistinctPositiveCategories": 2
+      },
+      "closeFriendGate": {
+        "minTrust": 43,
+        "minRespect": 32,
+        "minAffection": 35,
+        "maxResentment": 10,
+        "minDaysSinceMet": 30,
+        "minMeaningfulDays": 4,
+        "minDistinctPositiveCategories": 3
+      },
+      "valueSummary": "Надёжность важнее дорогих подарков.",
+      "dialogueCues": {
+        "disagreement": "Дайте закончить работу, а потом обсудим.",
+        "repairCompleted": "Спасибо, что вернулись к этому делу.",
+        "needsTime": "Давайте оставим разговор на потом."
+      }
+    },
+    {
+      "npc": "npc.faris",
+      "categoryMultipliers": {
+        "help": 1.25,
+        "reliability": 1.15,
+        "community": 0.9,
+        "creative": 1.2,
+        "consideration": 1.3,
+        "repair": 1.0
+      },
+      "friendGate": {
+        "minTrust": 21,
+        "minRespect": 23,
+        "minAffection": 12,
+        "maxResentment": 12,
+        "minDaysSinceMet": 10,
+        "minMeaningfulDays": 2,
+        "minDistinctPositiveCategories": 2
+      },
+      "closeFriendGate": {
+        "minTrust": 45,
+        "minRespect": 43,
+        "minAffection": 32,
+        "maxResentment": 10,
+        "minDaysSinceMet": 34,
+        "minMeaningfulDays": 4,
+        "minDistinctPositiveCategories": 3
+      },
+      "valueSummary": "Уважение к ремеслу и аккуратность.",
+      "dialogueCues": {
+        "disagreement": "Сначала разберёмся, что было сделано.",
+        "repairCompleted": "Хорошо, теперь всё по делу.",
+        "needsTime": "Мне пока нужно время."
+      }
+    },
+    {
+      "npc": "npc.selin",
+      "categoryMultipliers": {
+        "help": 0.95,
+        "reliability": 0.9,
+        "community": 1.05,
+        "creative": 1.35,
+        "consideration": 1.3,
+        "repair": 1.0
+      },
+      "friendGate": {
+        "minTrust": 17,
+        "minRespect": 18,
+        "minAffection": 18,
+        "maxResentment": 12,
+        "minDaysSinceMet": 8,
+        "minMeaningfulDays": 2,
+        "minDistinctPositiveCategories": 2
+      },
+      "closeFriendGate": {
+        "minTrust": 39,
+        "minRespect": 33,
+        "minAffection": 43,
+        "maxResentment": 10,
+        "minDaysSinceMet": 29,
+        "minMeaningfulDays": 4,
+        "minDistinctPositiveCategories": 3
+      },
+      "valueSummary": "Творчество и возможность самостоятельно выбирать.",
+      "dialogueCues": {
+        "disagreement": "Давайте выслушаем друг друга, не перебивая.",
+        "repairCompleted": "Спасибо, что удалось обсудить это спокойно.",
+        "needsTime": "Я пока не готова вернуться к этому разговору."
+      }
+    },
+    {
+      "npc": "npc.irvin",
+      "categoryMultipliers": {
+        "help": 1.0,
+        "reliability": 1.3,
+        "community": 0.8,
+        "creative": 1.35,
+        "consideration": 1.0,
+        "repair": 1.1
+      },
+      "friendGate": {
+        "minTrust": 22,
+        "minRespect": 24,
+        "minAffection": 12,
+        "maxResentment": 12,
+        "minDaysSinceMet": 12,
+        "minMeaningfulDays": 2,
+        "minDistinctPositiveCategories": 2
+      },
+      "closeFriendGate": {
+        "minTrust": 43,
+        "minRespect": 45,
+        "minAffection": 34,
+        "maxResentment": 10,
+        "minDaysSinceMet": 40,
+        "minMeaningfulDays": 4,
+        "minDistinctPositiveCategories": 3
+      },
+      "valueSummary": "Профессиональное уважение и соблюдение договорённостей.",
+      "dialogueCues": {
+        "disagreement": "Предлагаю вернуться к фактам.",
+        "repairCompleted": "Договорённость выполнена. Благодарю.",
+        "needsTime": "Предлагаю отложить обсуждение."
+      }
+    },
+    {
+      "npc": "npc.village_head",
+      "categoryMultipliers": {
+        "help": 1.15,
+        "reliability": 1.25,
+        "community": 1.35,
+        "creative": 0.8,
+        "consideration": 1.15,
+        "repair": 1.1
+      },
+      "friendGate": {
+        "minTrust": 24,
+        "minRespect": 20,
+        "minAffection": 10,
+        "maxResentment": 12,
+        "minDaysSinceMet": 12,
+        "minMeaningfulDays": 2,
+        "minDistinctPositiveCategories": 2
+      },
+      "closeFriendGate": {
+        "minTrust": 49,
+        "minRespect": 43,
+        "minAffection": 30,
+        "maxResentment": 10,
+        "minDaysSinceMet": 36,
+        "minMeaningfulDays": 4,
+        "minDistinctPositiveCategories": 3
+      },
+      "valueSummary": "Забота о долине, справедливость и ответственность.",
+      "dialogueCues": {
+        "disagreement": "Нужно спокойно выяснить, что произошло.",
+        "repairCompleted": "Хорошо, что исправление доведено до конца.",
+        "needsTime": "К разговору можно вернуться позже."
+      }
+    }
+  ]
+}
