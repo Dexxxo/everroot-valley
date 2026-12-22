@@ -1,0 +1,3250 @@
+{
+  "status": "design_candidate_not_runtime",
+  "baseline": "eb4c621bee208e0fec08a6d3da050d54b3911502",
+  "version": 1,
+  "scope": "06.4 personal professional and community quests; no automatic relationship status changes, no new romantic branches or lore reveals",
+  "tasks": [
+    {
+      "id": "quest.personal.thomas.labels",
+      "designKey": "quest.personal.thomas.labels",
+      "npc": "npc.thomas",
+      "title": "Метки на полках",
+      "category": "help",
+      "deedType": "help_completed",
+      "event": "personal.064.thomas.labels",
+      "unlock": {
+        "metDays": 3
+      },
+      "delivery": {
+        "physicalNodes": [
+          "counter",
+          "plaza"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only"
+      },
+      "materials": [
+        {
+          "item": "item.fiber",
+          "quantity": 3
+        }
+      ],
+      "gold": 25,
+      "flags": {
+        "accepted": "personal.064.thomas.labels.accepted",
+        "completed": "personal.064.thomas.labels.done"
+      },
+      "offerText": "В ящиках путаются бирки. Поможет три пучка волокна — привяжу новые. Если есть время, принеси.",
+      "offerChoices": [
+        {
+          "text": "Вот три пучка волокна.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.thomas.labels",
+        "title": "Метки на полках",
+        "giver": "npc.thomas",
+        "description": "В ящиках путаются бирки. Поможет три пучка волокна — привяжу новые. Если есть время, принеси.",
+        "availableWhen": {
+          "flag": "personal.064.thomas.labels.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Передать материалы и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.thomas.labels.done"
+            }
+          }
+        ],
+        "rewards": {
+          "gold": 25
+        }
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.thomas",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.thomas",
+            "text": "Бирки больше не потеряются. Покупатели теперь будут спрашивать про семена, а не про то, где они лежат.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.thomas",
+                  "type": "player_helped",
+                  "summary": "Помог{g:|ла} Томасу привести в порядок полки.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.thomas.labels",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.thomas",
+                  "type": "help_completed",
+                  "event": "personal.064.thomas.labels",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.thomas.labels.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.thomas.delivery",
+      "designKey": "quest.personal.thomas.delivery",
+      "npc": "npc.thomas",
+      "title": "К следующей поставке",
+      "category": "reliability",
+      "deedType": "promise_kept",
+      "event": "personal.064.thomas.delivery",
+      "unlock": {
+        "metDays": 7,
+        "previous": "quest.personal.thomas.labels",
+        "minDaysAfterPrevious": 3
+      },
+      "delivery": {
+        "physicalNodes": [
+          "counter"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only",
+        "deadlineDays": 5,
+        "measuredAt": "in_person",
+        "explicitCommitment": true,
+        "allowReleaseBeforeDue": true,
+        "canReschedule": true,
+        "specialConflict": "thomas_delivery"
+      },
+      "materials": [
+        {
+          "item": "item.wood",
+          "quantity": 4
+        },
+        {
+          "item": "item.fiber",
+          "quantity": 2
+        }
+      ],
+      "gold": 45,
+      "flags": {
+        "accepted": "personal.064.thomas.delivery.accepted",
+        "completed": "personal.064.thomas.delivery.done"
+      },
+      "offerText": "Через пять дней новая поставка. Нужны четыре доски и два пучка волокна для ящика. Если возьмёшься, это будет договорённость до [срок].",
+      "offerChoices": [
+        {
+          "text": "Обещаю принести к указанному сроку.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.thomas.delivery",
+        "title": "К следующей поставке",
+        "giver": "npc.thomas",
+        "description": "Через пять дней новая поставка. Нужны четыре доски и два пучка волокна для ящика. Если возьмёшься, это будет договорённость до [срок].",
+        "availableWhen": {
+          "flag": "personal.064.thomas.delivery.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Передать материалы и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.thomas.delivery.done"
+            }
+          }
+        ],
+        "rewards": {
+          "gold": 45
+        }
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.thomas",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.thomas",
+            "text": "Спасибо. Я теперь знаю, на кого можно положиться, когда сроки поджимают.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.thomas",
+                  "type": "promise_kept",
+                  "summary": "Выполнил{g:|а} договорённость о материалах для поставки.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.thomas.delivery",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.thomas",
+                  "type": "promise_kept",
+                  "event": "personal.064.thomas.delivery",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.thomas.delivery.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      },
+      "optionalConflict": "thomas_delivery",
+      "deadlineDisplay": "absolute_calendar_date_from_dueDay"
+    },
+    {
+      "id": "quest.personal.thomas.seed_note",
+      "designKey": "quest.personal.thomas.seed_note",
+      "npc": "npc.thomas",
+      "title": "Понятная этикетка",
+      "category": "creative",
+      "deedType": "creative_exchange",
+      "event": "personal.064.thomas.seed_note",
+      "unlock": {
+        "metDays": 13,
+        "previous": "quest.personal.thomas.delivery",
+        "minDaysAfterPrevious": 5
+      },
+      "delivery": {
+        "physicalNodes": [
+          "counter",
+          "plaza"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.thomas.seed_note.accepted",
+        "completed": "personal.064.thomas.seed_note.done"
+      },
+      "offerText": "Покупатели путают сроки роста. Как проще объяснить: сначала сезон или сначала количество поливов?",
+      "offerChoices": [
+        {
+          "text": "Обсудить понятную этикетку.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Сначала сезон, чтобы сразу понять, что можно посадить.",
+          "response": "Верно. А ниже — число политых дней.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Сначала срок роста, а сезон выделить цветом.",
+          "response": "Так покупатель сразу заметит главное. Добавлю сезон рядом.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.thomas.seed_note",
+        "title": "Понятная этикетка",
+        "giver": "npc.thomas",
+        "description": "Покупатели путают сроки роста. Как проще объяснить: сначала сезон или сначала количество поливов?",
+        "availableWhen": {
+          "flag": "personal.064.thomas.seed_note.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.thomas.seed_note.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.thomas",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.thomas",
+            "text": "Хорошая мысль. Напишем оба пункта крупнее — одна путаница меньше.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.thomas",
+                  "type": "creative_exchange",
+                  "summary": "Предложил{g:|а} понятную запись на пакетиках семян.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.thomas.seed_note",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.thomas",
+                  "type": "creative_exchange",
+                  "event": "personal.064.thomas.seed_note",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.thomas.seed_note.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.thomas.notice",
+      "designKey": "quest.personal.thomas.notice",
+      "npc": "npc.thomas",
+      "title": "Памятка для новичков",
+      "category": "community",
+      "deedType": "public_contribution",
+      "event": "personal.064.thomas.notice",
+      "unlock": {
+        "metDays": 23,
+        "previous": "quest.personal.thomas.seed_note",
+        "minDaysAfterPrevious": 7
+      },
+      "delivery": {
+        "physicalNodes": [
+          "counter",
+          "plaza"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.thomas.notice.accepted",
+        "completed": "personal.064.thomas.notice.done"
+      },
+      "offerText": "Хочу оставить на доске короткую памятку для новых фермеров. Про сроки, полив и ящик продажи. Проверишь, всё ли в ней понятно?",
+      "offerChoices": [
+        {
+          "text": "Проверить памятку.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Добавить, что пропущенный полив задерживает рост.",
+          "response": "Да, это снимет лишнюю тревогу.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Добавить предупреждение о смене сезона.",
+          "response": "Очень кстати — так никто не удивится увядшей грядке.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.thomas.notice",
+        "title": "Памятка для новичков",
+        "giver": "npc.thomas",
+        "description": "Хочу оставить на доске короткую памятку для новых фермеров. Про сроки, полив и ящик продажи. Проверишь, всё ли в ней понятно?",
+        "availableWhen": {
+          "flag": "personal.064.thomas.notice.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.thomas.notice.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.thomas",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.thomas",
+            "text": "Теперь её можно повесить на доску. Пусть новички начнут увереннее нас с тобой.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.thomas",
+                  "type": "public_contribution",
+                  "summary": "Проверил{g:|а} общедоступную памятку о фермерстве.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.thomas.notice",
+                  "scope": "shareable"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.thomas",
+                  "type": "public_contribution",
+                  "event": "personal.064.thomas.notice",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.thomas.notice.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.faris.stand",
+      "designKey": "quest.personal.faris.stand",
+      "npc": "npc.faris",
+      "title": "Устойчивые подставки",
+      "category": "help",
+      "deedType": "help_completed",
+      "event": "personal.064.faris.stand",
+      "unlock": {
+        "metDays": 4
+      },
+      "delivery": {
+        "physicalNodes": [
+          "workshop",
+          "bench",
+          "square"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only"
+      },
+      "materials": [
+        {
+          "item": "item.stone",
+          "quantity": 4
+        }
+      ],
+      "gold": 30,
+      "flags": {
+        "accepted": "personal.064.faris.stand.accepted",
+        "completed": "personal.064.faris.stand.done"
+      },
+      "offerText": "Подставки для образцов должны стоять ровно. Четыре небольших камня у основания решат вопрос; принесёшь?",
+      "offerChoices": [
+        {
+          "text": "Принести камень.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.faris.stand",
+        "title": "Устойчивые подставки",
+        "giver": "npc.faris",
+        "description": "Подставки для образцов должны стоять ровно. Четыре небольших камня у основания решат вопрос; принесёшь?",
+        "availableWhen": {
+          "flag": "personal.064.faris.stand.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Передать материалы и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.faris.stand.done"
+            }
+          }
+        ],
+        "rewards": {
+          "gold": 30
+        }
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.faris",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.faris",
+            "text": "Теперь образцы стоят ровно. На хорошую работу обычно уходит меньше слов, чем кажется.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.faris",
+                  "type": "player_helped",
+                  "summary": "Помог{g:|ла} Фарису подготовить подставки для образцов.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.faris.stand",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.faris",
+                  "type": "help_completed",
+                  "event": "personal.064.faris.stand",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.faris.stand.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.faris.packing",
+      "designKey": "quest.personal.faris.packing",
+      "npc": "npc.faris",
+      "title": "Материалы к заказу",
+      "category": "reliability",
+      "deedType": "promise_kept",
+      "event": "personal.064.faris.packing",
+      "unlock": {
+        "metDays": 9,
+        "previous": "quest.personal.faris.stand",
+        "minDaysAfterPrevious": 3
+      },
+      "delivery": {
+        "physicalNodes": [
+          "workshop"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only",
+        "deadlineDays": 5,
+        "measuredAt": "in_person",
+        "explicitCommitment": true,
+        "allowReleaseBeforeDue": true,
+        "canReschedule": true
+      },
+      "materials": [
+        {
+          "item": "item.wood",
+          "quantity": 5
+        },
+        {
+          "item": "item.fiber",
+          "quantity": 2
+        }
+      ],
+      "gold": 45,
+      "flags": {
+        "accepted": "personal.064.faris.packing.accepted",
+        "completed": "personal.064.faris.packing.done"
+      },
+      "offerText": "Через пять дней понадобится упаковка для готовых заказов. Сможешь дать пять досок и два пучка волокна? Если нет — скажи сразу.",
+      "offerChoices": [
+        {
+          "text": "Согласиться с конкретным сроком.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.faris.packing",
+        "title": "Материалы к заказу",
+        "giver": "npc.faris",
+        "description": "Через пять дней понадобится упаковка для готовых заказов. Сможешь дать пять досок и два пучка волокна? Если нет — скажи сразу.",
+        "availableWhen": {
+          "flag": "personal.064.faris.packing.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Передать материалы и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.faris.packing.done"
+            }
+          }
+        ],
+        "rewards": {
+          "gold": 45
+        }
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.faris",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.faris",
+            "text": "Заказ в порядке, материалы вовремя. Такое отношение к работе ценю.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.faris",
+                  "type": "promise_kept",
+                  "summary": "Сдержал{g:|а} слово о материалах к заказу.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.faris.packing",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.faris",
+                  "type": "promise_kept",
+                  "event": "personal.064.faris.packing",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.faris.packing.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      },
+      "deadlineDisplay": "absolute_calendar_date_from_dueDay"
+    },
+    {
+      "id": "quest.personal.faris.display",
+      "designKey": "quest.personal.faris.display",
+      "npc": "npc.faris",
+      "title": "Свет на витрине",
+      "category": "creative",
+      "deedType": "creative_exchange",
+      "event": "personal.064.faris.display",
+      "unlock": {
+        "metDays": 16,
+        "previous": "quest.personal.faris.packing",
+        "minDaysAfterPrevious": 5
+      },
+      "delivery": {
+        "physicalNodes": [
+          "workshop",
+          "bench",
+          "square"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.faris.display.accepted",
+        "completed": "personal.064.faris.display.done"
+      },
+      "offerText": "На тёмной подкладке камень выглядит ярче, на светлой видна работа оправы. Как лучше расставить образцы?",
+      "offerChoices": [
+        {
+          "text": "Обсудить оформление витрины.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Тёмная подкладка подчеркнёт камень.",
+          "response": "Возьму её для цветных камней.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Светлая — даст рассмотреть тонкие детали.",
+          "response": "Для серебряных оправ, пожалуй, именно то.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.faris.display",
+        "title": "Свет на витрине",
+        "giver": "npc.faris",
+        "description": "На тёмной подкладке камень выглядит ярче, на светлой видна работа оправы. Как лучше расставить образцы?",
+        "availableWhen": {
+          "flag": "personal.064.faris.display.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.faris.display.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.faris",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.faris",
+            "text": "Хорошо заметил{g:|а}. Попробую показать два образца рядом, чтобы покупатели увидели разницу.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.faris",
+                  "type": "creative_exchange",
+                  "summary": "Обсудил{g:|а} с Фарисом оформление витрины.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.faris.display",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.faris",
+                  "type": "creative_exchange",
+                  "event": "personal.064.faris.display",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.faris.display.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.faris.craft_terms",
+      "designKey": "quest.personal.faris.craft_terms",
+      "npc": "npc.faris",
+      "title": "Цена работы",
+      "category": "consideration",
+      "deedType": "respectful_resolution",
+      "event": "personal.064.faris.craft_terms",
+      "unlock": {
+        "metDays": 25,
+        "previous": "quest.personal.faris.display",
+        "minDaysAfterPrevious": 7
+      },
+      "delivery": {
+        "physicalNodes": [
+          "workshop",
+          "bench",
+          "square"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.faris.craft_terms.accepted",
+        "completed": "personal.064.faris.craft_terms.done"
+      },
+      "offerText": "Иногда люди думают, что цена украшения — только металл и камень. Но есть ещё время и точность. Как объяснить это покупателю, не споря с ним?",
+      "offerChoices": [
+        {
+          "text": "Обсудить честные условия заказа.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Показать этапы изготовления.",
+          "response": "Тогда человеку будет понятнее, за что он платит.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Предложить варианты по разной стоимости.",
+          "response": "Точно. Выбор должен остаться за покупателем.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.faris.craft_terms",
+        "title": "Цена работы",
+        "giver": "npc.faris",
+        "description": "Иногда люди думают, что цена украшения — только металл и камень. Но есть ещё время и точность. Как объяснить это покупателю, не споря с ним?",
+        "availableWhen": {
+          "flag": "personal.064.faris.craft_terms.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.faris.craft_terms.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.faris",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.faris",
+            "text": "Да, спокойное объяснение лучше спора. Покажу, из чего складывается работа, а решение пусть останется у покупателя.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.faris",
+                  "type": "respectful_resolution",
+                  "summary": "Обсудил{g:|а} с Фарисом уважительный способ объяснить стоимость ремесла.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.faris.craft_terms",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.faris",
+                  "type": "respectful_resolution",
+                  "event": "personal.064.faris.craft_terms",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.faris.craft_terms.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.selin.paper",
+      "designKey": "quest.personal.selin.paper",
+      "npc": "npc.selin",
+      "title": "Бумага для эскизов",
+      "category": "help",
+      "deedType": "help_completed",
+      "event": "personal.064.selin.paper",
+      "unlock": {
+        "metDays": 4
+      },
+      "delivery": {
+        "physicalNodes": [
+          "easel",
+          "studio_easel",
+          "bench",
+          "seedshop_shelf"
+        ],
+        "mailAllowed": true,
+        "mailPolicy": "profession_only_actual_dispatched_and_received",
+        "offerWhen": "actual acquainted NPC initially offered authored task via contact or inbound professional letter; only then use mailbox"
+      },
+      "materials": [
+        {
+          "item": "item.fiber",
+          "quantity": 4
+        }
+      ],
+      "gold": 30,
+      "flags": {
+        "accepted": "personal.064.selin.paper.accepted",
+        "completed": "personal.064.selin.paper.done"
+      },
+      "offerText": "Мне нужно упаковать листы для поездки и хранения. Четыре пучка волокна пригодятся для обвязки. Поможешь?",
+      "offerChoices": [
+        {
+          "text": "Передать волокно для упаковки.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.selin.paper",
+        "title": "Бумага для эскизов",
+        "giver": "npc.selin",
+        "description": "Мне нужно упаковать листы для поездки и хранения. Четыре пучка волокна пригодятся для обвязки. Поможешь?",
+        "availableWhen": {
+          "flag": "personal.064.selin.paper.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Передать материалы и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.selin.paper.done"
+            }
+          }
+        ],
+        "rewards": {
+          "gold": 30
+        }
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.selin",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.selin",
+            "text": "Теперь листы не помнутся. Спасибо, что помог{g:|ла} с такой простой, но нужной вещью.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.selin",
+                  "type": "player_helped",
+                  "summary": "Помог{g:|ла} Селин упаковать эскизы.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.selin.paper",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.selin",
+                  "type": "help_completed",
+                  "event": "personal.064.selin.paper",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.selin.paper.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ],
+        "onReceipt": [
+          {
+            "op": "narrate",
+            "text": "Письмо: Теперь листы не помнутся. Спасибо, что помог{g:|ла} с такой простой, но нужной вещью."
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.selin",
+                  "type": "player_helped",
+                  "summary": "Помог{g:|ла} Селин упаковать эскизы.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.selin.paper",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.selin",
+                  "type": "help_completed",
+                  "event": "personal.064.selin.paper",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.selin.paper.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.selin.palette",
+      "designKey": "quest.personal.selin.palette",
+      "npc": "npc.selin",
+      "title": "Цвета долины",
+      "category": "creative",
+      "deedType": "creative_exchange",
+      "event": "personal.064.selin.palette",
+      "unlock": {
+        "metDays": 9,
+        "previous": "quest.personal.selin.paper",
+        "minDaysAfterPrevious": 3
+      },
+      "delivery": {
+        "physicalNodes": [
+          "easel",
+          "studio_easel",
+          "bench"
+        ],
+        "mailAllowed": true,
+        "mailPolicy": "profession_only_actual_dispatched_and_received",
+        "offerWhen": "actual acquainted NPC initially offered authored task via contact or inbound professional letter; only then use mailbox"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.selin.palette.accepted",
+        "completed": "personal.064.selin.palette.done"
+      },
+      "offerText": "Хочу собрать маленькую серию о цветах долины. Что запоминается на ферме сильнее всего — утренний свет или цвет земли после дождя?",
+      "offerChoices": [
+        {
+          "text": "Поделиться наблюдением о природе.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Утренний свет на траве.",
+          "response": "Попробую поймать эти тёплые пятна.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Тёмная земля после дождя и светлые лужи.",
+          "response": "Значит, поработаю с контрастом.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.selin.palette",
+        "title": "Цвета долины",
+        "giver": "npc.selin",
+        "description": "Хочу собрать маленькую серию о цветах долины. Что запоминается на ферме сильнее всего — утренний свет или цвет земли после дождя?",
+        "availableWhen": {
+          "flag": "personal.064.selin.palette.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.selin.palette.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.selin",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.selin",
+            "text": "Запишу это наблюдение в альбом. Любопытно, что один и тот же пейзаж каждый видит по-своему.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.selin",
+                  "type": "creative_exchange",
+                  "summary": "Предложил{g:|а} Селин наблюдение для серии пейзажей.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.selin.palette",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.selin",
+                  "type": "creative_exchange",
+                  "event": "personal.064.selin.palette",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.selin.palette.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ],
+        "onReceipt": [
+          {
+            "op": "narrate",
+            "text": "Письмо: Запишу это наблюдение в альбом. Любопытно, что один и тот же пейзаж каждый видит по-своему."
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.selin",
+                  "type": "creative_exchange",
+                  "summary": "Предложил{g:|а} Селин наблюдение для серии пейзажей.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.selin.palette",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.selin",
+                  "type": "creative_exchange",
+                  "event": "personal.064.selin.palette",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.selin.palette.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.selin.reference",
+      "designKey": "quest.personal.selin.reference",
+      "npc": "npc.selin",
+      "title": "Наблюдение к этюду",
+      "category": "reliability",
+      "deedType": "promise_kept",
+      "event": "personal.064.selin.reference",
+      "unlock": {
+        "metDays": 16,
+        "previous": "quest.personal.selin.palette",
+        "minDaysAfterPrevious": 5
+      },
+      "delivery": {
+        "physicalNodes": [
+          "easel",
+          "studio_easel",
+          "bench"
+        ],
+        "mailAllowed": true,
+        "mailPolicy": "profession_only_actual_dispatched_and_received",
+        "deadlineDays": 7,
+        "measuredAt": "dispatch_or_in_person",
+        "explicitCommitment": true,
+        "allowReleaseBeforeDue": true,
+        "canReschedule": true,
+        "offerWhen": "actual acquainted NPC initially offered authored task via contact or inbound professional letter; only then use mailbox"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.selin.reference.accepted",
+        "completed": "personal.064.selin.reference.done"
+      },
+      "offerText": "Собираю записи о погоде для нового этюда. Расскажешь через неделю, какие цвета заметил{g:|а} на участке? Можно коротко.",
+      "offerChoices": [
+        {
+          "text": "Согласовать срок отправки наблюдения.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Небо и верхушки деревьев.",
+          "response": "Спасибо, добавлю к своему списку.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Дорожка, трава и земля.",
+          "response": "Обращу внимание на оттенки земли.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.selin.reference",
+        "title": "Наблюдение к этюду",
+        "giver": "npc.selin",
+        "description": "Собираю записи о погоде для нового этюда. Расскажешь через неделю, какие цвета заметил{g:|а} на участке? Можно коротко.",
+        "availableWhen": {
+          "flag": "personal.064.selin.reference.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.selin.reference.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.selin",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.selin",
+            "text": "Запись дошла вовремя. Хорошо, что здесь есть люди, которым можно поручить наблюдение и не напоминать каждый день.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.selin",
+                  "type": "promise_kept",
+                  "summary": "Выполнил{g:|а} договорённость о наблюдении для этюда.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.selin.reference",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.selin",
+                  "type": "promise_kept",
+                  "event": "personal.064.selin.reference",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.selin.reference.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ],
+        "onReceipt": [
+          {
+            "op": "narrate",
+            "text": "Письмо: Запись дошла вовремя. Хорошо, что здесь есть люди, которым можно поручить наблюдение и не напоминать каждый день."
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.selin",
+                  "type": "promise_kept",
+                  "summary": "Выполнил{g:|а} договорённость о наблюдении для этюда.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.selin.reference",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.selin",
+                  "type": "promise_kept",
+                  "event": "personal.064.selin.reference",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.selin.reference.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      },
+      "deadlineDisplay": "absolute_calendar_date_from_dueDay"
+    },
+    {
+      "id": "quest.personal.selin.choice",
+      "designKey": "quest.personal.selin.choice",
+      "npc": "npc.selin",
+      "title": "Право на собственный эскиз",
+      "category": "consideration",
+      "deedType": "respectful_resolution",
+      "event": "personal.064.selin.choice",
+      "unlock": {
+        "metDays": 25,
+        "previous": "quest.personal.selin.reference",
+        "minDaysAfterPrevious": 7
+      },
+      "delivery": {
+        "physicalNodes": [
+          "easel",
+          "studio_easel",
+          "bench"
+        ],
+        "mailAllowed": true,
+        "mailPolicy": "profession_only_actual_dispatched_and_received",
+        "offerWhen": "actual acquainted NPC initially offered authored task via contact or inbound professional letter; only then use mailbox"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.selin.choice.accepted",
+        "completed": "personal.064.selin.choice.done"
+      },
+      "offerText": "Мне предложили изменить пейзаж так, чтобы он лучше продавался. Но не хочу терять собственный замысел. Как бы ты поступил{g:|а}, если бы работу оценивали по чужому вкусу?",
+      "offerChoices": [
+        {
+          "text": "Обсудить творческий выбор.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Попробовать вариант на отдельном листе, не изменяя оригинал.",
+          "response": "Так я смогу сравнить, не теряя замысел.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Сохранить работу такой, какой задумала.",
+          "response": "Да. Иногда первоначальная идея важнее ожиданий зрителей.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.selin.choice",
+        "title": "Право на собственный эскиз",
+        "giver": "npc.selin",
+        "description": "Мне предложили изменить пейзаж так, чтобы он лучше продавался. Но не хочу терять собственный замысел. Как бы ты поступил{g:|а}, если бы работу оценивали по чужому вкусу?",
+        "availableWhen": {
+          "flag": "personal.064.selin.choice.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.selin.choice.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.selin",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.selin",
+            "text": "Спасибо. Совет можно выслушать, но окончательное решение — моё. Мне нравится, что мы это понимаем одинаково.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.selin",
+                  "type": "respectful_resolution",
+                  "summary": "Обсудил{g:|а} с Селин право автора самостоятельно выбирать.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.selin.choice",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.selin",
+                  "type": "respectful_resolution",
+                  "event": "personal.064.selin.choice",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.selin.choice.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ],
+        "onReceipt": [
+          {
+            "op": "narrate",
+            "text": "Письмо: Спасибо. Совет можно выслушать, но окончательное решение — моё. Мне нравится, что мы это понимаем одинаково."
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.selin",
+                  "type": "respectful_resolution",
+                  "summary": "Обсудил{g:|а} с Селин право автора самостоятельно выбирать.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.selin.choice",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.selin",
+                  "type": "respectful_resolution",
+                  "event": "personal.064.selin.choice",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.selin.choice.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      },
+      "optionalConflict": "selin_disagreement"
+    },
+    {
+      "id": "quest.personal.irvin.parcel",
+      "designKey": "quest.personal.irvin.parcel",
+      "npc": "npc.irvin",
+      "title": "Упаковка для каталога",
+      "category": "help",
+      "deedType": "help_completed",
+      "event": "personal.064.irvin.parcel",
+      "unlock": {
+        "metDays": 4
+      },
+      "delivery": {
+        "physicalNodes": [
+          "gallery",
+          "square",
+          "easel_side"
+        ],
+        "mailAllowed": true,
+        "mailPolicy": "profession_only_actual_dispatched_and_received",
+        "offerWhen": "actual acquainted NPC initially offered authored task via contact or inbound professional letter; only then use mailbox"
+      },
+      "materials": [
+        {
+          "item": "item.fiber",
+          "quantity": 3
+        }
+      ],
+      "gold": 25,
+      "flags": {
+        "accepted": "personal.064.irvin.parcel.accepted",
+        "completed": "personal.064.irvin.parcel.done"
+      },
+      "offerText": "Готовлю небольшие каталоги выставок долины. Нужны три пучка волокна для упаковки экземпляров. Если удобно, можно передать через почту.",
+      "offerChoices": [
+        {
+          "text": "Передать материалы для каталога.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.irvin.parcel",
+        "title": "Упаковка для каталога",
+        "giver": "npc.irvin",
+        "description": "Готовлю небольшие каталоги выставок долины. Нужны три пучка волокна для упаковки экземпляров. Если удобно, можно передать через почту.",
+        "availableWhen": {
+          "flag": "personal.064.irvin.parcel.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Передать материалы и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.irvin.parcel.done"
+            }
+          }
+        ],
+        "rewards": {
+          "gold": 25
+        }
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.irvin",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.irvin",
+            "text": "Упаковка получена. Спасибо за практическую помощь.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.irvin",
+                  "type": "player_helped",
+                  "summary": "Помог{g:|ла} Ирвину с упаковкой каталогов.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.irvin.parcel",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.irvin",
+                  "type": "help_completed",
+                  "event": "personal.064.irvin.parcel",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.irvin.parcel.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ],
+        "onReceipt": [
+          {
+            "op": "narrate",
+            "text": "Письмо: Упаковка получена. Спасибо за практическую помощь."
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.irvin",
+                  "type": "player_helped",
+                  "summary": "Помог{g:|ла} Ирвину с упаковкой каталогов.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.irvin.parcel",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.irvin",
+                  "type": "help_completed",
+                  "event": "personal.064.irvin.parcel",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.irvin.parcel.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.irvin.descriptions",
+      "designKey": "quest.personal.irvin.descriptions",
+      "npc": "npc.irvin",
+      "title": "Три строки о долине",
+      "category": "creative",
+      "deedType": "creative_exchange",
+      "event": "personal.064.irvin.descriptions",
+      "unlock": {
+        "metDays": 10,
+        "previous": "quest.personal.irvin.parcel",
+        "minDaysAfterPrevious": 4
+      },
+      "delivery": {
+        "physicalNodes": [
+          "gallery",
+          "square",
+          "easel_side"
+        ],
+        "mailAllowed": true,
+        "mailPolicy": "profession_only_actual_dispatched_and_received",
+        "offerWhen": "actual acquainted NPC initially offered authored task via contact or inbound professional letter; only then use mailbox"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.irvin.descriptions.accepted",
+        "completed": "personal.064.irvin.descriptions.done"
+      },
+      "offerText": "Для каталога нужны понятные подписи к пейзажам. Не рекламные слова, а маленькие наблюдения. Что ты считаешь характерным для Эвервуда?",
+      "offerChoices": [
+        {
+          "text": "Предложить подпись к пейзажу.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Тихие дорожки между домами.",
+          "response": "Хорошая связь места и настроения.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Сезонная смена цветов на ферме.",
+          "response": "Прекрасно, это позволит показать, как меняется долина.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.irvin.descriptions",
+        "title": "Три строки о долине",
+        "giver": "npc.irvin",
+        "description": "Для каталога нужны понятные подписи к пейзажам. Не рекламные слова, а маленькие наблюдения. Что ты считаешь характерным для Эвервуда?",
+        "availableWhen": {
+          "flag": "personal.064.irvin.descriptions.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.irvin.descriptions.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.irvin",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.irvin",
+            "text": "Отлично. Такая подпись даёт зрителю место для собственной мысли.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.irvin",
+                  "type": "creative_exchange",
+                  "summary": "Обсудил{g:|а} с Ирвином описание пейзажа для каталога.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.irvin.descriptions",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.irvin",
+                  "type": "creative_exchange",
+                  "event": "personal.064.irvin.descriptions",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.irvin.descriptions.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ],
+        "onReceipt": [
+          {
+            "op": "narrate",
+            "text": "Письмо: Отлично. Такая подпись даёт зрителю место для собственной мысли."
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.irvin",
+                  "type": "creative_exchange",
+                  "summary": "Обсудил{g:|а} с Ирвином описание пейзажа для каталога.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.irvin.descriptions",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.irvin",
+                  "type": "creative_exchange",
+                  "event": "personal.064.irvin.descriptions",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.irvin.descriptions.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.irvin.proof",
+      "designKey": "quest.personal.irvin.proof",
+      "npc": "npc.irvin",
+      "title": "Сверка описаний",
+      "category": "reliability",
+      "deedType": "promise_kept",
+      "event": "personal.064.irvin.proof",
+      "unlock": {
+        "metDays": 18,
+        "previous": "quest.personal.irvin.descriptions",
+        "minDaysAfterPrevious": 5
+      },
+      "delivery": {
+        "physicalNodes": [
+          "gallery",
+          "square",
+          "easel_side"
+        ],
+        "mailAllowed": true,
+        "mailPolicy": "profession_only_actual_dispatched_and_received",
+        "deadlineDays": 7,
+        "measuredAt": "dispatch_or_in_person",
+        "explicitCommitment": true,
+        "allowReleaseBeforeDue": true,
+        "canReschedule": true,
+        "offerWhen": "actual acquainted NPC initially offered authored task via contact or inbound professional letter; only then use mailbox"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.irvin.proof.accepted",
+        "completed": "personal.064.irvin.proof.done"
+      },
+      "offerText": "Отправляю каталог через неделю. Проверь название Эвервуда и подписи в переданном черновике до указанной даты; мне важно получить ответ вовремя.",
+      "offerChoices": [
+        {
+          "text": "Согласовать срок проверки каталога.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Сверить название места.",
+          "response": "Совпадает. Можно оставлять.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Сверить текст под изображением.",
+          "response": "Подпись теперь однозначная.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.irvin.proof",
+        "title": "Сверка описаний",
+        "giver": "npc.irvin",
+        "description": "Отправляю каталог через неделю. Проверь название Эвервуда и подписи в переданном черновике до указанной даты; мне важно получить ответ вовремя.",
+        "availableWhen": {
+          "flag": "personal.064.irvin.proof.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.irvin.proof.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.irvin",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.irvin",
+            "text": "Сверка пришла до отправки. Точность сэкономила нам время.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.irvin",
+                  "type": "promise_kept",
+                  "summary": "Выполнил{g:|а} обещанную проверку каталога в срок.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.irvin.proof",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.irvin",
+                  "type": "promise_kept",
+                  "event": "personal.064.irvin.proof",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.irvin.proof.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ],
+        "onReceipt": [
+          {
+            "op": "narrate",
+            "text": "Письмо: Сверка пришла до отправки. Точность сэкономила нам время."
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.irvin",
+                  "type": "promise_kept",
+                  "summary": "Выполнил{g:|а} обещанную проверку каталога в срок.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.irvin.proof",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.irvin",
+                  "type": "promise_kept",
+                  "event": "personal.064.irvin.proof",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.irvin.proof.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      },
+      "deadlineDisplay": "absolute_calendar_date_from_dueDay"
+    },
+    {
+      "id": "quest.personal.irvin.public_catalog",
+      "designKey": "quest.personal.irvin.public_catalog",
+      "npc": "npc.irvin",
+      "title": "Каталог для площади",
+      "category": "community",
+      "deedType": "public_contribution",
+      "event": "personal.064.irvin.public_catalog",
+      "unlock": {
+        "metDays": 28,
+        "previous": "quest.personal.irvin.proof",
+        "minDaysAfterPrevious": 7
+      },
+      "delivery": {
+        "physicalNodes": [
+          "gallery",
+          "square",
+          "easel_side"
+        ],
+        "mailAllowed": true,
+        "mailPolicy": "profession_only_actual_dispatched_and_received",
+        "offerWhen": "actual acquainted NPC initially offered authored task via contact or inbound professional letter; only then use mailbox"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.irvin.public_catalog.accepted",
+        "completed": "personal.064.irvin.public_catalog.done"
+      },
+      "offerText": "Можно напечатать несколько экземпляров каталога для общей доски Эвервуда. Я согласен на публикацию описаний, не личных писем. Проверишь заключительный текст?",
+      "offerChoices": [
+        {
+          "text": "Согласовать публичную карточку каталога.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.irvin.public_catalog",
+        "title": "Каталог для площади",
+        "giver": "npc.irvin",
+        "description": "Можно напечатать несколько экземпляров каталога для общей доски Эвервуда. Я согласен на публикацию описаний, не личных писем. Проверишь заключительный текст?",
+        "availableWhen": {
+          "flag": "personal.064.irvin.public_catalog.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.irvin.public_catalog.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.irvin",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.irvin",
+            "text": "Карточка готова. Это общая работа, и я отмечу вклад Эвервуда в ней.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.irvin",
+                  "type": "public_contribution",
+                  "summary": "Помог{g:|ла} подготовить общедоступную карточку каталога.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.irvin.public_catalog",
+                  "scope": "shareable"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.irvin",
+                  "type": "public_contribution",
+                  "event": "personal.064.irvin.public_catalog",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.irvin.public_catalog.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ],
+        "onReceipt": [
+          {
+            "op": "narrate",
+            "text": "Письмо: Карточка готова. Это общая работа, и я отмечу вклад Эвервуда в ней."
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.irvin",
+                  "type": "public_contribution",
+                  "summary": "Помог{g:|ла} подготовить общедоступную карточку каталога.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.irvin.public_catalog",
+                  "scope": "shareable"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.irvin",
+                  "type": "public_contribution",
+                  "event": "personal.064.irvin.public_catalog",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.irvin.public_catalog.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.olden.flowerbeds",
+      "designKey": "quest.personal.village_head.flowerbeds",
+      "npc": "npc.village_head",
+      "title": "Клумбы Эвервуда",
+      "category": "help",
+      "deedType": "help_completed",
+      "event": "personal.064.village_head.flowerbeds",
+      "unlock": {
+        "metDays": 4,
+        "requiresFlag": "olden.walk.done"
+      },
+      "delivery": {
+        "physicalNodes": [
+          "office",
+          "garden",
+          "board",
+          "square",
+          "shop_corner"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only"
+      },
+      "materials": [
+        {
+          "item": "item.wood",
+          "quantity": 4
+        },
+        {
+          "item": "item.fiber",
+          "quantity": 4
+        }
+      ],
+      "gold": 80,
+      "flags": {
+        "accepted": "olden.stage.flowerbeds_open",
+        "completed": "olden.flowerbeds.done"
+      },
+      "offerText": "Цветы для клумб у меня уже есть. Не хватает четырёх досок и четырёх пучков волокна для небольших опор. Поможешь?",
+      "offerChoices": [
+        {
+          "text": "Передать материалы для клумб.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "quest": {
+        "id": "quest.olden.flowerbeds",
+        "title": "Клумбы Эвервуда",
+        "giver": "npc.village_head",
+        "description": "Цветы для клумб у меня уже есть. Не хватает четырёх досок и четырёх пучков волокна для небольших опор. Поможешь?",
+        "availableWhen": {
+          "all": [
+            {
+              "flag": "olden.walk.done"
+            },
+            {
+              "flag": "olden.stage.flowerbeds_open"
+            }
+          ]
+        },
+        "objectives": [
+          {
+            "id": "q",
+            "text": "Передать материалы и получить подтверждение.",
+            "check": {
+              "flag": "olden.flowerbeds.done"
+            }
+          }
+        ],
+        "rewards": {
+          "gold": 80
+        }
+      },
+      "patchExistingQuest": true,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.village_head",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.village_head",
+            "text": "Благодарю. Цветы и крепления у меня; теперь общественный сад можно привести в порядок.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.village_head",
+                  "type": "player_helped",
+                  "summary": "Помог{g:|ла} Ольдену подготовить общественные клумбы.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.village_head.flowerbeds",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.village_head",
+                  "type": "help_completed",
+                  "event": "personal.064.village_head.flowerbeds",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "olden.flowerbeds.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.village_head.signs",
+      "designKey": "quest.personal.village_head.signs",
+      "npc": "npc.village_head",
+      "title": "Читаемая площадь",
+      "category": "community",
+      "deedType": "public_contribution",
+      "event": "personal.064.village_head.signs",
+      "unlock": {
+        "metDays": 10,
+        "previous": "quest.olden.flowerbeds",
+        "minDaysAfterPrevious": 4
+      },
+      "delivery": {
+        "physicalNodes": [
+          "office",
+          "garden",
+          "board",
+          "square",
+          "shop_corner"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.village_head.signs.accepted",
+        "completed": "personal.064.village_head.signs.done"
+      },
+      "offerText": "Новички часто спрашивают, где площадь, а где лавка. Давай проверим существующие указатели и составим короткую понятную запись для общей доски.",
+      "offerChoices": [
+        {
+          "text": "Обсудить указатели.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Сначала указать лавку Томаса.",
+          "response": "Понятный ориентир для фермеров.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Сначала указать площадь.",
+          "response": "Хорошо, площадь узнают многие.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.village_head.signs",
+        "title": "Читаемая площадь",
+        "giver": "npc.village_head",
+        "description": "Новички часто спрашивают, где площадь, а где лавка. Давай проверим существующие указатели и составим короткую понятную запись для общей доски.",
+        "availableWhen": {
+          "flag": "personal.064.village_head.signs.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.village_head.signs.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.village_head",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.village_head",
+            "text": "Запись готова. Дорогу легче найти, когда её объясняет тот, кто сам недавно здесь освоился.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.village_head",
+                  "type": "public_contribution",
+                  "summary": "Помог{g:|ла} составить публичную памятку о дороге по Эвервуду.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.village_head.signs",
+                  "scope": "shareable"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.village_head",
+                  "type": "public_contribution",
+                  "event": "personal.064.village_head.signs",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.village_head.signs.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quest.personal.village_head.public_notes",
+      "designKey": "quest.personal.village_head.public_notes",
+      "npc": "npc.village_head",
+      "title": "Записи к обсуждению",
+      "category": "reliability",
+      "deedType": "promise_kept",
+      "event": "personal.064.village_head.public_notes",
+      "unlock": {
+        "metDays": 17,
+        "previous": "quest.personal.village_head.signs",
+        "minDaysAfterPrevious": 5
+      },
+      "delivery": {
+        "physicalNodes": [
+          "office",
+          "garden",
+          "board",
+          "square",
+          "shop_corner"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only",
+        "deadlineDays": 5,
+        "measuredAt": "in_person",
+        "explicitCommitment": true,
+        "allowReleaseBeforeDue": true,
+        "canReschedule": true
+      },
+      "materials": [],
+      "gold": 35,
+      "flags": {
+        "accepted": "personal.064.village_head.public_notes.accepted",
+        "completed": "personal.064.village_head.public_notes.done"
+      },
+      "offerText": "Мне нужны две короткие отметки о том, что стоит уточнить на городской доске через пять дней. Если согласишься, будем считать это договорённостью.",
+      "offerChoices": [
+        {
+          "text": "Согласовать срок для заметок.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Проверить понятность расписания лавки.",
+          "response": "Записано.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Проверить понятность направления к ферме.",
+          "response": "Записано.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.village_head.public_notes",
+        "title": "Записи к обсуждению",
+        "giver": "npc.village_head",
+        "description": "Мне нужны две короткие отметки о том, что стоит уточнить на городской доске через пять дней. Если согласишься, будем считать это договорённостью.",
+        "availableWhen": {
+          "flag": "personal.064.village_head.public_notes.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.village_head.public_notes.done"
+            }
+          }
+        ],
+        "rewards": {
+          "gold": 35
+        }
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.village_head",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.village_head",
+            "text": "Отметки получил вовремя. С таким порядком проще вести общее дело.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.village_head",
+                  "type": "promise_kept",
+                  "summary": "Сдержал{g:|а} обещание передать заметки к обсуждению.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.village_head.public_notes",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.village_head",
+                  "type": "promise_kept",
+                  "event": "personal.064.village_head.public_notes",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.village_head.public_notes.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      },
+      "deadlineDisplay": "absolute_calendar_date_from_dueDay"
+    },
+    {
+      "id": "quest.personal.village_head.fair_record",
+      "designKey": "quest.personal.village_head.fair_record",
+      "npc": "npc.village_head",
+      "title": "Справедливая запись",
+      "category": "consideration",
+      "deedType": "respectful_resolution",
+      "event": "personal.064.village_head.fair_record",
+      "unlock": {
+        "metDays": 26,
+        "previous": "quest.personal.village_head.public_notes",
+        "minDaysAfterPrevious": 7
+      },
+      "delivery": {
+        "physicalNodes": [
+          "office",
+          "board",
+          "shop_corner"
+        ],
+        "mailAllowed": false,
+        "mailPolicy": "in_person_only"
+      },
+      "materials": [],
+      "gold": 0,
+      "flags": {
+        "accepted": "personal.064.village_head.fair_record.accepted",
+        "completed": "personal.064.village_head.fair_record.done"
+      },
+      "offerText": "В черновике общих работ две похожие отметки. Неясно, завершена ли одна из них. Лучше дождаться подтверждения, чем торопиться с выводами. Как поступим?",
+      "offerChoices": [
+        {
+          "text": "Сверить черновик с фактической записью.",
+          "action": "accept"
+        },
+        {
+          "text": "Не сейчас.",
+          "action": "decline"
+        }
+      ],
+      "workChoices": [
+        {
+          "id": "option1",
+          "text": "Спросить ответственного и сверить запись.",
+          "response": "Согласен. Проверим оба источника.",
+          "positive": true
+        },
+        {
+          "id": "option2",
+          "text": "Оставить отметку неподтверждённой до проверки.",
+          "response": "Так и поступим.",
+          "positive": true
+        }
+      ],
+      "quest": {
+        "id": "quest.personal.village_head.fair_record",
+        "title": "Справедливая запись",
+        "giver": "npc.village_head",
+        "description": "В черновике общих работ две похожие отметки. Неясно, завершена ли одна из них. Лучше дождаться подтверждения, чем торопиться с выводами. Как поступим?",
+        "availableWhen": {
+          "flag": "personal.064.village_head.fair_record.accepted"
+        },
+        "objectives": [
+          {
+            "id": "complete",
+            "text": "Обсудить поручение и получить подтверждение.",
+            "check": {
+              "flag": "personal.064.village_head.fair_record.done"
+            }
+          }
+        ]
+      },
+      "patchExistingQuest": false,
+      "completion": {
+        "inPerson": [
+          {
+            "op": "show",
+            "character": "npc.village_head",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.village_head",
+            "text": "Теперь ясно, что произошло. Спасибо, что настоял{g:|а} на проверке, а не на догадках.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.village_head",
+                  "type": "respectful_resolution",
+                  "summary": "Помог{g:|ла} Ольдену справедливо сверить общественные записи.",
+                  "importance": 0.6,
+                  "valence": 0.6,
+                  "tags": [
+                    "deed",
+                    "personal_064"
+                  ],
+                  "event": "personal.064.village_head.fair_record",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.village_head",
+                  "type": "respectful_resolution",
+                  "event": "personal.064.village_head.fair_record",
+                  "legacy": false
+                }
+              },
+              {
+                "set": "personal.064.village_head.fair_record.done",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      },
+      "optionalConflict": "olden_record"
+    }
+  ],
+  "conflicts": [
+    {
+      "key": "thomas_delivery",
+      "task": "quest.personal.thomas.delivery",
+      "npc": "npc.thomas",
+      "type": "promise_broken",
+      "severity": "moderate",
+      "event": "personal.064.thomas.delivery.missed",
+      "opening": {
+        "trigger": "day_after_due_with_explicit_commitment_and_actual_delivery_window",
+        "gates": [
+          "accepted_explicit_promise",
+          "not_delivered",
+          "not_released",
+          "not_extended",
+          "valid_delivery_window_existed",
+          "not_previously_recorded"
+        ],
+        "note": "Не открывать за отказ, отсутствие материалов до принятия, потерю доступа к лавке/НПС, закрытие лавки весь срок, старый save без договора. Сначала предложить перенос или отмену до срока."
+      },
+      "negativeText": "Поставка уже пришла, а материалов нет. Я рассчитывал на нашу договорённость. Следующий заказ пришлось отложить.",
+      "summary": "Принятая договорённость о материалах для поставки не выполнена в согласованный срок.",
+      "repair": {
+        "title": "Исправить задержку",
+        "need": [
+          {
+            "item": "item.wood",
+            "quantity": 4
+          },
+          {
+            "item": "item.fiber",
+            "quantity": 2
+          }
+        ],
+        "proposal": "Можно принести материалы сейчас для следующей поставки. Если согласишься, договоримся о новом заказе отдельно.",
+        "thanks": "Материалы есть — вот это уже исправление. Срок следующей поставки согласуем заново.",
+        "summary": "Передал{g:|а} материалы, чтобы устранить последствия задержки поставки.",
+        "success": "close only this conflict with repair_completed; no reliability credit or original reward for late delivery; optionally offer a distinct on-time task once after at least 3 days (no second negative conflict).",
+        "event": "personal.064.thomas.delivery.missed.repair",
+        "questId": "quest.repair.064.thomas_delivery",
+        "requires": {
+          "conflictId": "conflict:npc.thomas:personal.064.thomas.delivery.missed",
+          "apologyAccepted": true,
+          "agreedRepairQuestId": "quest.repair.064.thomas_delivery",
+          "nonResolved": true
+        },
+        "completionFragment": [
+          {
+            "op": "show",
+            "character": "npc.thomas",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.thomas",
+            "text": "Материалы есть — вот это уже исправление. Срок следующей поставки согласуем заново.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.thomas",
+                  "type": "repair_completed",
+                  "summary": "Передал{g:|а} материалы, чтобы устранить последствия задержки поставки.",
+                  "importance": 0.6,
+                  "valence": 0.5,
+                  "tags": [
+                    "personal_064",
+                    "repair"
+                  ],
+                  "event": "personal.064.thomas.delivery.missed.repair",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.thomas",
+                  "type": "repair_completed",
+                  "event": "personal.064.thomas.delivery.missed.repair",
+                  "conflict": "conflict:npc.thomas:personal.064.thomas.delivery.missed",
+                  "legacy": false
+                }
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      },
+      "conflictId": "conflict:npc.thomas:personal.064.thomas.delivery.missed",
+      "openingFragment": [
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Поставка уже пришла, а материалов нет. Я рассчитывал на нашу договорённость. Следующий заказ пришлось отложить.",
+          "emotion": "sad"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "promise_broken",
+                "summary": "Принятая договорённость о материалах для поставки не выполнена в согласованный срок.",
+                "importance": 0.7,
+                "valence": -0.6,
+                "tags": [
+                  "personal_064",
+                  "conflict"
+                ],
+                "event": "personal.064.thomas.delivery.missed",
+                "scope": "private"
+              }
+            },
+            {
+              "deed": {
+                "npc": "npc.thomas",
+                "type": "promise_broken",
+                "event": "personal.064.thomas.delivery.missed",
+                "legacy": false
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "key": "selin_disagreement",
+      "task": "quest.personal.selin.choice",
+      "npc": "npc.selin",
+      "type": "disrespectful_choice",
+      "severity": "moderate",
+      "event": "personal.064.selin.choice.dismissed",
+      "opening": {
+        "trigger": "explicit_authored_in_person_choice",
+        "gates": [
+          "npc_present",
+          "not_already_recorded"
+        ],
+        "choice": "[Резко] Твоя идея не имеет смысла. Переделай картину под чужой заказ.",
+        "note": "Только явный выбор, нейтральные советы и несогласие без грубости не наказывать; убрать этот ответ из повторных разговоров. Заочный вариант письма содержит только обычные варианты."
+      },
+      "negativeText": "Я готова обсуждать эскиз, но не когда за меня решают, что моя работа значит. Вернёмся к этому позже.",
+      "summary": "Обесценил{g:|а} собственный замысел Селин грубой репликой.",
+      "repair": {
+        "title": "Вернуться к обсуждению",
+        "need": [],
+        "proposal": "Предлагаю обсудить эскиз без оценок моей способности и без требований переделывать работу.",
+        "workChoice": "Выслушать замысел и оставить окончательное решение автору.",
+        "thanks": "Вот теперь можно спокойно говорить о работе. Спасибо, что вернул{g:ся|ась} к разговору.",
+        "summary": "Вернул{g:ся|ась} к обсуждению эскиза и уважил{g:|а} выбор автора.",
+        "success": "close only this conflict; after 3 days offer original non-conflict choices again, no second negative.",
+        "event": "personal.064.selin.choice.dismissed.repair",
+        "questId": "quest.repair.064.selin_disagreement",
+        "requires": {
+          "conflictId": "conflict:npc.selin:personal.064.selin.choice.dismissed",
+          "apologyAccepted": true,
+          "agreedRepairQuestId": "quest.repair.064.selin_disagreement",
+          "nonResolved": true
+        },
+        "completionFragment": [
+          {
+            "op": "show",
+            "character": "npc.selin",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.selin",
+            "text": "Вот теперь можно спокойно говорить о работе. Спасибо, что вернул{g:ся|ась} к разговору.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.selin",
+                  "type": "repair_completed",
+                  "summary": "Вернул{g:ся|ась} к обсуждению эскиза и уважил{g:|а} выбор автора.",
+                  "importance": 0.6,
+                  "valence": 0.5,
+                  "tags": [
+                    "personal_064",
+                    "repair"
+                  ],
+                  "event": "personal.064.selin.choice.dismissed.repair",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.selin",
+                  "type": "repair_completed",
+                  "event": "personal.064.selin.choice.dismissed.repair",
+                  "conflict": "conflict:npc.selin:personal.064.selin.choice.dismissed",
+                  "legacy": false
+                }
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      },
+      "conflictId": "conflict:npc.selin:personal.064.selin.choice.dismissed",
+      "openingFragment": [
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Я готова обсуждать эскиз, но не когда за меня решают, что моя работа значит. Вернёмся к этому позже.",
+          "emotion": "sad"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "disrespectful_choice",
+                "summary": "Обесценил{g:|а} собственный замысел Селин грубой репликой.",
+                "importance": 0.7,
+                "valence": -0.6,
+                "tags": [
+                  "personal_064",
+                  "conflict"
+                ],
+                "event": "personal.064.selin.choice.dismissed",
+                "scope": "private"
+              }
+            },
+            {
+              "deed": {
+                "npc": "npc.selin",
+                "type": "disrespectful_choice",
+                "event": "personal.064.selin.choice.dismissed",
+                "legacy": false
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "key": "olden_record",
+      "task": "quest.personal.village_head.fair_record",
+      "npc": "npc.village_head",
+      "type": "false_accusation_confirmed",
+      "severity": "serious",
+      "event": "personal.064.village_head.fair_record.unverified_claim",
+      "opening": {
+        "trigger": "confirmed_public_claim_inconsistent_with_actual_record",
+        "gates": [
+          "npc_present",
+          "player_explicitly_confirmed_public_statement",
+          "actual_public_record_reviewed",
+          "claim_disproved",
+          "not_already_recorded"
+        ],
+        "choice": "[Поспешный вывод] Раз отметка неясна, объявить работу незавершённой без проверки.",
+        "note": "Игровая сцена содержит ясное предупреждение, что отметка не проверена. В следующем шаге Ольден сверяет завершённую работу с датированной записью: вывод ошибочен. Не записывать ложный факт в память как правду. Дать возможность исправить текст до публикации без негативного эффекта."
+      },
+      "negativeText": "Запись показывает, что работа была завершена. Мы должны исправить эту пометку, а не делать вид, что её не было.",
+      "summary": "После непроверенного публичного вывода выяснилось, что работа действительно завершена.",
+      "repair": {
+        "title": "Исправить публичную отметку",
+        "need": [],
+        "proposal": "Сверим сведения ещё раз и заменим неверную пометку подтверждённой записью. Исправление будет видно там же, где была ошибка.",
+        "workChoice": "Подтвердить исправленную запись после проверки источника.",
+        "thanks": "Исправление опубликовано рядом с прежней записью. Теперь сведения точны, и можно закрыть дело.",
+        "summary": "Исправил{g:|а} неверную общественную отметку после сверки записи.",
+        "success": "close exactly this serious conflict; correction uses same public channel, witnesses only if actual; no global automatic rumor; after 3 days permit the task's positive option as independent subsequent exchange.",
+        "event": "personal.064.village_head.fair_record.unverified_claim.repair",
+        "questId": "quest.repair.064.olden_record",
+        "requires": {
+          "conflictId": "conflict:npc.village_head:personal.064.village_head.fair_record.unverified_claim",
+          "apologyAccepted": true,
+          "agreedRepairQuestId": "quest.repair.064.olden_record",
+          "nonResolved": true
+        },
+        "completionFragment": [
+          {
+            "op": "show",
+            "character": "npc.village_head",
+            "slot": "right",
+            "emotion": "neutral"
+          },
+          {
+            "op": "say",
+            "character": "npc.village_head",
+            "text": "Исправление опубликовано рядом с прежней записью. Теперь сведения точны, и можно закрыть дело.",
+            "emotion": "happy"
+          },
+          {
+            "op": "effects",
+            "effects": [
+              {
+                "memory": {
+                  "owner": "npc.village_head",
+                  "type": "repair_completed",
+                  "summary": "Исправил{g:|а} неверную общественную отметку после сверки записи.",
+                  "importance": 0.6,
+                  "valence": 0.5,
+                  "tags": [
+                    "personal_064",
+                    "repair"
+                  ],
+                  "event": "personal.064.village_head.fair_record.unverified_claim.repair",
+                  "scope": "private"
+                }
+              },
+              {
+                "deed": {
+                  "npc": "npc.village_head",
+                  "type": "repair_completed",
+                  "event": "personal.064.village_head.fair_record.unverified_claim.repair",
+                  "conflict": "conflict:npc.village_head:personal.064.village_head.fair_record.unverified_claim",
+                  "legacy": false
+                }
+              }
+            ]
+          },
+          {
+            "op": "end"
+          }
+        ]
+      },
+      "conflictId": "conflict:npc.village_head:personal.064.village_head.fair_record.unverified_claim",
+      "openingFragment": [
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Запись показывает, что работа была завершена. Мы должны исправить эту пометку, а не делать вид, что её не было.",
+          "emotion": "sad"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "false_accusation_confirmed",
+                "summary": "После непроверенного публичного вывода выяснилось, что работа действительно завершена.",
+                "importance": 0.7,
+                "valence": -0.6,
+                "tags": [
+                  "personal_064",
+                  "conflict"
+                ],
+                "event": "personal.064.village_head.fair_record.unverified_claim",
+                "scope": "private"
+              }
+            },
+            {
+              "deed": {
+                "npc": "npc.village_head",
+                "type": "false_accusation_confirmed",
+                "event": "personal.064.village_head.fair_record.unverified_claim",
+                "legacy": false
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "state": "Use one quest state per accepted authored stage with acceptedDay/dueDay/dispatchDay/receivedDay, actual source, predecessor day, status open/completed/deferred/released/conflict/repair; do not add relationship counters. Stable event ID per successful task. QuestSystem stores rewards; FriendshipSystem stores credit.",
+    "staging": "First stage after actual acquaintance and minMetDays. Subsequent stages after previous completion or explicit defer (no effect), plus minDaysAfterPrevious and own minMetDays. Deferred tasks can be resumed; no automatic obligation. Do not accept multiple timed commitments to same NPC simultaneously. Rewards one per stage from QuestSystem. On optional decline no flag/conflict/deed or reward; defer explicitly is different from accepting. Four distinct positive stages on four separate days with at least three categories; existing trust gates unchanged.",
+    "transaction": "In-person: valid on-map nonhidden interaction with NPC and actual node; recheck required materials, deduct once in atomic completion, then memory→deed→completed flag; QuestSystem reward once. No takeItem in fragment because controller must validate transaction and commit. For choice-only task require actual selected answer, never accept mere loading of screen. Mail: deduct at explicit dispatch, store parcel event after 1–2 calendar days, apply positive memory/deed only when addressee actually receives, not when clicking mailbox; flags and quest rewards once on receipt. Cancel unsent without penalty; return parcel once on failed delivery. Disallow duplicate receipts and duplicate shipments. Close friendship offer stays separate and voluntary.",
+    "deadline": "Show absolute calendar date in player-facing text (replace [срок] from actual due day; not literal). Deadline = acceptance day + deadlineDays, inclusive. Agreement can be released or rescheduled before expiry; no penalty for release. At expired soft commitments (except explicit Thomas breach) pause/rebook with no deed until genuinely kept. For Thomas guard actual reachable delivery opportunity and explicit opt-in; absence alone not enough. Failure never consumes missing items. Repair cannot award positive milestone, no direct relationship effects or conflictResolve+deed double resolution.",
+    "corr": "Mail strictly fictional work/community correspondence via existing mailbox. Only after NPC actually met and a real initial acquaintance. Add a small outgoing quest-specific adapter (existing incoming mail is read-only). No generative chat, no fake in-person meetings while hidden, no unsolicited personal messages. For Selin, if absent and known, authored task letters only; if player has never met her, don't unlock. For Irvin after known, use professional work and explicit parcels. Receipt recorded by scheduled event with actual provenance; no knowledge transfer from absent NPC to others except explicit delivered letter.",
+    "irvinVisits": {
+      "proposalOnly": true,
+      "afterMet": true,
+      "frequency": "at most one visit in a season after enough correspondence; candidate days 9 or 23, only after known and no authored visit/arc scene conflicting",
+      "schedule": [
+        {
+          "at": "00:00",
+          "node": "valemont"
+        },
+        {
+          "at": "10:00",
+          "node": "gallery",
+          "activity": "review"
+        },
+        {
+          "at": "12:30",
+          "node": "square",
+          "activity": "rest"
+        },
+        {
+          "at": "15:30",
+          "node": "valemont"
+        }
+      ],
+      "requires": "Use actual node graph in npcs.json and on-map arrival. Existing arc schedule variants always win; do not touch old travel arc; skip if storm or impossible path, offer next valid date. No festival overlap. No teleport, no new gallery building. If not approved, keep correspondence only and only existing in-person friend opportunities."
+    },
+    "art": "No new map or graphics required. Use existing portraits, mailbox, noticeboard, workshop, place nodes and inventory items. Completed community notice may be text in existing board, no fabricated visual object. Existing flowerbed quest: keep old ID and flags olden.walk.done, olden.stage.flowerbeds_open, olden.flowerbeds.done; patch description and objective only; Olden supplies flowers; do not create unavailable flower item. Keep registry locked for main plot.",
+    "repair": "Use existing canRequest (2 days minimum, 7-day retry). Extend to explicitly select conflict ID when multiple exist, preserving generic old UI; no automatic apology acceptance. On accepted apology offer particular repair (agreedRepairQuestId in existing ConflictCase); no duplicate request/reward. Repair completion only if matching open conflict and accepted apology + agreed repair and actual evidence / material transfer; use repair_completed with exact conflict property. No other conflict resolved. A second attempt after repair to gain positive milestone has independent success event/day, no additional penalty branch. For Thomas recovery, repeat offered on-time promise once, positive original success event permitted once; late repair itself no milestone. Olden serious correction public only through appropriate board record and known participants."
+  }
+}

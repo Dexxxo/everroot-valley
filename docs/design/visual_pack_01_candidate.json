@@ -1,0 +1,456 @@
+{
+  "status": "candidate_not_runtime",
+  "base": "31c06024",
+  "tileSize": 16,
+  "sourceFiles": [
+    "docs/art/visual_world_props_source.png",
+    "docs/art/visual_hud_icons_source.png",
+    "docs/art/visual_panels_source.png"
+  ],
+  "props": [
+    {
+      "id": "decor.visual01.firewood",
+      "sourceRow": 1,
+      "sourceColumn": 1,
+      "proposedSize": [
+        48,
+        40
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "collision": "solid only if placed as intentional object"
+    },
+    {
+      "id": "decor.visual01.hay_bale",
+      "sourceRow": 1,
+      "sourceColumn": 2,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "collision": "solid optional"
+    },
+    {
+      "id": "decor.visual01.seed_supply_crate",
+      "sourceRow": 1,
+      "sourceColumn": 3,
+      "proposedSize": [
+        48,
+        40
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "collision": "solid optional"
+    },
+    {
+      "id": "decor.visual01.stone_edging",
+      "sourceRow": 1,
+      "sourceColumn": 4,
+      "proposedSize": [
+        48,
+        24
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "collision": "walkable unless designated wall"
+    },
+    {
+      "id": "decor.visual01.produce_basket",
+      "sourceRow": 2,
+      "sourceColumn": 1,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "collision": "walkable decorative"
+    },
+    {
+      "id": "decor.visual01.garden_pot",
+      "sourceRow": 2,
+      "sourceColumn": 2,
+      "proposedSize": [
+        32,
+        40
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "collision": "solid optional"
+    },
+    {
+      "id": "decor.visual01.rain_barrel",
+      "sourceRow": 2,
+      "sourceColumn": 3,
+      "proposedSize": [
+        32,
+        40
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "collision": "solid optional"
+    },
+    {
+      "id": "decor.visual01.compost_bin",
+      "sourceRow": 2,
+      "sourceColumn": 4,
+      "proposedSize": [
+        48,
+        48
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "collision": "solid optional"
+    },
+    {
+      "id": "decor.visual01.pond_reeds",
+      "sourceRow": 3,
+      "sourceColumn": 1,
+      "proposedSize": [
+        48,
+        40
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "collision": "walkable"
+    },
+    {
+      "id": "decor.visual01.fern",
+      "sourceRow": 3,
+      "sourceColumn": 2,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "collision": "walkable"
+    },
+    {
+      "id": "decor.visual01.woodland_mushrooms",
+      "sourceRow": 3,
+      "sourceColumn": 3,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "collision": "walkable"
+    },
+    {
+      "id": "decor.visual01.mossy_branch",
+      "sourceRow": 3,
+      "sourceColumn": 4,
+      "proposedSize": [
+        48,
+        32
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "collision": "walkable"
+    },
+    {
+      "id": "decor.visual01.bird_bath",
+      "sourceRow": 4,
+      "sourceColumn": 1,
+      "proposedSize": [
+        32,
+        48
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "collision": "solid optional"
+    },
+    {
+      "id": "decor.visual01.flower_trellis",
+      "sourceRow": 4,
+      "sourceColumn": 2,
+      "proposedSize": [
+        48,
+        64
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "collision": "solid optional; sort at base, top can overlap"
+    },
+    {
+      "id": "decor.visual01.market_sign",
+      "sourceRow": 4,
+      "sourceColumn": 3,
+      "proposedSize": [
+        32,
+        48
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "collision": "solid optional; no interaction unless assigned"
+    },
+    {
+      "id": "decor.visual01.wildflower_planter",
+      "sourceRow": 4,
+      "sourceColumn": 4,
+      "proposedSize": [
+        48,
+        40
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "collision": "solid optional"
+    }
+  ],
+  "icons": [
+    {
+      "id": "ui.icon.visual01.bag",
+      "sourceRow": 1,
+      "sourceColumn": 1,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "existing bag menu"
+    },
+    {
+      "id": "ui.icon.visual01.map",
+      "sourceRow": 1,
+      "sourceColumn": 2,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "existing map"
+    },
+    {
+      "id": "ui.icon.visual01.journal",
+      "sourceRow": 1,
+      "sourceColumn": 3,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "existing diary"
+    },
+    {
+      "id": "ui.icon.visual01.quest",
+      "sourceRow": 1,
+      "sourceColumn": 4,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "existing quest tracker"
+    },
+    {
+      "id": "ui.icon.visual01.build",
+      "sourceRow": 1,
+      "sourceColumn": 5,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "existing construction"
+    },
+    {
+      "id": "ui.icon.visual01.calendar",
+      "sourceRow": 2,
+      "sourceColumn": 1,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "show only for implemented calendar"
+    },
+    {
+      "id": "ui.icon.visual01.mail",
+      "sourceRow": 2,
+      "sourceColumn": 2,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "existing letters if available"
+    },
+    {
+      "id": "ui.icon.visual01.harvest",
+      "sourceRow": 2,
+      "sourceColumn": 3,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "shipping/harvest report"
+    },
+    {
+      "id": "ui.icon.visual01.watering",
+      "sourceRow": 2,
+      "sourceColumn": 4,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "existing tool category"
+    },
+    {
+      "id": "ui.icon.visual01.farming",
+      "sourceRow": 2,
+      "sourceColumn": 5,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "farming skill when available"
+    },
+    {
+      "id": "ui.icon.visual01.fishing",
+      "sourceRow": 3,
+      "sourceColumn": 1,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "planned; hidden until implemented"
+    },
+    {
+      "id": "ui.icon.visual01.mining",
+      "sourceRow": 3,
+      "sourceColumn": 2,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "planned; hidden until implemented"
+    },
+    {
+      "id": "ui.icon.visual01.foraging",
+      "sourceRow": 3,
+      "sourceColumn": 3,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "planned; hidden until implemented"
+    },
+    {
+      "id": "ui.icon.visual01.cooking",
+      "sourceRow": 3,
+      "sourceColumn": 4,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "planned; hidden until implemented"
+    },
+    {
+      "id": "ui.icon.visual01.crafting",
+      "sourceRow": 3,
+      "sourceColumn": 5,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "planned; hidden until implemented"
+    },
+    {
+      "id": "ui.icon.visual01.social",
+      "sourceRow": 4,
+      "sourceColumn": 1,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "existing NPC journal or dialogue category"
+    },
+    {
+      "id": "ui.icon.visual01.painting",
+      "sourceRow": 4,
+      "sourceColumn": 2,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "NPC profession/quest tag"
+    },
+    {
+      "id": "ui.icon.visual01.trade",
+      "sourceRow": 4,
+      "sourceColumn": 3,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "existing shop category"
+    },
+    {
+      "id": "ui.icon.visual01.wardrobe",
+      "sourceRow": 4,
+      "sourceColumn": 4,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "planned; hidden until implemented"
+    },
+    {
+      "id": "ui.icon.visual01.home",
+      "sourceRow": 4,
+      "sourceColumn": 5,
+      "proposedSize": [
+        32,
+        32
+      ],
+      "activation": "home/build menu if implemented"
+    }
+  ],
+  "panels": [
+    {
+      "id": "ui.panel.shipping_report",
+      "size": [
+        480,
+        360
+      ],
+      "path": "public/assets/ui/panel_shipping_report.png"
+    },
+    {
+      "id": "ui.panel.trade",
+      "size": [
+        560,
+        380
+      ],
+      "path": "public/assets/ui/panel_trade.png"
+    }
+  ]
+}
