@@ -1,4 +1,4 @@
-import type { WorldState } from '../core/WorldState';
+import type { WorldState } from "../core/WorldState";
 import type {
   Condition,
   Effect,
@@ -7,10 +7,10 @@ import type {
   ScriptStep,
   SlotPosition,
   Transition,
-} from '../data/types';
-import type { MemorySystem } from './MemorySystem';
-import { PLAYER_ID, type RelationshipSystem } from './RelationshipSystem';
-import type { ReputationSystem } from './ReputationSystem';
+} from "../data/types";
+import type { MemorySystem } from "./MemorySystem";
+import { PLAYER_ID, type RelationshipSystem } from "./RelationshipSystem";
+import type { ReputationSystem } from "./ReputationSystem";
 
 /**
  * Движок сюжетных сцен и диалогов (визуальная новелла).
@@ -30,7 +30,10 @@ export interface ScriptContext {
   /** Сквозной номер дня (для памяти и отношений). */
   today: number;
   /** Игровые действия из эффектов: sleep, giveItem, teleport... */
-  onAction?: (action: string, args: Record<string, unknown>) => void | Promise<void>;
+  onAction?: (
+    action: string,
+    args: Record<string, unknown>,
+  ) => void | Promise<void>;
   /**
    * Универсальные обработчики условий и эффектов, которые добавляют системы
    * (социальная симуляция и т. п.). undefined / false — «не моё».
@@ -39,8 +42,14 @@ export interface ScriptContext {
 }
 
 export interface ScriptExtension {
-  condition(c: Record<string, unknown>, ctx: ScriptContext): boolean | undefined;
-  effect(e: Record<string, unknown>, ctx: ScriptContext): boolean | Promise<boolean>;
+  condition(
+    c: Record<string, unknown>,
+    ctx: ScriptContext,
+  ): boolean | undefined;
+  effect(
+    e: Record<string, unknown>,
+    ctx: ScriptContext,
+  ): boolean | Promise<boolean>;
   /** Эмоция портрета по настроению персонажа (для emotion: "mood"). */
   moodEmotion?(character: string): string;
 }
@@ -49,12 +58,17 @@ export interface ScriptExtension {
  * Эмоция шага сценария: "mood" — по текущему настроению персонажа, "{npc.reaction.emotion}" —
  * из переменных. Пустая строка или неизвестное значение превращаются в neutral в презентере.
  */
-export function resolveEmotion(emotion: string | undefined, character: string, ctx: ScriptContext): Emotion | undefined {
+export function resolveEmotion(
+  emotion: string | undefined,
+  character: string,
+  ctx: ScriptContext,
+): Emotion | undefined {
   if (!emotion) return undefined;
-  if (emotion === 'mood') return (ctx.extension?.moodEmotion?.(character) ?? 'neutral') as Emotion;
-  if (emotion.includes('{')) {
+  if (emotion === "mood")
+    return (ctx.extension?.moodEmotion?.(character) ?? "neutral") as Emotion;
+  if (emotion.includes("{")) {
     const v = interpolate(emotion, ctx.vars);
-    return (v.includes('{') || !v ? 'neutral' : v) as Emotion;
+    return (v.includes("{") || !v ? "neutral" : v) as Emotion;
   }
   return emotion as Emotion;
 }
@@ -67,9 +81,23 @@ export interface ChoiceView {
 export interface ScriptPresenter {
   begin(script: ScriptDefinition): Promise<void> | void;
   end(script: ScriptDefinition): Promise<void> | void;
-  background(asset: string, transition: Transition, duration: number): Promise<void> | void;
-  illustration(asset: string | null, transition: Transition, duration: number): Promise<void> | void;
-  show(character: string, slot: SlotPosition, emotion: Emotion, outfit: string | undefined, transition: Transition): Promise<void> | void;
+  background(
+    asset: string,
+    transition: Transition,
+    duration: number,
+  ): Promise<void> | void;
+  illustration(
+    asset: string | null,
+    transition: Transition,
+    duration: number,
+  ): Promise<void> | void;
+  show(
+    character: string,
+    slot: SlotPosition,
+    emotion: Emotion,
+    outfit: string | undefined,
+    transition: Transition,
+  ): Promise<void> | void;
   hide(character: string, transition: Transition): Promise<void> | void;
   emotion(character: string, emotion: Emotion): Promise<void> | void;
   outfit(character: string, outfit: string): Promise<void> | void;
@@ -79,7 +107,7 @@ export interface ScriptPresenter {
   music(asset: string | null, fade: number): Promise<void> | void;
   sfx(asset: string): Promise<void> | void;
   wait(ms: number): Promise<void>;
-  fade(to: 'black' | 'clear' | 'white', duration: number): Promise<void> | void;
+  fade(to: "black" | "clear" | "white", duration: number): Promise<void> | void;
 }
 
 export interface ScriptResult {
@@ -96,10 +124,17 @@ export class ScriptLibrary {
 
   add(list: ScriptDefinition[]): void {
     for (const s of list) {
-      if (this.scripts.has(s.id)) throw new Error(`Повторный id сценария: ${s.id}`);
+      if (this.scripts.has(s.id))
+        throw new Error(`Повторный id сценария: ${s.id}`);
       validateScript(s);
       this.scripts.set(s.id, s);
     }
+  }
+
+  /** Временный сценарий (собирается на лету): заменяет прежний с тем же id. */
+  put(s: ScriptDefinition): void {
+    validateScript(s);
+    this.scripts.set(s.id, s);
   }
 
   get(id: string): ScriptDefinition {
@@ -126,23 +161,43 @@ export class ScriptRunner {
     return this.running !== null;
   }
 
-  async run(id: string, presenter: ScriptPresenter, ctx: ScriptContext): Promise<ScriptResult> {
-    if (this.running) throw new Error(`Сценарий ${this.running} ещё выполняется`);
+  async run(
+    id: string,
+    presenter: ScriptPresenter,
+    ctx: ScriptContext,
+  ): Promise<ScriptResult> {
+    if (this.running)
+      throw new Error(`Сценарий ${this.running} ещё выполняется`);
     const script = this.library.get(id);
     this.running = id;
     const labels = indexLabels(script.steps);
-    const result: ScriptResult = { scriptId: id, choices: {}, stepsExecuted: 0 };
+    const result: ScriptResult = {
+      scriptId: id,
+      choices: {},
+      stepsExecuted: 0,
+    };
     try {
       await presenter.begin(script);
       let ip = 0;
       while (ip < script.steps.length) {
-        if (++result.stepsExecuted > MAX_STEPS) throw new Error(`Сценарий ${id}: превышен лимит шагов (зацикливание?)`);
+        if (++result.stepsExecuted > MAX_STEPS)
+          throw new Error(
+            `Сценарий ${id}: превышен лимит шагов (зацикливание?)`,
+          );
         const step = script.steps[ip];
-        const jump = await this.execute(step, ip, script, presenter, ctx, result);
-        if (jump === 'end') break;
-        if (typeof jump === 'string') {
+        const jump = await this.execute(
+          step,
+          ip,
+          script,
+          presenter,
+          ctx,
+          result,
+        );
+        if (jump === "end") break;
+        if (typeof jump === "string") {
           const target = labels.get(jump);
-          if (target === undefined) throw new Error(`Сценарий ${id}: метка "${jump}" не найдена`);
+          if (target === undefined)
+            throw new Error(`Сценарий ${id}: метка "${jump}" не найдена`);
           ip = target;
         } else {
           ip += 1;
@@ -166,75 +221,109 @@ export class ScriptRunner {
     result: ScriptResult,
   ): Promise<string | undefined> {
     switch (step.op) {
-      case 'background':
-        await p.background(interpolate(step.asset, ctx.vars), step.transition ?? 'fade', step.duration ?? 600);
+      case "background":
+        await p.background(
+          interpolate(step.asset, ctx.vars),
+          step.transition ?? "fade",
+          step.duration ?? 600,
+        );
         return;
-      case 'illustration':
-        await p.illustration(interpolate(step.asset, ctx.vars), step.transition ?? 'fade', step.duration ?? 800);
+      case "illustration":
+        await p.illustration(
+          interpolate(step.asset, ctx.vars),
+          step.transition ?? "fade",
+          step.duration ?? 800,
+        );
         return;
-      case 'hideIllustration':
-        await p.illustration(null, step.transition ?? 'fade', step.duration ?? 600);
+      case "hideIllustration":
+        await p.illustration(
+          null,
+          step.transition ?? "fade",
+          step.duration ?? 600,
+        );
         return;
-      case 'show':
-        await p.show(step.character, step.slot, resolveEmotion(step.emotion, step.character, ctx) ?? 'neutral', step.outfit, step.transition ?? 'fade');
+      case "show":
+        await p.show(
+          step.character,
+          step.slot,
+          resolveEmotion(step.emotion, step.character, ctx) ?? "neutral",
+          step.outfit,
+          step.transition ?? "fade",
+        );
         return;
-      case 'hide':
-        await p.hide(step.character, step.transition ?? 'fade');
+      case "hide":
+        await p.hide(step.character, step.transition ?? "fade");
         return;
-      case 'emotion':
-        await p.emotion(step.character, resolveEmotion(step.emotion, step.character, ctx) ?? 'neutral');
+      case "emotion":
+        await p.emotion(
+          step.character,
+          resolveEmotion(step.emotion, step.character, ctx) ?? "neutral",
+        );
         return;
-      case 'outfit':
+      case "outfit":
         await p.outfit(step.character, step.outfit);
         return;
-      case 'say':
-        if (step.emotion) await p.emotion(step.character, resolveEmotion(step.emotion, step.character, ctx)!);
+      case "say":
+        if (step.emotion)
+          await p.emotion(
+            step.character,
+            resolveEmotion(step.emotion, step.character, ctx)!,
+          );
         await p.say(step.character, interpolate(step.text, ctx.vars));
         return;
-      case 'narrate':
+      case "narrate":
         await p.say(null, interpolate(step.text, ctx.vars));
         return;
-      case 'choice': {
+      case "choice": {
         const visible = step.options
           .map((o, index) => ({ o, index }))
-          .filter(({ o }) => !o.condition || evaluateCondition(o.condition, ctx));
-        if (visible.length === 0) throw new Error(`Сценарий ${script.id}: у выбора на шаге ${ip} нет доступных вариантов`);
+          .filter(
+            ({ o }) => !o.condition || evaluateCondition(o.condition, ctx),
+          );
+        if (visible.length === 0)
+          throw new Error(
+            `Сценарий ${script.id}: у выбора на шаге ${ip} нет доступных вариантов`,
+          );
         const picked = await p.choice(
           step.prompt ? interpolate(step.prompt, ctx.vars) : undefined,
-          visible.map(({ o, index }) => ({ index, text: interpolate(o.text, ctx.vars) })),
+          visible.map(({ o, index }) => ({
+            index,
+            text: interpolate(o.text, ctx.vars),
+          })),
         );
         const option = step.options[picked];
-        if (!option || !visible.some((v) => v.index === picked)) throw new Error(`Недопустимый выбор ${picked}`);
+        if (!option || !visible.some((v) => v.index === picked))
+          throw new Error(`Недопустимый выбор ${picked}`);
         result.choices[ip] = picked;
         await applyEffects(option.effects ?? [], ctx);
         return option.goto;
       }
-      case 'label':
+      case "label":
         return;
-      case 'goto':
+      case "goto":
         return step.label;
-      case 'if':
+      case "if":
         return evaluateCondition(step.condition, ctx) ? step.goto : step.else;
-      case 'effects':
+      case "effects":
         await applyEffects(step.effects, ctx);
         return;
-      case 'music':
+      case "music":
         await p.music(step.asset, step.fade ?? 1000);
         return;
-      case 'sfx':
+      case "sfx":
         await p.sfx(step.asset);
         return;
-      case 'wait':
+      case "wait":
         await p.wait(step.ms);
         return;
-      case 'fade':
+      case "fade":
         await p.fade(step.to, step.duration ?? 600);
         return;
-      case 'unlockGallery':
+      case "unlockGallery":
         ctx.world.unlockGallery(step.entry ?? script.id);
         return;
-      case 'end':
-        return 'end';
+      case "end":
+        return "end";
     }
   }
 }
@@ -242,17 +331,18 @@ export class ScriptRunner {
 // ---------- Условия и эффекты ----------
 
 export function evaluateCondition(c: Condition, ctx: ScriptContext): boolean {
-  if ('all' in c) return c.all.every((x) => evaluateCondition(x, ctx));
-  if ('any' in c) return c.any.some((x) => evaluateCondition(x, ctx));
-  if ('not' in c) return !evaluateCondition(c.not, ctx);
-  if ('flag' in c) {
+  if ("all" in c) return c.all.every((x) => evaluateCondition(x, ctx));
+  if ("any" in c) return c.any.some((x) => evaluateCondition(x, ctx));
+  if ("not" in c) return !evaluateCondition(c.not, ctx);
+  if ("flag" in c) {
     const has = ctx.world.hasFlag(c.flag);
     if (c.exists !== undefined) return c.exists === has;
     if (c.equals !== undefined) return ctx.world.getFlag(c.flag) === c.equals;
-    if (c.gte !== undefined) return Number(ctx.world.getFlag(c.flag) ?? 0) >= c.gte;
+    if (c.gte !== undefined)
+      return Number(ctx.world.getFlag(c.flag) ?? 0) >= c.gte;
     return Boolean(ctx.world.getFlag(c.flag));
   }
-  if ('var' in c) {
+  if ("var" in c) {
     const value = lookup(ctx.vars, c.var);
     if (c.in) return c.in.includes(value);
     if (c.equals !== undefined) return value === c.equals;
@@ -265,30 +355,39 @@ export function evaluateCondition(c: Condition, ctx: ScriptContext): boolean {
     }
     return Boolean(value);
   }
-  if ('relationship' in c) {
+  if ("relationship" in c) {
     const r = c.relationship;
-    const rel = ctx.relationships.peek(r.from ?? r.to, r.from ? r.to : PLAYER_ID);
+    const rel = ctx.relationships.peek(
+      r.from ?? r.to,
+      r.from ? r.to : PLAYER_ID,
+    );
     const value = rel?.stats[r.stat] ?? 0;
     if (r.gte !== undefined && value < r.gte) return false;
     if (r.lte !== undefined && value > r.lte) return false;
     return true;
   }
-  const ext = ctx.extension?.condition(c as unknown as Record<string, unknown>, ctx);
+  const ext = ctx.extension?.condition(
+    c as unknown as Record<string, unknown>,
+    ctx,
+  );
   if (ext !== undefined) return ext;
   throw new Error(`Неизвестное условие: ${JSON.stringify(c)}`);
 }
 
-export async function applyEffects(effects: Effect[], ctx: ScriptContext): Promise<void> {
+export async function applyEffects(
+  effects: Effect[],
+  ctx: ScriptContext,
+): Promise<void> {
   for (const e of effects) {
-    if ('set' in e) {
+    if ("set" in e) {
       ctx.world.setFlag(e.set, e.value as never);
-    } else if ('relationship' in e) {
+    } else if ("relationship" in e) {
       const r = e.relationship;
       // По умолчанию отношение NPC к игроку: from = NPC (to в данных), to = player.
       const from = r.from ?? r.to;
       const to = r.from ? r.to : PLAYER_ID;
       ctx.relationships.adjust(from, to, r.stat, r.delta, ctx.today);
-    } else if ('memory' in e) {
+    } else if ("memory" in e) {
       const m = e.memory;
       ctx.memory.remember({
         owner: m.owner,
@@ -299,12 +398,22 @@ export async function applyEffects(effects: Effect[], ctx: ScriptContext): Promi
         valence: m.valence,
         tags: m.tags,
         day: ctx.today,
+        eventId: m.event
+          ? interpolate(m.event.replace("{day}", String(ctx.today)), ctx.vars)
+          : undefined,
+        scope: m.scope,
+        sourceKind: m.source,
       });
-    } else if ('reputation' in e) {
+    } else if ("reputation" in e) {
       ctx.reputation.adjust(e.reputation.community, e.reputation.delta);
-    } else if ('action' in e) {
+    } else if ("action" in e) {
       await ctx.onAction?.(e.action, e.args ?? {});
-    } else if (!(await ctx.extension?.effect(e as unknown as Record<string, unknown>, ctx))) {
+    } else if (
+      !(await ctx.extension?.effect(
+        e as unknown as Record<string, unknown>,
+        ctx,
+      ))
+    ) {
       throw new Error(`Неизвестный эффект: ${JSON.stringify(e)}`);
     }
   }
@@ -313,11 +422,15 @@ export async function applyEffects(effects: Effect[], ctx: ScriptContext): Promi
 // ---------- Вспомогательное ----------
 
 /** Подстановка {player.name} и т. п. Неизвестные переменные остаются как есть. */
-export function interpolate(text: string, vars: Record<string, unknown>): string {
+export function interpolate(
+  text: string,
+  vars: Record<string, unknown>,
+): string {
   // {g:мужская|женская} — грамматический род по образу героя (player.gender: 'm' | 'f').
-  const gender = lookup(vars, 'player.gender');
-  const withGender = text.replace(/\{g:([^|}]*)\|([^}]*)\}/g, (_m, male: string, female: string) =>
-    gender === 'f' ? female : male,
+  const gender = lookup(vars, "player.gender");
+  const withGender = text.replace(
+    /\{g:([^|}]*)\|([^}]*)\}/g,
+    (_m, male: string, female: string) => (gender === "f" ? female : male),
   );
   return withGender.replace(/\{([a-zA-Z0-9_.]+)\}/g, (match, path: string) => {
     const v = lookup(vars, path);
@@ -328,8 +441,9 @@ export function interpolate(text: string, vars: Record<string, unknown>): string
 function lookup(vars: Record<string, unknown>, path: string): unknown {
   if (path in vars) return vars[path];
   let cur: unknown = vars;
-  for (const part of path.split('.')) {
-    if (cur && typeof cur === 'object' && part in (cur as object)) cur = (cur as Record<string, unknown>)[part];
+  for (const part of path.split(".")) {
+    if (cur && typeof cur === "object" && part in (cur as object))
+      cur = (cur as Record<string, unknown>)[part];
     else return undefined;
   }
   return cur;
@@ -338,7 +452,7 @@ function lookup(vars: Record<string, unknown>, path: string): unknown {
 function indexLabels(steps: ScriptStep[]): Map<string, number> {
   const map = new Map<string, number>();
   steps.forEach((s, i) => {
-    if (s.op === 'label') {
+    if (s.op === "label") {
       if (map.has(s.name)) throw new Error(`Повторная метка "${s.name}"`);
       map.set(s.name, i);
     }
@@ -350,16 +464,20 @@ function indexLabels(steps: ScriptStep[]): Map<string, number> {
 export function validateScript(s: ScriptDefinition): void {
   const labels = indexLabels(s.steps);
   const check = (label: string | undefined, where: string) => {
-    if (label !== undefined && !labels.has(label)) throw new Error(`Сценарий ${s.id}: ${where} ссылается на неизвестную метку "${label}"`);
+    if (label !== undefined && !labels.has(label))
+      throw new Error(
+        `Сценарий ${s.id}: ${where} ссылается на неизвестную метку "${label}"`,
+      );
   };
   s.steps.forEach((step, i) => {
-    if (step.op === 'goto') check(step.label, `шаг ${i}`);
-    if (step.op === 'if') {
+    if (step.op === "goto") check(step.label, `шаг ${i}`);
+    if (step.op === "if") {
       check(step.goto, `шаг ${i}`);
       check(step.else, `шаг ${i}`);
     }
-    if (step.op === 'choice') {
-      if (!step.options.length) throw new Error(`Сценарий ${s.id}: пустой выбор на шаге ${i}`);
+    if (step.op === "choice") {
+      if (!step.options.length)
+        throw new Error(`Сценарий ${s.id}: пустой выбор на шаге ${i}`);
       step.options.forEach((o) => check(o.goto, `вариант выбора на шаге ${i}`));
     }
   });
@@ -369,8 +487,14 @@ export function validateScript(s: ScriptDefinition): void {
 export function scriptAssetRefs(s: ScriptDefinition): string[] {
   const out = new Set<string>();
   for (const step of s.steps) {
-    if ((step.op === 'background' || step.op === 'illustration' || step.op === 'sfx') && step.asset) out.add(step.asset);
-    if (step.op === 'music' && step.asset) out.add(step.asset);
+    if (
+      (step.op === "background" ||
+        step.op === "illustration" ||
+        step.op === "sfx") &&
+      step.asset
+    )
+      out.add(step.asset);
+    if (step.op === "music" && step.asset) out.add(step.asset);
   }
   if (s.gallery) out.add(s.gallery.thumbnail);
   return [...out];

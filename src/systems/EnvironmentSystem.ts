@@ -15,7 +15,10 @@ export interface SurfaceDefinition {
 export interface SurfaceCatalog {
   default: string;
   surfaces: SurfaceDefinition[];
-  ambient: { leafFall: { asset: string; perMinute: number; seasons: string[] }; waterSparkle: { asset: string; perMinute: number } };
+  ambient: {
+    leafFall: { asset: string; perMinute: number; seasons: string[] };
+    waterSparkle: { asset: string; perMinute: number };
+  };
 }
 
 export interface ReactionRequest {
@@ -39,18 +42,27 @@ export class EnvironmentalReactionSystem {
   }
 
   surface(id: string | undefined): SurfaceDefinition {
-    return this.byId.get(id ?? this.catalog.default) ?? this.byId.get(this.catalog.default)!;
+    return (
+      this.byId.get(id ?? this.catalog.default) ??
+      this.byId.get(this.catalog.default)!
+    );
   }
 
   /** Реакция на событие шага (footstep_left / footstep_right). */
-  footstep(surfaceId: string | undefined, x: number, y: number, nowMs: number): ReactionRequest {
+  footstep(
+    surfaceId: string | undefined,
+    x: number,
+    y: number,
+    nowMs: number,
+  ): ReactionRequest {
     const s = this.surface(surfaceId);
     const req: ReactionRequest = { x, y };
     if (s.footstep && nowMs - this.lastSoundAt >= this.minSoundIntervalMs) {
       req.sound = s.footstep;
       this.lastSoundAt = nowMs;
     }
-    if (s.particle && this.random() < (s.particleChance ?? 0)) req.particle = s.particle;
+    if (s.particle && this.random() < (s.particleChance ?? 0))
+      req.particle = s.particle;
     return req;
   }
 }

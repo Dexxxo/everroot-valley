@@ -24,7 +24,9 @@ export class WorldState {
   private seenScripts = new Set<string>();
   private gallery = new Set<string>();
 
-  constructor(private readonly onFlagChanged?: (key: string, value: FlagValue) => void) {}
+  constructor(
+    private readonly onFlagChanged?: (key: string, value: FlagValue) => void,
+  ) {}
 
   getFlag<T extends FlagValue = FlagValue>(key: string): T | undefined {
     return this.flags.get(key) as T | undefined;
@@ -42,7 +44,7 @@ export class WorldState {
 
   incrementFlag(key: string, delta = 1): number {
     const current = this.flags.get(key);
-    const next = (typeof current === 'number' ? current : 0) + delta;
+    const next = (typeof current === "number" ? current : 0) + delta;
     this.setFlag(key, next);
     return next;
   }
@@ -53,7 +55,11 @@ export class WorldState {
 
   updateEntity(id: string, patch: EntityOverride): void {
     const prev = this.entities.get(id) ?? {};
-    this.entities.set(id, { ...prev, ...patch, data: { ...prev.data, ...patch.data } });
+    this.entities.set(id, {
+      ...prev,
+      ...patch,
+      data: { ...prev.data, ...patch.data },
+    });
   }
 
   markScriptSeen(id: string): void {

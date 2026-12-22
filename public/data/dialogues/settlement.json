@@ -212,6 +212,20 @@
         {
           "op": "if",
           "condition": {
+            "var": "npc.reaction.text"
+          },
+          "goto": "t_react"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "var": "npc.line.text"
+          },
+          "goto": "t_line"
+        },
+        {
+          "op": "if",
+          "condition": {
             "var": "time.minute",
             "lt": 720
           },
@@ -259,18 +273,6 @@
         {
           "op": "label",
           "name": "greeted"
-        },
-        {
-          "op": "effects",
-          "effects": [
-            {
-              "relationship": {
-                "to": "npc.thomas",
-                "stat": "trust",
-                "delta": 1
-              }
-            }
-          ]
         },
         {
           "op": "if",
@@ -338,6 +340,54 @@
           "op": "emotion",
           "character": "npc.thomas",
           "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "t_react"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "{npc.reaction.text}",
+          "emotion": "{npc.reaction.emotion}"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "reactionShown": true
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "greeted"
+        },
+        {
+          "op": "label",
+          "name": "t_line"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "{npc.line.text}",
+          "emotion": "{npc.line.emotion}"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "lineShown": true
+            }
+          ]
+        },
+        {
+          "op": "goto",
+          "label": "greeted"
         },
         {
           "op": "label",
@@ -499,8 +549,11 @@
                 "importance": 2,
                 "valence": 2,
                 "tags": [
-                  "help"
-                ]
+                  "help",
+                  "shelf"
+                ],
+                "event": "quest.thomas_shelf",
+                "scope": "shareable"
               }
             }
           ]
@@ -532,6 +585,14 @@
         {
           "op": "narrate",
           "text": "{social.gossip}"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "gossipHeard": true
+            }
+          ]
         },
         {
           "op": "goto",
@@ -676,8 +737,11 @@
                     "valence": 0.7,
                     "tags": [
                       "festival",
-                      "deed"
-                    ]
+                      "deed",
+                      "soup"
+                    ],
+                    "event": "festival.spring_harvest.soup",
+                    "scope": "shareable"
                   }
                 },
                 {
@@ -687,19 +751,6 @@
                     ],
                     "text": "Помогли Томасу с ярмарочным супом.",
                     "importance": 1
-                  }
-                },
-                {
-                  "memory": {
-                    "owner": "npc.village_head",
-                    "type": "town_help",
-                    "summary": "Фермер выручил{g:|а} ярмарочный суп своей репой.",
-                    "importance": 0.6,
-                    "valence": 0.6,
-                    "tags": [
-                      "town",
-                      "soup"
-                    ]
                   }
                 }
               ]
@@ -933,6 +984,22 @@
         {
           "op": "if",
           "condition": {
+            "all": [
+              {
+                "var": "npc.line.text"
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "o_line"
+        },
+        {
+          "op": "if",
+          "condition": {
             "var": "npc.activity",
             "equals": "archive"
           },
@@ -1063,6 +1130,14 @@
           "emotion": "{npc.reaction.emotion}"
         },
         {
+          "op": "effects",
+          "effects": [
+            {
+              "reactionShown": true
+            }
+          ]
+        },
+        {
           "op": "goto",
           "label": "o_menu"
         },
@@ -1182,6 +1257,28 @@
           "op": "say",
           "character": "npc.village_head",
           "text": "Вечерний обход. Фонари горят, двери закрыты — значит, день прошёл как надо."
+        },
+        {
+          "op": "goto",
+          "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "o_line"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "{npc.line.text}",
+          "emotion": "{npc.line.emotion}"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "lineShown": true
+            }
+          ]
         },
         {
           "op": "goto",
@@ -1392,6 +1489,14 @@
         {
           "op": "narrate",
           "text": "{social.gossip}"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "gossipHeard": true
+            }
+          ]
         },
         {
           "op": "goto",

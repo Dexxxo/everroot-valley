@@ -332,7 +332,12 @@ describe('Жизнь без игрока', () => {
     s.relationships.adjust(F, T, 'trust', 40);
     for (let i = 0; i < 40 && !s.relationships.has(T, F, 'friend'); i++) await s.systems.endDay('sleep');
     expect(s.relationships.stage(T, F)).toBe('friend');
-    expect(s.systems.social.logFor(T).some((l) => l.text.includes('друзьями'))).toBe(true);
+    // Этап 06.1: событие без героя скрыто в дневнике, пока герой о нём не услышит.
+    const soc = s.systems.social;
+    expect(soc.logFor(T).some((l) => l.text.includes('друзьями'))).toBe(false);
+    expect(soc.logFor(T, true).some((l) => l.text.includes('друзьями'))).toBe(true);
+    soc.hearGossip(soc.gossipFor(T)!);
+    expect(soc.logFor(T).some((l) => l.text.includes('друзьями'))).toBe(true);
   });
 
   it('ежедневный тик не повторяется за один день', async () => {

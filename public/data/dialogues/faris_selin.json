@@ -405,8 +405,11 @@
                     "valence": 0.7,
                     "tags": [
                       "deed",
-                      "side"
-                    ]
+                      "side",
+                      "side_selin"
+                    ],
+                    "event": "fs.ch2.side",
+                    "scope": "shareable"
                   }
                 },
                 {
@@ -418,8 +421,11 @@
                     "valence": -0.5,
                     "tags": [
                       "deed",
-                      "side"
-                    ]
+                      "side",
+                      "side_selin"
+                    ],
+                    "event": "fs.ch2.side",
+                    "scope": "shareable"
                   }
                 }
               ],
@@ -474,8 +480,11 @@
                     "valence": 0.6,
                     "tags": [
                       "deed",
-                      "side"
-                    ]
+                      "side",
+                      "side_faris"
+                    ],
+                    "event": "fs.ch2.side",
+                    "scope": "shareable"
                   }
                 },
                 {
@@ -487,8 +496,11 @@
                     "valence": -0.5,
                     "tags": [
                       "deed",
-                      "side"
-                    ]
+                      "side",
+                      "side_faris"
+                    ],
+                    "event": "fs.ch2.side",
+                    "scope": "shareable"
                   }
                 }
               ],
@@ -576,7 +588,9 @@
                     "tags": [
                       "deed",
                       "side"
-                    ]
+                    ],
+                    "event": "fs.ch2.side",
+                    "scope": "private"
                   }
                 },
                 {
@@ -589,7 +603,9 @@
                     "tags": [
                       "deed",
                       "side"
-                    ]
+                    ],
+                    "event": "fs.ch2.side",
+                    "scope": "private"
                   }
                 }
               ],
@@ -757,7 +773,12 @@
                 "type": "player_compromise",
                 "summary": "Фермер придумал{g:|а} выставку в Эвервуде — и Селин осталась.",
                 "importance": 0.8,
-                "valence": 0.8
+                "valence": 0.8,
+                "tags": [
+                  "compromise"
+                ],
+                "event": "fs.ch2.compromise",
+                "scope": "shareable"
               }
             },
             {
@@ -766,7 +787,12 @@
                 "type": "player_compromise",
                 "summary": "Фермер предложил{g:|а} выставку на площади. Фарис согласился!",
                 "importance": 0.8,
-                "valence": 0.9
+                "valence": 0.9,
+                "tags": [
+                  "compromise"
+                ],
+                "event": "fs.ch2.compromise",
+                "scope": "shareable"
               }
             },
             {
@@ -913,7 +939,9 @@
                 "valence": -0.5,
                 "subjects": [
                   "npc.selin"
-                ]
+                ],
+                "event": "fs.ch2.selin_leaves",
+                "scope": "shareable"
               }
             },
             {
@@ -1268,7 +1296,9 @@
                 "subjects": [
                   "npc.faris",
                   "player"
-                ]
+                ],
+                "event": "fs.exhibition",
+                "scope": "public"
               }
             },
             {
@@ -1284,6 +1314,25 @@
             },
             {
               "chapter": "fs.ch3a"
+            },
+            {
+              "publicEvent": {
+                "event": "fs.exhibition",
+                "type": "town_exhibition",
+                "summary": "Первая выставка Селин на площади Эвервуда — её придумал{g:|а} фермер.",
+                "importance": 0.7,
+                "valence": 0.6,
+                "tags": [
+                  "compromise",
+                  "exhibition"
+                ],
+                "to": [
+                  "npc.irvin",
+                  "npc.thomas",
+                  "npc.village_head"
+                ],
+                "scope": "public"
+              }
             }
           ]
         },
@@ -1533,7 +1582,9 @@
                 "type": "confided",
                 "summary": "Рассказал фермеру про неотправленное письмо.",
                 "importance": 0.9,
-                "valence": 0.5
+                "valence": 0.5,
+                "event": "npc.faris.confided",
+                "scope": "private"
               }
             }
           ]
@@ -1821,7 +1872,9 @@
                 "type": "confided",
                 "summary": "Показала фермеру альбом с набросками.",
                 "importance": 0.9,
-                "valence": 0.6
+                "valence": 0.6,
+                "event": "npc.selin.confided",
+                "scope": "private"
               }
             }
           ]
@@ -2209,7 +2262,9 @@
                 "valence": -0.9,
                 "subjects": [
                   "npc.selin"
-                ]
+                ],
+                "event": "fs.ch4.separation",
+                "scope": "private"
               }
             },
             {
@@ -2221,7 +2276,9 @@
                 "valence": -0.6,
                 "subjects": [
                   "npc.faris"
-                ]
+                ],
+                "event": "fs.ch4.separation",
+                "scope": "private"
               }
             },
             {
@@ -2823,6 +2880,26 @@
             },
             {
               "chapter": "fs.ch5b"
+            },
+            {
+              "publicEvent": {
+                "event": "fs.selin_left",
+                "type": "selin_left",
+                "summary": "Селин уехала из Эвервуда.",
+                "importance": 0.6,
+                "valence": -0.3,
+                "tags": [
+                  "selin"
+                ],
+                "to": [
+                  "npc.thomas",
+                  "npc.village_head"
+                ],
+                "subjects": [
+                  "npc.selin"
+                ],
+                "scope": "public"
+              }
             }
           ]
         },
@@ -3127,6 +3204,22 @@
         {
           "op": "if",
           "condition": {
+            "all": [
+              {
+                "var": "npc.line.text"
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "f_line"
+        },
+        {
+          "op": "if",
+          "condition": {
             "var": "npc.talkedToday"
           },
           "goto": "f_menu"
@@ -3257,6 +3350,14 @@
           "character": "npc.faris",
           "text": "{npc.reaction.text}",
           "emotion": "{npc.reaction.emotion}"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "reactionShown": true
+            }
+          ]
         },
         {
           "op": "goto",
@@ -3450,6 +3551,28 @@
           "character": "npc.faris",
           "text": "Ярмарка! Шесть брошей «Первоцвет» — и ни одной лишней. Берите, пока Томас не скупил все для своей вывески.",
           "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "f_menu"
+        },
+        {
+          "op": "label",
+          "name": "f_line"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "{npc.line.text}",
+          "emotion": "{npc.line.emotion}"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "lineShown": true
+            }
+          ]
         },
         {
           "op": "goto",
@@ -3999,6 +4122,22 @@
         {
           "op": "if",
           "condition": {
+            "all": [
+              {
+                "var": "npc.line.text"
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "s_line"
+        },
+        {
+          "op": "if",
+          "condition": {
             "var": "npc.talkedToday"
           },
           "goto": "s_menu"
@@ -4102,6 +4241,14 @@
           "character": "npc.selin",
           "text": "{npc.reaction.text}",
           "emotion": "{npc.reaction.emotion}"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "reactionShown": true
+            }
+          ]
         },
         {
           "op": "goto",
@@ -4295,6 +4442,28 @@
           "character": "npc.selin",
           "text": "Видели мои картины? Я впервые показываю их всем сразу. Коленки дрожат, как у школьницы.",
           "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "s_line"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "{npc.line.text}",
+          "emotion": "{npc.line.emotion}"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "lineShown": true
+            }
+          ]
         },
         {
           "op": "goto",
@@ -4529,6 +4698,14 @@
           "text": "{social.gossip}"
         },
         {
+          "op": "effects",
+          "effects": [
+            {
+              "gossipHeard": true
+            }
+          ]
+        },
+        {
           "op": "goto",
           "label": "s_menu"
         },
@@ -4726,6 +4903,22 @@
         {
           "op": "if",
           "condition": {
+            "all": [
+              {
+                "var": "npc.line.text"
+              },
+              {
+                "not": {
+                  "var": "npc.talkedToday"
+                }
+              }
+            ]
+          },
+          "goto": "i_line"
+        },
+        {
+          "op": "if",
+          "condition": {
             "mood": {
               "npc": "npc.irvin",
               "is": [
@@ -4770,6 +4963,14 @@
           "emotion": "{npc.reaction.emotion}"
         },
         {
+          "op": "effects",
+          "effects": [
+            {
+              "reactionShown": true
+            }
+          ]
+        },
+        {
           "op": "goto",
           "label": "i_menu"
         },
@@ -4812,6 +5013,28 @@
           "character": "npc.irvin",
           "text": "Сельская ярмарка, а «Весенний луг» Селин я бы повесил в Валемонте на главной стене. Не говорите ей — зазнается.",
           "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "i_menu"
+        },
+        {
+          "op": "label",
+          "name": "i_line"
+        },
+        {
+          "op": "say",
+          "character": "npc.irvin",
+          "text": "{npc.line.text}",
+          "emotion": "{npc.line.emotion}"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "lineShown": true
+            }
+          ]
         },
         {
           "op": "goto",
@@ -4876,7 +5099,9 @@
                     "valence": 0.4,
                     "tags": [
                       "deed"
-                    ]
+                    ],
+                    "event": "npc.irvin.confided",
+                    "scope": "private"
                   }
                 }
               ],

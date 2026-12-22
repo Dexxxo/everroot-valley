@@ -1,4 +1,4 @@
-export type TextSpeed = 'slow' | 'normal' | 'fast' | 'instant';
+export type TextSpeed = "slow" | "normal" | "fast" | "instant";
 
 export interface Settings {
   musicVolume: number;
@@ -6,15 +6,15 @@ export interface Settings {
   textSpeed: TextSpeed;
   /** 0 — автоматически, иначе фиксированный целочисленный масштаб пикселей. */
   pixelScale: number;
-  touchControls: 'auto' | 'on' | 'off';
+  touchControls: "auto" | "on" | "off";
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   musicVolume: 0.7,
   sfxVolume: 0.8,
-  textSpeed: 'normal',
+  textSpeed: "normal",
   pixelScale: 0,
-  touchControls: 'auto',
+  touchControls: "auto",
 };
 
 /** Символов в секунду для печатающегося текста. */

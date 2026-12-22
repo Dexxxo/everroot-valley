@@ -218,7 +218,210 @@
           "emotion": "happy",
           "priority": 6
         }
-      ]
+      ],
+      "smallTalk": [
+        {
+          "id": "thomas.small.01",
+          "topic": "work",
+          "when": {
+            "activity": "work",
+            "node": "counter"
+          },
+          "text": "Семена я раскладываю по сроку посадки. Сначала решите, сколько грядок сумеете полить.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "thomas.small.02",
+          "topic": "work",
+          "when": {
+            "activity": "work",
+            "node": "counter"
+          },
+          "text": "Запасы пополняются утром. Не обязательно покупать всё сразу — посев любят планировать.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "thomas.small.03",
+          "topic": "work",
+          "when": {
+            "activity": "work",
+            "node": "counter"
+          },
+          "text": "Сегодня пакетики никак не хотят лежать ровно. Зато семена внутри отличные.",
+          "emotion": "happy"
+        },
+        {
+          "id": "thomas.small.04",
+          "topic": "spring",
+          "when": {
+            "season": "spring"
+          },
+          "text": "Весна каждый год начинается одинаково: земля ещё холодная, а планы уже огромные.",
+          "emotion": "happy"
+        },
+        {
+          "id": "thomas.small.05",
+          "topic": "summer",
+          "when": {
+            "season": "summer"
+          },
+          "text": "Летом проверяйте грядки утром. В жару и у огородника должны быть перерывы.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "thomas.small.06",
+          "topic": "autumn",
+          "when": {
+            "season": "autumn"
+          },
+          "text": "Осень — подходящее время подвести итоги урожая. Ничего, если не всё удалось.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "thomas.small.07",
+          "topic": "winter",
+          "when": {
+            "season": "winter"
+          },
+          "text": "Зимой перебираю семена и чиню полки. Лавка тоже заслуживает передышки.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "thomas.small.08",
+          "topic": "rain",
+          "when": {
+            "weather": [
+              "rain",
+              "storm"
+            ]
+          },
+          "text": "У фермера сегодня на одну заботу меньше. А у меня — лишняя тряпка у двери.",
+          "emotion": "happy"
+        },
+        {
+          "id": "thomas.small.09",
+          "topic": "morning",
+          "when": {
+            "period": "morning"
+          },
+          "text": "Доброе утро. Не торопитесь расходовать весь запас семян за один день.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "thomas.small.10",
+          "topic": "evening",
+          "when": {
+            "period": "evening"
+          },
+          "text": "К вечеру хочется закрыть книгу учёта и наконец поставить чайник.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "thomas.small.11",
+          "topic": "mood",
+          "when": {
+            "mood": "joyful"
+          },
+          "text": "Сегодня всё идёт по порядку. Даже весы перестали капризничать.",
+          "emotion": "happy"
+        },
+        {
+          "id": "thomas.small.12",
+          "topic": "mood",
+          "when": {
+            "mood": [
+              "sad",
+              "upset"
+            ]
+          },
+          "text": "День не задался. Посмотрим, что будет завтра.",
+          "emotion": "sad"
+        },
+        {
+          "id": "thomas.small.13",
+          "topic": "mood",
+          "when": {
+            "mood": "angry"
+          },
+          "text": "Пожалуй, сегодня лучше коротко и по делу.",
+          "emotion": "angry"
+        },
+        {
+          "id": "thomas.small.14",
+          "topic": "fallback",
+          "when": {},
+          "text": "Когда будете пробовать новую культуру, оставьте ей немного места для эксперимента.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "thomas.small.15",
+          "topic": "fallback",
+          "when": {},
+          "text": "Знаете, у каждой фермы свой ритм. Соседей слушать полезно, а свой опыт — ещё полезнее.",
+          "emotion": "happy"
+        },
+        {
+          "id": "thomas.small.16",
+          "topic": "fallback",
+          "when": {},
+          "text": "В деревне самые надёжные вещи — те, что делают понемногу каждый день.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "thomas.small.a1",
+          "topic": "greeting",
+          "when": {
+            "period": "morning"
+          },
+          "text": "Доброе утро, {player.name}. Земля с утра мягкая — самое время копать.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "thomas.small.a2",
+          "topic": "greeting",
+          "when": {
+            "period": "afternoon"
+          },
+          "text": "А, {player.name}. Как ферма?",
+          "emotion": "neutral"
+        },
+        {
+          "id": "thomas.small.a3",
+          "topic": "greeting",
+          "when": {
+            "period": "evening"
+          },
+          "text": "Вечер уже. Работу надо заканчивать вовремя — завтра будет новая.",
+          "emotion": "neutral"
+        }
+      ],
+      "giftFeedback": {
+        "love": {
+          "id": "thomas.gift.love",
+          "text": "Вот это приятный сюрприз после рабочего дня. Спасибо за внимание!",
+          "emotion": "happy"
+        },
+        "like": {
+          "id": "thomas.gift.like",
+          "text": "Пригодится в лавке или дома. Хороший выбор.",
+          "emotion": "happy"
+        },
+        "neutral": {
+          "id": "thomas.gift.neutral",
+          "text": "Спасибо, найду этому применение.",
+          "emotion": "neutral"
+        },
+        "dislike": {
+          "id": "thomas.gift.dislike",
+          "text": "Не совсем то, что мне сейчас нужно, но намерение ценю.",
+          "emotion": "thoughtful"
+        },
+        "hate": {
+          "id": "thomas.gift.hate",
+          "text": "Мне такой подарок не подходит. В другой раз лучше что-нибудь попроще.",
+          "emotion": "angry"
+        }
+      }
     },
     {
       "id": "npc.faris",
@@ -497,7 +700,231 @@
           "emotion": "happy",
           "priority": 6
         }
-      ]
+      ],
+      "smallTalk": [
+        {
+          "id": "faris.small.01",
+          "topic": "work",
+          "when": {
+            "activity": "work",
+            "node": "workshop"
+          },
+          "text": "За верстаком спешка обходится дороже материала. Сначала проверяю оправу, потом камень.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "faris.small.02",
+          "topic": "work",
+          "when": {
+            "activity": "work",
+            "node": "workshop"
+          },
+          "text": "Посмотрите на края металла. Хорошая вещь получается из десятка почти незаметных решений.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "faris.small.03",
+          "topic": "work",
+          "when": {
+            "activity": "work",
+            "node": "workshop"
+          },
+          "text": "Наконец-то этот узор поддался. Теперь можно и отложить инструменты.",
+          "emotion": "happy"
+        },
+        {
+          "id": "faris.small.04",
+          "topic": "rest",
+          "when": {
+            "activity": [
+              "rest",
+              "lunch"
+            ],
+            "node": [
+              "bench",
+              "square"
+            ]
+          },
+          "text": "Хорошо иногда побыть на площади и не смотреть в лупу.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "faris.small.05",
+          "topic": "spring",
+          "when": {
+            "season": "spring"
+          },
+          "text": "Весной на старых вещах по-новому играет свет. Пожалуй, стоит обновить витрину.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "faris.small.06",
+          "topic": "summer",
+          "when": {
+            "season": "summer"
+          },
+          "text": "Жара в мастерской не лучший помощник. Утром работа идёт заметно легче.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "faris.small.07",
+          "topic": "autumn",
+          "when": {
+            "season": "autumn"
+          },
+          "text": "У осени хорошие цвета: медь, янтарь, тёмное золото.",
+          "emotion": "happy"
+        },
+        {
+          "id": "faris.small.08",
+          "topic": "winter",
+          "when": {
+            "season": "winter"
+          },
+          "text": "Зимой приятно работать у окна. Снег делает оттенки металла особенно ясными.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "faris.small.09",
+          "topic": "rain",
+          "when": {
+            "weather": [
+              "rain",
+              "storm"
+            ]
+          },
+          "text": "Дождь? Тогда сегодня у меня отличный повод остаться у верстака.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "faris.small.10",
+          "topic": "morning",
+          "when": {
+            "period": "morning"
+          },
+          "text": "Пока город только просыпается, успеваю закончить самую тонкую работу.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "faris.small.11",
+          "topic": "evening",
+          "when": {
+            "period": "evening"
+          },
+          "text": "К вечеру глаза требуют отдыха. Лучше вернуться к сложному рисунку завтра.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "faris.small.12",
+          "topic": "mood",
+          "when": {
+            "mood": "joyful"
+          },
+          "text": "Редкий день, когда металл ведёт себя именно так, как было задумано.",
+          "emotion": "happy"
+        },
+        {
+          "id": "faris.small.13",
+          "topic": "mood",
+          "when": {
+            "mood": [
+              "sad",
+              "upset"
+            ]
+          },
+          "text": "Сегодня работа даётся медленно. Делаю паузу, чтобы не испортить её.",
+          "emotion": "sad"
+        },
+        {
+          "id": "faris.small.14",
+          "topic": "mood",
+          "when": {
+            "mood": "angry"
+          },
+          "text": "Неудачная работа и без разговоров выводит из себя. Давайте обсудим главное.",
+          "emotion": "angry"
+        },
+        {
+          "id": "faris.small.15",
+          "topic": "fallback",
+          "when": {},
+          "text": "Хорошее ремесло не обязано бросаться в глаза.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "faris.small.16",
+          "topic": "fallback",
+          "when": {},
+          "text": "Порой стоит оставить вещь простой. Не каждый узор нужно усложнять.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "faris.small.a1",
+          "topic": "greeting",
+          "when": {
+            "period": "morning"
+          },
+          "text": "Утро. Металл утром послушнее — не люблю, когда отвлекают, но для вас минута найдётся.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "faris.small.a2",
+          "topic": "greeting",
+          "when": {
+            "period": "afternoon"
+          },
+          "text": "Добрый день. Пряжка, кольцо, починка? Или просто мимо шли?",
+          "emotion": "neutral"
+        },
+        {
+          "id": "faris.small.a3",
+          "topic": "mood",
+          "when": {
+            "mood": [
+              "sad",
+              "upset"
+            ]
+          },
+          "text": "…А, это вы. Простите, я сегодня не в духе.",
+          "emotion": "sad"
+        },
+        {
+          "id": "faris.small.a4",
+          "topic": "mood",
+          "when": {
+            "mood": "joyful"
+          },
+          "text": "{player.name}! Хороший день. Даже напильник сегодня поёт.",
+          "emotion": "happy"
+        }
+      ],
+      "giftFeedback": {
+        "love": {
+          "id": "faris.gift.love",
+          "text": "Отличная вещь! Сохраню её с особой тщательностью.",
+          "emotion": "happy"
+        },
+        "like": {
+          "id": "faris.gift.like",
+          "text": "Хороший выбор. Благодарю.",
+          "emotion": "happy"
+        },
+        "neutral": {
+          "id": "faris.gift.neutral",
+          "text": "Спасибо, приму.",
+          "emotion": "neutral"
+        },
+        "dislike": {
+          "id": "faris.gift.dislike",
+          "text": "Честно говоря, не совсем в моём вкусе.",
+          "emotion": "thoughtful"
+        },
+        "hate": {
+          "id": "faris.gift.hate",
+          "text": "Нет, такое мне не по душе. Давайте без подобных подарков.",
+          "emotion": "angry"
+        }
+      }
     },
     {
       "id": "npc.selin",
@@ -764,7 +1191,229 @@
           "emotion": "happy",
           "priority": 7
         }
-      ]
+      ],
+      "smallTalk": [
+        {
+          "id": "selin.small.01",
+          "topic": "paint",
+          "when": {
+            "activity": "paint",
+            "node": "easel"
+          },
+          "text": "Утром тени на площади длиннее. Попробую сохранить этот свет на холсте.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "selin.small.02",
+          "topic": "paint",
+          "when": {
+            "activity": "paint",
+            "node": "easel"
+          },
+          "text": "Сегодня нашла нужный оттенок зелёного. Он совсем не такой, как казался издалека.",
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.small.03",
+          "topic": "paint",
+          "when": {
+            "activity": "paint",
+            "node": "studio_easel"
+          },
+          "text": "В мастерской проще сравнивать краски. На улице всё меняется от облаков.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "selin.small.04",
+          "topic": "browse",
+          "when": {
+            "activity": "browse",
+            "node": "seedshop_shelf"
+          },
+          "text": "На пакетиках семян такие интересные маленькие рисунки. Иногда они подсказывают цветовую гамму.",
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.small.05",
+          "topic": "rest",
+          "when": {
+            "activity": [
+              "rest",
+              "lunch"
+            ],
+            "node": "bench"
+          },
+          "text": "Иногда лучший способ придумать картину — перестать её придумывать.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "selin.small.06",
+          "topic": "spring",
+          "when": {
+            "season": "spring"
+          },
+          "text": "Весна в Эвервуде полна розовых и золотистых оттенков. Хочется сохранить их на бумаге.",
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.small.07",
+          "topic": "summer",
+          "when": {
+            "season": "summer"
+          },
+          "text": "Летом свет резкий. Зато вечером в долине появляются удивительно мягкие цвета.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "selin.small.08",
+          "topic": "autumn",
+          "when": {
+            "season": "autumn"
+          },
+          "text": "Люблю рассматривать осенние листья: даже на одном дереве целая палитра.",
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.small.09",
+          "topic": "winter",
+          "when": {
+            "season": "winter"
+          },
+          "text": "Снег не бывает просто белым. В тени он синий, у окна — золотистый.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "selin.small.10",
+          "topic": "rain",
+          "when": {
+            "weather": [
+              "rain",
+              "storm"
+            ]
+          },
+          "text": "После дождя краски на улицах становятся насыщеннее. Жаль, это быстро проходит.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "selin.small.11",
+          "topic": "morning",
+          "when": {
+            "period": "morning"
+          },
+          "text": "В начале дня хочется поймать хотя бы один интересный цвет.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "selin.small.12",
+          "topic": "evening",
+          "when": {
+            "period": "evening"
+          },
+          "text": "Вечерний Эвервуд — совсем другая картина. Стёкла и окна тихо светятся.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "selin.small.13",
+          "topic": "mood",
+          "when": {
+            "mood": "joyful"
+          },
+          "text": "Сегодня столько идей, что даже не знаю, с какого эскиза начать.",
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.small.14",
+          "topic": "mood",
+          "when": {
+            "mood": [
+              "sad",
+              "upset"
+            ]
+          },
+          "text": "Сегодня хочется немного тишины. Эскиз подождёт.",
+          "emotion": "sad"
+        },
+        {
+          "id": "selin.small.15",
+          "topic": "mood",
+          "when": {
+            "mood": "angry"
+          },
+          "text": "Мне нужно время, чтобы разобраться в своих мыслях. Давайте не будем спешить.",
+          "emotion": "angry"
+        },
+        {
+          "id": "selin.small.16",
+          "topic": "fallback",
+          "when": {},
+          "text": "Картина не обязана быть точной копией пейзажа. Иногда важнее впечатление.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "selin.small.17",
+          "topic": "fallback",
+          "when": {},
+          "text": "У фермерских корзин и садовых дорожек есть своя красота. Не только у больших картин.",
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.small.a1",
+          "topic": "greeting",
+          "when": {
+            "period": "morning"
+          },
+          "text": "Утренний свет самый честный. Днём он уже начинает врать.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "selin.small.a2",
+          "topic": "greeting",
+          "when": {
+            "period": "afternoon"
+          },
+          "text": "{player.name}! Встаньте вот сюда — нет, левее. Вы загораживаете мне облако. Шучу. Привет!",
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.small.a3",
+          "topic": "mood",
+          "when": {
+            "mood": [
+              "sad",
+              "upset"
+            ]
+          },
+          "text": "Привет. Не обращайте внимания — краски сегодня не слушаются.",
+          "emotion": "sad"
+        }
+      ],
+      "giftFeedback": {
+        "love": {
+          "id": "selin.gift.love",
+          "text": "Как удачно! Спасибо, это меня действительно обрадовало.",
+          "emotion": "happy"
+        },
+        "like": {
+          "id": "selin.gift.like",
+          "text": "Очень приятное внимание, спасибо.",
+          "emotion": "happy"
+        },
+        "neutral": {
+          "id": "selin.gift.neutral",
+          "text": "Благодарю за подарок.",
+          "emotion": "neutral"
+        },
+        "dislike": {
+          "id": "selin.gift.dislike",
+          "text": "Это не совсем то, что я предпочитаю.",
+          "emotion": "thoughtful"
+        },
+        "hate": {
+          "id": "selin.gift.hate",
+          "text": "Мне не нравится этот подарок. Пожалуйста, учтите это в следующий раз.",
+          "emotion": "angry"
+        }
+      }
     },
     {
       "id": "npc.irvin",
@@ -823,7 +1472,10 @@
         {
           "id": "irvin.r.compromise",
           "when": {
-            "flag": "arc.fs.compromise"
+            "remembers": {
+              "npc": "npc.irvin",
+              "type": "town_exhibition"
+            }
           },
           "text": "Выставка на площади оказалась лучше половины валемонтских. Не говорите никому, что я так сказал.",
           "emotion": "happy",
@@ -832,8 +1484,11 @@
         {
           "id": "irvin.r.side_selin",
           "when": {
-            "flag": "arc.fs.side",
-            "equals": "selin"
+            "remembers": {
+              "npc": "npc.irvin",
+              "type": "player_sided",
+              "tag": "side_selin"
+            }
           },
           "text": "Это вы сказали ей «поезжайте»? Спасибо. Хотя Фарис, кажется, придумал для меня новое ругательство.",
           "emotion": "happy",
@@ -842,8 +1497,11 @@
         {
           "id": "irvin.r.side_faris",
           "when": {
-            "flag": "arc.fs.side",
-            "equals": "faris"
+            "remembers": {
+              "npc": "npc.irvin",
+              "type": "player_sided",
+              "tag": "side_faris"
+            }
           },
           "text": "А, тот самый фермер, по мнению которого семья важнее искусства. Не спорю. Но и не соглашаюсь.",
           "emotion": "thoughtful",
@@ -867,13 +1525,228 @@
         {
           "id": "irvin.r.painting",
           "when": {
-            "flag": "festival.spring_harvest.painting_bought"
+            "remembers": {
+              "npc": "npc.irvin",
+              "type": "player_bought_painting"
+            }
           },
           "text": "Это вы увели «Весенний луг» у меня из-под носа? Я собирался сделать Селин предложение… о покупке, разумеется.",
           "emotion": "surprised",
           "priority": 8
         }
-      ]
+      ],
+      "smallTalk": [
+        {
+          "id": "irvin.small.01",
+          "topic": "review",
+          "when": {
+            "activity": "review",
+            "node": [
+              "gallery",
+              "easel_side"
+            ]
+          },
+          "text": "При оценке эскиза сначала смотрю на композицию. Детали успеют раскрыться позже.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "irvin.small.02",
+          "topic": "review",
+          "when": {
+            "activity": "review",
+            "node": [
+              "gallery",
+              "easel_side"
+            ]
+          },
+          "text": "Папка уже переполнена. Стоит оставить место для действительно интересной работы.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "irvin.small.03",
+          "topic": "review",
+          "when": {
+            "activity": "review",
+            "node": [
+              "gallery",
+              "easel_side"
+            ]
+          },
+          "text": "Люблю обнаруживать неожиданный взгляд на знакомый пейзаж.",
+          "emotion": "happy"
+        },
+        {
+          "id": "irvin.small.04",
+          "topic": "rest",
+          "when": {
+            "activity": "rest",
+            "node": "square"
+          },
+          "text": "В небольших городах проще задержаться на площади и рассмотреть окружающее.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "irvin.small.05",
+          "topic": "spring",
+          "when": {
+            "season": "spring"
+          },
+          "text": "Весенние пейзажи обычно оживляют выставки. Важнее всего собственный взгляд художника.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "irvin.small.06",
+          "topic": "summer",
+          "when": {
+            "season": "summer"
+          },
+          "text": "Летом поездки между городами удобнее. Хорошее время собирать работы для выставок.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "irvin.small.07",
+          "topic": "autumn",
+          "when": {
+            "season": "autumn"
+          },
+          "text": "Осенью галереи начинают готовить зимние подборки.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "irvin.small.08",
+          "topic": "winter",
+          "when": {
+            "season": "winter"
+          },
+          "text": "Зимний свет требует совсем другого подхода к пейзажу.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "irvin.small.09",
+          "topic": "rain",
+          "when": {
+            "weather": [
+              "rain",
+              "storm"
+            ]
+          },
+          "text": "Из-за дождя приходится внимательнее хранить бумагу и эскизы.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "irvin.small.10",
+          "topic": "morning",
+          "when": {
+            "period": "morning"
+          },
+          "text": "Утренние впечатления лучше записывать сразу, пока детали не забылись.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "irvin.small.11",
+          "topic": "evening",
+          "when": {
+            "period": "evening"
+          },
+          "text": "К концу дня самое время пересмотреть заметки, а не торопиться с выводами.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "irvin.small.12",
+          "topic": "mood",
+          "when": {
+            "mood": "joyful"
+          },
+          "text": "Сегодня встретил несколько любопытных работ. Удачный день для искусства.",
+          "emotion": "happy"
+        },
+        {
+          "id": "irvin.small.13",
+          "topic": "mood",
+          "when": {
+            "mood": [
+              "sad",
+              "upset"
+            ]
+          },
+          "text": "Не все планы удаются. Иногда полезнее переосмыслить их.",
+          "emotion": "sad"
+        },
+        {
+          "id": "irvin.small.14",
+          "topic": "mood",
+          "when": {
+            "mood": "angry"
+          },
+          "text": "Предпочитаю отложить обсуждение, если разговор превращается в спор.",
+          "emotion": "angry"
+        },
+        {
+          "id": "irvin.small.15",
+          "topic": "fallback",
+          "when": {},
+          "text": "Галерея должна давать художнику возможность показать свой взгляд, а не навязывать чужой.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "irvin.small.16",
+          "topic": "fallback",
+          "when": {},
+          "text": "Валемонт большой, а Эвервуд тихий. Каждое место интересно по-своему.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "irvin.small.a1",
+          "topic": "greeting",
+          "when": {
+            "period": [
+              "morning",
+              "afternoon"
+            ]
+          },
+          "text": "Фермер! В Валемонте говорят, что лучшие краски — из земли. Я начинаю им верить.",
+          "emotion": "happy"
+        },
+        {
+          "id": "irvin.small.a2",
+          "topic": "mood",
+          "when": {
+            "mood": [
+              "sad",
+              "upset"
+            ]
+          },
+          "text": "Простите, я сегодня плохая компания. Даже эскизы не радуют.",
+          "emotion": "sad"
+        }
+      ],
+      "giftFeedback": {
+        "love": {
+          "id": "irvin.gift.love",
+          "text": "Превосходный выбор. Благодарю за внимательность.",
+          "emotion": "happy"
+        },
+        "like": {
+          "id": "irvin.gift.like",
+          "text": "Интересная вещь, спасибо.",
+          "emotion": "happy"
+        },
+        "neutral": {
+          "id": "irvin.gift.neutral",
+          "text": "Приму с благодарностью.",
+          "emotion": "neutral"
+        },
+        "dislike": {
+          "id": "irvin.gift.dislike",
+          "text": "Боюсь, не совсем по моим интересам.",
+          "emotion": "thoughtful"
+        },
+        "hate": {
+          "id": "irvin.gift.hate",
+          "text": "В следующий раз лучше обойтись без такого подарка.",
+          "emotion": "angry"
+        }
+      }
     },
     {
       "id": "npc.village_head",
@@ -962,7 +1835,10 @@
           "when": {
             "remembers": {
               "npc": "npc.village_head",
-              "type": "town_help",
+              "type": [
+                "player_help",
+                "town_help"
+              ],
               "tag": "soup"
             }
           },
@@ -982,7 +1858,11 @@
         {
           "id": "olden.r.shelf",
           "when": {
-            "flag": "quest.done.quest.thomas_shelf"
+            "remembers": {
+              "npc": "npc.village_head",
+              "type": "player_helped",
+              "tag": "shelf"
+            }
           },
           "text": "Новая полка у Томаса — ваша работа? Он хвастается ею третий день. Значит, хорошая.",
           "emotion": "happy",
@@ -991,7 +1871,11 @@
         {
           "id": "olden.r.selin_left",
           "when": {
-            "flag": "arc.fs.selin_left"
+            "remembers": {
+              "npc": "npc.village_head",
+              "type": "selin_left",
+              "about": "npc.selin"
+            }
           },
           "text": "Площадь без мольберта непривычная. Я записал: «уехала учиться». Так честнее, чем то, что болтают.",
           "emotion": "sad",
@@ -1046,7 +1930,266 @@
           "emotion": "happy",
           "priority": 2
         }
-      ]
+      ],
+      "smallTalk": [
+        {
+          "id": "village_head.small.01",
+          "topic": "archive",
+          "when": {
+            "activity": "archive",
+            "node": "office"
+          },
+          "text": "Книги учёта следует вести аккуратно. Через несколько лет эти строки кому-нибудь пригодятся.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "village_head.small.02",
+          "topic": "archive",
+          "when": {
+            "activity": "archive",
+            "node": "office"
+          },
+          "text": "Один момент, закончу запись. Теперь слушаю вас.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "village_head.small.03",
+          "topic": "archive",
+          "when": {
+            "activity": "archive",
+            "node": "office"
+          },
+          "text": "Сегодня разобрал почти всю стопку бумаг. Маленькая, но приятная победа.",
+          "emotion": "happy"
+        },
+        {
+          "id": "village_head.small.04",
+          "topic": "board",
+          "when": {
+            "node": "board"
+          },
+          "text": "Если жители предлагают полезные дела, хорошо записать их и обсудить вместе.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "village_head.small.05",
+          "topic": "garden",
+          "when": {
+            "node": "garden"
+          },
+          "text": "Приятно видеть, как меняется сад. Кто-то обязательно приложил к этому руку.",
+          "emotion": "happy"
+        },
+        {
+          "id": "village_head.small.06",
+          "topic": "spring",
+          "when": {
+            "season": "spring"
+          },
+          "text": "Весной Эвервуд будто снова учится просыпаться.",
+          "emotion": "happy"
+        },
+        {
+          "id": "village_head.small.07",
+          "topic": "summer",
+          "when": {
+            "season": "summer"
+          },
+          "text": "Летом в городе много дел. Хорошо, если между ними остаётся время для отдыха.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "village_head.small.08",
+          "topic": "autumn",
+          "when": {
+            "season": "autumn"
+          },
+          "text": "Осенью можно оценить, что мы успели сделать для долины за год.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "village_head.small.09",
+          "topic": "winter",
+          "when": {
+            "season": "winter"
+          },
+          "text": "Зима подходит для спокойных разговоров и планов на новую весну.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "village_head.small.10",
+          "topic": "rain",
+          "when": {
+            "weather": [
+              "rain",
+              "storm"
+            ]
+          },
+          "text": "Дождь нужен земле, а документы всё-таки лучше держать в сухости.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "village_head.small.11",
+          "topic": "morning",
+          "when": {
+            "period": "morning",
+            "node": "morning"
+          },
+          "text": "Во время обхода замечаю, где городу нужна забота. Начинать лучше с простого.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "village_head.small.12",
+          "topic": "evening",
+          "when": {
+            "period": "evening"
+          },
+          "text": "К вечеру приятно просто пройтись по площади и оглядеться.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "village_head.small.13",
+          "topic": "mood",
+          "when": {
+            "mood": "joyful"
+          },
+          "text": "Хороший день. Несколько небольших дел наконец удалось завершить.",
+          "emotion": "happy"
+        },
+        {
+          "id": "village_head.small.14",
+          "topic": "mood",
+          "when": {
+            "mood": [
+              "sad",
+              "upset"
+            ]
+          },
+          "text": "Сегодня дела идут медленнее обычного. Не всё получается сразу.",
+          "emotion": "sad"
+        },
+        {
+          "id": "village_head.small.15",
+          "topic": "mood",
+          "when": {
+            "mood": "angry"
+          },
+          "text": "Давайте оставим спешку и обсудим вопрос спокойно.",
+          "emotion": "angry"
+        },
+        {
+          "id": "village_head.small.16",
+          "topic": "fallback",
+          "when": {},
+          "text": "Долина меняется благодаря людям, которым не всё равно.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "village_head.small.17",
+          "topic": "fallback",
+          "when": {},
+          "text": "В хорошем городе важны не только новые дома, но и то, как жители заботятся о старых.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "village_head.small.a1",
+          "topic": "work",
+          "when": {
+            "activity": "archive"
+          },
+          "text": "Ещё строка — и я смогу отложить эту книгу. Что привело вас сюда?",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "village_head.small.a2",
+          "topic": "walk",
+          "when": {
+            "activity": "walk",
+            "period": "morning"
+          },
+          "text": "На рассвете город честнее всего: сразу видно, кто вчера не убрал у своего крыльца.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "village_head.small.a3",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "rain",
+              "storm"
+            ]
+          },
+          "text": "Хороший дождь. На полях его встречают охотнее, чем на бумаге. Я вот у Томаса прячу книги от сырости.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "village_head.small.a4",
+          "topic": "weather",
+          "when": {
+            "weather": "snow"
+          },
+          "text": "Снег заметает тропинки, а книга помнит, где они были. Для того её и ведут.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "village_head.small.a5",
+          "topic": "mood",
+          "when": {
+            "mood": [
+              "sad",
+              "upset",
+              "angry"
+            ]
+          },
+          "text": "Простите, я сегодня неразговорчив. Бывают дни, когда цифры в книге тяжелее обычного.",
+          "emotion": "sad"
+        },
+        {
+          "id": "village_head.small.a6",
+          "topic": "place",
+          "when": {
+            "node": "garden"
+          },
+          "text": "Сажусь здесь после полудня. Клумбы в Эвервуде старше меня — и, честно говоря, ухоженнее.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "village_head.small.a7",
+          "topic": "greeting",
+          "when": {
+            "period": "afternoon"
+          },
+          "text": "Добрый день, {player.name}. Как земля — слушается?",
+          "emotion": "neutral"
+        }
+      ],
+      "giftFeedback": {
+        "love": {
+          "id": "village_head.gift.love",
+          "text": "Вот что согревает обычный день. Благодарю!",
+          "emotion": "happy"
+        },
+        "like": {
+          "id": "village_head.gift.like",
+          "text": "Весьма полезная вещь. Спасибо.",
+          "emotion": "happy"
+        },
+        "neutral": {
+          "id": "village_head.gift.neutral",
+          "text": "Спасибо за внимание.",
+          "emotion": "neutral"
+        },
+        "dislike": {
+          "id": "village_head.gift.dislike",
+          "text": "Не уверен, что мне это пригодится.",
+          "emotion": "thoughtful"
+        },
+        "hate": {
+          "id": "village_head.gift.hate",
+          "text": "Это неподходящий подарок. Лучше не будем повторять.",
+          "emotion": "angry"
+        }
+      }
     }
   ],
   "relations": [
@@ -1385,7 +2528,8 @@
           }
         }
       ],
-      "gossip": "Говорят, у Фариса и Селин опять размолвка — вечером в мастерской было громко."
+      "gossip": "Говорят, у Фариса и Селин опять размолвка — вечером в мастерской было громко.",
+      "channel": "household"
     },
     {
       "id": "auto.fs.makeup",
@@ -1471,7 +2615,8 @@
           }
         }
       ],
-      "gossip": "Видели, как Фарис и Селин вместе гуляли у реки. Кажется, помирились."
+      "gossip": "Видели, как Фарис и Селин вместе гуляли у реки. Кажется, помирились.",
+      "channel": "household"
     },
     {
       "id": "auto.thomas_faris.friends",
@@ -1533,7 +2678,8 @@
           }
         }
       ],
-      "gossip": "Томас и Фарис теперь по пятницам играют в шашки у лавки. Кто бы мог подумать."
+      "gossip": "Томас и Фарис теперь по пятницам играют в шашки у лавки. Кто бы мог подумать.",
+      "channel": "meet"
     },
     {
       "id": "auto.selin_irvin.letters",
@@ -1577,9 +2723,25 @@
             "stat": "trust",
             "delta": 2
           }
+        },
+        {
+          "tell": {
+            "from": "npc.selin",
+            "to": "npc.irvin",
+            "event": "fs.ch2.side"
+          }
+        },
+        {
+          "tell": {
+            "from": "npc.selin",
+            "to": "npc.irvin",
+            "event": "festival.spring_harvest.painting"
+          }
         }
       ],
-      "gossip": "Почтальон жалуется: письма из Валемонта для Фариса приходят всё реже."
+      "gossip": "Почтальон жалуется: письма из Валемонта для Фариса приходят всё реже.",
+      "channel": "letter",
+      "gossipScope": "shareable"
     },
     {
       "id": "auto.faris.lonely",
@@ -1616,7 +2778,8 @@
           }
         }
       ],
-      "gossip": "Мастерская Фариса теперь закрывается сразу после обеда."
+      "gossip": "Мастерская Фариса теперь закрывается сразу после обеда.",
+      "channel": "solo"
     },
     {
       "id": "auto.thomas_faris.close",
@@ -1687,7 +2850,8 @@
           }
         }
       ],
-      "gossip": "Видели новую вывеску у семенной лавки? Фарис сделал её Томасу просто так, по дружбе."
+      "gossip": "Видели новую вывеску у семенной лавки? Фарис сделал её Томасу просто так, по дружбе.",
+      "channel": "meet"
     },
     {
       "id": "auto.selin_irvin.engaged",
@@ -1764,7 +2928,116 @@
           }
         }
       ],
-      "gossip": "Из Валемонта пришла новость: Селин и Ирвин помолвлены. Фарис весь день не выходил из мастерской."
+      "gossip": "Из Валемонта пришла новость: Селин и Ирвин помолвлены. Фарис весь день не выходил из мастерской.",
+      "channel": "offstage"
+    },
+    {
+      "id": "auto.thomas_olden.assortment",
+      "pair": [
+        "npc.thomas",
+        "npc.village_head"
+      ],
+      "channel": "meet",
+      "meetAt": {
+        "map": "map.shop",
+        "x": 112,
+        "y": 100,
+        "radius": 160
+      },
+      "chance": 0.5,
+      "cooldownDays": 7,
+      "effects": [
+        {
+          "relationship": {
+            "from": "npc.village_head",
+            "to": "npc.thomas",
+            "stat": "respect",
+            "delta": 1
+          }
+        },
+        {
+          "memory": {
+            "owner": "npc.village_head",
+            "type": "talk_assortment",
+            "summary": "Обсуждали с Томасом, какие семена завезти к следующему сезону.",
+            "subjects": [
+              "npc.thomas"
+            ],
+            "importance": 0.2,
+            "valence": 0.2,
+            "tags": [
+              "thomas",
+              "shop"
+            ],
+            "event": "auto.thomas_olden.assortment@{day}",
+            "scope": "private"
+          }
+        },
+        {
+          "log": {
+            "npc": [
+              "npc.thomas",
+              "npc.village_head"
+            ],
+            "text": "Ольден переждал дождь в лавке Томаса: вдвоём спорили, какие семена завезти к следующему сезону."
+          }
+        }
+      ],
+      "gossip": "Говорят, Ольден с Томасом полдня просидели над каталогом семян, пока шёл дождь."
+    },
+    {
+      "id": "auto.faris_thomas.sign",
+      "pair": [
+        "npc.faris",
+        "npc.thomas"
+      ],
+      "channel": "meet",
+      "meetAt": {
+        "map": "map.settlement",
+        "x": 508,
+        "y": 348,
+        "radius": 120
+      },
+      "chance": 0.4,
+      "cooldownDays": 10,
+      "effects": [
+        {
+          "relationship": {
+            "from": "npc.thomas",
+            "to": "npc.faris",
+            "stat": "respect",
+            "delta": 1
+          }
+        },
+        {
+          "memory": {
+            "owner": "npc.thomas",
+            "type": "talk_sign",
+            "summary": "Фарис предложил поправить буквы на вывеске лавки.",
+            "subjects": [
+              "npc.faris"
+            ],
+            "importance": 0.2,
+            "valence": 0.2,
+            "tags": [
+              "faris",
+              "shop"
+            ],
+            "event": "auto.faris_thomas.sign@{day}",
+            "scope": "private"
+          }
+        },
+        {
+          "log": {
+            "npc": [
+              "npc.faris",
+              "npc.thomas"
+            ],
+            "text": "Вечером на площади Фарис долго разглядывал вывеску Томаса и предложил поправить буквы."
+          }
+        }
+      ],
+      "gossip": "Фарис, говорят, снова критиковал вывеску семенной лавки. Томас делает вид, что не слышит."
     }
   ],
   "arcs": [

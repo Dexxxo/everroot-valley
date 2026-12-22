@@ -12,7 +12,8 @@ export const DAY_START_MINUTE = 6 * 60; // 06:00
 export const DAY_END_MINUTE = 26 * 60; // 02:00 следующих суток
 export const TICK_MINUTES = 10;
 
-export type PauseReason = 'dialogue' | 'cutscene' | 'menu' | 'transition' | 'system' | string;
+export type PauseReason =
+  "dialogue" | "cutscene" | "menu" | "transition" | "system" | string;
 
 export interface GameClockState {
   minute: number;
@@ -41,9 +42,13 @@ export class GameClock {
     if (this.isPaused || this.dayEnded || dtMs <= 0) return;
     const prevTick = Math.floor(this.minute / TICK_MINUTES);
     this.elapsedUs += Math.round(dtMs * this.speed * 1000);
-    this.minute = Math.min(DAY_END_MINUTE, DAY_START_MINUTE + this.elapsedUs / (REAL_MS_PER_GAME_MINUTE * 1000));
+    this.minute = Math.min(
+      DAY_END_MINUTE,
+      DAY_START_MINUTE + this.elapsedUs / (REAL_MS_PER_GAME_MINUTE * 1000),
+    );
     const tick = Math.floor(this.minute / TICK_MINUTES);
-    for (let t = prevTick + 1; t <= tick; t++) this.listener.onTick?.(t * TICK_MINUTES);
+    for (let t = prevTick + 1; t <= tick; t++)
+      this.listener.onTick?.(t * TICK_MINUTES);
     if (this.minute >= DAY_END_MINUTE) {
       this.dayEnded = true;
       this.listener.onDayEnd?.();
@@ -89,7 +94,9 @@ export class GameClock {
 
   setMinute(minute: number): void {
     this.minute = Math.max(DAY_START_MINUTE, Math.min(DAY_END_MINUTE, minute));
-    this.elapsedUs = Math.round((this.minute - DAY_START_MINUTE) * REAL_MS_PER_GAME_MINUTE * 1000);
+    this.elapsedUs = Math.round(
+      (this.minute - DAY_START_MINUTE) * REAL_MS_PER_GAME_MINUTE * 1000,
+    );
     this.dayEnded = this.minute >= DAY_END_MINUTE;
   }
 
@@ -107,7 +114,7 @@ export function formatClock(minute: number): string {
   const m = Math.floor(minute) % (24 * 60);
   const hh = Math.floor(m / 60);
   const mm = m % 60;
-  return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+  return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
 }
 
 /** "18:30" -> 1110, "25:00" -> 1500. */

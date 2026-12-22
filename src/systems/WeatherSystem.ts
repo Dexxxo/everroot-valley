@@ -1,6 +1,7 @@
 /** Погода: модель и детерминированный прогноз (этап 2). */
 
-export type WeatherKind = 'sunny' | 'cloudy' | 'rain' | 'storm' | 'windy' | 'snow' | 'blossom';
+export type WeatherKind =
+  "sunny" | "cloudy" | "rain" | "storm" | "windy" | "snow" | "blossom";
 
 export interface WeatherDefinition {
   id: WeatherKind;
@@ -18,8 +19,13 @@ export interface WeatherDefinition {
 }
 
 /** Детерминированный прогноз: одинаковый день + seed дают одинаковую погоду (для сохранений и тестов). */
-export function forecastWeather(totalDay: number, season: string, seed: number, defs: WeatherDefinition[]): WeatherKind {
-  if (defs.length === 0) return 'sunny';
+export function forecastWeather(
+  totalDay: number,
+  season: string,
+  seed: number,
+  defs: WeatherDefinition[],
+): WeatherKind {
+  if (defs.length === 0) return "sunny";
   let h = (seed ^ (totalDay * 2654435761)) >>> 0;
   h = Math.imul(h ^ (h >>> 16), 2246822507) >>> 0;
   const roll = (h % 10000) / 10000;
@@ -47,7 +53,7 @@ export class WeatherSystem {
 
   forecast(totalDay: number, season: string): WeatherKind {
     // Первый день игры всегда ясный — посадить и полить первые семена.
-    if (totalDay <= 1) return 'sunny';
+    if (totalDay <= 1) return "sunny";
     return forecastWeather(totalDay, season, this.seed, this.defs);
   }
 
@@ -56,7 +62,7 @@ export class WeatherSystem {
   }
 
   isRain(kind: WeatherKind): boolean {
-    return kind === 'rain' || kind === 'storm';
+    return kind === "rain" || kind === "storm";
   }
 
   serialize(): WeatherState {
@@ -67,7 +73,9 @@ export class WeatherSystem {
     this.seed = s.seed >>> 0 || 1;
   }
 
-  reset(seed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0): void {
+  reset(
+    seed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0,
+  ): void {
     this.seed = seed || 1;
   }
 }

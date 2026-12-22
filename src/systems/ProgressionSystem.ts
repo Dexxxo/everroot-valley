@@ -17,7 +17,9 @@ export interface SkillsState {
 
 export class SkillSystem {
   private xp = new Map<string, number>();
-  private readonly listeners = new Set<(skill: string, level: number) => void>();
+  private readonly listeners = new Set<
+    (skill: string, level: number) => void
+  >();
 
   constructor(
     readonly skills: SkillDefinition[],
@@ -52,7 +54,8 @@ export class SkillSystem {
     const before = this.level(id);
     this.xp.set(id, this.getXp(id) + Math.max(0, amount));
     const after = this.level(id);
-    for (let l = before + 1; l <= after; l++) this.listeners.forEach((fn) => fn(id, l));
+    for (let l = before + 1; l <= after; l++)
+      this.listeners.forEach((fn) => fn(id, l));
     return after;
   }
 
@@ -66,7 +69,9 @@ export class SkillSystem {
   }
 
   deserialize(state: SkillsState): void {
-    this.xp = new Map(Object.entries(state.xp ?? {}).filter(([k]) => this.has(k)));
+    this.xp = new Map(
+      Object.entries(state.xp ?? {}).filter(([k]) => this.has(k)),
+    );
   }
 
   reset(): void {
@@ -153,28 +158,38 @@ export class UnlockSystem {
   }
 
   check(c: UnlockCondition, f: UnlockFacts): boolean {
-    if ('all' in c) return c.all.every((x) => this.check(x, f));
-    if ('any' in c) return c.any.some((x) => this.check(x, f));
-    if ('not' in c) return !this.check(c.not, f);
-    if ('flag' in c) {
+    if ("all" in c) return c.all.every((x) => this.check(x, f));
+    if ("any" in c) return c.any.some((x) => this.check(x, f));
+    if ("not" in c) return !this.check(c.not, f);
+    if ("flag" in c) {
       const v = f.flag(c.flag);
-      if (c.gte !== undefined) return typeof v === 'number' && v >= c.gte;
+      if (c.gte !== undefined) return typeof v === "number" && v >= c.gte;
       if (c.equals !== undefined) return v === c.equals;
       return Boolean(v);
     }
-    if ('unlocked' in c) return this.unlocked.has(c.unlocked);
-    if ('minDay' in c) return f.totalDays >= c.minDay;
-    if ('season' in c) return f.season === c.season;
-    if ('skill' in c) return f.skillLevel(c.skill.id) >= c.skill.level;
-    if ('quest' in c) return f.questCompleted(c.quest);
-    if ('area' in c) return Boolean(f.flag(`area.discovered.${c.area.replace(/^area\./, '')}`));
-    if ('relationship' in c) {
+    if ("unlocked" in c) return this.unlocked.has(c.unlocked);
+    if ("minDay" in c) return f.totalDays >= c.minDay;
+    if ("season" in c) return f.season === c.season;
+    if ("skill" in c) return f.skillLevel(c.skill.id) >= c.skill.level;
+    if ("quest" in c) return f.questCompleted(c.quest);
+    if ("area" in c)
+      return Boolean(
+        f.flag(`area.discovered.${c.area.replace(/^area\./, "")}`),
+      );
+    if ("relationship" in c) {
       const r = c.relationship;
-      return f.relationship(r.from ?? r.to, r.from ? r.to : 'player', r.stat) >= (r.gte ?? 0);
+      return (
+        f.relationship(r.from ?? r.to, r.from ? r.to : "player", r.stat) >=
+        (r.gte ?? 0)
+      );
     }
-    if ('reputation' in c) return f.reputation(c.reputation.community) >= c.reputation.gte;
-    if ('blueprint' in c) return Boolean(f.flag(`blueprint.${c.blueprint.replace(/^blueprint\./, '')}`));
-    if ('item' in c) return f.itemCount(c.item.id) >= c.item.qty;
+    if ("reputation" in c)
+      return f.reputation(c.reputation.community) >= c.reputation.gte;
+    if ("blueprint" in c)
+      return Boolean(
+        f.flag(`blueprint.${c.blueprint.replace(/^blueprint\./, "")}`),
+      );
+    if ("item" in c) return f.itemCount(c.item.id) >= c.item.qty;
     return false;
   }
 
@@ -205,5 +220,5 @@ export interface ProfessionDefinition {
   level: number;
   name: string;
   description: string;
-  modifiers: { stat: string; op: 'add' | 'mul'; value: number }[];
+  modifiers: { stat: string; op: "add" | "mul"; value: number }[];
 }

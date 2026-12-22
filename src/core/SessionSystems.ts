@@ -1,23 +1,65 @@
-import type { ContentDatabase } from './Content';
-import type { GameSession } from './Session';
-import { BuildingSystem, type BuildingState } from '../systems/BuildingSystem';
-import { StatsSystem, StatusEffectSystem, type StatsState, type StatusEffectsState } from '../systems/CharacterStats';
-import { MagicSystem, SpellRegistry, type MagicState } from '../systems/MagicSystem';
-import { SkillSystem, UnlockSystem, type SkillsState, type UnlockFacts, type UnlocksState } from '../systems/ProgressionSystem';
-import { ReservationSystem } from '../systems/ReservationSystem';
-import { QuestTracker, type QuestDataDefinition, type QuestTrackerState } from '../systems/QuestSystem';
-import { FarmingSystem, type DayGrowthReport, type FarmingState } from '../systems/FarmingSystem';
-import { PriceList, ShippingBin, ShopSystem, type EconomyState, type ShippingRecord } from '../systems/EconomySystem';
-import { WeatherSystem, type WeatherKind, type WeatherState } from '../systems/WeatherSystem';
-import { NpcScheduler, type NpcState } from '../systems/NpcScheduler';
-import { SocialSystem, type SocialState } from '../systems/SocialSystem';
-import { composeExtensions, EventSystem, type EventsState } from '../systems/EventSystem';
-import type { ScriptExtension } from '../systems/CutsceneSystem';
-import { evaluateCondition } from '../systems/CutsceneSystem';
-import type { LetterDefinition } from './Content';
-import { addTo } from '../systems/InventorySystem';
-import type { Condition } from '../data/types';
-import { PLAYER_ID } from '../systems/RelationshipSystem';
+import type { ContentDatabase } from "./Content";
+import type { GameSession } from "./Session";
+import { BuildingSystem, type BuildingState } from "../systems/BuildingSystem";
+import {
+  StatsSystem,
+  StatusEffectSystem,
+  type StatsState,
+  type StatusEffectsState,
+} from "../systems/CharacterStats";
+import {
+  MagicSystem,
+  SpellRegistry,
+  type MagicState,
+} from "../systems/MagicSystem";
+import {
+  SkillSystem,
+  UnlockSystem,
+  type SkillsState,
+  type UnlockFacts,
+  type UnlocksState,
+} from "../systems/ProgressionSystem";
+import { ReservationSystem } from "../systems/ReservationSystem";
+import {
+  QuestTracker,
+  type QuestDataDefinition,
+  type QuestTrackerState,
+} from "../systems/QuestSystem";
+import {
+  FarmingSystem,
+  type DayGrowthReport,
+  type FarmingState,
+} from "../systems/FarmingSystem";
+import {
+  PriceList,
+  ShippingBin,
+  ShopSystem,
+  type EconomyState,
+  type ShippingRecord,
+} from "../systems/EconomySystem";
+import {
+  WeatherSystem,
+  type WeatherKind,
+  type WeatherState,
+} from "../systems/WeatherSystem";
+import { NpcScheduler, type NpcState } from "../systems/NpcScheduler";
+import {
+  SocialSystem,
+  type Meeting,
+  type Presence,
+  type SocialState,
+} from "../systems/SocialSystem";
+import {
+  composeExtensions,
+  EventSystem,
+  type EventsState,
+} from "../systems/EventSystem";
+import type { ScriptExtension } from "../systems/CutsceneSystem";
+import { evaluateCondition } from "../systems/CutsceneSystem";
+import type { LetterDefinition } from "./Content";
+import { addTo } from "../systems/InventorySystem";
+import type { Condition } from "../data/types";
+import { PLAYER_ID } from "../systems/RelationshipSystem";
 
 /**
  * Системы этапа 02, привязанные к сессии: характеристики, эффекты, навыки, открытия,
@@ -59,14 +101,24 @@ export class SessionSystems {
   ) {
     this.stats = new StatsSystem(content.character.stats);
     this.effects = new StatusEffectSystem(content.statusEffects);
-    this.skills = new SkillSystem(content.skills.skills, content.skills.xpThresholds);
+    this.skills = new SkillSystem(
+      content.skills.skills,
+      content.skills.xpThresholds,
+    );
     this.unlocks = new UnlockSystem(content.unlocks);
-    this.spells = new SpellRegistry(content.spells.spells, content.spells.schools);
+    this.spells = new SpellRegistry(
+      content.spells.spells,
+      content.spells.schools,
+    );
     this.building = new BuildingSystem(content.furniture);
     const lookup = (id: string) => content.item(id);
     this.farming = new FarmingSystem(content.farming);
     this.prices = new PriceList(content.economy, lookup);
-    this.shipping = new ShippingBin(lookup, this.prices, content.economy.shippingSlots);
+    this.shipping = new ShippingBin(
+      lookup,
+      this.prices,
+      content.economy.shippingSlots,
+    );
     this.shops = new ShopSystem(content.economy.shops, lookup);
     this.shops.hasFlag = (f) => Boolean(session.world.getFlag(f));
     this.weather = new WeatherSystem(content.weather);
@@ -85,93 +137,274 @@ export class SessionSystems {
       reputation: session.reputation,
       skills: this.skills,
       item: (id) => content.item(id),
-      calendar: () => ({ totalDays: session.calendar.totalDays, season: session.calendar.season, day: session.calendar.day, weekday: session.calendar.weekday, weather: this.weather.forecast(session.calendar.totalDays, session.calendar.season) }),
+      calendar: () => ({
+        totalDays: session.calendar.totalDays,
+        season: session.calendar.season,
+        day: session.calendar.day,
+        weekday: session.calendar.weekday,
+        weather: this.weather.forecast(
+          session.calendar.totalDays,
+          session.calendar.season,
+        ),
+      }),
       seed: () => this.weather.seed,
       flag: (k) => session.world.getFlag(k),
       setFlag: (k, v) => session.world.setFlag(k, v as never),
       scriptContext: () => session.scriptContext(),
+      meetings: () => this.meetingsForTick(),
+      present: (npc) => this.presenceAt(npc),
+      playerAt: () => ({
+        map: session.mapId,
+        x: session.position.x,
+        y: session.position.y,
+      }),
     });
     this.events = new EventSystem(content.events, {
       scheduler: this.npcs,
-      calendar: () => ({ totalDays: session.calendar.totalDays, season: session.calendar.season, day: session.calendar.day, year: session.calendar.year }),
+      calendar: () => ({
+        totalDays: session.calendar.totalDays,
+        season: session.calendar.season,
+        day: session.calendar.day,
+        year: session.calendar.year,
+      }),
       minute: () => session.clock.displayMinute,
       seed: () => this.weather.seed,
       flag: (k) => session.world.getFlag(k),
       setFlag: (k, v) => session.world.setFlag(k, v as never),
       item: (id) => content.item(id),
-      giveItem: (id, qty, quality) => session.inventory.add(id, qty, quality as never) === 0,
+      giveItem: (id, qty, quality) =>
+        session.inventory.add(id, qty, quality as never) === 0,
       addGold: (n) => (session.gold += n),
-      setMood: (npc, mood, days) => this.social.setMood(npc, mood as never, days),
+      setMood: (npc, mood, days) =>
+        this.social.setMood(npc, mood as never, days),
       birthdays: () =>
         content.social.residents
           .filter((r) => r.birthday)
-          .map((r) => ({ npc: r.id, name: r.name, season: r.birthday.season, day: r.birthday.day, known: !r.metFlag || Boolean(session.world.getFlag(r.metFlag)) })),
+          .map((r) => ({
+            npc: r.id,
+            name: r.name,
+            season: r.birthday.season,
+            day: r.birthday.day,
+            known: !r.metFlag || Boolean(session.world.getFlag(r.metFlag)),
+          })),
       scriptContext: () => session.scriptContext(),
     });
     this.extension = composeExtensions(this.events, this.social);
     this.npcs.scheduleOverride = (id) => this.events.scheduleFor(id);
 
     // Универсальные обработчики эффектов заклинаний.
-    this.spells.registerHandler('apply_status', (e) => void this.effects.apply(String(e.status), `spell`));
-    this.spells.registerHandler('restore_stat', (e, ctx) =>
-      this.stats.restore(e.stat as 'health' | 'energy' | 'mana', Number(e.amount ?? 0) * ctx.magicPower),
+    this.spells.registerHandler(
+      "apply_status",
+      (e) => void this.effects.apply(String(e.status), `spell`),
     );
-    this.spells.registerHandler('skill_xp', (e) => void this.skills.addXp(String(e.skill), Number(e.amount ?? 0)));
-    this.spells.registerHandler('set_flag', (e) => session.world.setFlag(String(e.flag), (e.value as never) ?? true));
+    this.spells.registerHandler("restore_stat", (e, ctx) =>
+      this.stats.restore(
+        e.stat as "health" | "energy" | "mana",
+        Number(e.amount ?? 0) * ctx.magicPower,
+      ),
+    );
+    this.spells.registerHandler(
+      "skill_xp",
+      (e) => void this.skills.addXp(String(e.skill), Number(e.amount ?? 0)),
+    );
+    this.spells.registerHandler("set_flag", (e) =>
+      session.world.setFlag(String(e.flag), (e.value as never) ?? true),
+    );
 
     this.magic = new MagicSystem(this.spells, {
       stats: this.stats,
       hasUnlock: (id) => this.unlocks.has(id),
       schoolLevel: (skill) => this.skills.level(skill),
-      checkCondition: (c) => evaluateCondition(c as unknown as Condition, session.scriptContext()),
-      magicPower: () => this.effects.value('magicPower', 1),
+      checkCondition: (c) =>
+        evaluateCondition(c as unknown as Condition, session.scriptContext()),
+      magicPower: () => this.effects.value("magicPower", 1),
     });
 
     this.skills.onLevelUp((skill, level) => {
-      const name = content.skills.skills.find((s) => s.id === skill)?.name ?? skill;
+      const name =
+        content.skills.skills.find((s) => s.id === skill)?.name ?? skill;
       this.onNotify(`${name}: уровень ${level}`);
       this.evaluateUnlocks();
     });
     this.unlocks.onUnlock((def) => def.notify && this.onNotify(def.notify));
 
-    const hook = <T>(key: string, save: () => T, load: (d: T) => void, reset: () => void) =>
-      session.registerHook({ key, save, load: (d) => load(d as T), reset });
-    hook<StatsState>('stats', () => this.stats.serialize(), (d) => this.stats.deserialize(d), () => this.stats.reset());
-    hook<StatusEffectsState>('effects', () => this.effects.serialize(), (d) => this.effects.deserialize(d), () => this.effects.reset());
-    hook<SkillsState>('skills', () => this.skills.serialize(), (d) => this.skills.deserialize(d), () => this.skills.reset());
-    hook<UnlocksState>('unlocks', () => this.unlocks.serialize(), (d) => this.unlocks.deserialize(d), () => this.unlocks.reset());
-    hook<MagicState>('magic', () => this.magic.serialize(), (d) => this.magic.deserialize(d), () => this.magic.reset());
-    hook<BuildingState>('building', () => this.building.serialize(), (d) => this.building.deserialize(d), () => this.building.reset());
+    const hook = <T>(
+      key: string,
+      save: () => T,
+      load: (d: T) => void,
+      reset: () => void,
+    ) => session.registerHook({ key, save, load: (d) => load(d as T), reset });
+    hook<StatsState>(
+      "stats",
+      () => this.stats.serialize(),
+      (d) => this.stats.deserialize(d),
+      () => this.stats.reset(),
+    );
+    hook<StatusEffectsState>(
+      "effects",
+      () => this.effects.serialize(),
+      (d) => this.effects.deserialize(d),
+      () => this.effects.reset(),
+    );
+    hook<SkillsState>(
+      "skills",
+      () => this.skills.serialize(),
+      (d) => this.skills.deserialize(d),
+      () => this.skills.reset(),
+    );
+    hook<UnlocksState>(
+      "unlocks",
+      () => this.unlocks.serialize(),
+      (d) => this.unlocks.deserialize(d),
+      () => this.unlocks.reset(),
+    );
+    hook<MagicState>(
+      "magic",
+      () => this.magic.serialize(),
+      (d) => this.magic.deserialize(d),
+      () => this.magic.reset(),
+    );
+    hook<BuildingState>(
+      "building",
+      () => this.building.serialize(),
+      (d) => this.building.deserialize(d),
+      () => this.building.reset(),
+    );
     hook<QuestTrackerState>(
-      'quests',
+      "quests",
       () => this.quests.serialize(),
       (d) => this.quests.deserialize(d),
       () => this.quests.reset(content.index.newGame.quests ?? []),
     );
-    hook<FarmingState>('farming', () => this.farming.serialize(), (d) => this.farming.deserialize(d), () => this.farming.reset());
-    hook<EconomyState>('economy', () => this.shipping.serialize(), (d) => this.shipping.deserialize(d), () => this.shipping.reset());
-    hook<WeatherState>('weather', () => this.weather.serialize(), (d) => this.weather.deserialize(d), () => this.weather.reset());
-    hook<NpcState[]>('npcs', () => this.npcs.serialize(), (d) => this.npcs.deserialize(d), () => this.npcs.startDay(session.clock.displayMinute));
+    hook<FarmingState>(
+      "farming",
+      () => this.farming.serialize(),
+      (d) => this.farming.deserialize(d),
+      () => this.farming.reset(),
+    );
+    hook<EconomyState>(
+      "economy",
+      () => this.shipping.serialize(),
+      (d) => this.shipping.deserialize(d),
+      () => this.shipping.reset(),
+    );
+    hook<WeatherState>(
+      "weather",
+      () => this.weather.serialize(),
+      (d) => this.weather.deserialize(d),
+      () => this.weather.reset(),
+    );
+    hook<NpcState[]>(
+      "npcs",
+      () => this.npcs.serialize(),
+      (d) => this.npcs.deserialize(d),
+      () => this.npcs.startDay(session.clock.displayMinute),
+    );
     hook<{ delivered: string[]; read: string[] }>(
-      'mail',
-      () => ({ delivered: [...this.mail.delivered], read: [...this.mail.read] }),
-      (d) => (this.mail = { delivered: [...(d.delivered ?? [])], read: [...(d.read ?? [])] }),
+      "mail",
+      () => ({
+        delivered: [...this.mail.delivered],
+        read: [...this.mail.read],
+      }),
+      (d) =>
+        (this.mail = {
+          delivered: [...(d.delivered ?? [])],
+          read: [...(d.read ?? [])],
+        }),
       () => (this.mail = { delivered: [], read: [] }),
     );
     hook<SocialState>(
-      'social',
+      "social",
       () => this.social.serialize(),
       (d) => {
         this.social.deserialize(d);
         this.social.seedRelations();
+        this.social.migrateKnowledge();
       },
       () => {
         this.social.reset();
         this.social.seedRelations();
       },
     );
-    hook<EventsState>('events', () => this.events.serialize(), (d) => this.events.deserialize(d), () => this.events.reset());
-    hook<{ lastEnded: number }>('day', () => ({ ...this.day }), (d) => (this.day = { lastEnded: d.lastEnded ?? 0 }), () => (this.day = { lastEnded: 0 }));
+    hook<EventsState>(
+      "events",
+      () => this.events.serialize(),
+      (d) => this.events.deserialize(d),
+      () => this.events.reset(),
+    );
+    hook<{ lastEnded: number }>(
+      "day",
+      () => ({ ...this.day }),
+      (d) => (this.day = { lastEnded: d.lastEnded ?? 0 }),
+      () => (this.day = { lastEnded: 0 }),
+    );
+  }
+
+  // ---------- Встречи жителей (этап 06.1) ----------
+
+  /** Встречи закрытого дня: считаются в endDay до смены календаря. */
+  private dayMeetings: { day: number; list: Meeting[] } | null = null;
+
+  /** Где житель по расписанию в эту минуту (текущий день календаря). */
+  presenceAt(npc: string, minute?: number): Presence | undefined {
+    const def = this.npcs.definition(npc);
+    if (!def) return undefined;
+    if (minute === undefined) {
+      const st = this.npcs.state(npc);
+      if (!st) return undefined;
+      return {
+        map: st.map,
+        x: st.x,
+        y: st.y,
+        hidden: st.hidden,
+        node: st.node,
+      };
+    }
+    const node = this.npcs.goalAt(npc, minute).node;
+    const n = def.nodes[node];
+    return n
+      ? { map: n.map, x: n.x, y: n.y, hidden: !!n.hidden, node }
+      : undefined;
+  }
+
+  /**
+   * Кто с кем встретился за день: каждые полчаса с 6:00 до 22:00 смотрим цели расписания.
+   * Встреча — одна карта и не дальше 160 px, либо общий скрытый дом (одна точка).
+   */
+  computeMeetings(): Meeting[] {
+    const ids = this.social.residents
+      .map((r) => r.id)
+      .filter((id) => this.npcs.definition(id));
+    const out: Meeting[] = [];
+    for (let i = 0; i < ids.length; i++)
+      for (let j = i + 1; j < ids.length; j++) {
+        for (let m = 360; m <= 1320; m += 30) {
+          const a = this.presenceAt(ids[i], m);
+          const b = this.presenceAt(ids[j], m);
+          if (!a || !b || a.map !== b.map) continue;
+          const together =
+            a.hidden || b.hidden
+              ? a.hidden && b.hidden && a.x === b.x && a.y === b.y
+              : Math.hypot(a.x - b.x, a.y - b.y) <= 160;
+          if (!together) continue;
+          out.push({
+            a: ids[i],
+            b: ids[j],
+            minute: m,
+            map: a.map,
+            x: (a.x + b.x) / 2,
+            y: (a.y + b.y) / 2,
+          });
+        }
+      }
+    return out;
+  }
+
+  private meetingsForTick(): Meeting[] {
+    const today = this.session.calendar.totalDays;
+    if (this.dayMeetings && this.dayMeetings.day === today - 1)
+      return this.dayMeetings.list;
+    return this.computeMeetings();
   }
 
   /** Совместимость с интерфейсом этапа 02. */
@@ -180,7 +413,10 @@ export class SessionSystems {
   }
 
   get weatherToday(): WeatherKind {
-    return this.weather.forecast(this.session.calendar.totalDays, this.session.calendar.season);
+    return this.weather.forecast(
+      this.session.calendar.totalDays,
+      this.session.calendar.season,
+    );
   }
 
   /** Проверка условия на языке открытий (задания, письма, товары). */
@@ -198,17 +434,24 @@ export class SessionSystems {
     if (!r) return true;
     const inv = this.session.inventory;
     const probe = inv.slots.map((x) => (x ? { ...x } : null));
-    for (const [id, qty] of r.items ?? []) if (addTo(probe, inv.lookup, id, qty) > 0) return false;
+    for (const [id, qty] of r.items ?? [])
+      if (addTo(probe, inv.lookup, id, qty) > 0) return false;
     for (const [id, qty] of r.items ?? []) inv.add(id, qty);
     if (r.gold) this.session.gold += r.gold;
-    for (const x of r.xp ?? []) if (this.skills.has(x.skill)) this.skills.addXp(x.skill, x.amount);
+    for (const x of r.xp ?? [])
+      if (this.skills.has(x.skill)) this.skills.addXp(x.skill, x.amount);
     for (const f of r.flags ?? []) this.session.world.setFlag(f, true);
     return true;
   }
 
   /** Задания и письма: проверить прогресс, выдать награды, открыть новые. */
   updateQuests(): void {
-    const res = this.quests.update({ flag: (k) => this.session.world.getFlag(k), check: this.check, today: this.session.calendar.totalDays, reward: (d) => this.giveReward(d) });
+    const res = this.quests.update({
+      flag: (k) => this.session.world.getFlag(k),
+      check: this.check,
+      today: this.session.calendar.totalDays,
+      reward: (d) => this.giveReward(d),
+    });
     for (const d of res.started) {
       this.session.world.setFlag(`quest.started.${d.id}`, true);
       this.onNotify(`Новое задание: ${d.title}`);
@@ -233,7 +476,10 @@ export class SessionSystems {
   }
 
   unreadMail(): LetterDefinition[] {
-    return this.content.letters.filter((l) => this.mail.delivered.includes(l.id) && !this.mail.read.includes(l.id));
+    return this.content.letters.filter(
+      (l) =>
+        this.mail.delivered.includes(l.id) && !this.mail.read.includes(l.id),
+    );
   }
 
   readMail(id: string): void {
@@ -251,7 +497,7 @@ export class SessionSystems {
    * восстановление → задания, открытия, почта, жители. Повторный вызов за тот же
    * день возвращает null и ничего не меняет (рост, деньги, награды, календарь).
    */
-  async endDay(reason: 'sleep' | 'exhausted'): Promise<DayReport | null> {
+  async endDay(reason: "sleep" | "exhausted"): Promise<DayReport | null> {
     const s = this.session;
     const ended = s.calendar.totalDays;
     if (this.day.lastEnded >= ended) return null;
@@ -261,26 +507,37 @@ export class SessionSystems {
     const sales = this.shipping.settle(ended);
     if (sales && sales.total > 0) {
       s.gold += sales.total;
-      s.world.setFlag('economy.sold_any', true);
-      this.bump('economy.sold_count', sales.items.reduce((n, l) => n + l.quantity, 0));
+      s.world.setFlag("economy.sold_any", true);
+      this.bump(
+        "economy.sold_count",
+        sales.items.reduce((n, l) => n + l.quantity, 0),
+      );
     }
+    // Встречи жителей за этот день — до смены календаря (расписание, погода, праздник дня).
+    this.dayMeetings = { day: ended, list: this.computeMeetings() };
     // Рост с учётом полива.
     const growth = this.farming.growDay();
     // Календарь и сезон.
     s.calendar.advanceDay();
     s.clock.startNewDay();
     const seasonChanged = s.calendar.season !== fromSeason;
-    const withered = seasonChanged ? this.farming.applySeason(s.calendar.season) : 0;
+    const withered = seasonChanged
+      ? this.farming.applySeason(s.calendar.season)
+      : 0;
     // Погода нового дня, высыхание, утренний дождь.
     const weather = this.weatherToday;
     this.farming.dryAll();
     const rained = this.weather.isRain(weather) ? this.farming.rainWater() : 0;
     // Восстановление сил (усталость — только половина энергии).
-    this.stats.fill('health');
-    this.stats.fill('mana');
-    if (reason === 'sleep') this.stats.fill('energy');
-    else this.stats.set('energy', Math.max(this.stats.get('energy'), this.stats.max('energy') / 2));
-    this.reservations.releaseActor('player');
+    this.stats.fill("health");
+    this.stats.fill("mana");
+    if (reason === "sleep") this.stats.fill("energy");
+    else
+      this.stats.set(
+        "energy",
+        Math.max(this.stats.get("energy"), this.stats.max("energy") / 2),
+      );
+    this.reservations.releaseActor("player");
     // Жители живут своей жизнью: встречи, ссоры, примирения, новые дружбы — без игрока.
     const social = await this.social.dailyTick();
     // Городские события: приглашения, итоги вчерашнего праздника, дни рождения.
@@ -291,7 +548,18 @@ export class SessionSystems {
     this.evaluateUnlocks();
     const letters = this.deliverMail();
     this.updateQuests();
-    return { endedDay: ended, sales, growth, seasonChanged, withered, weather, rained, letters, social, events };
+    return {
+      endedDay: ended,
+      sales,
+      growth,
+      seasonChanged,
+      withered,
+      weather,
+      rained,
+      letters,
+      social,
+      events,
+    };
   }
   facts(): UnlockFacts {
     const s = this.session;
@@ -301,7 +569,10 @@ export class SessionSystems {
       season: s.calendar.season,
       skillLevel: (id) => (this.skills.has(id) ? this.skills.level(id) : 0),
       questCompleted: (id) => this.quests.isCompleted(id),
-      relationship: (from, to, stat) => s.relationships.peek(from, to === 'player' ? PLAYER_ID : to)?.stats[stat as 'trust'] ?? 0,
+      relationship: (from, to, stat) =>
+        s.relationships.peek(from, to === "player" ? PLAYER_ID : to)?.stats[
+          stat as "trust"
+        ] ?? 0,
       reputation: (c) => s.reputation.get(c),
       itemCount: (id) => s.inventory.count(id),
     };

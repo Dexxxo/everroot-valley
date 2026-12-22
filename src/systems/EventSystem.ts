@@ -17,12 +17,21 @@
  * Все отметки (назначено, сцены, экспонат, награды, итоги) лежат в сохранении — после
  * загрузки ничего не повторяется.
  */
-import { DAYS_PER_SEASON, SEASONS } from '../core/CalendarSystem';
-import type { NpcNode as NpcNodeDef, NpcScheduleEntry, NpcScheduler } from './NpcScheduler';
-import { applyEffects, evaluateCondition, type ScriptContext, type ScriptExtension } from './CutsceneSystem';
-import { hashRoll } from './FarmingSystem';
+import { DAYS_PER_SEASON, SEASONS } from "../core/CalendarSystem";
+import type {
+  NpcNode as NpcNodeDef,
+  NpcScheduleEntry,
+  NpcScheduler,
+} from "./NpcScheduler";
+import {
+  applyEffects,
+  evaluateCondition,
+  type ScriptContext,
+  type ScriptExtension,
+} from "./CutsceneSystem";
+import { hashRoll } from "./FarmingSystem";
 
-export type EventKind = 'festival' | 'fair' | 'exhibition';
+export type EventKind = "festival" | "fair" | "exhibition";
 
 export interface FestivalScene {
   id: string;
@@ -74,7 +83,15 @@ export interface FestivalData {
   invitation?: { daysBefore: number; letter?: string };
   decorations?: { entity: string; x: number; y: number }[];
   /** Временные распорядки жителей: дополнительные узлы, связи и расписание на день события. */
-  npcs?: Record<string, { when?: unknown; nodes?: Record<string, NpcNodeDef>; links?: [string, string, 'walk' | 'door'][]; schedule: NpcScheduleEntry[] }>;
+  npcs?: Record<
+    string,
+    {
+      when?: unknown;
+      nodes?: Record<string, NpcNodeDef>;
+      links?: [string, string, "walk" | "door"][];
+      schedule: NpcScheduleEntry[];
+    }
+  >;
   scenes?: FestivalScene[];
   contest?: ContestData;
   /** Последствия по окончании дня события (один раз за год). */
@@ -117,34 +134,55 @@ export interface EventsState {
 
 export interface EventDeps {
   scheduler: NpcScheduler;
-  calendar: () => { totalDays: number; season: string; day: number; year: number };
+  calendar: () => {
+    totalDays: number;
+    season: string;
+    day: number;
+    year: number;
+  };
   minute: () => number;
   seed: () => number;
   flag: (k: string) => unknown;
   setFlag: (k: string, v: unknown) => void;
-  item: (id: string) => { name: string; basePrice: number; category: string } | undefined;
+  item: (
+    id: string,
+  ) => { name: string; basePrice: number; category: string } | undefined;
   giveItem: (id: string, qty: number, quality: number) => boolean;
   addGold: (n: number) => void;
   setMood: (npc: string, mood: string, days: number) => void;
-  birthdays: () => { npc: string; name: string; season: string; day: number; known: boolean }[];
+  birthdays: () => {
+    npc: string;
+    name: string;
+    season: string;
+    day: number;
+    known: boolean;
+  }[];
   scriptContext: () => ScriptContext;
 }
 
 /** День в календаре: что показать в дневнике. */
 export interface CalendarEntry {
   day: number;
-  kind: EventKind | 'birthday';
+  kind: EventKind | "birthday";
   id: string;
   name: string;
   /** Назначено (приглашение получено), прошло, неизвестно. */
-  status: 'scheduled' | 'done' | 'locked' | 'birthday';
+  status: "scheduled" | "done" | "locked" | "birthday";
 }
 
 const hhmm = (s: string): number => {
-  const [h, m] = s.split(':').map(Number);
+  const [h, m] = s.split(":").map(Number);
   return h * 60 + m;
 };
-const empty = (): EventsState => ({ scheduled: [], done: [], scenes: [], contest: {}, rewarded: [], encounters: [], lastTick: 0 });
+const empty = (): EventsState => ({
+  scheduled: [],
+  done: [],
+  scenes: [],
+  contest: {},
+  rewarded: [],
+  encounters: [],
+  lastTick: 0,
+});
 
 export class EventSystem implements ScriptExtension {
   state: EventsState = empty();
@@ -164,8 +202,16 @@ export class EventSystem implements ScriptExtension {
       for (const [npc, block] of Object.entries(f.npcs ?? {})) {
         const def = this.deps.scheduler.definition(npc);
         if (!def) continue;
-        for (const [k, n] of Object.entries(block.nodes ?? {})) if (!def.nodes[k]) def.nodes[k] = n;
-        for (const l of block.links ?? []) if (!def.links.some(([a, b]) => (a === l[0] && b === l[1]) || (a === l[1] && b === l[0]))) def.links.push(l);
+        for (const [k, n] of Object.entries(block.nodes ?? {}))
+          if (!def.nodes[k]) def.nodes[k] = n;
+        for (const l of block.links ?? [])
+          if (
+            !def.links.some(
+              ([a, b]) =>
+                (a === l[0] && b === l[1]) || (a === l[1] && b === l[0]),
+            )
+          )
+            def.links.push(l);
       }
   }
 
@@ -179,7 +225,11 @@ export class EventSystem implements ScriptExtension {
 
   /** Номер дня (totalDays) события в году year. */
   dayOf(f: FestivalData, year: number): number {
-    return (year - 1) * DAYS_PER_SEASON * SEASONS.length + SEASONS.indexOf(f.date.season as never) * DAYS_PER_SEASON + f.date.day;
+    return (
+      (year - 1) * DAYS_PER_SEASON * SEASONS.length +
+      SEASONS.indexOf(f.date.season as never) * DAYS_PER_SEASON +
+      f.date.day
+    );
   }
 
   isScheduled(id: string): boolean {
@@ -190,13 +240,23 @@ export class EventSystem implements ScriptExtension {
   isToday(id: string): boolean {
     const f = this.byId.get(id);
     const c = this.deps.calendar();
-    return !!f && f.date.season === c.season && f.date.day === c.day && this.isScheduled(id);
+    return (
+      !!f &&
+      f.date.season === c.season &&
+      f.date.day === c.day &&
+      this.isScheduled(id)
+    );
   }
 
   /** Событие идёт прямо сейчас. */
   isOpen(id: string, minute = this.deps.minute()): boolean {
     const f = this.byId.get(id);
-    return !!f && this.isToday(id) && minute >= hhmm(f.hours.start) && minute < hhmm(f.hours.end);
+    return (
+      !!f &&
+      this.isToday(id) &&
+      minute >= hhmm(f.hours.start) &&
+      minute < hhmm(f.hours.end)
+    );
   }
 
   /** Праздник сегодня (первый подходящий). */
@@ -221,11 +281,19 @@ export class EventSystem implements ScriptExtension {
       for (const year of [c.year - 1, c.year]) {
         const key = this.key(f.id, year);
         const day = this.dayOf(f, year);
-        if (this.state.scheduled.includes(key) && !this.state.done.includes(key) && day <= c.totalDays - 1 && day >= yesterday - 1) notes.push(...(await this.finish(f, year)));
+        if (
+          this.state.scheduled.includes(key) &&
+          !this.state.done.includes(key) &&
+          day <= c.totalDays - 1 &&
+          day >= yesterday - 1
+        )
+          notes.push(...(await this.finish(f, year)));
       }
       this.trySchedule(f, c.totalDays, c.year);
     }
-    for (const b of this.deps.birthdays()) if (b.season === c.season && b.day === c.day) this.deps.setMood(b.npc, 'joyful', 1);
+    for (const b of this.deps.birthdays())
+      if (b.season === c.season && b.day === c.day)
+        this.deps.setMood(b.npc, "joyful", 1);
     return notes;
   }
 
@@ -238,7 +306,11 @@ export class EventSystem implements ScriptExtension {
     if (today < day - before || today > day) return;
     // В сам день событие можно назначить, только если приглашений не бывает.
     if (today === day && before > 0) return;
-    if (f.availableWhen !== undefined && !evaluateCondition(f.availableWhen as never, this.deps.scriptContext())) return;
+    if (
+      f.availableWhen !== undefined &&
+      !evaluateCondition(f.availableWhen as never, this.deps.scriptContext())
+    )
+      return;
     this.state.scheduled.push(key);
     this.deps.setFlag(`${f.id}.invited`, true);
   }
@@ -250,22 +322,32 @@ export class EventSystem implements ScriptExtension {
     const notes: string[] = [];
     if (this.state.contest[key] && !this.state.rewarded.includes(key)) {
       await this.grantRewards(f.id, year);
-      notes.push(`${f.contest?.judge ?? 'Судья'} передал вашу награду за «${f.contest?.name}».`);
+      notes.push(
+        `${f.contest?.judge ?? "Судья"} передал вашу награду за «${f.contest?.name}».`,
+      );
     }
     const n = Number(this.deps.flag(`${f.id}.count`) ?? 0) + 1;
     this.deps.setFlag(`${f.id}.count`, n);
     this.deps.setFlag(`${f.id}.done`, true);
-    if (f.onEnd?.length) await applyEffects(f.onEnd as never, this.deps.scriptContext());
+    if (f.onEnd?.length)
+      await applyEffects(f.onEnd as never, this.deps.scriptContext());
     return notes;
   }
 
   // ---------- Карта и жители ----------
 
   /** Декор праздника для карты (весь день события). */
-  decorationsFor(mapId: string): { id: string; entity: string; x: number; y: number }[] {
+  decorationsFor(
+    mapId: string,
+  ): { id: string; entity: string; x: number; y: number }[] {
     const f = this.today();
     if (!f || f.map !== mapId) return [];
-    return (f.decorations ?? []).map((d, i) => ({ id: `fest:${f.id}:${i}`, entity: d.entity, x: d.x, y: d.y }));
+    return (f.decorations ?? []).map((d, i) => ({
+      id: `fest:${f.id}:${i}`,
+      entity: d.entity,
+      x: d.x,
+      y: d.y,
+    }));
   }
 
   /** Праздничный распорядок жителя на сегодня (или undefined — обычный). */
@@ -273,25 +355,39 @@ export class EventSystem implements ScriptExtension {
     const f = this.today();
     const block = f?.npcs?.[npc];
     if (!block) return undefined;
-    if (block.when !== undefined && !evaluateCondition(block.when as never, this.deps.scriptContext())) return undefined;
+    if (
+      block.when !== undefined &&
+      !evaluateCondition(block.when as never, this.deps.scriptContext())
+    )
+      return undefined;
     return block.schedule;
   }
 
   /** Сцена праздника или уникальная встреча, которая ждёт игрока здесь и сейчас. */
-  pendingScene(mapId: string, minute: number): { id: string; title: string; script: string } | undefined {
+  pendingScene(
+    mapId: string,
+    minute: number,
+  ): { id: string; title: string; script: string } | undefined {
     const f = this.today();
     if (f)
       for (const s of f.scenes ?? []) {
         const key = `${this.key(f.id)}:${s.id}`;
         if (this.state.scenes.includes(key) || s.map !== mapId) continue;
         if (minute < hhmm(s.from) || minute >= hhmm(s.to)) continue;
-        if (s.when !== undefined && !evaluateCondition(s.when as never, this.deps.scriptContext())) continue;
+        if (
+          s.when !== undefined &&
+          !evaluateCondition(s.when as never, this.deps.scriptContext())
+        )
+          continue;
         return { id: key, title: f.name, script: s.script };
       }
     for (const e of this.config.encounters) {
       if (this.state.encounters.includes(e.id) || e.map !== mapId) continue;
       if (minute < hhmm(e.from) || minute >= hhmm(e.to)) continue;
-      if (!evaluateCondition(e.availableWhen as never, this.deps.scriptContext())) continue;
+      if (
+        !evaluateCondition(e.availableWhen as never, this.deps.scriptContext())
+      )
+        continue;
       return { id: `enc:${e.id}`, title: e.title, script: e.script };
     }
     return undefined;
@@ -299,7 +395,7 @@ export class EventSystem implements ScriptExtension {
 
   /** Отметить сцену показанной ДО запуска (повторно не начнётся даже после загрузки). */
   markScene(id: string): void {
-    if (id.startsWith('enc:')) {
+    if (id.startsWith("enc:")) {
       const e = id.slice(4);
       if (!this.state.encounters.includes(e)) this.state.encounters.push(e);
     } else if (!this.state.scenes.includes(id)) this.state.scenes.push(id);
@@ -309,7 +405,12 @@ export class EventSystem implements ScriptExtension {
 
   contestOpen(id: string, minute = this.deps.minute()): boolean {
     const f = this.byId.get(id);
-    return !!f?.contest && this.isToday(id) && minute >= hhmm(f.contest.opens) && minute < hhmm(f.contest.closes);
+    return (
+      !!f?.contest &&
+      this.isToday(id) &&
+      minute >= hhmm(f.contest.opens) &&
+      minute < hhmm(f.contest.closes)
+    );
   }
 
   contestEntry(id: string, year?: number): ContestEntry | undefined {
@@ -321,14 +422,27 @@ export class EventSystem implements ScriptExtension {
     const c = this.byId.get(id)?.contest;
     const item = this.deps.item(itemId);
     if (!c || !item || !c.categories.includes(item.category)) return null;
-    const mult = c.qualityMultiplier[Math.max(0, Math.min(quality, c.qualityMultiplier.length - 1))];
+    const mult =
+      c.qualityMultiplier[
+        Math.max(0, Math.min(quality, c.qualityMultiplier.length - 1))
+      ];
     return Math.round(item.basePrice * mult + (c.itemBonus?.[itemId] ?? 0));
   }
 
-  rivalScores(id: string, year = this.deps.calendar().year): { name: string; score: number }[] {
+  rivalScores(
+    id: string,
+    year = this.deps.calendar().year,
+  ): { name: string; score: number }[] {
     const c = this.byId.get(id)?.contest;
     if (!c) return [];
-    return c.rivals.map((r) => ({ name: r.name, score: Math.round(r.score[0] + (r.score[1] - r.score[0]) * hashRoll(this.deps.seed(), `${id}|${year}|${r.name}`)) }));
+    return c.rivals.map((r) => ({
+      name: r.name,
+      score: Math.round(
+        r.score[0] +
+          (r.score[1] - r.score[0]) *
+            hashRoll(this.deps.seed(), `${id}|${year}|${r.name}`),
+      ),
+    }));
   }
 
   /**
@@ -336,12 +450,16 @@ export class EventSystem implements ScriptExtension {
    * (очки соперников детерминированы), награда — на церемонии или в конце дня.
    * Предмет из сумки забирает вызывающий (сцена), если вернулся результат.
    */
-  submit(id: string, itemId: string, quality: number): ContestEntry | { error: string } {
+  submit(
+    id: string,
+    itemId: string,
+    quality: number,
+  ): ContestEntry | { error: string } {
     const key = this.key(id);
-    if (!this.contestOpen(id)) return { error: 'closed' };
-    if (this.state.contest[key]) return { error: 'already' };
+    if (!this.contestOpen(id)) return { error: "closed" };
+    if (this.state.contest[key]) return { error: "already" };
     const score = this.scoreFor(id, itemId, quality);
-    if (score === null) return { error: 'unsuitable' };
+    if (score === null) return { error: "unsuitable" };
     const rivals = this.rivalScores(id);
     const rank = 1 + rivals.filter((r) => r.score >= score).length;
     const entry: ContestEntry = { item: itemId, quality, score, rank, rivals };
@@ -351,13 +469,19 @@ export class EventSystem implements ScriptExtension {
   }
 
   /** Выдать награду за место (один раз за событие года). */
-  async grantRewards(id: string, year = this.deps.calendar().year): Promise<boolean> {
+  async grantRewards(
+    id: string,
+    year = this.deps.calendar().year,
+  ): Promise<boolean> {
     const key = this.key(id, year);
     const entry = this.state.contest[key];
     const c = this.byId.get(id)?.contest;
     if (!entry || !c || this.state.rewarded.includes(key)) return false;
     this.state.rewarded.push(key);
-    const effects = [...(c.rewards[String(entry.rank)] ?? []), ...(c.rewards.participation ?? [])];
+    const effects = [
+      ...(c.rewards[String(entry.rank)] ?? []),
+      ...(c.rewards.participation ?? []),
+    ];
     this.deps.setFlag(`${id}.rank`, entry.rank);
     if (entry.rank <= 3) this.deps.setFlag(`${id}.top3`, true);
     if (entry.rank === 1) this.deps.setFlag(`${id}.winner`, true);
@@ -376,9 +500,9 @@ export class EventSystem implements ScriptExtension {
       const top = [...rivals].sort((a, b) => b.score - a.score)[0];
       out.entered = !!e;
       out.rank = e?.rank ?? 0;
-      out.item = e ? (this.deps.item(e.item)?.name ?? e.item) : '';
-      out.winner = e?.rank === 1 ? playerName : (top?.name ?? '');
-      out.runnerUp = e && e.rank === 1 ? (top?.name ?? '') : '';
+      out.item = e ? (this.deps.item(e.item)?.name ?? e.item) : "";
+      out.winner = e?.rank === 1 ? playerName : (top?.name ?? "");
+      out.runnerUp = e && e.rank === 1 ? (top?.name ?? "") : "";
     }
     return out;
   }
@@ -386,33 +510,73 @@ export class EventSystem implements ScriptExtension {
   // ---------- Календарь для дневника ----------
 
   /** Записи календаря на сезон: праздники, выставки, дни рождения знакомых жителей. */
-  calendarFor(season: string, year = this.deps.calendar().year): CalendarEntry[] {
+  calendarFor(
+    season: string,
+    year = this.deps.calendar().year,
+  ): CalendarEntry[] {
     const out: CalendarEntry[] = [];
     for (const f of this.config.festivals) {
       if (f.date.season !== season) continue;
       const key = this.key(f.id, year);
       // Будущие события, о которых игрок не знает, не раскрываются.
-      const known = this.state.scheduled.includes(key) || !!this.deps.flag(`${f.id}.done`) || !!this.deps.flag(`${f.id}.invited`);
+      const known =
+        this.state.scheduled.includes(key) ||
+        !!this.deps.flag(`${f.id}.done`) ||
+        !!this.deps.flag(`${f.id}.invited`);
       if (!known) continue;
-      out.push({ day: f.date.day, kind: f.kind, id: f.id, name: f.name, status: this.state.done.includes(key) ? 'done' : this.state.scheduled.includes(key) ? 'scheduled' : 'locked' });
+      out.push({
+        day: f.date.day,
+        kind: f.kind,
+        id: f.id,
+        name: f.name,
+        status: this.state.done.includes(key)
+          ? "done"
+          : this.state.scheduled.includes(key)
+            ? "scheduled"
+            : "locked",
+      });
     }
-    for (const b of this.deps.birthdays()) if (b.known && b.season === season) out.push({ day: b.day, kind: 'birthday', id: b.npc, name: `День рождения: ${b.name}`, status: 'birthday' });
+    for (const b of this.deps.birthdays())
+      if (b.known && b.season === season)
+        out.push({
+          day: b.day,
+          kind: "birthday",
+          id: b.npc,
+          name: `День рождения: ${b.name}`,
+          status: "birthday",
+        });
     return out.sort((a, b) => a.day - b.day);
   }
 
   // ---------- Расширение сценариев ----------
 
   condition(c: Record<string, unknown>): boolean | undefined {
-    if ('festival' in c) {
+    if ("festival" in c) {
       const v = c.festival as string | { id: string; open?: boolean };
-      return typeof v === 'string' ? this.isToday(v) : v.open ? this.isOpen(v.id) : this.isToday(v.id);
+      return typeof v === "string"
+        ? this.isToday(v)
+        : v.open
+          ? this.isOpen(v.id)
+          : this.isToday(v.id);
     }
-    if ('contest' in c) {
-      const q = c.contest as { festival: string; entered?: boolean; rank?: number; rankLte?: number; open?: boolean; rewarded?: boolean };
+    if ("contest" in c) {
+      const q = c.contest as {
+        festival: string;
+        entered?: boolean;
+        rank?: number;
+        rankLte?: number;
+        open?: boolean;
+        rewarded?: boolean;
+      };
       const e = this.contestEntry(q.festival);
-      if (q.open !== undefined && this.contestOpen(q.festival) !== q.open) return false;
+      if (q.open !== undefined && this.contestOpen(q.festival) !== q.open)
+        return false;
       if (q.entered !== undefined && !!e !== q.entered) return false;
-      if (q.rewarded !== undefined && this.state.rewarded.includes(this.key(q.festival)) !== q.rewarded) return false;
+      if (
+        q.rewarded !== undefined &&
+        this.state.rewarded.includes(this.key(q.festival)) !== q.rewarded
+      )
+        return false;
       if (q.rank !== undefined && e?.rank !== q.rank) return false;
       if (q.rankLte !== undefined && !(e && e.rank <= q.rankLte)) return false;
       return true;
@@ -421,12 +585,13 @@ export class EventSystem implements ScriptExtension {
   }
 
   effect(e: Record<string, unknown>): boolean | Promise<boolean> {
-    if ('festivalAwards' in e) return this.grantRewards(String(e.festivalAwards)).then(() => true);
-    if ('gold' in e) {
+    if ("festivalAwards" in e)
+      return this.grantRewards(String(e.festivalAwards)).then(() => true);
+    if ("gold" in e) {
       this.deps.addGold(Number(e.gold));
       return true;
     }
-    if ('giveItem' in e) {
+    if ("giveItem" in e) {
       const g = e.giveItem as { item: string; qty?: number; quality?: number };
       this.deps.giveItem(g.item, g.qty ?? 1, g.quality ?? 0);
       return true;
@@ -465,7 +630,7 @@ export function composeExtensions(...list: ScriptExtension[]): ScriptExtension {
     },
     moodEmotion(character) {
       for (const x of list) if (x.moodEmotion) return x.moodEmotion(character);
-      return 'neutral';
+      return "neutral";
     },
   };
 }

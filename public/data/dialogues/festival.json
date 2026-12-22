@@ -397,7 +397,9 @@
                     "tags": [
                       "festival",
                       "art"
-                    ]
+                    ],
+                    "event": "festival.spring_harvest.painting",
+                    "scope": "shareable"
                   }
                 },
                 {
@@ -414,6 +416,23 @@
                     "npc": "npc.selin",
                     "mood": "joyful",
                     "days": 2
+                  }
+                },
+                {
+                  "witness": {
+                    "event": "festival.spring_harvest.painting",
+                    "type": "player_bought_painting",
+                    "summary": "Фермер купил{g:|а} «Весенний луг» Селин на ярмарке.",
+                    "importance": 0.5,
+                    "valence": 0.2,
+                    "tags": [
+                      "festival",
+                      "art"
+                    ],
+                    "radius": 220,
+                    "exclude": [
+                      "npc.selin"
+                    ]
                   }
                 }
               ]

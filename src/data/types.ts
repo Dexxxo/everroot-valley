@@ -229,7 +229,21 @@ export type Condition =
 export type Effect =
   | { set: string; value: unknown }
   | { relationship: { from?: string; to: string; stat: RelationshipStat; delta: number } }
-  | { memory: { owner: string; type: string; summary: string; importance?: number; valence?: number; tags?: string[]; subjects?: string[] } }
+  | {
+      memory: {
+        owner: string;
+        type: string;
+        summary: string;
+        importance?: number;
+        valence?: number;
+        tags?: string[];
+        subjects?: string[];
+        /** Этап 06.1: устойчивый id события ("{day}" подставляется днём) — без дублей у владельца. */
+        event?: string;
+        scope?: 'private' | 'shareable' | 'public';
+        source?: 'participant' | 'witness' | 'told' | 'public';
+      };
+    }
   | { reputation: { community: string; delta: number } }
   | { action: string; args?: Record<string, unknown> }
   | SocialEffect;
@@ -244,7 +258,9 @@ export type SocialCondition =
   | { mood: { npc: string; is: string | string[] } }
   | { chapter: string }
   | { secret: string }
-  | { season: string | string[] };
+  | { season: string | string[] }
+  // Этап 06.1: житель знает событие (есть его запись памяти, не устаревшая).
+  | { knows: { npc: string; event: string } };
 
 /** Этап 04.2: эффекты социальной симуляции (SocialSystem). */
 export type SocialEffect =
@@ -254,7 +270,31 @@ export type SocialEffect =
   | { chapter: string }
   | { secret: string }
   | { eloquenceXp: { key: string; amount: number } }
-  | { log: { npc: string[]; text: string; importance?: number } };
+  | { log: { npc: string[]; text: string; importance?: number } }
+  // Этап 06.1: показ реплик и знания жителей.
+  | { reactionShown: true }
+  | { lineShown: true }
+  | { gossipHeard: true }
+  | { supersede: { owner: string; event: string; by: string } }
+  | { tell: { from: string; to: string; event?: string; type?: string; source?: 'told' | 'public' } }
+  | { witness: KnowledgeEventSpec }
+  | { publicEvent: KnowledgeEventSpec };
+
+/** Знание о поступке героя у свидетелей (кто рядом по расписанию) или у явной аудитории. */
+export interface KnowledgeEventSpec {
+  event: string;
+  type: string;
+  summary: string;
+  importance?: number;
+  valence?: number;
+  tags?: string[];
+  radius?: number;
+  to?: string[];
+  exclude?: string[];
+  scope?: 'shareable' | 'public';
+  /** О ком знание (по умолчанию — о герое). */
+  subjects?: string[];
+}
 
 export type SlotPosition = 'left' | 'center' | 'right' | 'farLeft' | 'farRight';
 export type Transition = 'cut' | 'fade' | 'dissolve' | 'slide';

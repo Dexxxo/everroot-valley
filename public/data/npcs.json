@@ -46,6 +46,12 @@
           "x": 112,
           "y": 78,
           "facing": "down"
+        },
+        "plaza": {
+          "map": "map.settlement",
+          "x": 496,
+          "y": 338,
+          "facing": "right"
         }
       },
       "links": [
@@ -68,6 +74,16 @@
           "shop_door_in",
           "counter",
           "walk"
+        ],
+        [
+          "shop_door_out",
+          "plaza",
+          "walk"
+        ],
+        [
+          "plaza",
+          "home_door",
+          "walk"
         ]
       ],
       "schedule": [
@@ -83,6 +99,23 @@
         },
         {
           "at": "18:00",
+          "node": "plaza",
+          "activity": "rest"
+        },
+        {
+          "at": "18:00",
+          "node": "home",
+          "activity": "rest",
+          "when": {
+            "weather": [
+              "rain",
+              "storm",
+              "snow"
+            ]
+          }
+        },
+        {
+          "at": "19:00",
           "node": "home",
           "activity": "rest"
         }

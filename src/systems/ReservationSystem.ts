@@ -24,11 +24,13 @@ export class ReservationSystem {
   }
 
   releaseActor(actorId: string): void {
-    for (const [k, v] of this.holders) if (v === actorId) this.holders.delete(k);
+    for (const [k, v] of this.holders)
+      if (v === actorId) this.holders.delete(k);
   }
 
   releaseObject(objectId: string): void {
-    for (const k of [...this.holders.keys()]) if (k.startsWith(`${objectId}#`)) this.holders.delete(k);
+    for (const k of [...this.holders.keys()])
+      if (k.startsWith(`${objectId}#`)) this.holders.delete(k);
   }
 
   holder(objectId: string, slotId: string): string | undefined {

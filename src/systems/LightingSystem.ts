@@ -1,5 +1,5 @@
-import { parseClock } from '../core/GameClock';
-import type { LightingConfig, LightingPhase } from '../data/types';
+import { parseClock } from "../core/GameClock";
+import type { LightingConfig, LightingPhase } from "../data/types";
 
 /**
  * Освещение по времени суток. Ключевые кадры цвета (множитель для всей сцены) задаются
@@ -21,9 +21,13 @@ interface ParsedKeyframe {
 }
 
 export function hexToRgb(hex: string): RGB {
-  const v = hex.replace('#', '');
+  const v = hex.replace("#", "");
   if (!/^[0-9a-fA-F]{6}$/.test(v)) throw new Error(`Неверный цвет: ${hex}`);
-  return { r: parseInt(v.slice(0, 2), 16), g: parseInt(v.slice(2, 4), 16), b: parseInt(v.slice(4, 6), 16) };
+  return {
+    r: parseInt(v.slice(0, 2), 16),
+    g: parseInt(v.slice(2, 4), 16),
+    b: parseInt(v.slice(4, 6), 16),
+  };
 }
 
 export function rgbToNumber({ r, g, b }: RGB): number {
@@ -32,14 +36,25 @@ export function rgbToNumber({ r, g, b }: RGB): number {
 
 export class LightingModel {
   private readonly keyframes: ParsedKeyframe[];
-  private readonly phases: { id: LightingPhase; from: number; to: number; label: string }[];
+  private readonly phases: {
+    id: LightingPhase;
+    from: number;
+    to: number;
+    label: string;
+  }[];
 
   constructor(config: LightingConfig) {
-    if (config.keyframes.length < 2) throw new Error('Нужно минимум два ключевых кадра освещения');
+    if (config.keyframes.length < 2)
+      throw new Error("Нужно минимум два ключевых кадра освещения");
     this.keyframes = config.keyframes
       .map((k) => ({ minute: parseClock(k.time), color: hexToRgb(k.color) }))
       .sort((a, b) => a.minute - b.minute);
-    this.phases = config.phases.map((p) => ({ id: p.id, label: p.label, from: parseClock(p.from), to: parseClock(p.to) }));
+    this.phases = config.phases.map((p) => ({
+      id: p.id,
+      label: p.label,
+      from: parseClock(p.from),
+      to: parseClock(p.to),
+    }));
   }
 
   /** Цвет освещения в данную (дробную) минуту. */
@@ -67,7 +82,7 @@ export class LightingModel {
     for (const p of this.phases) {
       if (minute >= p.from && minute < p.to) return p.id;
     }
-    return 'night';
+    return "night";
   }
 
   phaseLabel(phase: LightingPhase): string {

@@ -225,8 +225,40 @@ for (const r of social.residents) {
   for (const list of Object.values(r.gifts)) for (const g of list) if (!g.startsWith('tag:') && !g.startsWith('category:')) needItem(g, `${r.id} подарки`);
 }
 for (const rel of social.relations) for (const id of [rel.a, rel.b]) if (!residentIds.has(id)) err(`relations: неизвестный житель ${id}`);
+// Этап 06.1: бытовые реплики, отклик на подарок, способ встречи.
+const LINE_KEYS = { activity: null, node: null, season: ['spring', 'summer', 'autumn', 'winter'], weather: ['sunny', 'cloudy', 'rain', 'storm', 'snow'], period: ['morning', 'afternoon', 'evening', 'night'], mood: null };
+const lineIds = new Set();
+const lineNotes = [];
+const npcsData = data('npcs.json');
+const eventNpcBlocks = (data('events.json').events ?? []).flatMap((e) => Object.entries(e.npcs ?? {}));
+for (const r of social.residents) {
+  const npcDef = npcsData.npcs.find((n) => n.id === r.id);
+  const acts = new Set((npcDef ? [npcDef.schedule, ...(npcDef.variants ?? []).map((v) => v.schedule)].flat() : []).map((e) => e.activity).filter(Boolean));
+  acts.add('walk');
+  for (const [id, b] of eventNpcBlocks) if (id === r.id) for (const e of b.schedule ?? []) if (e.activity) acts.add(e.activity);
+  const evNodes = new Set(eventNpcBlocks.filter(([id]) => id === r.id).flatMap(([, b]) => Object.keys(b.nodes ?? {})));
+  for (const l of r.smallTalk ?? []) {
+    if (lineIds.has(l.id)) err(`${r.id}: повтор реплики ${l.id}`);
+    lineIds.add(l.id);
+    if (!l.text || !l.when) err(`${r.id}/${l.id}: реплике нужны text и when`);
+    for (const [k, v] of Object.entries(l.when)) {
+      if (!(k in LINE_KEYS)) err(`${l.id}: неизвестное условие ${k}`);
+      for (const x of [v].flat()) {
+        if (LINE_KEYS[k] && !LINE_KEYS[k].includes(x)) err(`${l.id}: ${k}=${x} не бывает`);
+        if (k === 'mood' && !social.moods.some((m) => m.id === x)) err(`${l.id}: нет настроения ${x}`);
+        if (k === 'activity' && !acts.has(x)) lineNotes.push(`${l.id}: у ${r.id} нет занятия ${x} в расписании`);
+        if (k === 'node' && npcDef && !npcDef.nodes[x] && !evNodes.has(x)) lineNotes.push(`${l.id}: у ${r.id} нет узла ${x}`);
+      }
+    }
+  }
+  if ((r.smallTalk ?? []).length && !(r.smallTalk ?? []).some((l) => !Object.keys(l.when).length)) err(`${r.id}: нет запасной реплики (пустое when)`);
+  for (const t of ['love', 'like', 'neutral', 'dislike', 'hate']) if (r.giftFeedback && !r.giftFeedback[t]?.text) err(`${r.id}: нет отклика на подарок ${t}`);
+}
+if (lineNotes.length) console.log(`Реплики без подходящего места/занятия (не выберутся): ${lineNotes.join('; ')}`);
 for (const ev of social.autonomous) {
   for (const id of ev.pair) if (!residentIds.has(id)) err(`${ev.id}: неизвестный житель ${id}`);
+  if (ev.channel && !['meet', 'household', 'letter', 'solo', 'offstage'].includes(ev.channel)) err(`${ev.id}: неизвестный способ встречи ${ev.channel}`);
+  if (ev.meetAt && !mapIds.has(ev.meetAt.map)) err(`${ev.id}: неизвестная карта встречи ${ev.meetAt.map}`);
   if (ev.mutual && !decisionIds.has(ev.mutual)) err(`${ev.id}: нет вида решения ${ev.mutual}`);
 }
 for (const arc of social.arcs)

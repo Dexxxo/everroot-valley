@@ -1,4 +1,4 @@
-import type { Direction, Emotion } from '../data/types';
+import type { Direction, Emotion } from "../data/types";
 
 /**
  * Модель NPC для будущей социальной симуляции (этапы 3–5).
@@ -30,7 +30,12 @@ export interface ScheduleEntry {
   activity: string;
   facing?: Direction;
   /** Условия: день недели, сезон, погода, флаги. */
-  when?: { weekdays?: number[]; seasons?: string[]; weather?: string[]; flags?: string[] };
+  when?: {
+    weekdays?: number[];
+    seasons?: string[];
+    weather?: string[];
+    flags?: string[];
+  };
 }
 
 export interface NeedsState {
@@ -43,12 +48,19 @@ export interface NeedsState {
 
 export interface Goal {
   id: string;
-  type: 'career' | 'relationship' | 'family' | 'wealth' | 'craft' | 'community' | 'personal';
+  type:
+    | "career"
+    | "relationship"
+    | "family"
+    | "wealth"
+    | "craft"
+    | "community"
+    | "personal";
   description: string;
   priority: number;
   progress: number;
   /** Цель может меняться под действием событий. */
-  status: 'active' | 'achieved' | 'abandoned' | 'dormant';
+  status: "active" | "achieved" | "abandoned" | "dormant";
   targetId?: string;
 }
 
@@ -65,14 +77,22 @@ export interface Preferences {
 
 export interface FamilyLink {
   npcId: string;
-  role: 'parent' | 'child' | 'sibling' | 'spouse' | 'grandparent' | 'grandchild' | 'cousin' | 'other';
+  role:
+    | "parent"
+    | "child"
+    | "sibling"
+    | "spouse"
+    | "grandparent"
+    | "grandchild"
+    | "cousin"
+    | "other";
 }
 
 export interface NpcDefinition {
   id: string;
   name: string;
   /** Только взрослые NPC участвуют в романтических механиках. */
-  ageGroup: 'adult' | 'elder' | 'teen' | 'child';
+  ageGroup: "adult" | "elder" | "teen" | "child";
   biography: string;
   profession: string;
   personality: Personality;
@@ -101,7 +121,12 @@ export interface NpcRuntimeState {
   goals: Goal[];
   currentActivity?: string;
   /** Активные конфликты (id других персонажей и причина). */
-  conflicts: { with: string; reason: string; since: number; severity: number }[];
+  conflicts: {
+    with: string;
+    reason: string;
+    since: number;
+    severity: number;
+  }[];
 }
 
 export class NPCSystem {
@@ -109,7 +134,8 @@ export class NPCSystem {
   private readonly states = new Map<string, NpcRuntimeState>();
 
   register(def: NpcDefinition): void {
-    if (this.definitions.has(def.id)) throw new Error(`Повторный id NPC: ${def.id}`);
+    if (this.definitions.has(def.id))
+      throw new Error(`Повторный id NPC: ${def.id}`);
     this.definitions.set(def.id, def);
   }
 

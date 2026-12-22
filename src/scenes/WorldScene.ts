@@ -1,49 +1,97 @@
-import { qualityOf } from '../systems/InventorySystem';
-import { Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js';
-import type { Game, Scene } from '../Game';
-import { EntityManager, worldCollider, type Entity } from '../core/EntityManager';
-import { t } from '../core/i18n';
-import type { GameSession } from '../core/Session';
-import type { Box, FacingDirection, ItemDefinition, MapZone } from '../data/types';
-import type { BuildArea, PlacedFurniture, WorldSlot } from '../systems/BuildingSystem';
-import { CameraController } from '../systems/CameraController';
-import { CollisionSystem, boxesOverlap } from '../systems/CollisionSystem';
-import { ScriptRunner } from '../systems/CutsceneSystem';
-import { EnvironmentalReactionSystem } from '../systems/EnvironmentSystem';
-import { LightingModel, rgbToNumber } from '../systems/LightingSystem';
-import { NavigationSystem, PathFollower, type Point } from '../systems/NavigationSystem';
-import { AUTOSAVE_SLOT } from '../systems/SaveSystem';
-import { Hud, type HudButton } from '../ui/Hud';
-import { TouchControls } from '../ui/TouchControls';
-import { VNPresenter } from '../ui/VNPresenter';
-import { openChest, openDebug, openInventory, openJournal, type DebugAction } from '../ui/WorldPanels';
-import { openLetter, openShipping, openShop, showShippingReport } from '../ui/FarmPanels';
-import { FarmLayer } from '../world/FarmLayer';
-import { NpcController } from '../world/NpcController';
-import { FarmActionController } from '../world/FarmActions';
-import { hashRoll } from '../systems/FarmingSystem';
-import type { DayReport } from '../core/SessionSystems';
-import { h, sleep } from '../ui/dom';
-import { galleryPanel, openModal, settingsPanel } from '../ui/panels';
-import { BuildMode } from '../world/BuildMode';
-import { Character } from '../world/Character';
-import { directionVector } from '../world/CharacterMotor';
-import { ActionBuffer } from '../world/CharacterStateMachine';
-import { CharacterView } from '../world/CharacterView';
-import { applyTileCollisions, findZone, loadTiledMap, surfaceAt, type TileMapData } from '../world/TileMap';
-import { TileMapRenderer } from '../world/TileMapRenderer';
-import { FurnitureLayer, FxLayer, LightLayer, RoomRenderer, mapLightSources, registerSoftPlaceholders, type LightSource } from '../world/WorldLayers';
-import { CutsceneScene } from './CutsceneScene';
+import { qualityOf } from "../systems/InventorySystem";
+import {
+  Container,
+  Graphics,
+  Sprite,
+  TilingSprite,
+  type Texture,
+} from "pixi.js";
+import type { Game, Scene } from "../Game";
+import {
+  EntityManager,
+  worldCollider,
+  type Entity,
+} from "../core/EntityManager";
+import { t } from "../core/i18n";
+import type { GameSession } from "../core/Session";
+import type {
+  Box,
+  FacingDirection,
+  ItemDefinition,
+  MapZone,
+} from "../data/types";
+import type {
+  BuildArea,
+  PlacedFurniture,
+  WorldSlot,
+} from "../systems/BuildingSystem";
+import { CameraController } from "../systems/CameraController";
+import { CollisionSystem, boxesOverlap } from "../systems/CollisionSystem";
+import { ScriptRunner, interpolate } from "../systems/CutsceneSystem";
+import { EnvironmentalReactionSystem } from "../systems/EnvironmentSystem";
+import { LightingModel, rgbToNumber } from "../systems/LightingSystem";
+import {
+  NavigationSystem,
+  PathFollower,
+  type Point,
+} from "../systems/NavigationSystem";
+import { AUTOSAVE_SLOT } from "../systems/SaveSystem";
+import { Hud, type HudButton } from "../ui/Hud";
+import { TouchControls } from "../ui/TouchControls";
+import { VNPresenter } from "../ui/VNPresenter";
+import {
+  openChest,
+  openDebug,
+  openInventory,
+  openJournal,
+  type DebugAction,
+} from "../ui/WorldPanels";
+import {
+  openLetter,
+  openShipping,
+  openShop,
+  showShippingReport,
+} from "../ui/FarmPanels";
+import { FarmLayer } from "../world/FarmLayer";
+import { NpcController } from "../world/NpcController";
+import { FarmActionController } from "../world/FarmActions";
+import { hashRoll } from "../systems/FarmingSystem";
+import type { DayReport } from "../core/SessionSystems";
+import { h, sleep } from "../ui/dom";
+import { galleryPanel, openModal, settingsPanel } from "../ui/panels";
+import { BuildMode } from "../world/BuildMode";
+import { Character } from "../world/Character";
+import { directionVector } from "../world/CharacterMotor";
+import { ActionBuffer } from "../world/CharacterStateMachine";
+import { CharacterView } from "../world/CharacterView";
+import {
+  applyTileCollisions,
+  findZone,
+  loadTiledMap,
+  surfaceAt,
+  type TileMapData,
+} from "../world/TileMap";
+import { TileMapRenderer } from "../world/TileMapRenderer";
+import {
+  FurnitureLayer,
+  FxLayer,
+  LightLayer,
+  RoomRenderer,
+  mapLightSources,
+  registerSoftPlaceholders,
+  type LightSource,
+} from "../world/WorldLayers";
+import { CutsceneScene } from "./CutsceneScene";
 
 export interface WorldSceneOptions {
   /** Сохранить игру сразу после входа (новая игра после вступления). */
   autosaveOnEnter?: boolean;
 }
 
-export const MANUAL_SLOT = 'manual';
-const HOME_MAP = 'map.farmhouse';
-const SEASONAL_TAGS = ['tree', 'bush', 'debris'];
-const OCCLUDER_TAGS = ['tree', 'building'];
+export const MANUAL_SLOT = "manual";
+const HOME_MAP = "map.farmhouse";
+const SEASONAL_TAGS = ["tree", "bush", "debris"];
+const OCCLUDER_TAGS = ["tree", "building"];
 
 /** Объект, с которым можно взаимодействовать (сущность карты или место у мебели). */
 interface Interactable {
@@ -60,7 +108,7 @@ interface Interactable {
   run: () => Promise<void> | void;
 }
 
-type Modal = 'none' | 'dialogue' | 'menu' | 'transition' | 'build';
+type Modal = "none" | "dialogue" | "menu" | "transition" | "build";
 
 /**
  * Игровой мир: любая карта из content.json (ферма, дом, дальше — поселение, лес, пещеры).
@@ -75,7 +123,10 @@ export class WorldScene implements Scene {
   private npcs!: NpcController;
   private farm!: FarmActionController;
   /** Действие сцены, отложенное до конца диалога (открыть лавку). */
-  private pendingAction: { action: string; args?: Record<string, unknown> } | null = null;
+  private pendingAction: {
+    action: string;
+    args?: Record<string, unknown>;
+  } | null = null;
 
   private readonly overlayLayer = new Container();
   private readonly debugLayer = new Graphics();
@@ -102,10 +153,14 @@ export class WorldScene implements Scene {
   private interactFrames: Texture[] = [];
   private interactables: Interactable[] = [];
   private target: Interactable | null = null;
-  private readonly actionBuffer: ActionBuffer<'interact' | 'use'>;
-  private auto: { follower: PathFollower; onArrive?: () => void; retried?: boolean } | null = null;
+  private readonly actionBuffer: ActionBuffer<"interact" | "use">;
+  private auto: {
+    follower: PathFollower;
+    onArrive?: () => void;
+    retried?: boolean;
+  } | null = null;
   private scale = 1;
-  private modal: Modal = 'none';
+  private modal: Modal = "none";
   private dayEnding = false;
   private pendingSleep = false;
   private lastSafe = { x: 0, y: 0 };
@@ -116,10 +171,10 @@ export class WorldScene implements Scene {
   private waterTiles: Point[] = [];
   private treeTops: Point[] = [];
   private ambientTimer = 0;
-  private lastTouchLabel = '';
+  private lastTouchLabel = "";
 
   private readonly onKey = (e: KeyboardEvent) => {
-    if (e.code === 'F3') {
+    if (e.code === "F3") {
       e.preventDefault();
       this.debugColliders = !this.debugColliders;
       this.drawDebug();
@@ -133,14 +188,17 @@ export class WorldScene implements Scene {
     private readonly options: WorldSceneOptions = {},
   ) {
     const cfg = game.content.character.interaction;
-    this.actionBuffer = new ActionBuffer(cfg.actionBufferSize, cfg.actionBufferMs);
+    this.actionBuffer = new ActionBuffer(
+      cfg.actionBufferSize,
+      cfg.actionBufferMs,
+    );
     this.objectLayer.sortableChildren = true;
     this.root.addChild(this.worldLayer);
   }
 
   get session(): GameSession {
     const s = this.game.session;
-    if (!s) throw new Error('WorldScene без активной сессии');
+    if (!s) throw new Error("WorldScene без активной сессии");
     return s;
   }
 
@@ -160,18 +218,52 @@ export class WorldScene implements Scene {
     registerSoftPlaceholders(game.assets);
     this.tileRenderer = new TileMapRenderer(game.app.renderer, game.assets);
     this.rooms = new RoomRenderer(game.assets, this.sys.building);
-    this.furniture = new FurnitureLayer(game.assets, this.sys.building, this.objectLayer);
+    this.furniture = new FurnitureLayer(
+      game.assets,
+      this.sys.building,
+      this.objectLayer,
+    );
     this.lights = new LightLayer(game.assets);
     this.fx = new FxLayer(game.assets);
-    this.farmLayer = new FarmLayer(game.assets, this.sys.farming, this.objectLayer, () => this.map?.tileset.assetId ?? 'tiles.farm');
-    this.npcs = new NpcController(game.assets, this.sys.npcs, this.objectLayer, game.content.character.movement);
+    this.farmLayer = new FarmLayer(
+      game.assets,
+      this.sys.farming,
+      this.objectLayer,
+      () => this.map?.tileset.assetId ?? "tiles.farm",
+    );
+    this.npcs = new NpcController(
+      game.assets,
+      this.sys.npcs,
+      this.objectLayer,
+      game.content.character.movement,
+    );
 
     const hero = game.content.hero(s.profile.hero);
-    const outfit = hero.outfits.find((o) => o.id === s.profile.outfit) ?? hero.outfits[0];
+    const outfit =
+      hero.outfits.find((o) => o.id === s.profile.outfit) ?? hero.outfits[0];
     const layers = [hero.baseSprite, ...outfit.spriteLayers];
-    const fxIds = game.assets.idsWhere((e) => e.id.startsWith('fx.') || e.id.startsWith('light.'));
-    const toolOverlays = game.content.items.map((i) => i.use?.overlay).filter(Boolean) as string[];
-    await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', 'weather.rain', 'weather.cloud_shadow', `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
+    const fxIds = game.assets.idsWhere(
+      (e) => e.id.startsWith("fx.") || e.id.startsWith("light."),
+    );
+    const toolOverlays = game.content.items
+      .map((i) => i.use?.overlay)
+      .filter(Boolean) as string[];
+    await game.assets.load([
+      ...layers,
+      ...fxIds,
+      ...toolOverlays,
+      "ui.icon.interact",
+      ...game.content.items.map((i) => i.icon),
+      ...this.furniture.assetIds(),
+      ...this.farmLayer.assetIds(),
+      ...this.npcs.assetIds(),
+      "ui.quality",
+      "ui.icon.weather",
+      "weather.rain",
+      "weather.cloud_shadow",
+      `${s.profile.hero}.portrait.hud`,
+      hero.outfits[0].portraits.neutral!,
+    ]);
 
     this.worldLayer.addChild(this.tinted, this.lights.root, this.overlayLayer);
     this.overlayLayer.addChild(this.debugLayer);
@@ -179,36 +271,46 @@ export class WorldScene implements Scene {
     // Персонаж (общий класс с будущими NPC).
     const layout = game.assets.layoutFor(hero.baseSprite)!;
     const view = new CharacterView(game.assets, layers);
-    this.player = new Character('player', layout, null, game.content.character.movement, view);
+    this.player = new Character(
+      "player",
+      layout,
+      null,
+      game.content.character.movement,
+      view,
+    );
     this.player.anim.onEvent((ev) => {
-      if (ev === 'footstep_left' || ev === 'footstep_right') this.onFootstep();
+      if (ev === "footstep_left" || ev === "footstep_right") this.onFootstep();
     });
     this.farm = new FarmActionController(this.farmHost());
-    this.shadow = new Sprite(game.assets.texture('fx.shadow'));
+    this.shadow = new Sprite(game.assets.texture("fx.shadow"));
     this.shadow.anchor.set(0.5);
     this.shadow.alpha = 0.6;
 
-    this.interactFrames = game.assets.frames('ui.icon.interact');
+    this.interactFrames = game.assets.frames("ui.icon.interact");
     this.interactIcon = new Sprite(this.interactFrames[0]);
     this.interactIcon.anchor.set(0.5, 1);
     this.interactIcon.visible = false;
     this.overlayLayer.addChild(this.interactIcon);
 
     // Интерфейс
-    this.hud = new Hud(game, (b) => this.onHudButton(b), (i) => this.selectSlot(i));
+    this.hud = new Hud(
+      game,
+      (b) => this.onHudButton(b),
+      (i) => this.selectSlot(i),
+    );
     this.touch = new TouchControls(game.input, [
-      { action: 'use', label: 'Инструмент' },
-      { action: 'interact', label: t('touch.action'), big: true },
+      { action: "use", label: "Инструмент" },
+      { action: "interact", label: t("touch.action"), big: true },
     ]);
     game.ui.append(this.hud.el, this.touch.el);
-    window.addEventListener('keydown', this.onKey);
-    game.app.canvas.addEventListener('pointerdown', this.onPointerDown);
-    game.app.canvas.addEventListener('contextmenu', this.onContextMenu);
+    window.addEventListener("keydown", this.onKey);
+    game.app.canvas.addEventListener("pointerdown", this.onPointerDown);
+    game.app.canvas.addEventListener("contextmenu", this.onContextMenu);
 
     this.sys.onNotify = (text) => game.toast(text, 3000);
     s.clock.listener = {
       onTick: (minute) => this.onClockTick(minute),
-      onDayEnd: () => void this.endDay('exhausted'),
+      onDayEnd: () => void this.endDay("exhausted"),
     };
 
     await this.loadMap(s.mapId);
@@ -222,9 +324,9 @@ export class WorldScene implements Scene {
   }
 
   exit(): void {
-    window.removeEventListener('keydown', this.onKey);
-    this.game.app.canvas.removeEventListener('pointerdown', this.onPointerDown);
-    this.game.app.canvas.removeEventListener('contextmenu', this.onContextMenu);
+    window.removeEventListener("keydown", this.onKey);
+    this.game.app.canvas.removeEventListener("pointerdown", this.onPointerDown);
+    this.game.app.canvas.removeEventListener("contextmenu", this.onContextMenu);
     this.session.clock.listener = {};
     this.sys.onNotify = () => {};
     this.sys.reservations.clear();
@@ -248,20 +350,23 @@ export class WorldScene implements Scene {
     const spriteIds = new Set<string>([map.tileset.assetId]);
     // Праздник (этап 05): декор появляется на карте на весь день события.
     const objects = [...map.objects, ...this.sys.events.decorationsFor(mapId)];
-    for (const o of objects) spriteIds.add(this.entities.getDefinition(o.entity).sprite);
+    for (const o of objects)
+      spriteIds.add(this.entities.getDefinition(o.entity).sprite);
     for (const l of map.lights) spriteIds.add(l.asset);
     await game.assets.load([...spriteIds]);
 
     this.collisions = new CollisionSystem(map.width, map.height, map.tileSize);
     applyTileCollisions(map, this.collisions);
     this.player.motor.collisions = this.collisions;
-    this.nav = new NavigationSystem(this.collisions, (x, y) => this.player.motor.colliderAt(x, y));
+    this.nav = new NavigationSystem(this.collisions, (x, y) =>
+      this.player.motor.colliderAt(x, y),
+    );
     this.tileRenderer.build(map);
 
     // Строительство: участки, комнаты и начальная мебель из данных карты.
     const ts = map.tileSize;
     const areas: BuildArea[] = map.zones
-      .filter((z) => z.type === 'buildable')
+      .filter((z) => z.type === "buildable")
       .map((z) => ({
         id: z.id,
         mapId,
@@ -269,23 +374,39 @@ export class WorldScene implements Scene {
         y: Math.round(z.box.y / ts),
         w: Math.round(z.box.w / ts),
         h: Math.round(z.box.h / ts),
-        where: (z.props?.where as 'indoor' | 'outdoor') ?? (map.indoor ? 'indoor' : 'outdoor'),
-        exitCells: String(z.props?.exitCells ?? '')
-          .split(';')
+        where:
+          (z.props?.where as "indoor" | "outdoor") ??
+          (map.indoor ? "indoor" : "outdoor"),
+        exitCells: String(z.props?.exitCells ?? "")
+          .split(";")
           .filter(Boolean)
-          .map((p) => p.split(',').map(Number) as [number, number]),
+          .map((p) => p.split(",").map(Number) as [number, number]),
         requires: z.props?.requires as string | undefined,
       }));
     this.sys.building.setAreas(mapId, areas);
     this.sys.building.seedFromMap(
       mapId,
       map.furniture,
-      map.zones.filter((z) => z.type === 'room').map((z) => ({ id: z.id, floor: String(z.props?.floor), wallpaper: String(z.props?.wallpaper) })),
+      map.zones
+        .filter((z) => z.type === "room")
+        .map((z) => ({
+          id: z.id,
+          floor: String(z.props?.floor),
+          wallpaper: String(z.props?.wallpaper),
+        })),
     );
     this.rooms.rebuild(map);
 
     this.tinted.removeChildren();
-    this.tinted.addChild(this.tileRenderer.below, this.farmLayer.soilRoot, this.rooms.root, this.tileRenderer.aboveRoom, this.objectLayer, this.fx.root, this.tileRenderer.above);
+    this.tinted.addChild(
+      this.tileRenderer.below,
+      this.farmLayer.soilRoot,
+      this.rooms.root,
+      this.tileRenderer.aboveRoom,
+      this.objectLayer,
+      this.fx.root,
+      this.tileRenderer.above,
+    );
     this.objectLayer.removeChildren();
     this.objectLayer.addChild(this.player.view!, this.shadow);
 
@@ -294,7 +415,13 @@ export class WorldScene implements Scene {
     this.entityViews.clear();
     for (const o of objects) {
       if (this.session.world.getEntityOverride(String(o.id))?.removed) continue;
-      const e = this.entities.spawn({ id: o.id, defId: o.entity, mapId, x: o.x, y: o.y });
+      const e = this.entities.spawn({
+        id: o.id,
+        defId: o.entity,
+        mapId,
+        x: o.x,
+        y: o.y,
+      });
       const box = worldCollider(e);
       if (box) this.collisions.addStatic(e.id, box);
       this.entityViews.set(e.id, this.createEntityView(e));
@@ -310,8 +437,12 @@ export class WorldScene implements Scene {
     // Окружение: вода для бликов, кроны для падающих листьев.
     this.waterTiles = [];
     for (let y = 0; y < map.height; y++)
-      for (let x = 0; x < map.width; x++) if (surfaceAt(map, x * ts + 8, y * ts + 8) === 'water') this.waterTiles.push({ x: x * ts + 8, y: y * ts + 8 });
-    this.treeTops = [...this.entities.byMap(mapId)].filter((e) => e.def.tags?.includes('tree')).map((e) => ({ x: e.x, y: e.y - 40 }));
+      for (let x = 0; x < map.width; x++)
+        if (surfaceAt(map, x * ts + 8, y * ts + 8) === "water")
+          this.waterTiles.push({ x: x * ts + 8, y: y * ts + 8 });
+    this.treeTops = [...this.entities.byMap(mapId)]
+      .filter((e) => e.def.tags?.includes("tree"))
+      .map((e) => ({ x: e.x, y: e.y - 40 }));
 
     this.camera = new CameraController(map.width * ts, map.height * ts);
     this.camera.smoothing = game.content.character.camera.smoothing;
@@ -329,9 +460,9 @@ export class WorldScene implements Scene {
     const i = y * map.width + x;
     const out: string[] = [];
     for (const l of map.layers) {
-      if (l.pass === 'hidden' || l.collision || l.navigation) continue;
+      if (l.pass === "hidden" || l.collision || l.navigation) continue;
       const t = l.data[i];
-      if (t >= 0) out.push(map.tileset.tiles.get(t)?.name ?? '?');
+      if (t >= 0) out.push(map.tileset.tiles.get(t)?.name ?? "?");
     }
     return out;
   }
@@ -350,11 +481,19 @@ export class WorldScene implements Scene {
           return names.length > 0 && names.every((n) => tillable.has(n));
         },
         blocked: (_m: string, x: number, y: number) =>
-          this.collisions.isSolidTile(x, y) || this.collisions.isBlockedIgnoring({ x: x * 16 + 2, y: y * 16 + 2, w: 12, h: 12 }, new Set(['player'])),
+          this.collisions.isSolidTile(x, y) ||
+          this.collisions.isBlockedIgnoring(
+            { x: x * 16 + 2, y: y * 16 + 2, w: 12, h: 12 },
+            new Set(["player"]),
+          ),
       },
-      isWater: (x: number, y: number) => this.tileNames(x, y).some((n) => water.has(n)),
+      isWater: (x: number, y: number) =>
+        this.tileNames(x, y).some((n) => water.has(n)),
       walkTo: (p: Point, onArrive: () => void) => {
-        const path = this.nav.findPath({ x: this.player.motor.x, y: this.player.motor.y }, p);
+        const path = this.nav.findPath(
+          { x: this.player.motor.x, y: this.player.motor.y },
+          p,
+        );
         if (!path) return false;
         this.startAuto(path, onArrive);
         return true;
@@ -362,9 +501,12 @@ export class WorldScene implements Scene {
       canStand: (p: Point) => this.nav.canStand(p),
       toast: (text: string) => this.game.toast(text),
       sfx: (id: string) => void this.game.audio.playSfx(id),
-      fx: (asset: string, x: number, y: number, opts?: { life?: number }) => this.fx.spawn(asset, x, y, { life: opts?.life ?? 0.45 }),
-      soilChanged: (c: { x: number; y: number }) => this.farmLayer.refreshAround(c.x, c.y),
-      popItem: (itemId: string, quality: number) => this.popItem(itemId, quality),
+      fx: (asset: string, x: number, y: number, opts?: { life?: number }) =>
+        this.fx.spawn(asset, x, y, { life: opts?.life ?? 0.45 }),
+      soilChanged: (c: { x: number; y: number }) =>
+        this.farmLayer.refreshAround(c.x, c.y),
+      popItem: (itemId: string, quality: number) =>
+        this.popItem(itemId, quality),
       wobble: (c: { x: number; y: number }) => this.farmLayer.wobble(c.x, c.y),
       refreshHud: () => {
         this.hud.renderToolbar();
@@ -384,7 +526,10 @@ export class WorldScene implements Scene {
     sp.position.set(m.x, m.y - 34);
     this.overlayLayer.addChild(sp);
     if (quality > 0) {
-      const q = new Sprite(this.game.assets.frames('ui.quality')[quality] ?? this.game.assets.texture('ui.quality'));
+      const q = new Sprite(
+        this.game.assets.frames("ui.quality")[quality] ??
+          this.game.assets.texture("ui.quality"),
+      );
       q.anchor.set(0, 1);
       q.position.set(2, 0);
       sp.addChild(q);
@@ -416,7 +561,7 @@ export class WorldScene implements Scene {
       const area = { x: x * 16 + 3, y: y * 16 + 4, w: 10, h: 10 };
       list.push({
         key: `crop:${x},${y}`,
-        prompt: `Собрать: ${farming.crop(cell.crop.cropId)?.name ?? ''}`,
+        prompt: `Собрать: ${farming.crop(cell.crop.cropId)?.name ?? ""}`,
         area,
         bounds: { x: x * 16, y: y * 16 - 8, w: 16, h: 24 },
         approaches: [
@@ -444,7 +589,12 @@ export class WorldScene implements Scene {
           { x: m.x, y: m.y - 14 },
         ],
         // Через прилавок разговаривать можно.
-        ignore: new Set(this.entities.byMap(this.map.id).filter((e) => e.def.tags?.includes('counter')).map((e) => e.id)),
+        ignore: new Set(
+          this.entities
+            .byMap(this.map.id)
+            .filter((e) => e.def.tags?.includes("counter"))
+            .map((e) => e.id),
+        ),
         run: () => this.talkTo(id),
       });
     }
@@ -457,11 +607,21 @@ export class WorldScene implements Scene {
     if (!def) return;
     // Судья конкурса с подходящим урожаем в руке: сначала — приём экспоната (важнее подарка).
     const fest = this.sys.events.today();
-    if (fest?.contest?.judgeCast === id && this.sys.events.contestOpen(fest.id) && !this.sys.events.contestEntry(fest.id)) {
+    if (
+      fest?.contest?.judgeCast === id &&
+      this.sys.events.contestOpen(fest.id) &&
+      !this.sys.events.contestEntry(fest.id)
+    ) {
       const inv = this.session.inventory;
       const slot = inv.slots[inv.selected];
-      if (slot && this.sys.events.scoreFor(fest.id, slot.itemId, qualityOf(slot)) !== null) {
-        this.npcs.setTalking(id, true, { x: this.player.motor.x, y: this.player.motor.y });
+      if (
+        slot &&
+        this.sys.events.scoreFor(fest.id, slot.itemId, qualityOf(slot)) !== null
+      ) {
+        this.npcs.setTalking(id, true, {
+          x: this.player.motor.x,
+          y: this.player.motor.y,
+        });
         try {
           await this.contestInteract(fest.id);
         } finally {
@@ -476,28 +636,64 @@ export class WorldScene implements Scene {
     const shops = this.sys.shops.all().filter((x) => x.keeper === id);
     const shop = shops.find((x) => this.keeperPresent(x.id)) ?? shops[0];
     // Реакция на поступки игрока и события (память жителя) — первая реплика разговора.
+    // Выбор ничего не помечает: показ отмечает эффект reactionShown/lineShown (этап 06.1).
     const reaction = this.sys.social.pickReaction(id);
+    const st = this.sys.npcs.state(id);
+    // Фактическое занятие: в пути — «walk», а не занятие из расписания.
+    const activity = st
+      ? st.route.length
+        ? "walk"
+        : (st.activity ?? null)
+      : null;
+    const node = st && !st.route.length ? st.node : null;
+    const line = this.sys.social.pickLine(id, {
+      node,
+      activity,
+      minute: s.clock.displayMinute,
+    });
+    // Тексты реакций и реплик интерполируются заранее: подстановка в сценарии однопроходная.
+    const ctx = s.scriptContext();
     s.extraVars = {
       npc: {
+        id,
         talkedToday: s.world.getFlag(`${id}.lastTalkDay`) === today,
         atCounter: !!shop && this.keeperPresent(shop.id),
-        // Где житель и чем занят — для реплик по месту и занятию (этап 05.4).
-        node: this.sys.npcs.state(id)?.node ?? null,
-        activity: this.sys.npcs.state(id)?.activity ?? null,
-        reaction: reaction ? { text: reaction.text, emotion: reaction.emotion ?? 'mood' } : null,
+        // Где житель и чем занят — для реплик по месту и занятию (этапы 05.4, 06.1).
+        node: st?.node ?? null,
+        activity,
+        reaction: reaction
+          ? {
+              id: reaction.id,
+              text: interpolate(reaction.text, ctx.vars),
+              emotion: reaction.emotion ?? "mood",
+            }
+          : null,
+        line: line
+          ? {
+              id: line.id,
+              text: interpolate(line.text, ctx.vars),
+              emotion: line.emotion,
+            }
+          : null,
       },
     };
-    this.npcs.setTalking(id, true, { x: this.player.motor.x, y: this.player.motor.y });
+    this.npcs.setTalking(id, true, {
+      x: this.player.motor.x,
+      y: this.player.motor.y,
+    });
     try {
       // Подарок: предмет в руке и житель с профилем — сначала спросить.
       const item = this.selectedItem();
       const resident = this.sys.social.resident(id);
-      const giftable = !!item && !!resident && !['tool', 'quest'].includes(item.category) && item.sellable !== false;
+      const giftable =
+        !!item &&
+        !!resident &&
+        !["tool", "quest"].includes(item.category) &&
+        item.sellable !== false;
       let gifted = false;
       if (giftable) gifted = await this.offerGift(id, item!.id);
       if (!gifted) {
         this.sys.social.dailyTalk(id);
-        if (reaction) this.sys.social.markReaction(reaction.id);
         await this.runDialogue(def.dialogue);
       }
     } finally {
@@ -514,53 +710,111 @@ export class WorldScene implements Scene {
     const social = this.sys.social;
     const item = this.game.content.item(itemId)!;
     const lib = this.game.content.scripts;
-    let choice: 'gift' | 'talk' = 'talk';
+    let choice: "gift" | "talk" = "talk";
     this.pendingAction = null;
-    lib.add([
-      {
-        id: 'dialogue.gift.offer',
-        mode: 'dialogue',
-        steps: [
-          { op: 'show', character: npc, slot: 'right', emotion: social.moodEmotion(npc) as never },
-          {
-            op: 'choice',
-            options: [
-              { text: `Подарить: ${item.name}`, effects: [{ action: 'gift' }], goto: 'end' },
-              { text: 'Просто поговорить', goto: 'end' },
-            ],
-          },
-          { op: 'label', name: 'end' },
-        ],
-      } as never,
-    ]);
+    lib.put({
+      id: "dialogue.gift.offer",
+      mode: "dialogue",
+      steps: [
+        {
+          op: "show",
+          character: npc,
+          slot: "right",
+          emotion: social.moodEmotion(npc) as never,
+        },
+        {
+          op: "choice",
+          options: [
+            {
+              text: `Подарить: ${item.name}`,
+              effects: [{ action: "gift" }],
+              goto: "end",
+            },
+            { text: "Просто поговорить", goto: "end" },
+          ],
+        },
+        { op: "label", name: "end" },
+      ],
+    } as never);
     const prevAction = this.pendingAction;
-    await this.runDialogue('dialogue.gift.offer');
-    if ((this.pendingAction as { action: string } | null)?.action === 'gift') choice = 'gift';
+    await this.runDialogue("dialogue.gift.offer");
+    if ((this.pendingAction as { action: string } | null)?.action === "gift")
+      choice = "gift";
     this.pendingAction = prevAction;
-    if (choice !== 'gift') return false;
-    const r = social.giveGift(npc, itemId);
-    if ('error' in r) {
-      const name = social.resident(npc)?.name ?? '';
-      this.game.toast(r.error === 'today' ? `${name}: сегодня подарок уже был` : r.error === 'week' ? `${name}: на этой неделе подарков уже достаточно` : 'Это нельзя подарить');
+    if (choice !== "gift") return false;
+    // Транзакция подарка (этап 06.1): сначала проверка лимитов и наличия предмета, затем
+    // списание, затем эффекты. Если предмета уже нет — ни памяти, ни очков, ни лимита.
+    const name = social.resident(npc)?.name ?? "";
+    const can = social.canGift(npc);
+    if (!can.ok) {
+      this.game.toast(
+        can.reason === "today"
+          ? `${name}: сегодня подарок уже был`
+          : `${name}: на этой неделе подарков уже достаточно`,
+      );
       return false;
     }
-    const slot = this.session.inventory.selected;
-    if (!this.session.inventory.removeAt(slot, 1)) this.session.inventory.remove(itemId, 1);
-    await Promise.all([this.player.playAction({ clip: 'interact' }), this.npcs.gesture(npc)]);
-    const emotion = { love: 'happy', like: 'happy', neutral: 'neutral', dislike: 'thoughtful', hate: 'angry' }[r.tier];
-    lib.add([
-      {
-        id: 'dialogue.gift.reaction',
-        mode: 'dialogue',
-        steps: [
-          { op: 'show', character: npc, slot: 'right', emotion },
-          ...(r.birthday ? [{ op: 'say', character: npc, text: 'Подарок на мой день рождения? Вы запомнили!', emotion: 'surprised' }] : []),
-          { op: 'say', character: npc, text: r.line, emotion },
-          { op: 'hide', character: npc },
-        ],
-      } as never,
+    const inv = this.session.inventory;
+    const slot = inv.selected;
+    const quality =
+      inv.slots[slot]?.itemId === itemId ? qualityOf(inv.slots[slot]!) : 0;
+    const removed =
+      inv.slots[slot]?.itemId === itemId
+        ? inv.removeAt(slot, 1)
+        : inv.remove(itemId, 1);
+    if (!removed) {
+      this.game.toast("Предмета уже нет в сумке");
+      return false;
+    }
+    let r: ReturnType<typeof social.giveGift>;
+    try {
+      r = social.giveGift(npc, itemId);
+    } catch (err) {
+      inv.add(itemId, 1, quality);
+      throw err;
+    }
+    if ("error" in r) {
+      inv.add(itemId, 1, quality);
+      this.game.toast(
+        r.error === "unknown"
+          ? "Это нельзя подарить"
+          : `${name}: подарок сейчас не получится вручить`,
+      );
+      return false;
+    }
+    await Promise.all([
+      this.player.playAction({ clip: "interact" }),
+      this.npcs.gesture(npc),
     ]);
-    await this.runDialogue('dialogue.gift.reaction');
+    const emotion =
+      r.emotion ??
+      {
+        love: "happy",
+        like: "happy",
+        neutral: "neutral",
+        dislike: "thoughtful",
+        hate: "angry",
+      }[r.tier];
+    lib.put({
+      id: "dialogue.gift.reaction",
+      mode: "dialogue",
+      steps: [
+        { op: "show", character: npc, slot: "right", emotion },
+        ...(r.birthday
+          ? [
+              {
+                op: "say",
+                character: npc,
+                text: "Подарок на мой день рождения? Вы запомнили!",
+                emotion: "surprised",
+              },
+            ]
+          : []),
+        { op: "say", character: npc, text: r.line, emotion },
+        { op: "hide", character: npc },
+      ],
+    } as never);
+    await this.runDialogue("dialogue.gift.reaction");
     this.sys.social.dailyTalk(npc);
     this.hud.renderToolbar();
     return true;
@@ -569,10 +823,19 @@ export class WorldScene implements Scene {
   /** Глава истории, которая ждёт игрока здесь и сейчас, — показать (раз в полсекунды проверка). */
   private chapterCheckAt = 0;
   private async checkChapters(): Promise<void> {
-    if (this.time < this.chapterCheckAt || this.modal !== 'none' || !['idle', 'moving'].includes(this.player.state.state) || this.farm.busy) return;
+    if (
+      this.time < this.chapterCheckAt ||
+      this.modal !== "none" ||
+      !["idle", "moving"].includes(this.player.state.state) ||
+      this.farm.busy
+    )
+      return;
     this.chapterCheckAt = this.time + 0.5;
     // Сцены праздника и уникальные встречи (этап 05): отмечаются до запуска — не повторятся после загрузки.
-    const scene = this.sys.events.pendingScene(this.map.id, this.session.clock.displayMinute);
+    const scene = this.sys.events.pendingScene(
+      this.map.id,
+      this.session.clock.displayMinute,
+    );
     if (scene) {
       this.sys.events.markScene(scene.id);
       this.game.toast(scene.title);
@@ -582,7 +845,10 @@ export class WorldScene implements Scene {
       this.hud.renderToolbar();
       return;
     }
-    const pend = this.sys.social.pendingChapter(this.map.id, this.session.clock.displayMinute);
+    const pend = this.sys.social.pendingChapter(
+      this.map.id,
+      this.session.clock.displayMinute,
+    );
     if (!pend) return;
     this.sys.social.markChapter(pend.chapter.id);
     this.game.toast(`${pend.arc.title}: «${pend.chapter.title}»`);
@@ -600,31 +866,53 @@ export class WorldScene implements Scene {
     const inv = this.session.inventory;
     const slot = inv.slots[inv.selected];
     const quality = qualityOf(slot);
-    if (slot && !ev.contestEntry(festivalId) && ev.contestOpen(festivalId) && ev.scoreFor(festivalId, slot.itemId, quality) !== null) {
+    if (
+      slot &&
+      !ev.contestEntry(festivalId) &&
+      ev.contestOpen(festivalId) &&
+      ev.scoreFor(festivalId, slot.itemId, quality) !== null
+    ) {
       const item = this.game.content.item(slot.itemId)!;
-      const qName = this.game.content.economy.qualities.find((q) => q.id === quality)?.name ?? '';
+      const qName =
+        this.game.content.economy.qualities.find((q) => q.id === quality)
+          ?.name ?? "";
       const who = f.contest.judgeCast;
-      this.game.content.scripts.add([
-        {
-          id: 'dialogue.festival.contest.offer',
-          mode: 'dialogue',
-          steps: [
-            ...(who ? [{ op: 'show', character: who, slot: 'right', emotion: 'mood' }] : []),
-            { op: 'say', character: who ?? null, text: `${item.name}, качество «${qName}». Выставляете? Принимаю только один экспонат.` },
-            {
-              op: 'choice',
-              options: [
-                { text: `Выставить: ${item.name} (${qName})`, effects: [{ action: 'contestSubmit', args: { festival: festivalId } }], goto: 'ok' },
-                { text: 'Подумаю ещё', goto: 'end' },
-              ],
-            },
-            { op: 'label', name: 'ok' },
-            { op: 'say', character: who ?? null, text: 'Записал. Итоги — в четыре, у этого же стола. Не опаздывайте.', emotion: 'happy' },
-            { op: 'label', name: 'end' },
-          ],
-        } as never,
-      ]);
-      await this.runDialogue('dialogue.festival.contest.offer');
+      this.game.content.scripts.put({
+        id: "dialogue.festival.contest.offer",
+        mode: "dialogue",
+        steps: [
+          ...(who
+            ? [{ op: "show", character: who, slot: "right", emotion: "mood" }]
+            : []),
+          {
+            op: "say",
+            character: who ?? null,
+            text: `${item.name}, качество «${qName}». Выставляете? Принимаю только один экспонат.`,
+          },
+          {
+            op: "choice",
+            options: [
+              {
+                text: `Выставить: ${item.name} (${qName})`,
+                effects: [
+                  { action: "contestSubmit", args: { festival: festivalId } },
+                ],
+                goto: "ok",
+              },
+              { text: "Подумаю ещё", goto: "end" },
+            ],
+          },
+          { op: "label", name: "ok" },
+          {
+            op: "say",
+            character: who ?? null,
+            text: "Записал. Итоги — в четыре, у этого же стола. Не опаздывайте.",
+            emotion: "happy",
+          },
+          { op: "label", name: "end" },
+        ],
+      } as never);
+      await this.runDialogue("dialogue.festival.contest.offer");
       return;
     }
     await this.runDialogue(f.contest.script);
@@ -636,37 +924,53 @@ export class WorldScene implements Scene {
     const slot = inv.slots[inv.selected];
     if (!slot) return;
     const r = this.sys.events.submit(festivalId, slot.itemId, qualityOf(slot));
-    if ('error' in r) return;
+    if ("error" in r) return;
     inv.removeAt(inv.selected, 1);
     this.hud.renderToolbar();
-    this.game.toast('Экспонат принят');
+    this.game.toast("Экспонат принят");
   }
 
   private keeperPresent(shopId: string): boolean {
     const shop = this.sys.shops.get(shopId);
     if (!shop) return false;
     if (!shop.keeper) return true;
-    return this.sys.npcs.isAt(shop.keeper, shop.keeperNode ?? '');
+    return this.sys.npcs.isAt(shop.keeper, shop.keeperNode ?? "");
   }
 
   private openShopPanel(shopId: string): void {
     const s = this.session;
-    if (!this.sys.shops.isOpenAt(shopId, s.clock.displayMinute, s.calendar.weekday)) {
-      void this.runDialogue('dialogue.shop.closed');
+    if (
+      !this.sys.shops.isOpenAt(
+        shopId,
+        s.clock.displayMinute,
+        s.calendar.weekday,
+      )
+    ) {
+      void this.runDialogue("dialogue.shop.closed");
       return;
     }
     if (!this.keeperPresent(shopId)) {
-      void this.runDialogue('dialogue.shop.keeper_away');
+      void this.runDialogue("dialogue.shop.keeper_away");
       return;
     }
-    this.openPanel((close) => openShop(this.game, shopId, () => this.keeperPresent(shopId), close, () => this.hud.renderToolbar()));
+    this.openPanel((close) =>
+      openShop(
+        this.game,
+        shopId,
+        () => this.keeperPresent(shopId),
+        close,
+        () => this.hud.renderToolbar(),
+      ),
+    );
   }
 
   private async readMail(): Promise<boolean> {
     const letter = this.sys.unreadMail()[0];
     if (!letter) return false;
-    void this.game.audio.playSfx('sfx.mailbox');
-    await new Promise<void>((resolve) => this.openPanel((close) => openLetter(this.game, letter, close), resolve));
+    void this.game.audio.playSfx("sfx.mailbox");
+    await new Promise<void>((resolve) =>
+      this.openPanel((close) => openLetter(this.game, letter, close), resolve),
+    );
     this.sys.readMail(letter.id);
     this.refreshMailbox();
     this.hud.refreshQuests();
@@ -677,7 +981,7 @@ export class WorldScene implements Scene {
   private refreshMailbox(): void {
     const unread = this.sys.unreadMail().length > 0;
     for (const e of this.entities.byMap(this.map.id)) {
-      if (!e.def.tags?.includes('mail')) continue;
+      if (!e.def.tags?.includes("mail")) continue;
       const view = this.entityViews.get(e.id) as Sprite | undefined;
       const frames = this.game.assets.frames(e.def.sprite);
       if (view && frames.length > 1) view.texture = frames[unread ? 1 : 0];
@@ -691,23 +995,27 @@ export class WorldScene implements Scene {
     this.fx.clear();
     this.lights.clear();
     this.cancelAuto();
-    this.sys.reservations.releaseActor('player');
+    this.sys.reservations.releaseActor("player");
   }
 
   /** Переход: блок ввода → затемнение → загрузка → безопасная позиция → камера → появление. */
-  async transition(mapId: string, spawn: string, facing?: FacingDirection): Promise<void> {
-    if (this.modal === 'transition') return;
+  async transition(
+    mapId: string,
+    spawn: string,
+    facing?: FacingDirection,
+  ): Promise<void> {
+    if (this.modal === "transition") return;
     if (!this.game.content.index.maps[mapId]) {
       console.warn(`[World] переход на незарегистрированную карту ${mapId}`);
       return;
     }
     const s = this.session;
-    this.modal = 'transition';
-    this.player.state.force('transition');
+    this.modal = "transition";
+    this.player.state.force("transition");
     this.game.input.reset();
     this.hud.setPrompt(null);
     try {
-      await this.game.fade('black', 300);
+      await this.game.fade("black", 300);
       this.unloadMap();
       s.mapId = mapId;
       s.pendingSpawn = spawn;
@@ -715,15 +1023,15 @@ export class WorldScene implements Scene {
       this.placePlayer();
       if (facing) this.player.face(facing);
       this.camera.centerOn(this.player.motor.x, this.player.motor.y);
-      if (mapId === HOME_MAP && !s.world.getFlag('house.entered')) {
-        s.world.setFlag('house.entered', true);
+      if (mapId === HOME_MAP && !s.world.getFlag("house.entered")) {
+        s.world.setFlag("house.entered", true);
         this.sys.evaluateUnlocks();
       }
       this.hud.refreshQuests();
-      await this.game.fade('clear', 300);
+      await this.game.fade("clear", 300);
     } finally {
       this.player.state.finish();
-      this.modal = 'none';
+      this.modal = "none";
     }
   }
 
@@ -733,8 +1041,10 @@ export class WorldScene implements Scene {
     const frames = assets.frames(e.def.sprite);
     let frame = 0;
     const tags = e.def.tags ?? [];
-    if (frames.length === 4 && tags.some((tg) => SEASONAL_TAGS.includes(tg))) frame = this.session.calendar.seasonIndex;
-    else if (frames.length > 1 && tags.includes('debris')) frame = hashString(e.id) % frames.length;
+    if (frames.length === 4 && tags.some((tg) => SEASONAL_TAGS.includes(tg)))
+      frame = this.session.calendar.seasonIndex;
+    else if (frames.length > 1 && tags.includes("debris"))
+      frame = hashString(e.id) % frames.length;
     const sprite = new Sprite(frames[frame]);
     sprite.anchor.set(entry.anchor[0], entry.anchor[1]);
     sprite.width = entry.frameWidth;
@@ -748,16 +1058,21 @@ export class WorldScene implements Scene {
   private placePlayer(): void {
     const s = this.session;
     if (s.pendingSpawn) {
-      const special = s.pendingSpawn === 'bed' ? this.bedWakePoint() : null;
+      const special = s.pendingSpawn === "bed" ? this.bedWakePoint() : null;
       const zone = special ? null : findZone(this.map, s.pendingSpawn);
       if (special) {
         s.position = special.point;
         s.facing = special.facing;
       } else if (zone) {
-        s.position = { x: zone.box.x + zone.box.w / 2, y: zone.box.y + zone.box.h / 2 };
-        s.facing = zone.facing ?? 'down';
+        s.position = {
+          x: zone.box.x + zone.box.w / 2,
+          y: zone.box.y + zone.box.h / 2,
+        };
+        s.facing = zone.facing ?? "down";
       } else {
-        console.warn(`Точка появления ${s.pendingSpawn} не найдена на карте ${this.map.id}`);
+        console.warn(
+          `Точка появления ${s.pendingSpawn} не найдена на карте ${this.map.id}`,
+        );
       }
       s.pendingSpawn = null;
     }
@@ -769,15 +1084,21 @@ export class WorldScene implements Scene {
 
   /** Утро: персонаж просыпается у своей кровати (если она есть). */
   private bedWakePoint(): { point: Point; facing: FacingDirection } | null {
-    const bed = this.sys.building.onMap(this.map.id).find((p) => this.sys.building.definition(p.furnitureId)?.function?.type === 'bed');
+    const bed = this.sys.building
+      .onMap(this.map.id)
+      .find(
+        (p) =>
+          this.sys.building.definition(p.furnitureId)?.function?.type === "bed",
+      );
     if (!bed) return null;
     const slot = this.sys.building.worldSlots(bed)[0];
     const point = slot?.approaches.find((a) => this.nav.canStand(a));
-    return point ? { point, facing: 'down' } : null;
+    return point ? { point, facing: "down" } : null;
   }
 
   private findSafePosition(x: number, y: number): Point {
-    const fits = (px: number, py: number) => !this.collisions.isBlocked(this.player.motor.colliderAt(px, py));
+    const fits = (px: number, py: number) =>
+      !this.collisions.isBlocked(this.player.motor.colliderAt(px, py));
     if (fits(x, y)) return { x, y };
     for (let r = 2; r < 96; r += 2) {
       for (let a = 0; a < 16; a++) {
@@ -797,30 +1118,31 @@ export class WorldScene implements Scene {
     this.time += dt;
     this.fx.update(dt);
 
-    if (this.modal === 'none') {
+    if (this.modal === "none") {
       void this.checkChapters();
-      if (input.consume('menu')) return this.openPause();
-      if (input.consume('build')) return void this.enterBuild();
-      if (input.consume('inventory')) return this.onHudButton('inventory');
-      if (input.consume('journal')) return this.onHudButton('journal');
-      if (input.consume('map')) return this.onHudButton('map');
-      if (input.consume('debugMode')) return this.openDebugMode();
+      if (input.consume("menu")) return this.openPause();
+      if (input.consume("build")) return void this.enterBuild();
+      if (input.consume("inventory")) return this.onHudButton("inventory");
+      if (input.consume("journal")) return this.onHudButton("journal");
+      if (input.consume("map")) return this.onHudButton("map");
+      if (input.consume("debugMode")) return this.openDebugMode();
     }
-    if (this.modal !== 'none') {
+    if (this.modal !== "none") {
       this.player.intent = { x: 0, y: 0 };
       this.player.fixedUpdate(dt);
       return;
     }
 
     s.playTimeMs += dt * 1000;
-    for (let i = 1; i <= 12; i++) if (input.consume(`hotbar${i}`)) this.selectSlot(i - 1);
+    for (let i = 1; i <= 12; i++)
+      if (input.consume(`hotbar${i}`)) this.selectSlot(i - 1);
 
     // Движение: ручное управление всегда главнее автоматического маршрута.
     const manual = input.moveVector();
     const manualActive = Math.hypot(manual.x, manual.y) > 0.01;
     if (manualActive && this.auto) this.cancelAuto();
-    this.player.motor.altMode = input.isHeld('walk');
-    this.player.motor.speedMultiplier = this.sys.effects.value('speed', 1);
+    this.player.motor.altMode = input.isHeld("walk");
+    this.player.motor.speedMultiplier = this.sys.effects.value("speed", 1);
     if (this.auto && !manualActive) {
       const pos = { x: this.player.motor.x, y: this.player.motor.y };
       const dir = this.auto.follower.intent(pos, dt, this.player.motor.speed);
@@ -836,7 +1158,8 @@ export class WorldScene implements Scene {
     s.clock.update(dt * 1000);
     // Жители: расписание идёт вместе с часами; на карте игрока — настоящее движение.
     for (const ev of this.sys.npcs.update(dt, s.clock.displayMinute)) {
-      if (ev.type === 'door' && this.sys.npcs.state(ev.id)?.map === this.map.id) void this.game.audio.playSfx('sfx.door');
+      if (ev.type === "door" && this.sys.npcs.state(ev.id)?.map === this.map.id)
+        void this.game.audio.playSfx("sfx.door");
     }
     this.npcs.fixedUpdate(dt, this.nav, this.map.id, this.collisions);
     this.npcs.sync(this.map.id, this.collisions);
@@ -847,12 +1170,14 @@ export class WorldScene implements Scene {
     this.interactables = this.collectInteractables();
     this.target = this.findTarget();
     const now = this.time * 1000;
-    if (input.consume('interact') && this.time >= this.interactCooldownUntil) this.actionBuffer.push('interact', now);
-    if (input.consume('use')) this.actionBuffer.push('use', now);
+    if (input.consume("interact") && this.time >= this.interactCooldownUntil)
+      this.actionBuffer.push("interact", now);
+    if (input.consume("use")) this.actionBuffer.push("use", now);
     if (!this.player.busy && this.player.state.rules.canAct) {
       const action = this.actionBuffer.take(now);
-      if (action === 'interact' && this.target) void this.runInteractable(this.target);
-      else if (action === 'use') void this.useSelected();
+      if (action === "interact" && this.target)
+        void this.runInteractable(this.target);
+      else if (action === "use") void this.useSelected();
     }
     this.updatePrompt();
     this.updateAmbient(dt);
@@ -861,8 +1186,8 @@ export class WorldScene implements Scene {
   private onClockTick(minute: number): void {
     const sys = this.sys;
     const regen = sys.effects.tick(10);
-    if (regen.health) sys.stats.restore('health', regen.health);
-    if (regen.mana) sys.stats.restore('mana', regen.mana);
+    if (regen.health) sys.stats.restore("health", regen.health);
+    if (regen.mana) sys.stats.restore("mana", regen.mana);
     sys.magic.tick(10);
     if (minute % 60 === 0) sys.evaluateUnlocks();
     this.hud.update(this.lighting.phaseAt(this.session.clock.displayMinute));
@@ -871,20 +1196,30 @@ export class WorldScene implements Scene {
   private checkZones(): void {
     const box = this.player.motor.colliderAt();
     let inExit: MapZone | null = null;
-    for (const z of this.map.zones) if (z.type === 'exit' && boxesOverlap(box, z.box)) inExit = z;
+    for (const z of this.map.zones)
+      if (z.type === "exit" && boxesOverlap(box, z.box)) inExit = z;
     if (!inExit) {
       this.lastSafe = { x: this.player.motor.x, y: this.player.motor.y };
       return;
     }
     const target = inExit.target;
-    const allowed = !inExit.condition || Boolean(this.session.world.getFlag(inExit.condition));
+    const allowed =
+      !inExit.condition ||
+      Boolean(this.session.world.getFlag(inExit.condition));
     if (target && this.game.content.index.maps[target] && allowed) {
-      void this.transition(target, inExit.spawn ?? 'spawn.house_door', inExit.facing);
+      void this.transition(
+        target,
+        inExit.spawn ?? "spawn.house_door",
+        inExit.facing,
+      );
       return;
     }
     // Цель закрыта — сообщение и шаг назад.
     const back = directionVector(this.player.facing);
-    this.player.motor.teleport(this.lastSafe.x - back.x * 4, this.lastSafe.y - back.y * 4);
+    this.player.motor.teleport(
+      this.lastSafe.x - back.x * 4,
+      this.lastSafe.y - back.y * 4,
+    );
     this.cancelAuto();
     this.game.input.reset();
     if (inExit.script) void this.runDialogue(inExit.script);
@@ -900,7 +1235,9 @@ export class WorldScene implements Scene {
       const off = def.offset ?? [0, 0];
       const p = { x: e.x + off[0], y: e.y + off[1] };
       const view = this.entityViews.get(e.id);
-      const bounds = view ? spriteBounds(view) : { x: p.x - 8, y: p.y - 16, w: 16, h: 16 };
+      const bounds = view
+        ? spriteBounds(view)
+        : { x: p.x - 8, y: p.y - 16, w: 16, h: 16 };
       list.push({
         key: e.id,
         prompt: def.prompt,
@@ -922,7 +1259,7 @@ export class WorldScene implements Scene {
       const fp = b.orientationDef(p).footprint;
       const area = { x: p.tx * 16, y: p.ty * 16, w: fp.w * 16, h: fp.h * 16 };
       for (const slot of b.worldSlots(p)) {
-        if (!this.sys.reservations.isFree(p.uid, slot.id, 'player')) continue;
+        if (!this.sys.reservations.isFree(p.uid, slot.id, "player")) continue;
         list.push({
           key: `${p.uid}#${slot.id}`,
           prompt: this.slotPrompt(p, slot),
@@ -941,18 +1278,18 @@ export class WorldScene implements Scene {
 
   private slotPrompt(p: PlacedFurniture, slot: WorldSlot): string {
     switch (slot.action) {
-      case 'sit':
-        return 'Сесть';
-      case 'sleep':
-        return 'Лечь спать';
-      case 'open_storage':
-        return 'Открыть сундук';
-      case 'toggle_light':
-        return p.state.on ? 'Выключить свет' : 'Включить свет';
-      case 'toggle_door':
-        return p.state.open ? 'Закрыть дверь' : 'Открыть дверь';
+      case "sit":
+        return "Сесть";
+      case "sleep":
+        return "Лечь спать";
+      case "open_storage":
+        return "Открыть сундук";
+      case "toggle_light":
+        return p.state.on ? "Выключить свет" : "Включить свет";
+      case "toggle_door":
+        return p.state.open ? "Закрыть дверь" : "Открыть дверь";
       default:
-        return 'Осмотреть';
+        return "Осмотреть";
     }
   }
 
@@ -962,7 +1299,10 @@ export class WorldScene implements Scene {
     const m = this.player.motor;
     const dir = directionVector(m.facing);
     const feet = { x: m.x, y: m.y - 3 };
-    const probe = { x: feet.x + dir.x * reach * 0.6, y: feet.y + dir.y * reach * 0.6 };
+    const probe = {
+      x: feet.x + dir.x * reach * 0.6,
+      y: feet.y + dir.y * reach * 0.6,
+    };
     let best: Interactable | null = null;
     let bestD = Infinity;
     for (const it of this.interactables) {
@@ -971,7 +1311,14 @@ export class WorldScene implements Scene {
       if (d > reach * 0.75) continue;
       const toObj = { x: c.x - feet.x, y: c.y - feet.y };
       if (toObj.x * dir.x + toObj.y * dir.y < -4) continue;
-      if (!this.collisions.segmentClear(feet, closestPoint(it.area, feet), it.ignore)) continue; // не через стену
+      if (
+        !this.collisions.segmentClear(
+          feet,
+          closestPoint(it.area, feet),
+          it.ignore,
+        )
+      )
+        continue; // не через стену
       if (d < bestD) {
         bestD = d;
         best = it;
@@ -982,10 +1329,21 @@ export class WorldScene implements Scene {
 
   private async runInteractable(it: Interactable): Promise<void> {
     if (it.facing === undefined) {
-      const c = closestPoint(it.area, { x: this.player.motor.x, y: this.player.motor.y });
+      const c = closestPoint(it.area, {
+        x: this.player.motor.x,
+        y: this.player.motor.y,
+      });
       const dx = c.x - this.player.motor.x;
       const dy = c.y - this.player.motor.y;
-      this.player.face(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down');
+      this.player.face(
+        Math.abs(dx) > Math.abs(dy)
+          ? dx < 0
+            ? "left"
+            : "right"
+          : dy < 0
+            ? "up"
+            : "down",
+      );
     }
     await it.run();
   }
@@ -1007,16 +1365,27 @@ export class WorldScene implements Scene {
       if (!best || len < best.len) best = { path, len };
     }
     if (!best) {
-      this.game.toast('Сюда не подойти');
+      this.game.toast("Сюда не подойти");
       return;
     }
     this.startAuto(best.path, () => {
       if (it.facing) this.player.face(it.facing);
       else {
-        const c = closestPoint(it.area, { x: this.player.motor.x, y: this.player.motor.y });
+        const c = closestPoint(it.area, {
+          x: this.player.motor.x,
+          y: this.player.motor.y,
+        });
         const dx = c.x - this.player.motor.x;
         const dy = c.y - this.player.motor.y;
-        this.player.face(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down');
+        this.player.face(
+          Math.abs(dx) > Math.abs(dy)
+            ? dx < 0
+              ? "left"
+              : "right"
+            : dy < 0
+              ? "up"
+              : "down",
+        );
       }
       void this.runInteractable(it);
     });
@@ -1024,9 +1393,15 @@ export class WorldScene implements Scene {
 
   private startAuto(path: Point[], onArrive?: () => void): void {
     if (!this.player.state.rules.canMove) return;
-    this.auto = { follower: new PathFollower(path, this.game.content.character.movement.autoMoveArriveRadius), onArrive };
+    this.auto = {
+      follower: new PathFollower(
+        path,
+        this.game.content.character.movement.autoMoveArriveRadius,
+      ),
+      onArrive,
+    };
     this.player.clearPose();
-    this.player.state.enter('autoMoving');
+    this.player.state.enter("autoMoving");
   }
 
   /** Застряли: если цель рядом — считаем, что пришли; иначе один раз пересчитываем путь. */
@@ -1041,16 +1416,23 @@ export class WorldScene implements Scene {
     const path = auto.retried ? null : this.nav.findPath(pos, dest);
     if (!path) {
       this.cancelAuto();
-      this.game.toast('Сюда не пройти');
+      this.game.toast("Сюда не пройти");
       return;
     }
-    this.auto = { follower: new PathFollower(path, this.game.content.character.movement.autoMoveArriveRadius), onArrive: auto.onArrive, retried: true };
+    this.auto = {
+      follower: new PathFollower(
+        path,
+        this.game.content.character.movement.autoMoveArriveRadius,
+      ),
+      onArrive: auto.onArrive,
+      retried: true,
+    };
   }
 
   private cancelAuto(): void {
     if (!this.auto) return;
     this.auto = null;
-    if (this.player.state.state === 'autoMoving') this.player.state.finish();
+    if (this.player.state.state === "autoMoving") this.player.state.finish();
   }
 
   private async runEntity(e: Entity): Promise<void> {
@@ -1058,8 +1440,8 @@ export class WorldScene implements Scene {
     if (!def) return;
     if (def.hours) {
       const m = this.session.clock.displayMinute;
-      const [oh, om] = def.hours.open.split(':').map(Number);
-      const [ch, cm] = def.hours.close.split(':').map(Number);
+      const [oh, om] = def.hours.open.split(":").map(Number);
+      const [ch, cm] = def.hours.close.split(":").map(Number);
       if (m < oh * 60 + om || m >= ch * 60 + cm) {
         await this.runDialogue(def.hours.closedScript);
         return;
@@ -1069,96 +1451,132 @@ export class WorldScene implements Scene {
       await this.transition(def.transition.map, def.transition.spawn);
       return;
     }
-    if (def.action === 'open_shipping') {
-      await this.player.playAction({ clip: 'interact' });
-      this.openPanel((close) => openShipping(this.game, close, () => this.hud.renderToolbar()));
+    if (def.action === "open_shipping") {
+      await this.player.playAction({ clip: "interact" });
+      this.openPanel((close) =>
+        openShipping(this.game, close, () => this.hud.renderToolbar()),
+      );
       return;
     }
-    if (def.action === 'open_shop') {
+    if (def.action === "open_shop") {
       // У прилавка говорим с продавцом: в разговоре есть «Покажи товары».
-      const shopId = def.args?.shop ?? '';
+      const shopId = def.args?.shop ?? "";
       const shop = this.sys.shops.get(shopId);
-      if (shop?.keeper && this.keeperPresent(shopId) && this.sys.shops.isOpenAt(shopId, this.session.clock.displayMinute, this.session.calendar.weekday)) await this.talkTo(shop.keeper);
+      if (
+        shop?.keeper &&
+        this.keeperPresent(shopId) &&
+        this.sys.shops.isOpenAt(
+          shopId,
+          this.session.clock.displayMinute,
+          this.session.calendar.weekday,
+        )
+      )
+        await this.talkTo(shop.keeper);
       else this.openShopPanel(shopId);
       return;
     }
-    if (def.action === 'festival_contest') {
-      await this.contestInteract(String(def.args?.festival ?? ''));
+    if (def.action === "festival_contest") {
+      await this.contestInteract(String(def.args?.festival ?? ""));
       return;
     }
-    if (def.action === 'read_mail') {
-      await this.player.playAction({ clip: 'interact' });
+    if (def.action === "read_mail") {
+      await this.player.playAction({ clip: "interact" });
       if (await this.readMail()) return;
       if (def.script) await this.runDialogue(def.script);
       return;
     }
-    await this.player.playAction({ clip: 'interact' });
+    await this.player.playAction({ clip: "interact" });
     if (def.script) await this.runDialogue(def.script);
   }
 
-  private async runFurniture(p: PlacedFurniture, slot: WorldSlot): Promise<void> {
+  private async runFurniture(
+    p: PlacedFurniture,
+    slot: WorldSlot,
+  ): Promise<void> {
     const b = this.sys.building;
     const res = this.sys.reservations;
     const world = this.session.world;
     switch (slot.action) {
-      case 'sit': {
-        if (!res.reserve(p.uid, slot.id, 'player') || !slot.position) return;
-        const standUp = slot.approaches.find((a) => this.nav.canStand(a)) ?? { x: this.player.motor.x, y: this.player.motor.y };
-        this.player.motor.teleport(slot.position.x, slot.position.y, slot.facing);
-        this.player.holdPose('sit', 'sitting', slot.facing, () => {
-          res.release(p.uid, slot.id, 'player');
+      case "sit": {
+        if (!res.reserve(p.uid, slot.id, "player") || !slot.position) return;
+        const standUp = slot.approaches.find((a) => this.nav.canStand(a)) ?? {
+          x: this.player.motor.x,
+          y: this.player.motor.y,
+        };
+        this.player.motor.teleport(
+          slot.position.x,
+          slot.position.y,
+          slot.facing,
+        );
+        this.player.holdPose("sit", "sitting", slot.facing, () => {
+          res.release(p.uid, slot.id, "player");
           this.player.motor.teleport(standUp.x, standUp.y);
         });
-        world.setFlag('furniture.sat', true);
+        world.setFlag("furniture.sat", true);
         return;
       }
-      case 'sleep': {
-        if (!res.reserve(p.uid, slot.id, 'player')) return;
-        await this.runDialogue('dialogue.bed.sleep');
+      case "sleep": {
+        if (!res.reserve(p.uid, slot.id, "player")) return;
+        await this.runDialogue("dialogue.bed.sleep");
         if (!this.pendingSleep) {
-          res.release(p.uid, slot.id, 'player');
+          res.release(p.uid, slot.id, "player");
           return;
         }
         this.pendingSleep = false;
-        if (slot.position) this.player.motor.teleport(slot.position.x, slot.position.y);
-        this.player.holdPose('sleep', 'sleeping', slot.facing, () => res.release(p.uid, slot.id, 'player'));
+        if (slot.position)
+          this.player.motor.teleport(slot.position.x, slot.position.y);
+        this.player.holdPose("sleep", "sleeping", slot.facing, () =>
+          res.release(p.uid, slot.id, "player"),
+        );
         await sleep(400);
-        await this.endDay('sleep');
+        await this.endDay("sleep");
         return;
       }
-      case 'open_storage': {
+      case "open_storage": {
         const storage = b.storage(p.uid);
-        if (!storage || !res.reserve(p.uid, slot.id, 'player')) return;
-        await this.player.playAction({ clip: 'interact', facing: slot.facing, onEvent: (ev) => ev === 'item_attach' && b.setState(p.uid, { open: true }) });
-        void this.game.audio.playSfx('sfx.chest_open');
+        if (!storage || !res.reserve(p.uid, slot.id, "player")) return;
+        await this.player.playAction({
+          clip: "interact",
+          facing: slot.facing,
+          onEvent: (ev) =>
+            ev === "item_attach" && b.setState(p.uid, { open: true }),
+        });
+        void this.game.audio.playSfx("sfx.chest_open");
         this.furniture.rebuild(this.map.id, this.collisions);
-        world.setFlag('furniture.storage_opened', true);
+        world.setFlag("furniture.storage_opened", true);
         this.hud.refreshQuests();
         this.openPanel(
-          (close) => openChest(this.game, b.definition(p.furnitureId)!.name, storage, close, () => this.hud.renderToolbar()),
+          (close) =>
+            openChest(
+              this.game,
+              b.definition(p.furnitureId)!.name,
+              storage,
+              close,
+              () => this.hud.renderToolbar(),
+            ),
           () => {
             b.setState(p.uid, { open: false });
-            res.release(p.uid, slot.id, 'player');
+            res.release(p.uid, slot.id, "player");
             this.furniture.rebuild(this.map.id, this.collisions);
           },
         );
         return;
       }
-      case 'toggle_light':
-      case 'toggle_door': {
+      case "toggle_light":
+      case "toggle_door": {
         // Переключение происходит на событии анимации, а не в момент нажатия.
         await this.player.playAction({
-          clip: 'interact',
+          clip: "interact",
           facing: slot.facing,
           onEvent: (ev) => {
-            if (ev !== 'item_attach') return;
-            if (slot.action === 'toggle_light') {
+            if (ev !== "item_attach") return;
+            if (slot.action === "toggle_light") {
               b.setState(p.uid, { on: !p.state.on });
-              world.setFlag('furniture.light_toggled', true);
-              void this.game.audio.playSfx('sfx.lamp_toggle');
+              world.setFlag("furniture.light_toggled", true);
+              void this.game.audio.playSfx("sfx.lamp_toggle");
             } else {
               b.setState(p.uid, { open: !p.state.open });
-              void this.game.audio.playSfx('sfx.door');
+              void this.game.audio.playSfx("sfx.door");
             }
             this.furniture.rebuild(this.map.id, this.collisions);
             this.nav.invalidate();
@@ -1168,8 +1586,8 @@ export class WorldScene implements Scene {
         return;
       }
       default:
-        await this.player.playAction({ clip: 'interact', facing: slot.facing });
-        await this.runDialogue('dialogue.table.inspect');
+        await this.player.playAction({ clip: "interact", facing: slot.facing });
+        await this.runDialogue("dialogue.table.inspect");
     }
   }
 
@@ -1186,7 +1604,8 @@ export class WorldScene implements Scene {
     const item = this.selectedItem();
     const use = item?.use;
     if (!item || !use) {
-      if (item?.category === 'furniture' || item?.category === 'decor') this.game.toast('Мебель и декор ставятся в режиме строительства (B)');
+      if (item?.category === "furniture" || item?.category === "decor")
+        this.game.toast("Мебель и декор ставятся в режиме строительства (B)");
       return;
     }
     const sys = this.sys;
@@ -1194,20 +1613,28 @@ export class WorldScene implements Scene {
       await this.farm.use(item, this.session.inventory.selected);
       return;
     }
-    if (use.type === 'consume') {
+    if (use.type === "consume") {
       await this.player.playAction({
         clip: use.clip,
         onEvent: (ev) => {
-          if (ev !== 'item_attach') return;
+          if (ev !== "item_attach") return;
           if (!this.session.inventory.remove(item.id, 1)) return;
-          for (const [stat, v] of Object.entries(use.restore ?? {})) sys.stats.restore(stat as 'energy', v ?? 0);
+          for (const [stat, v] of Object.entries(use.restore ?? {}))
+            sys.stats.restore(stat as "energy", v ?? 0);
           if (use.effect) {
             sys.effects.apply(use.effect, item.id);
-            this.fx.spawn('fx.status.sparkle', this.player.motor.x, this.player.motor.y - 30, { life: 0.6, z: this.player.motor.y + 1 });
-            this.game.toast(`${item.name}: ${sys.effects.definition(use.effect)?.name ?? ''}`);
+            this.fx.spawn(
+              "fx.status.sparkle",
+              this.player.motor.x,
+              this.player.motor.y - 30,
+              { life: 0.6, z: this.player.motor.y + 1 },
+            );
+            this.game.toast(
+              `${item.name}: ${sys.effects.definition(use.effect)?.name ?? ""}`,
+            );
           }
-          void this.game.audio.playSfx('sfx.eat');
-          this.session.world.setFlag('item.consumed_any', true);
+          void this.game.audio.playSfx("sfx.eat");
+          this.session.world.setFlag("item.consumed_any", true);
           this.hud.renderToolbar();
           this.hud.updateStats();
         },
@@ -1215,9 +1642,12 @@ export class WorldScene implements Scene {
       return;
     }
     // Инструмент: энергия тратится на работу, а не на ходьбу.
-    const cost = Math.max(0, Math.round((use.energy ?? 0) * sys.effects.value('energyCost', 1)));
-    if (sys.stats.get('energy') < cost) {
-      this.game.toast('Нет сил. Нужно отдохнуть или перекусить.');
+    const cost = Math.max(
+      0,
+      Math.round((use.energy ?? 0) * sys.effects.value("energyCost", 1)),
+    );
+    if (sys.stats.get("energy") < cost) {
+      this.game.toast("Нет сил. Нужно отдохнуть или перекусить.");
       return;
     }
     const view = this.player.view;
@@ -1225,21 +1655,25 @@ export class WorldScene implements Scene {
     let applied = false;
     await this.player.playAction({
       clip: use.clip,
-      state: 'usingTool',
+      state: "usingTool",
       onEvent: (ev) => {
-        if (applied || (ev !== 'tool_impact' && ev !== 'water_release')) return;
+        if (applied || (ev !== "tool_impact" && ev !== "water_release")) return;
         applied = true; // ровно одно применение за взмах
-        sys.stats.spend('energy', cost);
+        sys.stats.spend("energy", cost);
         const front = this.frontBox(12);
-        if (ev === 'water_release') {
-          this.fx.spawn('fx.water.pour', front.x + 8, front.y + 6, { life: 0.5 });
-          void this.game.audio.playSfx('sfx.water_pour');
+        if (ev === "water_release") {
+          this.fx.spawn("fx.water.pour", front.x + 8, front.y + 6, {
+            life: 0.5,
+          });
+          void this.game.audio.playSfx("sfx.water_pour");
         } else {
-          this.fx.spawn('fx.tool.impact', front.x + 8, front.y + 6, { life: 0.4 });
+          this.fx.spawn("fx.tool.impact", front.x + 8, front.y + 6, {
+            life: 0.4,
+          });
           this.hitDebris(item, front);
         }
         if (use.skill) sys.skills.addXp(use.skill, use.xp ?? 1);
-        this.session.world.setFlag('tool.used', true);
+        this.session.world.setFlag("tool.used", true);
         this.hud.updateStats();
       },
     });
@@ -1249,7 +1683,12 @@ export class WorldScene implements Scene {
   private frontBox(dist: number): Box {
     const m = this.player.motor;
     const d = directionVector(m.facing);
-    return { x: m.x + d.x * dist - 8, y: m.y - 6 + d.y * dist - 6, w: 16, h: 12 };
+    return {
+      x: m.x + d.x * dist - 8,
+      y: m.y - 6 + d.y * dist - 6,
+      w: 16,
+      h: 12,
+    };
   }
 
   private hitDebris(item: ItemDefinition, front: Box): void {
@@ -1273,16 +1712,28 @@ export class WorldScene implements Scene {
     if (reward) {
       const left = this.session.inventory.add(reward[0], reward[1]);
       const name = this.game.content.item(reward[0])?.name ?? reward[0];
-      this.game.toast(left ? 'Сумка полна' : `+${reward[1] - left} ${name}`);
+      this.game.toast(left ? "Сумка полна" : `+${reward[1] - left} ${name}`);
       this.hud.renderToolbar();
     }
     const bonus = use.bonusYield?.[hit.def.id];
-    if (bonus && hashRoll(this.sys.weather.seed, `bonus|${hit.id}`) < bonus[2] && this.session.inventory.add(bonus[0], bonus[1]) === 0) {
-      this.game.toast(`Находка: ${this.game.content.item(bonus[0])?.name ?? bonus[0]}`);
+    if (
+      bonus &&
+      hashRoll(this.sys.weather.seed, `bonus|${hit.id}`) < bonus[2] &&
+      this.session.inventory.add(bonus[0], bonus[1]) === 0
+    ) {
+      this.game.toast(
+        `Находка: ${this.game.content.item(bonus[0])?.name ?? bonus[0]}`,
+      );
       this.hud.renderToolbar();
     }
-    world.incrementFlag('debris.cleared');
-    void this.game.audio.playSfx(hit.def.tags?.includes('breakable') ? 'sfx.tool_mine' : hit.def.tags?.includes('cuttable') ? 'sfx.tool_cut' : 'sfx.tool_chop');
+    world.incrementFlag("debris.cleared");
+    void this.game.audio.playSfx(
+      hit.def.tags?.includes("breakable")
+        ? "sfx.tool_mine"
+        : hit.def.tags?.includes("cuttable")
+          ? "sfx.tool_cut"
+          : "sfx.tool_chop",
+    );
     this.hud.refreshQuests();
   }
 
@@ -1292,14 +1743,14 @@ export class WorldScene implements Scene {
     const check = magic.canCast(id);
     if (!check.ok) {
       const reasons: Record<string, string> = {
-        locked: 'заклинание не открыто',
-        mana: 'не хватает маны',
-        cooldown: 'перезарядка',
-        level: 'мал уровень школы',
-        condition: 'условия не выполнены',
-        planned: 'запланировано на следующих этапах',
-        not_implemented: 'нет обработчика эффекта',
-        unknown: 'неизвестное заклинание',
+        locked: "заклинание не открыто",
+        mana: "не хватает маны",
+        cooldown: "перезарядка",
+        level: "мал уровень школы",
+        condition: "условия не выполнены",
+        planned: "запланировано на следующих этапах",
+        not_implemented: "нет обработчика эффекта",
+        unknown: "неизвестное заклинание",
       };
       this.game.toast(`Нельзя: ${reasons[check.reason]}`);
       return `отказ: ${check.reason}`;
@@ -1308,18 +1759,25 @@ export class WorldScene implements Scene {
     let released = false;
     const ok = await this.player.playAction({
       clip: spell.animation,
-      state: 'casting',
+      state: "casting",
       onEvent: (ev) => {
-        if (ev !== 'spell_release' || released) return;
+        if (ev !== "spell_release" || released) return;
         released = magic.release(id);
         if (released) {
-          this.fx.spawn(spell.vfx, this.player.motor.x, this.player.motor.y - 4, { life: 0.7, z: this.player.motor.y - 1 });
+          this.fx.spawn(
+            spell.vfx,
+            this.player.motor.x,
+            this.player.motor.y - 4,
+            { life: 0.7, z: this.player.motor.y - 1 },
+          );
           void this.game.audio.playSfx(spell.sfx);
         }
       },
     });
     this.hud.updateStats();
-    return ok && released ? `${spell.name}: мана −${spell.manaCost}` : 'прервано';
+    return ok && released
+      ? `${spell.name}: мана −${spell.manaCost}`
+      : "прервано";
   }
 
   // ---------- Указатель: щелчок/касание по миру ----------
@@ -1328,14 +1786,23 @@ export class WorldScene implements Scene {
     const r = this.game.app.canvas.getBoundingClientRect();
     const dx = (clientX - r.left) * this.game.dpr;
     const dy = (clientY - r.top) * this.game.dpr;
-    return { x: (dx - this.worldLayer.x) / this.scale, y: (dy - this.worldLayer.y) / this.scale };
+    return {
+      x: (dx - this.worldLayer.x) / this.scale,
+      y: (dy - this.worldLayer.y) / this.scale,
+    };
   }
 
   private handlePointer(e: PointerEvent): void {
-    if (this.modal !== 'none' || !this.player.state.rules.canMove) return;
+    if (this.modal !== "none" || !this.player.state.rules.canMove) return;
     const p = this.screenToWorld(e.clientX, e.clientY);
     const hit = this.collectInteractables()
-      .filter((it) => p.x >= it.bounds.x && p.x <= it.bounds.x + it.bounds.w && p.y >= it.bounds.y && p.y <= it.bounds.y + it.bounds.h)
+      .filter(
+        (it) =>
+          p.x >= it.bounds.x &&
+          p.x <= it.bounds.x + it.bounds.w &&
+          p.y >= it.bounds.y &&
+          p.y <= it.bounds.y + it.bounds.h,
+      )
       .sort((a, b) => b.bounds.y + b.bounds.h - (a.bounds.y + a.bounds.h))[0];
     if (hit) {
       // Объект рядом и виден — сразу; иначе автоподход.
@@ -1345,21 +1812,40 @@ export class WorldScene implements Scene {
       return;
     }
     const item = this.selectedItem();
-    if (e.pointerType === 'mouse' && e.button === 0 && FarmActionController.kindOf(item)) {
-      void this.farm.use(item!, this.session.inventory.selected, this.cellAt(p));
+    if (
+      e.pointerType === "mouse" &&
+      e.button === 0 &&
+      FarmActionController.kindOf(item)
+    ) {
+      void this.farm.use(
+        item!,
+        this.session.inventory.selected,
+        this.cellAt(p),
+      );
       return;
     }
-    if (e.pointerType === 'mouse' && e.button === 0 && item?.use) {
+    if (e.pointerType === "mouse" && e.button === 0 && item?.use) {
       const dx = p.x - this.player.motor.x;
       const dy = p.y - this.player.motor.y;
-      this.player.face(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down');
-      this.actionBuffer.push('use', this.time * 1000);
+      this.player.face(
+        Math.abs(dx) > Math.abs(dy)
+          ? dx < 0
+            ? "left"
+            : "right"
+          : dy < 0
+            ? "up"
+            : "down",
+      );
+      this.actionBuffer.push("use", this.time * 1000);
       return;
     }
-    const path = this.nav.findPath({ x: this.player.motor.x, y: this.player.motor.y }, p);
+    const path = this.nav.findPath(
+      { x: this.player.motor.x, y: this.player.motor.y },
+      p,
+    );
     if (path) {
       this.startAuto(path);
-      this.fx.spawn('fx.dust', p.x, p.y, { life: 0.3 });
+      this.fx.spawn("fx.dust", p.x, p.y, { life: 0.3 });
     }
   }
 
@@ -1367,33 +1853,46 @@ export class WorldScene implements Scene {
 
   /** Диалог поверх мира: время стоит, персонаж в состоянии dialogue. */
   async runDialogue(scriptId: string): Promise<void> {
-    if ((this.modal !== 'none' && this.modal !== 'transition') || this.runner.isRunning) return;
+    if (
+      (this.modal !== "none" && this.modal !== "transition") ||
+      this.runner.isRunning
+    )
+      return;
     const s = this.session;
     const prevModal = this.modal;
-    this.modal = 'dialogue';
-    s.clock.pause('dialogue');
-    this.player.state.force('dialogue');
+    this.modal = "dialogue";
+    s.clock.pause("dialogue");
+    this.player.state.force("dialogue");
     this.hud.setPrompt(null);
     this.hud.setVisible(false);
     this.touch.el.hidden = true;
     try {
       const ctx = s.scriptContext(async (action, args) => {
-        if (action === 'sleep') this.pendingSleep = true;
-        else if (action === 'openShop' || action === 'gift') this.pendingAction = { action, args };
-        else if (action === 'contestSubmit') this.submitContest(String((args as { festival?: string }).festival ?? ''));
-        else if (action === 'takeItem') {
+        if (action === "sleep") this.pendingSleep = true;
+        else if (action === "openShop" || action === "gift")
+          this.pendingAction = { action, args };
+        else if (action === "contestSubmit")
+          this.submitContest(
+            String((args as { festival?: string }).festival ?? ""),
+          );
+        else if (action === "takeItem") {
           const a = args as { item: string; qty: number };
-          if (!s.inventory.remove(a.item, a.qty)) console.warn('[World] takeItem: не хватает предметов', a);
+          if (!s.inventory.remove(a.item, a.qty))
+            console.warn("[World] takeItem: не хватает предметов", a);
           this.hud.renderToolbar();
         }
       });
-      await this.runner.run(scriptId, new VNPresenter(this.game, 'dialogue', ctx.vars), ctx);
+      await this.runner.run(
+        scriptId,
+        new VNPresenter(this.game, "dialogue", ctx.vars),
+        ctx,
+      );
     } catch (err) {
       console.error(`[World] ошибка диалога ${scriptId}`, err);
     } finally {
-      s.clock.resume('dialogue');
+      s.clock.resume("dialogue");
       this.player.state.finish();
-      this.modal = prevModal === 'transition' ? 'transition' : 'none';
+      this.modal = prevModal === "transition" ? "transition" : "none";
       this.hud.setVisible(true);
       this.touch.el.hidden = false;
       this.game.input.reset();
@@ -1401,11 +1900,12 @@ export class WorldScene implements Scene {
       this.interactCooldownUntil = this.time + 0.25;
     }
     const pending = this.pendingAction;
-    if (pending?.action !== 'gift') this.pendingAction = null;
-    if (pending?.action === 'openShop') this.openShopPanel(String(pending.args?.shop ?? ''));
-    if (this.pendingSleep && scriptId !== 'dialogue.bed.sleep') {
+    if (pending?.action !== "gift") this.pendingAction = null;
+    if (pending?.action === "openShop")
+      this.openShopPanel(String(pending.args?.shop ?? ""));
+    if (this.pendingSleep && scriptId !== "dialogue.bed.sleep") {
       this.pendingSleep = false;
-      await this.endDay('sleep');
+      await this.endDay("sleep");
     }
   }
 
@@ -1417,16 +1917,18 @@ export class WorldScene implements Scene {
   private async morningNotes(report: DayReport | null): Promise<void> {
     if (!report) return;
     if (report.sales && report.sales.total > 0) {
-      void this.game.audio.playSfx('sfx.coins');
+      void this.game.audio.playSfx("sfx.coins");
       await showShippingReport(this.game, report.sales);
       this.hud.updateStats();
     }
     const w = this.sys.weather.definition(report.weather);
-    if (report.rained > 0) this.game.toast(`${w?.label ?? 'Дождь'}: грядки политы`);
-    else if (w && report.weather !== 'sunny') this.game.toast(w.label);
-    if (report.letters.length) this.game.toast('В почтовом ящике письмо');
+    if (report.rained > 0)
+      this.game.toast(`${w?.label ?? "Дождь"}: грядки политы`);
+    else if (w && report.weather !== "sunny") this.game.toast(w.label);
+    if (report.letters.length) this.game.toast("В почтовом ящике письмо");
     for (const n of report.events ?? []) this.game.toast(n);
-    if (report.withered > 0) this.game.toast('Новый сезон: часть растений увяла');
+    if (report.withered > 0)
+      this.game.toast("Новый сезон: часть растений увяла");
   }
 
   // ---------- Погода ----------
@@ -1443,8 +1945,12 @@ export class WorldScene implements Scene {
       return;
     }
     if (!this.weatherSprite) {
-      const frames = this.game.assets.frames(def?.effects[0] ?? 'weather.rain');
-      this.weatherSprite = new TilingSprite({ texture: frames[0], width: 64, height: 64 });
+      const frames = this.game.assets.frames(def?.effects[0] ?? "weather.rain");
+      this.weatherSprite = new TilingSprite({
+        texture: frames[0],
+        width: 64,
+        height: 64,
+      });
       this.weatherSprite.alpha = 0.55;
       this.root.addChild(this.weatherSprite);
     }
@@ -1454,27 +1960,31 @@ export class WorldScene implements Scene {
     ws.height = this.game.deviceHeight;
     ws.tileScale.set(this.scale);
     this.weatherTime += dt;
-    const frames = this.game.assets.frames('weather.rain');
+    const frames = this.game.assets.frames("weather.rain");
     ws.texture = frames[Math.floor(this.weatherTime * 10) % frames.length];
-    ws.tilePosition.set((-this.camera.renderX * this.scale) % (64 * this.scale), (-this.camera.renderY * this.scale + this.weatherTime * 220) % (64 * this.scale));
+    ws.tilePosition.set(
+      (-this.camera.renderX * this.scale) % (64 * this.scale),
+      (-this.camera.renderY * this.scale + this.weatherTime * 220) %
+        (64 * this.scale),
+    );
   }
 
   /** Завершение дня: сон или 02:00. Календарь продвигается ровно один раз. */
-  async endDay(reason: 'sleep' | 'exhausted'): Promise<void> {
+  async endDay(reason: "sleep" | "exhausted"): Promise<void> {
     if (this.dayEnding) return;
     this.dayEnding = true;
     const s = this.session;
     const sys = this.sys;
     try {
-      if (reason === 'exhausted') {
-        while (this.modal !== 'none') await sleep(50);
+      if (reason === "exhausted") {
+        while (this.modal !== "none") await sleep(50);
         await this.runDialogue(this.game.content.index.scripts_daily.exhausted);
       }
-      this.modal = 'transition';
-      s.clock.pause('transition');
-      this.player.state.force('transition');
+      this.modal = "transition";
+      s.clock.pause("transition");
+      this.player.state.force("transition");
       this.cancelAuto();
-      await this.game.fade('black', 700);
+      await this.game.fade("black", 700);
       // Единый процесс завершения дня: продажи, рост, календарь, погода, полив, силы, задания.
       const report = await sys.endDay(reason);
       this.player.clearPose();
@@ -1483,10 +1993,10 @@ export class WorldScene implements Scene {
         s.mapId = HOME_MAP;
         await this.loadMap(HOME_MAP);
       }
-      s.pendingSpawn = 'bed';
+      s.pendingSpawn = "bed";
       this.placePlayer();
       if (!this.bedWakePoint()) {
-        s.pendingSpawn = 'spawn.entry';
+        s.pendingSpawn = "spawn.entry";
         this.placePlayer();
       }
       for (const [id, view] of this.entityViews) {
@@ -1503,36 +2013,45 @@ export class WorldScene implements Scene {
       this.lastReport = report;
       this.hud.update(this.lighting.phaseAt(s.clock.displayMinute));
       this.hud.refreshQuests();
-      const card = h('div', { class: 'day-card', text: t('day.newDay', { season: t(`season.${s.calendar.season}`), day: s.calendar.day }) });
+      const card = h("div", {
+        class: "day-card",
+        text: t("day.newDay", {
+          season: t(`season.${s.calendar.season}`),
+          day: s.calendar.day,
+        }),
+      });
       document.body.append(card);
-      requestAnimationFrame(() => card.classList.add('on'));
+      requestAnimationFrame(() => card.classList.add("on"));
       await this.save(AUTOSAVE_SLOT, false);
       await sleep(900);
-      card.classList.remove('on');
+      card.classList.remove("on");
       setTimeout(() => card.remove(), 600);
       this.camera.centerOn(this.player.motor.x, this.player.motor.y);
-      await this.game.fade('clear', 700);
+      await this.game.fade("clear", 700);
       await this.morningNotes(this.lastReport);
     } finally {
-      s.clock.resume('transition');
+      s.clock.resume("transition");
       this.player.state.finish();
-      this.modal = 'none';
+      this.modal = "none";
       this.dayEnding = false;
     }
   }
 
   // ---------- Меню, панели, строительство, отладка ----------
 
-  private openPanel(build: (close: () => void) => () => void, onClosed?: () => void): void {
-    if (this.modal !== 'none') return;
-    this.modal = 'menu';
-    this.session.clock.pause('menu');
+  private openPanel(
+    build: (close: () => void) => () => void,
+    onClosed?: () => void,
+  ): void {
+    if (this.modal !== "none") return;
+    this.modal = "menu";
+    this.session.clock.pause("menu");
     this.hud.setPrompt(null);
     this.cancelAuto();
     this.closeModal = build(() => {
       this.closeModal = null;
-      this.session.clock.resume('menu');
-      this.modal = 'none';
+      this.session.clock.resume("menu");
+      this.modal = "none";
       this.game.input.reset();
       onClosed?.();
       this.hud.renderToolbar();
@@ -1542,45 +2061,69 @@ export class WorldScene implements Scene {
 
   private onHudButton(b: HudButton): void {
     switch (b) {
-      case 'inventory':
-        return this.openPanel((close) => openInventory(this.game, close, () => this.hud.renderToolbar()));
-      case 'journal':
-        return this.openPanel((close) => openJournal(this.game, close, (id) => setTimeout(() => void this.castSpell(id), 50)));
-      case 'map':
+      case "inventory":
+        return this.openPanel((close) =>
+          openInventory(this.game, close, () => this.hud.renderToolbar()),
+        );
+      case "journal":
+        return this.openPanel((close) =>
+          openJournal(this.game, close, (id) =>
+            setTimeout(() => void this.castSpell(id), 50),
+          ),
+        );
+      case "map":
         return this.openPanel((close) =>
           openModal(
             this.game,
             (c) => {
-              const big = h('canvas', { class: 'hud-minimap-canvas', style: 'width:min(720px,88vw);image-rendering:pixelated' }) as HTMLCanvasElement;
+              const big = h("canvas", {
+                class: "hud-minimap-canvas",
+                style: "width:min(720px,88vw);image-rendering:pixelated",
+              }) as HTMLCanvasElement;
               big.width = this.hud.minimap.width;
               big.height = this.hud.minimap.height;
-              big.getContext('2d')!.drawImage(this.hud.minimap, 0, 0);
-              return h('div', { class: 'panel ornate modal wide' }, h('h2', { text: this.map.name }), big, h('div', { class: 'actions' }, h('button', { class: 'btn small', type: 'button', text: 'Закрыть', onclick: c })));
+              big.getContext("2d")!.drawImage(this.hud.minimap, 0, 0);
+              return h(
+                "div",
+                { class: "panel ornate modal wide" },
+                h("h2", { text: this.map.name }),
+                big,
+                h(
+                  "div",
+                  { class: "actions" },
+                  h("button", {
+                    class: "btn small",
+                    type: "button",
+                    text: "Закрыть",
+                    onclick: c,
+                  }),
+                ),
+              );
             },
             close,
           ),
         );
-      case 'build':
+      case "build":
         return void this.enterBuild();
-      case 'menu':
+      case "menu":
         return this.openPause();
     }
   }
 
   private enterBuild(): void {
-    if (this.modal !== 'none') return;
-    if (!this.sys.hasUnlock('unlock.build_mode')) {
-      this.game.toast('Строительство откроется, когда вы войдёте в дом');
+    if (this.modal !== "none") return;
+    if (!this.sys.hasUnlock("unlock.build_mode")) {
+      this.game.toast("Строительство откроется, когда вы войдёте в дом");
       return;
     }
     if (!this.sys.building.areasOn(this.map.id).length) {
-      this.game.toast('Здесь строить нельзя — зайдите в дом');
+      this.game.toast("Здесь строить нельзя — зайдите в дом");
       return;
     }
-    this.modal = 'build';
+    this.modal = "build";
     this.cancelAuto();
-    this.session.clock.pause('build');
-    this.player.state.force('building');
+    this.session.clock.pause("build");
+    this.player.state.force("building");
     this.hud.setBuildMode(true);
     this.hud.setPrompt(null);
     this.touch.el.hidden = true;
@@ -1588,7 +2131,10 @@ export class WorldScene implements Scene {
       map: this.map,
       worldLayer: this.overlayLayer,
       objectLayer: this.objectLayer,
-      playerCell: () => [Math.floor(this.player.motor.x / 16), Math.floor((this.player.motor.y - 3) / 16)],
+      playerCell: () => [
+        Math.floor(this.player.motor.x / 16),
+        Math.floor((this.player.motor.y - 3) / 16),
+      ],
       screenToWorld: (x, y) => this.screenToWorld(x, y),
       onChanged: () => {
         this.furniture.rebuild(this.map.id, this.collisions);
@@ -1601,11 +2147,11 @@ export class WorldScene implements Scene {
         this.build = null;
         this.furniture.rebuild(this.map.id, this.collisions);
         this.nav.invalidate();
-        this.session.clock.resume('build');
+        this.session.clock.resume("build");
         this.player.state.finish();
         this.hud.setBuildMode(false);
         this.touch.el.hidden = false;
-        this.modal = 'none';
+        this.modal = "none";
         this.game.input.reset();
         this.sys.evaluateUnlocks();
       },
@@ -1619,30 +2165,65 @@ export class WorldScene implements Scene {
         this.game,
         (c) =>
           h(
-            'div',
-            { class: 'panel ornate modal pause-menu', role: 'dialog', 'aria-label': t('pause.title') },
-            h('h2', { text: t('pause.title') }),
+            "div",
+            {
+              class: "panel ornate modal pause-menu",
+              role: "dialog",
+              "aria-label": t("pause.title"),
+            },
+            h("h2", { text: t("pause.title") }),
             h(
-              'div',
-              { class: 'menu-buttons' },
-              h('button', { class: 'btn', type: 'button', text: t('pause.resume'), onclick: c }),
-              h('button', { class: 'btn', type: 'button', text: t('pause.save'), onclick: () => void this.save(MANUAL_SLOT, true) }),
-              h('button', { class: 'btn', type: 'button', text: t('pause.settings'), onclick: () => openModal(this.game, (cc) => settingsPanel(this.game, cc)) }),
-              h('button', {
-                class: 'btn',
-                type: 'button',
-                text: t('pause.gallery'),
-                onclick: () => openModal(this.game, (cc) => galleryPanel(this.game, cc, (id) => void this.replayCutscene(id))),
+              "div",
+              { class: "menu-buttons" },
+              h("button", {
+                class: "btn",
+                type: "button",
+                text: t("pause.resume"),
+                onclick: c,
               }),
-              h('button', { class: 'btn light', type: 'button', text: 'Режим отладки (F9)', onclick: () => (c(), setTimeout(() => this.openDebugMode(), 30)) }),
-              h('button', {
-                class: 'btn light',
-                type: 'button',
-                text: t('pause.toMenu'),
+              h("button", {
+                class: "btn",
+                type: "button",
+                text: t("pause.save"),
+                onclick: () => void this.save(MANUAL_SLOT, true),
+              }),
+              h("button", {
+                class: "btn",
+                type: "button",
+                text: t("pause.settings"),
+                onclick: () =>
+                  openModal(this.game, (cc) => settingsPanel(this.game, cc)),
+              }),
+              h("button", {
+                class: "btn",
+                type: "button",
+                text: t("pause.gallery"),
+                onclick: () =>
+                  openModal(this.game, (cc) =>
+                    galleryPanel(
+                      this.game,
+                      cc,
+                      (id) => void this.replayCutscene(id),
+                    ),
+                  ),
+              }),
+              h("button", {
+                class: "btn light",
+                type: "button",
+                text: "Режим отладки (F9)",
+                onclick: () => (
+                  c(),
+                  setTimeout(() => this.openDebugMode(), 30)
+                ),
+              }),
+              h("button", {
+                class: "btn light",
+                type: "button",
+                text: t("pause.toMenu"),
                 onclick: async () => {
                   c();
                   await this.save(AUTOSAVE_SLOT, false);
-                  const { MainMenuScene } = await import('./MainMenuScene');
+                  const { MainMenuScene } = await import("./MainMenuScene");
                   await this.game.setScene(new MainMenuScene(this.game));
                 },
               }),
@@ -1659,30 +2240,126 @@ export class WorldScene implements Scene {
     const s = this.session;
     const actions: DebugAction[] = [
       {
-        label: 'Пробудить магию',
+        label: "Пробудить магию",
         run: () => {
-          s.world.setFlag('story.magic_awakened', true);
+          s.world.setFlag("story.magic_awakened", true);
           sys.evaluateUnlocks();
           this.hud.updateStats();
-          return sys.hasUnlock('unlock.magic') ? 'магия открыта, мана видна' : 'не удалось';
+          return sys.hasUnlock("unlock.magic")
+            ? "магия открыта, мана видна"
+            : "не удалось";
         },
       },
-      { label: 'Сотворить «Светлячок»', run: () => new Promise<string>((r) => setTimeout(() => void this.castSpell('spell.household.glow').then(r), 60)) },
-      { label: 'Энергия −30', run: () => (sys.stats.set('energy', sys.stats.get('energy') - 30), this.hud.updateStats(), `энергия ${sys.stats.get('energy')}`) },
-      { label: 'Мана −30', run: () => (sys.stats.set('mana', sys.stats.get('mana') - 30), this.hud.updateStats(), `мана ${sys.stats.get('mana')}`) },
-      { label: 'Восстановить всё', run: () => (['health', 'energy', 'mana'] as const).forEach((k) => sys.stats.fill(k)) },
-      { label: 'Эффект «Лёгкий шаг»', run: () => (sys.effects.apply('effect.swift_step', 'debug'), this.hud.updateStats(), `скорость ×${sys.effects.value('speed', 1)}`) },
-      { label: 'Эффект «Поток маны»', run: () => (sys.effects.apply('effect.mana_flow', 'debug'), this.hud.updateStats(), 'готово') },
-      { label: '+1 игровой час', run: () => (s.clock.setMinute(s.clock.exactMinute + 60), this.onClockTick(s.clock.displayMinute), `время ${s.clock.displayMinute}`) },
-      { label: 'Ночь (22:00)', run: () => (s.clock.setMinute(22 * 60), this.onClockTick(22 * 60), 'готово') },
-      { label: 'Выдать мебель', run: () => (['chair_wood', 'table_small', 'chest_wood', 'lamp_floor'].forEach((f) => s.inventory.add(`item.furniture.${f}`, 1)), this.hud.renderToolbar(), 'готово') },
-      { label: 'Перейти в дом', run: () => (setTimeout(() => void this.transition(HOME_MAP, 'spawn.entry'), 50), 'переход') },
-      { label: 'Перейти на ферму', run: () => (setTimeout(() => void this.transition('map.farm', 'spawn.house_door'), 50), 'переход') },
-      { label: 'Коллизии (F3)', run: () => ((this.debugColliders = !this.debugColliders), this.drawDebug(), this.debugColliders ? 'вкл' : 'выкл') },
       {
-        label: 'Состояние',
+        label: "Сотворить «Светлячок»",
         run: () =>
-          JSON.stringify({ state: this.player.state.state, anim: this.player.anim.current, stats: sys.stats.serialize().values, effects: sys.effects.list.map((e) => e.id), unlocks: sys.unlocks.serialize().unlocked }),
+          new Promise<string>((r) =>
+            setTimeout(
+              () => void this.castSpell("spell.household.glow").then(r),
+              60,
+            ),
+          ),
+      },
+      {
+        label: "Энергия −30",
+        run: () => (
+          sys.stats.set("energy", sys.stats.get("energy") - 30),
+          this.hud.updateStats(),
+          `энергия ${sys.stats.get("energy")}`
+        ),
+      },
+      {
+        label: "Мана −30",
+        run: () => (
+          sys.stats.set("mana", sys.stats.get("mana") - 30),
+          this.hud.updateStats(),
+          `мана ${sys.stats.get("mana")}`
+        ),
+      },
+      {
+        label: "Восстановить всё",
+        run: () =>
+          (["health", "energy", "mana"] as const).forEach((k) =>
+            sys.stats.fill(k),
+          ),
+      },
+      {
+        label: "Эффект «Лёгкий шаг»",
+        run: () => (
+          sys.effects.apply("effect.swift_step", "debug"),
+          this.hud.updateStats(),
+          `скорость ×${sys.effects.value("speed", 1)}`
+        ),
+      },
+      {
+        label: "Эффект «Поток маны»",
+        run: () => (
+          sys.effects.apply("effect.mana_flow", "debug"),
+          this.hud.updateStats(),
+          "готово"
+        ),
+      },
+      {
+        label: "+1 игровой час",
+        run: () => (
+          s.clock.setMinute(s.clock.exactMinute + 60),
+          this.onClockTick(s.clock.displayMinute),
+          `время ${s.clock.displayMinute}`
+        ),
+      },
+      {
+        label: "Ночь (22:00)",
+        run: () => (
+          s.clock.setMinute(22 * 60),
+          this.onClockTick(22 * 60),
+          "готово"
+        ),
+      },
+      {
+        label: "Выдать мебель",
+        run: () => (
+          ["chair_wood", "table_small", "chest_wood", "lamp_floor"].forEach(
+            (f) => s.inventory.add(`item.furniture.${f}`, 1),
+          ),
+          this.hud.renderToolbar(),
+          "готово"
+        ),
+      },
+      {
+        label: "Перейти в дом",
+        run: () => (
+          setTimeout(() => void this.transition(HOME_MAP, "spawn.entry"), 50),
+          "переход"
+        ),
+      },
+      {
+        label: "Перейти на ферму",
+        run: () => (
+          setTimeout(
+            () => void this.transition("map.farm", "spawn.house_door"),
+            50,
+          ),
+          "переход"
+        ),
+      },
+      {
+        label: "Коллизии (F3)",
+        run: () => (
+          (this.debugColliders = !this.debugColliders),
+          this.drawDebug(),
+          this.debugColliders ? "вкл" : "выкл"
+        ),
+      },
+      {
+        label: "Состояние",
+        run: () =>
+          JSON.stringify({
+            state: this.player.state.state,
+            anim: this.player.anim.current,
+            stats: sys.stats.serialize().values,
+            effects: sys.effects.list.map((e) => e.id),
+            unlocks: sys.unlocks.serialize().unlocked,
+          }),
       },
     ];
     this.openPanel((close) => openDebug(this.game, actions, close));
@@ -1705,11 +2382,11 @@ export class WorldScene implements Scene {
     try {
       await this.game.saves.save(s.toSave(slot));
       if (notify) {
-        this.game.toast(t('pause.saved'));
-        void this.game.audio.playSfx('sfx.save');
+        this.game.toast(t("pause.saved"));
+        void this.game.audio.playSfx("sfx.save");
       }
     } catch (err) {
-      console.error('[Save] ошибка сохранения', err);
+      console.error("[Save] ошибка сохранения", err);
       this.game.toast(`Ошибка сохранения: ${String(err)}`, 4000);
     }
   }
@@ -1721,9 +2398,15 @@ export class WorldScene implements Scene {
 
   private updatePrompt(): void {
     const prompt = this.target?.prompt ?? null;
-    const touch = this.game.input.lastDevice === 'touch';
-    this.hud.setPrompt(prompt ? (touch ? t('prompt.interact.touch', { action: prompt }) : t('prompt.interact.keyboard', { action: prompt })) : null);
-    const label = prompt ?? t('touch.action');
+    const touch = this.game.input.lastDevice === "touch";
+    this.hud.setPrompt(
+      prompt
+        ? touch
+          ? t("prompt.interact.touch", { action: prompt })
+          : t("prompt.interact.keyboard", { action: prompt })
+        : null,
+    );
+    const label = prompt ?? t("touch.action");
     if (label !== this.lastTouchLabel) {
       this.lastTouchLabel = label;
       const btn = this.touch.el.querySelector('[data-action="interact"]');
@@ -1735,9 +2418,19 @@ export class WorldScene implements Scene {
 
   private onFootstep(): void {
     const m = this.player.motor;
-    const req = this.env.footstep(surfaceAt(this.map, m.x, m.y - 2), m.x, m.y, this.time * 1000);
+    const req = this.env.footstep(
+      surfaceAt(this.map, m.x, m.y - 2),
+      m.x,
+      m.y,
+      this.time * 1000,
+    );
     if (req.sound) void this.game.audio.playSfx(req.sound);
-    if (req.particle) this.fx.spawn(req.particle, m.x + (Math.random() - 0.5) * 6, m.y - 1, { life: 0.4, vy: -6, z: m.y - 0.5 });
+    if (req.particle)
+      this.fx.spawn(req.particle, m.x + (Math.random() - 0.5) * 6, m.y - 1, {
+        life: 0.4,
+        vy: -6,
+        z: m.y - 0.5,
+      });
   }
 
   private updateAmbient(dt: number): void {
@@ -1745,17 +2438,39 @@ export class WorldScene implements Scene {
     if (this.ambientTimer < 1) return;
     this.ambientTimer = 0;
     const amb = this.game.content.surfaces.ambient;
-    const view = { x: this.camera.x, y: this.camera.y, w: this.camera.viewWidth, h: this.camera.viewHeight };
-    const inView = (p: Point) => p.x > view.x && p.x < view.x + view.w && p.y > view.y && p.y < view.y + view.h;
-    if (amb.leafFall.seasons.includes(this.session.calendar.season) && Math.random() < amb.leafFall.perMinute / 60) {
+    const view = {
+      x: this.camera.x,
+      y: this.camera.y,
+      w: this.camera.viewWidth,
+      h: this.camera.viewHeight,
+    };
+    const inView = (p: Point) =>
+      p.x > view.x &&
+      p.x < view.x + view.w &&
+      p.y > view.y &&
+      p.y < view.y + view.h;
+    if (
+      amb.leafFall.seasons.includes(this.session.calendar.season) &&
+      Math.random() < amb.leafFall.perMinute / 60
+    ) {
       const trees = this.treeTops.filter(inView);
       const tree = trees[Math.floor(Math.random() * trees.length)];
-      if (tree) this.fx.spawn(amb.leafFall.asset, tree.x + (Math.random() - 0.5) * 24, tree.y, { life: 3, vx: 6, vy: 14, z: tree.y + 60 });
+      if (tree)
+        this.fx.spawn(
+          amb.leafFall.asset,
+          tree.x + (Math.random() - 0.5) * 24,
+          tree.y,
+          { life: 3, vx: 6, vy: 14, z: tree.y + 60 },
+        );
     }
     if (Math.random() < amb.waterSparkle.perMinute / 60) {
       const water = this.waterTiles.filter(inView);
       const w = water[Math.floor(Math.random() * water.length)];
-      if (w) this.fx.spawn(amb.waterSparkle.asset, w.x, w.y, { life: 0.8, z: w.y - 100 });
+      if (w)
+        this.fx.spawn(amb.waterSparkle.asset, w.x, w.y, {
+          life: 0.8,
+          z: w.y - 100,
+        });
     }
   }
 
@@ -1765,12 +2480,30 @@ export class WorldScene implements Scene {
     for (const p of b.onMap(this.map.id)) {
       const light = b.definition(p.furnitureId)?.function?.light;
       if (!light) continue;
-      list.push({ id: `lamp:${p.uid}`, x: p.tx * 16 + light.offset[0], y: p.ty * 16 + light.offset[1] + 16, asset: light.asset, radius: light.radius, color: parseInt(light.color.slice(1), 16), when: 'always', on: !!p.state.on });
+      list.push({
+        id: `lamp:${p.uid}`,
+        x: p.tx * 16 + light.offset[0],
+        y: p.ty * 16 + light.offset[1] + 16,
+        asset: light.asset,
+        radius: light.radius,
+        color: parseInt(light.color.slice(1), 16),
+        when: "always",
+        on: !!p.state.on,
+      });
     }
-    const glow = this.sys.effects.value('lightRadius', 0);
+    const glow = this.sys.effects.value("lightRadius", 0);
     if (glow > 0) {
       const pp = this.player.motor.interpolated(1);
-      list.push({ id: 'player:glow', x: pp.x, y: pp.y - 16, asset: 'light.lantern', radius: glow, color: 0xc8ecff, when: 'always', on: true });
+      list.push({
+        id: "player:glow",
+        x: pp.x,
+        y: pp.y - 16,
+        asset: "light.lantern",
+        radius: glow,
+        color: 0xc8ecff,
+        when: "always",
+        on: true,
+      });
     }
     return list;
   }
@@ -1781,7 +2514,8 @@ export class WorldScene implements Scene {
     this.scale = this.game.pixelScale;
     this.worldLayer.scale.set(this.scale);
     this.camera?.setViewSize(w / this.scale, hgt / this.scale);
-    if (this.player && this.camera) this.camera.centerOn(this.player.motor.x, this.player.motor.y);
+    if (this.player && this.camera)
+      this.camera.centerOn(this.player.motor.x, this.player.motor.y);
   }
 
   render(alpha: number, frameDt: number): void {
@@ -1795,7 +2529,8 @@ export class WorldScene implements Scene {
     this.shadow.position.set(Math.round(p.x), Math.round(p.y));
     this.shadow.zIndex = p.y - 0.2;
 
-    if (this.scale !== this.game.pixelScale) this.resize(this.game.deviceWidth, this.game.deviceHeight);
+    if (this.scale !== this.game.pixelScale)
+      this.resize(this.game.deviceWidth, this.game.deviceHeight);
     this.camera.follow(p.x, p.y - 12, frameDt);
     this.worldLayer.x = -this.camera.renderX * this.scale;
     this.worldLayer.y = -this.camera.renderY * this.scale;
@@ -1805,25 +2540,40 @@ export class WorldScene implements Scene {
     const k = this.map.indoor ? 0.92 : 1;
     this.tinted.tint = rgbToNumber({ r: c.r * k, g: c.g * k, b: c.b * k });
     // Свет из окон и фонарей заметен только в сумерках и ночью.
-    const darkness = Math.max(0, Math.min(1, (1 - (c.r + c.g + c.b) / (3 * 255)) * 2 - 0.5));
+    const darkness = Math.max(
+      0,
+      Math.min(1, (1 - (c.r + c.g + c.b) / (3 * 255)) * 2 - 0.5),
+    );
     this.lights.sync(this.lightSources(), darkness);
 
     // Частичное скрытие крупных объектов, закрывающих героя.
     for (const [id, view] of this.entityViews) {
       const e = this.entities.get(id);
-      if (!e || !(e.def.tags ?? []).some((tg) => OCCLUDER_TAGS.includes(tg))) continue;
+      if (!e || !(e.def.tags ?? []).some((tg) => OCCLUDER_TAGS.includes(tg)))
+        continue;
       const b = spriteBounds(view);
-      const covers = e.y > p.y + 2 && p.x > b.x && p.x < b.x + b.w && p.y - 20 > b.y && p.y - 20 < e.y - 6;
+      const covers =
+        e.y > p.y + 2 &&
+        p.x > b.x &&
+        p.x < b.x + b.w &&
+        p.y - 20 > b.y &&
+        p.y - 20 < e.y - 6;
       const target = covers ? 0.5 : 1;
       view.alpha += (target - view.alpha) * Math.min(1, frameDt * 10);
     }
 
     // Значок взаимодействия над объектом.
     const target = this.target;
-    this.interactIcon.visible = !!target && this.modal === 'none';
+    this.interactIcon.visible = !!target && this.modal === "none";
     if (target) {
-      this.interactIcon.position.set(Math.round(target.bounds.x + target.bounds.w / 2), Math.round(target.bounds.y - 2 + Math.sin(this.time * 4) * 1.5));
-      this.interactIcon.texture = this.interactFrames[Math.floor(this.time * 6) % this.interactFrames.length];
+      this.interactIcon.position.set(
+        Math.round(target.bounds.x + target.bounds.w / 2),
+        Math.round(target.bounds.y - 2 + Math.sin(this.time * 4) * 1.5),
+      );
+      this.interactIcon.texture =
+        this.interactFrames[
+          Math.floor(this.time * 6) % this.interactFrames.length
+        ];
     }
     const mapW = this.map.width * this.map.tileSize;
     const mapH = this.map.height * this.map.tileSize;
@@ -1833,10 +2583,12 @@ export class WorldScene implements Scene {
 
   private updateMinimap(): void {
     try {
-      const canvas = this.game.app.renderer.extract.canvas({ target: this.tileRenderer.below }) as HTMLCanvasElement;
+      const canvas = this.game.app.renderer.extract.canvas({
+        target: this.tileRenderer.below,
+      }) as HTMLCanvasElement;
       this.hud.setMinimapImage(canvas, this.map.width / this.map.height);
     } catch (err) {
-      console.warn('[World] миникарта недоступна', err);
+      console.warn("[World] миникарта недоступна", err);
       this.hud.setMinimapImage(null, this.map.width / this.map.height);
     }
   }
@@ -1848,7 +2600,8 @@ export class WorldScene implements Scene {
     if (!this.debugColliders) return;
     const ts = this.map.tileSize;
     for (let y = 0; y < this.map.height; y++)
-      for (let x = 0; x < this.map.width; x++) if (this.collisions.isSolidTile(x, y)) g.rect(x * ts, y * ts, ts, ts);
+      for (let x = 0; x < this.map.width; x++)
+        if (this.collisions.isSolidTile(x, y)) g.rect(x * ts, y * ts, ts, ts);
     g.fill({ color: 0xff0000, alpha: 0.18 });
     for (const e of this.entities.byMap(this.map.id)) {
       const b = worldCollider(e);
@@ -1861,7 +2614,11 @@ export class WorldScene implements Scene {
     g.stroke({ color: 0xffff00, width: 1, alpha: 0.9 });
     const pb = this.player.motor.colliderAt();
     g.rect(pb.x, pb.y, pb.w, pb.h).stroke({ color: 0x00ffff, width: 1 });
-    for (const z of this.map.zones) g.rect(z.box.x, z.box.y, z.box.w, z.box.h).stroke({ color: z.type === 'exit' ? 0xff8800 : 0x00ff00, width: 1 });
+    for (const z of this.map.zones)
+      g.rect(z.box.x, z.box.y, z.box.w, z.box.h).stroke({
+        color: z.type === "exit" ? 0xff8800 : 0x00ff00,
+        width: 1,
+      });
     if (this.auto) {
       let prev = { x: this.player.motor.x, y: this.player.motor.y };
       for (const pt of this.auto.follower.points) {
@@ -1874,15 +2631,24 @@ export class WorldScene implements Scene {
 }
 
 function spriteBounds(s: Sprite): Box {
-  return { x: s.x - s.width * s.anchor.x, y: s.y - s.height * s.anchor.y, w: s.width, h: s.height };
+  return {
+    x: s.x - s.width * s.anchor.x,
+    y: s.y - s.height * s.anchor.y,
+    w: s.width,
+    h: s.height,
+  };
 }
 
 function closestPoint(b: Box, p: Point): Point {
-  return { x: Math.max(b.x, Math.min(p.x, b.x + b.w)), y: Math.max(b.y, Math.min(p.y, b.y + b.h)) };
+  return {
+    x: Math.max(b.x, Math.min(p.x, b.x + b.w)),
+    y: Math.max(b.y, Math.min(p.y, b.y + b.h)),
+  };
 }
 
 function hashString(s: string): number {
   let hsh = 2166136261;
-  for (let i = 0; i < s.length; i++) hsh = Math.imul(hsh ^ s.charCodeAt(i), 16777619);
+  for (let i = 0; i < s.length; i++)
+    hsh = Math.imul(hsh ^ s.charCodeAt(i), 16777619);
   return hsh >>> 0;
 }

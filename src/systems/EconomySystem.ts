@@ -3,8 +3,17 @@
  * универсальный ShopSystem — любой продавец описывается данными (economy.json),
  * без отдельного класса на каждого.
  */
-import type { ItemDefinition } from '../data/types';
-import { addTo, countIn, normalizeSlots, qualityOf, transferSlot, type ItemLookup, type Quality, type Slots } from './InventorySystem';
+import type { ItemDefinition } from "../data/types";
+import {
+  addTo,
+  countIn,
+  normalizeSlots,
+  qualityOf,
+  transferSlot,
+  type ItemLookup,
+  type Quality,
+  type Slots,
+} from "./InventorySystem";
 
 export interface PriceModifier {
   itemId?: string;
@@ -79,12 +88,12 @@ export class PriceList {
   ) {}
 
   qualityName(q: Quality): string {
-    return this.config.qualities.find((x) => x.id === q)?.name ?? 'Обычное';
+    return this.config.qualities.find((x) => x.id === q)?.name ?? "Обычное";
   }
 
   isSellable(item: ItemDefinition | undefined): boolean {
     if (!item) return false;
-    if (item.sellable === false || item.tags?.includes('quest')) return false;
+    if (item.sellable === false || item.tags?.includes("quest")) return false;
     if (this.config.unsellableCategories.includes(item.category)) return false;
     return item.basePrice > 0;
   }
@@ -93,11 +102,13 @@ export class PriceList {
   sellPrice(itemId: string, quality: Quality = 0, day = 0): number {
     const item = this.lookup(itemId);
     if (!this.isSellable(item)) return 0;
-    const qm = this.config.qualities.find((x) => x.id === quality)?.priceMultiplier ?? 1;
+    const qm =
+      this.config.qualities.find((x) => x.id === quality)?.priceMultiplier ?? 1;
     let m = qm;
     for (const mod of this.modifiers) {
       if (mod.untilDay !== undefined && day > mod.untilDay) continue;
-      if (mod.itemId === itemId || (mod.tag && item!.tags?.includes(mod.tag))) m *= mod.multiplier;
+      if (mod.itemId === itemId || (mod.tag && item!.tags?.includes(mod.tag)))
+        m *= mod.multiplier;
     }
     return Math.max(1, Math.round(item!.basePrice * m));
   }
@@ -140,7 +151,13 @@ export class ShippingBin {
       const q = qualityOf(s);
       const k = `${s.itemId}#${q}`;
       const unitPrice = this.prices.sellPrice(s.itemId, q, day);
-      const line = map.get(k) ?? { itemId: s.itemId, quality: q, quantity: 0, unitPrice, total: 0 };
+      const line = map.get(k) ?? {
+        itemId: s.itemId,
+        quality: q,
+        quantity: 0,
+        unitPrice,
+        total: 0,
+      };
       line.quantity += s.quantity;
       line.total = line.quantity * unitPrice;
       map.set(k, line);
@@ -160,7 +177,11 @@ export class ShippingBin {
   settle(day: number): ShippingRecord | null {
     if (this.settled.has(day)) return null;
     const items = this.lines(day);
-    const record: ShippingRecord = { day, items, total: items.reduce((n, l) => n + l.total, 0) };
+    const record: ShippingRecord = {
+      day,
+      items,
+      total: items.reduce((n, l) => n + l.total, 0),
+    };
     this.settled.add(day);
     this.slots = new Array(this.size).fill(null);
     if (items.length) {
@@ -174,11 +195,24 @@ export class ShippingBin {
   serialize(): EconomyState {
     // Хранить достаточно последних дней: ключ — сквозной номер дня.
     const recent = [...this.settled].sort((a, b) => a - b).slice(-60);
-    return { bin: this.slots.map((s) => (s ? { ...s } : null)), settledDays: recent, history: this.history.map((h) => ({ ...h, items: h.items.map((i) => ({ ...i })) })), earnedTotal: this.earnedTotal };
+    return {
+      bin: this.slots.map((s) => (s ? { ...s } : null)),
+      settledDays: recent,
+      history: this.history.map((h) => ({
+        ...h,
+        items: h.items.map((i) => ({ ...i })),
+      })),
+      earnedTotal: this.earnedTotal,
+    };
   }
 
   deserialize(s: EconomyState): void {
-    this.slots = normalizeSlots(Array.from({ length: Math.max(this.size, s.bin?.length ?? 0) }, (_, i) => s.bin?.[i] ?? null));
+    this.slots = normalizeSlots(
+      Array.from(
+        { length: Math.max(this.size, s.bin?.length ?? 0) },
+        (_, i) => s.bin?.[i] ?? null,
+      ),
+    );
     this.settled = new Set(s.settledDays ?? []);
     this.history = s.history ?? [];
     this.earnedTotal = s.earnedTotal ?? 0;
@@ -204,10 +238,11 @@ export interface ShopContext {
   inventory: Slots;
 }
 
-export type ShopFail = 'closed' | 'keeper_away' | 'not_in_stock' | 'gold' | 'space' | 'quantity';
+export type ShopFail =
+  "closed" | "keeper_away" | "not_in_stock" | "gold" | "space" | "quantity";
 
 export const parseHHMM = (s: string): number => {
-  const [h, m] = s.split(':').map(Number);
+  const [h, m] = s.split(":").map(Number);
   return h * 60 + m;
 };
 
@@ -233,7 +268,9 @@ export class ShopSystem {
     const d = this.shops.get(id);
     if (!d) return false;
     if (d.closedWeekdays?.includes(weekday)) return false;
-    return minute >= parseHHMM(d.hours.open) && minute < parseHHMM(d.hours.close);
+    return (
+      minute >= parseHHMM(d.hours.open) && minute < parseHHMM(d.hours.close)
+    );
   }
 
   /** Проверка флагов мира для товаров с requiresFlag (задаёт сессия). */
@@ -241,30 +278,48 @@ export class ShopSystem {
 
   /** Товары, видимые сейчас (с учётом открытий и последствий сюжета). */
   stock(id: string, hasUnlock: (u: string) => boolean): ShopStockEntry[] {
-    return (this.shops.get(id)?.stock ?? []).filter((s) => (!s.requires || hasUnlock(s.requires)) && (!s.requiresFlag || this.hasFlag(s.requiresFlag)));
+    return (this.shops.get(id)?.stock ?? []).filter(
+      (s) =>
+        (!s.requires || hasUnlock(s.requires)) &&
+        (!s.requiresFlag || this.hasFlag(s.requiresFlag)),
+    );
   }
 
   /** Проверка покупки без изменений. */
-  check(id: string, itemId: string, qty: number, ctx: ShopContext): { ok: true; cost: number } | { ok: false; reason: ShopFail } {
-    if (!Number.isInteger(qty) || qty <= 0) return { ok: false, reason: 'quantity' };
-    if (!this.isOpenAt(id, ctx.minute, ctx.weekday)) return { ok: false, reason: 'closed' };
-    if (!ctx.keeperPresent) return { ok: false, reason: 'keeper_away' };
+  check(
+    id: string,
+    itemId: string,
+    qty: number,
+    ctx: ShopContext,
+  ): { ok: true; cost: number } | { ok: false; reason: ShopFail } {
+    if (!Number.isInteger(qty) || qty <= 0)
+      return { ok: false, reason: "quantity" };
+    if (!this.isOpenAt(id, ctx.minute, ctx.weekday))
+      return { ok: false, reason: "closed" };
+    if (!ctx.keeperPresent) return { ok: false, reason: "keeper_away" };
     const entry = this.stock(id, ctx.hasUnlock).find((s) => s.item === itemId);
-    if (!entry) return { ok: false, reason: 'not_in_stock' };
+    if (!entry) return { ok: false, reason: "not_in_stock" };
     const cost = entry.price * qty;
-    if (cost > ctx.gold) return { ok: false, reason: 'gold' };
+    if (cost > ctx.gold) return { ok: false, reason: "gold" };
     const probe = ctx.inventory.map((s) => (s ? { ...s } : null));
-    if (addTo(probe, this.lookup, itemId, qty) > 0) return { ok: false, reason: 'space' };
+    if (addTo(probe, this.lookup, itemId, qty) > 0)
+      return { ok: false, reason: "space" };
     return { ok: true, cost };
   }
 
   /** Купить: всё или ничего. Возвращает списанную сумму. */
-  buy(id: string, itemId: string, qty: number, ctx: ShopContext): { ok: true; cost: number } | { ok: false; reason: ShopFail } {
+  buy(
+    id: string,
+    itemId: string,
+    qty: number,
+    ctx: ShopContext,
+  ): { ok: true; cost: number } | { ok: false; reason: ShopFail } {
     const r = this.check(id, itemId, qty, ctx);
     if (!r.ok) return r;
     const before = countIn(ctx.inventory, itemId);
     addTo(ctx.inventory, this.lookup, itemId, qty);
-    if (countIn(ctx.inventory, itemId) !== before + qty) throw new Error('Нарушена сохранность покупки');
+    if (countIn(ctx.inventory, itemId) !== before + qty)
+      throw new Error("Нарушена сохранность покупки");
     return r;
   }
 }

@@ -350,7 +350,8 @@ describe('Расписание Томаса', () => {
     for (let i = 0; i < 400 && !s.isAt('npc.thomas', 'counter'); i++) s.update(0.1, 520);
     expect(s.isAt('npc.thomas', 'counter')).toBe(true);
     expect(s.state('npc.thomas')!.map).toBe('map.shop');
-    for (let i = 0; i < 400 && s.state('npc.thomas')!.node !== 'home'; i++) s.update(0.1, 1090);
+    // Этап 06.1: после лавки — час на площади (18:00–19:00), затем домой.
+    for (let i = 0; i < 600 && s.state('npc.thomas')!.node !== 'home'; i++) s.update(0.1, 1150);
     expect(s.state('npc.thomas')!.node).toBe('home');
   });
 

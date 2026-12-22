@@ -1,4 +1,4 @@
-import type { ItemDefinition } from '../data/types';
+import type { ItemDefinition } from "../data/types";
 
 /**
  * Инвентарь и любые контейнеры предметов (сумка, сундук, ящик продажи).
@@ -27,8 +27,13 @@ export interface InventoryState {
 export type ItemLookup = (id: string) => ItemDefinition | undefined;
 export type Slots = (InventorySlot | null)[];
 
-export const qualityOf = (s: InventorySlot | null | undefined): Quality => (s?.quality ?? 0) as Quality;
-export const sameStack = (a: InventorySlot, itemId: string, quality: Quality): boolean => a.itemId === itemId && qualityOf(a) === quality;
+export const qualityOf = (s: InventorySlot | null | undefined): Quality =>
+  (s?.quality ?? 0) as Quality;
+export const sameStack = (
+  a: InventorySlot,
+  itemId: string,
+  quality: Quality,
+): boolean => a.itemId === itemId && qualityOf(a) === quality;
 
 function maxStackOf(lookup: ItemLookup, id: string): number {
   const def = lookup(id);
@@ -36,20 +41,36 @@ function maxStackOf(lookup: ItemLookup, id: string): number {
   return def.maxStack;
 }
 
-function makeSlot(itemId: string, quantity: number, quality: Quality): InventorySlot {
+function makeSlot(
+  itemId: string,
+  quantity: number,
+  quality: Quality,
+): InventorySlot {
   return quality ? { itemId, quantity, quality } : { itemId, quantity };
 }
 
 /** Сколько единиц поместится (без изменения контейнера). */
-export function capacityFor(slots: Slots, lookup: ItemLookup, itemId: string, quality: Quality = 0): number {
+export function capacityFor(
+  slots: Slots,
+  lookup: ItemLookup,
+  itemId: string,
+  quality: Quality = 0,
+): number {
   const max = maxStackOf(lookup, itemId);
   let room = 0;
-  for (const s of slots) room += s ? (sameStack(s, itemId, quality) ? max - s.quantity : 0) : max;
+  for (const s of slots)
+    room += s ? (sameStack(s, itemId, quality) ? max - s.quantity : 0) : max;
   return room;
 }
 
 /** Добавить в контейнер. Сначала дополняет такие же стопки, затем пустые ячейки. Возвращает остаток. */
-export function addTo(slots: Slots, lookup: ItemLookup, itemId: string, quantity: number, quality: Quality = 0): number {
+export function addTo(
+  slots: Slots,
+  lookup: ItemLookup,
+  itemId: string,
+  quantity: number,
+  quality: Quality = 0,
+): number {
   const max = maxStackOf(lookup, itemId);
   let left = quantity;
   for (const s of slots) {
@@ -71,9 +92,19 @@ export function addTo(slots: Slots, lookup: ItemLookup, itemId: string, quantity
 }
 
 /** Количество предмета (любого качества, если quality не задано). */
-export function countIn(slots: Slots, itemId: string, quality?: Quality): number {
+export function countIn(
+  slots: Slots,
+  itemId: string,
+  quality?: Quality,
+): number {
   let n = 0;
-  for (const s of slots) if (s && s.itemId === itemId && (quality === undefined || qualityOf(s) === quality)) n += s.quantity;
+  for (const s of slots)
+    if (
+      s &&
+      s.itemId === itemId &&
+      (quality === undefined || qualityOf(s) === quality)
+    )
+      n += s.quantity;
   return n;
 }
 
@@ -81,12 +112,22 @@ export function countIn(slots: Slots, itemId: string, quality?: Quality): number
  * Убрать предметы. Без quality — сначала самое низкое качество (семена, материалы).
  * Возвращает false и ничего не меняет, если нужного количества нет.
  */
-export function removeFrom(slots: Slots, itemId: string, quantity: number, quality?: Quality): boolean {
+export function removeFrom(
+  slots: Slots,
+  itemId: string,
+  quantity: number,
+  quality?: Quality,
+): boolean {
   if (countIn(slots, itemId, quality) < quantity) return false;
   let left = quantity;
   const order = slots
     .map((s, i) => ({ s, i }))
-    .filter(({ s }) => s && s.itemId === itemId && (quality === undefined || qualityOf(s) === quality))
+    .filter(
+      ({ s }) =>
+        s &&
+        s.itemId === itemId &&
+        (quality === undefined || qualityOf(s) === quality),
+    )
     .sort((a, b) => qualityOf(a.s) - qualityOf(b.s) || b.i - a.i);
   for (const { s, i } of order) {
     if (left <= 0) break;
@@ -103,7 +144,14 @@ export function removeFrom(slots: Slots, itemId: string, quantity: number, quali
  * Та же стопка — объединение в пределах maxStack, иначе обмен местами.
  * amount — сколько взять из исходной ячейки (по умолчанию вся стопка).
  */
-export function moveSlot(lookup: ItemLookup, from: Slots, fi: number, to: Slots, ti: number, amount?: number): boolean {
+export function moveSlot(
+  lookup: ItemLookup,
+  from: Slots,
+  fi: number,
+  to: Slots,
+  ti: number,
+  amount?: number,
+): boolean {
   const src = from[fi];
   if (!src || (from === to && fi === ti)) return false;
   const n = Math.min(src.quantity, amount ?? src.quantity);
@@ -145,7 +193,12 @@ export function splitSlot(slots: Slots, index: number): boolean {
 }
 
 /** Быстрый перенос всей стопки в другой контейнер; что не поместилось — остаётся на месте. */
-export function transferSlot(lookup: ItemLookup, from: Slots, index: number, to: Slots): number {
+export function transferSlot(
+  lookup: ItemLookup,
+  from: Slots,
+  index: number,
+  to: Slots,
+): number {
   const s = from[index];
   if (!s) return 0;
   const left = addTo(to, lookup, s.itemId, s.quantity, qualityOf(s));
@@ -157,7 +210,9 @@ export function transferSlot(lookup: ItemLookup, from: Slots, index: number, to:
 
 /** Нормализация после загрузки: ячейки без качества — обычное, пустые/нулевые — null. */
 export function normalizeSlots(slots: Slots): Slots {
-  return slots.map((s) => (s && s.quantity > 0 ? makeSlot(s.itemId, s.quantity, qualityOf(s)) : null));
+  return slots.map((s) =>
+    s && s.quantity > 0 ? makeSlot(s.itemId, s.quantity, qualityOf(s)) : null,
+  );
 }
 
 export class InventorySystem {
@@ -182,7 +237,9 @@ export class InventorySystem {
 
   /** Поместится ли всё количество целиком. */
   canAdd(itemId: string, quantity = 1, quality: Quality = 0): boolean {
-    return capacityFor(this.slots, this.itemLookup, itemId, quality) >= quantity;
+    return (
+      capacityFor(this.slots, this.itemLookup, itemId, quality) >= quantity
+    );
   }
 
   /** Убрать предметы. Возвращает true, если всё количество было в наличии и убрано. */
@@ -225,13 +282,19 @@ export class InventorySystem {
   }
 
   serialize(): InventoryState {
-    return { size: this.size, slots: this.slots.map((s) => (s ? { ...s } : null)), selected: this.selected };
+    return {
+      size: this.size,
+      slots: this.slots.map((s) => (s ? { ...s } : null)),
+      selected: this.selected,
+    };
   }
 
   deserialize(state: InventoryState): void {
     // Вместимость существующих сохранений никогда не уменьшается.
     this.size = Math.max(state.size, state.slots.length);
-    this.slots = normalizeSlots(Array.from({ length: this.size }, (_, i) => state.slots[i] ?? null));
+    this.slots = normalizeSlots(
+      Array.from({ length: this.size }, (_, i) => state.slots[i] ?? null),
+    );
     this.selected = state.selected ?? 0;
   }
 }

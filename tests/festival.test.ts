@@ -208,6 +208,13 @@ describe('Ярмарка весеннего урожая', () => {
     expect(s.gold).toBe(300);
     expect(s.inventory.count('item.painting_spring_meadow')).toBe(1);
     expect(s.systems.social.remembers({ npc: 'npc.selin', type: 'player_bought_painting' })).toBe(true);
+    // Этап 06.1: Ирвин узнаёт о покупке не из глобального флага, а от Селин (или увидев сам).
+    const sawIt = s.memory.knows('npc.irvin', 'festival.spring_harvest.painting');
+    if (!sawIt) {
+      expect(s.systems.social.pickReaction('npc.irvin')?.id).not.toBe('irvin.r.painting');
+      s.systems.social.shareOnMeeting('npc.selin', 'npc.irvin');
+    }
+    expect(s.memory.byEvent('npc.irvin', 'festival.spring_harvest.painting')?.sourceKind).toBe(sawIt ? 'witness' : 'told');
     expect(s.systems.social.pickReaction('npc.irvin')?.id).toBe('irvin.r.painting');
     await play(s, 'dialogue.festival.art_stand', ['Купить']);
     expect(s.gold).toBe(300); // второй раз не продаётся
