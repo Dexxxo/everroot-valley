@@ -1,8 +1,4 @@
-import type {
-  AnimationClip,
-  FacingDirection,
-  FrameLayout,
-} from "../data/types";
+import type { AnimationClip, FacingDirection, FrameLayout } from '../data/types';
 
 /**
  * AnimationController — универсальный проигрыватель клипов по данным (FrameLayout из манифеста).
@@ -23,21 +19,16 @@ export type AnimationEventHandler = (event: string, clip: string) => void;
  * Слить базовую раскладку с раскладками дополнительных листов: клипы дополнительного листа
  * получают поле sheet = ID его ассета. Имена клипов базового листа не перекрываются.
  */
-export function mergeLayouts(
-  base: FrameLayout,
-  extras: { asset: string; layout: FrameLayout }[],
-): FrameLayout {
+export function mergeLayouts(base: FrameLayout, extras: { asset: string; layout: FrameLayout }[]): FrameLayout {
   const animations = { ...base.animations };
-  for (const x of extras)
-    for (const [name, clip] of Object.entries(x.layout.animations))
-      if (!(name in animations)) animations[name] = { ...clip, sheet: x.asset };
+  for (const x of extras) for (const [name, clip] of Object.entries(x.layout.animations)) if (!(name in animations)) animations[name] = { ...clip, sheet: x.asset };
   return { ...base, animations };
 }
 
 export class AnimationController {
-  private clipName = "";
+  private clipName = '';
   private clip: AnimationClip | null = null;
-  private direction: FacingDirection = "down";
+  private direction: FacingDirection = 'down';
   /** Фаза 0..1 для зацикленных клипов; для одноразовых — прогресс. */
   private phase = 0;
   private lastFrameIndex = 0;
@@ -80,16 +71,9 @@ export class AnimationController {
    * Запустить клип. Если он уже играет — ничего не делать (кроме смены направления).
    * keepPhase: при переходе ходьба ↔ бег сохранить фазу шага.
    */
-  play(
-    name: string,
-    direction: FacingDirection = this.direction,
-    opts: { restart?: boolean; keepPhase?: boolean } = {},
-  ): void {
+  play(name: string, direction: FacingDirection = this.direction, opts: { restart?: boolean; keepPhase?: boolean } = {}): void {
     const clip = this.layout.animations[name];
-    if (!clip)
-      throw new Error(
-        `Анимация "${name}" отсутствует в раскладке ${this.layout.id}`,
-      );
+    if (!clip) throw new Error(`Анимация "${name}" отсутствует в раскладке ${this.layout.id}`);
     this.direction = direction;
     if (this.clipName === name && !opts.restart) return;
     const keep = opts.keepPhase && this.clip?.loop && clip.loop;
@@ -127,8 +111,7 @@ export class AnimationController {
   get frame(): { column: number; row: number } {
     const clip = this.clip;
     if (!clip) return { column: 0, row: 0 };
-    const row =
-      clip.rows[this.direction] ?? clip.rows.all ?? clip.rows.down ?? 0;
+    const row = clip.rows[this.direction] ?? clip.rows.all ?? clip.rows.down ?? 0;
     return { column: clip.frames[this.lastFrameIndex], row };
   }
 
@@ -160,15 +143,13 @@ export class AnimationController {
 
   private enterFrame(idx: number): void {
     this.lastFrameIndex = idx;
-    for (const ev of this.clip?.events ?? [])
-      if (ev.frame === idx) this.emit(ev.name);
+    for (const ev of this.clip?.events ?? []) if (ev.frame === idx) this.emit(ev.name);
   }
 
   /** Для одноразовых клипов: гарантировать события до последнего кадра включительно. */
   private fireEventsUpTo(lastIdx: number): void {
     if (this.lastFrameIndex < lastIdx) {
-      for (let i = this.lastFrameIndex + 1; i <= lastIdx; i++)
-        this.enterFrame(i);
+      for (let i = this.lastFrameIndex + 1; i <= lastIdx; i++) this.enterFrame(i);
     }
     this.lastFrameIndex = lastIdx;
   }

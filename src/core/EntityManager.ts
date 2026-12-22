@@ -1,4 +1,4 @@
-import type { Box, EntityDefinition } from "../data/types";
+import type { Box, EntityDefinition } from '../data/types';
 
 /**
  * Экземпляр объекта в мире. Определение (def) берётся из каталога сущностей,
@@ -23,8 +23,7 @@ export class EntityManager {
 
   registerDefinitions(defs: EntityDefinition[]): void {
     for (const def of defs) {
-      if (this.definitions.has(def.id))
-        throw new Error(`Повторный id определения сущности: ${def.id}`);
+      if (this.definitions.has(def.id)) throw new Error(`Повторный id определения сущности: ${def.id}`);
       this.definitions.set(def.id, def);
     }
   }
@@ -35,16 +34,8 @@ export class EntityManager {
     return def;
   }
 
-  spawn(params: {
-    id: string;
-    defId: string;
-    mapId: string;
-    x: number;
-    y: number;
-    data?: Record<string, unknown>;
-  }): Entity {
-    if (this.entities.has(params.id))
-      throw new Error(`Повторный id экземпляра: ${params.id}`);
+  spawn(params: { id: string; defId: string; mapId: string; x: number; y: number; data?: Record<string, unknown> }): Entity {
+    if (this.entities.has(params.id)) throw new Error(`Повторный id экземпляра: ${params.id}`);
     const entity: Entity = {
       id: params.id,
       def: this.getDefinition(params.defId),

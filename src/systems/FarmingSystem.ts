@@ -10,7 +10,7 @@
  * полива, удобрения и растения независимы: полив не трогает растение, сбор не сбрасывает
  * удобрение и вскопанность.
  */
-import type { Quality } from "./InventorySystem";
+import type { Quality } from './InventorySystem';
 
 export interface CropStage {
   id: string;
@@ -41,7 +41,7 @@ export interface CropDefinition {
   /** Ассет-лента стадий роста. */
   sprite: string;
   /** Будущее: многолетник, дерево, теплица, магическая культура. */
-  kind?: "annual" | "perennial" | "tree" | "magic";
+  kind?: 'annual' | 'perennial' | 'tree' | 'magic';
 }
 
 export interface FertilizerDefinition {
@@ -64,10 +64,7 @@ export interface FarmingConfig {
   outdoorMaps: string[];
   tillableTiles: string[];
   waterTiles: string[];
-  tools: {
-    hoe: { energy: number };
-    wateringCan: { energy: number; capacity: number };
-  };
+  tools: { hoe: { energy: number }; wateringCan: { energy: number; capacity: number } };
   xp: { firstPlantOfCrop: number };
   quality: QualityConfig;
   fertilizers: FertilizerDefinition[];
@@ -103,22 +100,21 @@ export interface FarmingState {
 }
 
 export type FarmFail =
-  | "not_farm"
-  | "not_tillable"
-  | "blocked"
-  | "already_tilled"
-  | "not_tilled"
-  | "already_watered"
-  | "can_empty"
-  | "occupied"
-  | "wrong_season"
-  | "unknown_seed"
-  | "no_crop"
-  | "not_ripe"
-  | "withered";
+  | 'not_farm'
+  | 'not_tillable'
+  | 'blocked'
+  | 'already_tilled'
+  | 'not_tilled'
+  | 'already_watered'
+  | 'can_empty'
+  | 'occupied'
+  | 'wrong_season'
+  | 'unknown_seed'
+  | 'no_crop'
+  | 'not_ripe'
+  | 'withered';
 
-export type FarmResult<T = object> =
-  ({ ok: true } & T) | { ok: false; reason: FarmFail };
+export type FarmResult<T = object> = ({ ok: true } & T) | { ok: false; reason: FarmFail };
 
 /** Проверка рельефа клетки: тайл карты, препятствия, вода. Предоставляется сценой. */
 export interface TerrainProbe {
@@ -134,11 +130,9 @@ export interface DayGrowthReport {
 }
 
 const key = (mapId: string, x: number, y: number) => `${mapId}|${x},${y}`;
-export const parseKey = (
-  k: string,
-): { mapId: string; x: number; y: number } => {
-  const [mapId, xy] = k.split("|");
-  const [x, y] = xy.split(",").map(Number);
+export const parseKey = (k: string): { mapId: string; x: number; y: number } => {
+  const [mapId, xy] = k.split('|');
+  const [x, y] = xy.split(',').map(Number);
   return { mapId, x, y };
 };
 
@@ -152,8 +146,7 @@ export class FarmingSystem {
 
   constructor(readonly config: FarmingConfig) {
     for (const c of config.crops) {
-      if (this.cropsById.has(c.id))
-        throw new Error(`Повторный id культуры: ${c.id}`);
+      if (this.cropsById.has(c.id)) throw new Error(`Повторный id культуры: ${c.id}`);
       if (!c.stages.length) throw new Error(`У культуры ${c.id} нет стадий`);
       this.cropsById.set(c.id, c);
       this.cropsBySeed.set(c.seedItem, c);
@@ -201,25 +194,18 @@ export class FarmingSystem {
 
   private put(mapId: string, x: number, y: number, cell: SoilCell): void {
     const k = key(mapId, x, y);
-    if (!cell.tilled && !cell.crop && !cell.fertilizer && !cell.object)
-      this.cells.delete(k);
+    if (!cell.tilled && !cell.crop && !cell.fertilizer && !cell.object) this.cells.delete(k);
     else this.cells.set(k, cell);
   }
 
   // ---------- Мотыга ----------
 
-  canTill(
-    mapId: string,
-    x: number,
-    y: number,
-    terrain: TerrainProbe,
-  ): FarmResult {
-    if (!this.isFarmMap(mapId)) return { ok: false, reason: "not_farm" };
+  canTill(mapId: string, x: number, y: number, terrain: TerrainProbe): FarmResult {
+    if (!this.isFarmMap(mapId)) return { ok: false, reason: 'not_farm' };
     const c = this.cell(mapId, x, y);
-    if (c?.tilled) return { ok: false, reason: "already_tilled" };
-    if (!terrain.tillable(mapId, x, y))
-      return { ok: false, reason: "not_tillable" };
-    if (terrain.blocked(mapId, x, y)) return { ok: false, reason: "blocked" };
+    if (c?.tilled) return { ok: false, reason: 'already_tilled' };
+    if (!terrain.tillable(mapId, x, y)) return { ok: false, reason: 'not_tillable' };
+    if (terrain.blocked(mapId, x, y)) return { ok: false, reason: 'blocked' };
     return { ok: true };
   }
 
@@ -243,9 +229,9 @@ export class FarmingSystem {
 
   canWater(mapId: string, x: number, y: number): FarmResult {
     const c = this.cell(mapId, x, y);
-    if (!c?.tilled) return { ok: false, reason: "not_tilled" };
-    if (c.watered) return { ok: false, reason: "already_watered" };
-    if (this.can.water <= 0) return { ok: false, reason: "can_empty" };
+    if (!c?.tilled) return { ok: false, reason: 'not_tilled' };
+    if (c.watered) return { ok: false, reason: 'already_watered' };
+    if (this.can.water <= 0) return { ok: false, reason: 'can_empty' };
     return { ok: true };
   }
 
@@ -266,60 +252,32 @@ export class FarmingSystem {
 
   // ---------- Посадка ----------
 
-  canPlant(
-    mapId: string,
-    x: number,
-    y: number,
-    seedItem: string,
-    season: string,
-  ): FarmResult<{ crop: CropDefinition }> {
+  canPlant(mapId: string, x: number, y: number, seedItem: string, season: string): FarmResult<{ crop: CropDefinition }> {
     const crop = this.cropForSeed(seedItem);
-    if (!crop) return { ok: false, reason: "unknown_seed" };
+    if (!crop) return { ok: false, reason: 'unknown_seed' };
     const c = this.cell(mapId, x, y);
-    if (!c?.tilled) return { ok: false, reason: "not_tilled" };
-    if (c.crop) return { ok: false, reason: "occupied" };
-    if (!crop.seasons.includes(season))
-      return { ok: false, reason: "wrong_season" };
+    if (!c?.tilled) return { ok: false, reason: 'not_tilled' };
+    if (c.crop) return { ok: false, reason: 'occupied' };
+    if (!crop.seasons.includes(season)) return { ok: false, reason: 'wrong_season' };
     return { ok: true, crop };
   }
 
   /** Посадить. Возвращает firstOfCrop — впервые ли игрок сажает эту культуру (опыт один раз). */
-  plant(
-    mapId: string,
-    x: number,
-    y: number,
-    seedItem: string,
-    season: string,
-    day: number,
-  ): FarmResult<{ crop: CropDefinition; firstOfCrop: boolean }> {
+  plant(mapId: string, x: number, y: number, seedItem: string, season: string, day: number): FarmResult<{ crop: CropDefinition; firstOfCrop: boolean }> {
     const check = this.canPlant(mapId, x, y, seedItem, season);
     if (!check.ok) return check;
     const c = this.cell(mapId, x, y)!;
-    this.put(mapId, x, y, {
-      ...c,
-      crop: {
-        cropId: check.crop.id,
-        daysGrown: 0,
-        plantedDay: day,
-        harvests: 0,
-      },
-    });
+    this.put(mapId, x, y, { ...c, crop: { cropId: check.crop.id, daysGrown: 0, plantedDay: day, harvests: 0 } });
     const firstOfCrop = !this.planted.has(check.crop.id);
     this.planted.add(check.crop.id);
     return { ok: true, crop: check.crop, firstOfCrop };
   }
 
   /** Удобрение кладётся в вскопанную землю до посадки (как в Stardew Valley). */
-  fertilize(
-    mapId: string,
-    x: number,
-    y: number,
-    fertilizerId: string,
-  ): FarmResult {
+  fertilize(mapId: string, x: number, y: number, fertilizerId: string): FarmResult {
     const c = this.cell(mapId, x, y);
-    if (!c?.tilled) return { ok: false, reason: "not_tilled" };
-    if (c.fertilizer || (c.crop && c.crop.daysGrown > 0))
-      return { ok: false, reason: "occupied" };
+    if (!c?.tilled) return { ok: false, reason: 'not_tilled' };
+    if (c.fertilizer || (c.crop && c.crop.daysGrown > 0)) return { ok: false, reason: 'occupied' };
     this.put(mapId, x, y, { ...c, fertilizer: fertilizerId });
     return { ok: true };
   }
@@ -334,19 +292,15 @@ export class FarmingSystem {
   /** Индекс стадии и кадр спрайта для текущего состояния растения. */
   visual(inst: CropInstance): { stage: string; frame: number } {
     const crop = this.crop(inst.cropId);
-    if (!crop) return { stage: "unknown", frame: 0 };
-    if (inst.withered)
-      return {
-        stage: "withered",
-        frame: crop.witheredFrame ?? crop.stages[crop.stages.length - 1].frame,
-      };
-    if (this.isRipe(inst)) return { stage: "ripe", frame: crop.ripeFrame };
+    if (!crop) return { stage: 'unknown', frame: 0 };
+    if (inst.withered) return { stage: 'withered', frame: crop.witheredFrame ?? crop.stages[crop.stages.length - 1].frame };
+    if (this.isRipe(inst)) return { stage: 'ripe', frame: crop.ripeFrame };
     let acc = 0;
     for (const st of crop.stages) {
       acc += st.days;
       if (inst.daysGrown < acc) return { stage: st.id, frame: st.frame };
     }
-    return { stage: "ripe", frame: crop.ripeFrame };
+    return { stage: 'ripe', frame: crop.ripeFrame };
   }
 
   /**
@@ -354,12 +308,7 @@ export class FarmingSystem {
    * Без полива рост стоит, растение не гибнет. Созревшее растение ждёт сбора.
    */
   growDay(): DayGrowthReport {
-    const r: DayGrowthReport = {
-      grew: 0,
-      ripened: 0,
-      waitingForWater: 0,
-      withered: 0,
-    };
+    const r: DayGrowthReport = { grew: 0, ripened: 0, waitingForWater: 0, withered: 0 };
     for (const c of this.cells.values()) {
       const inst = c.crop;
       if (!inst || inst.withered) continue;
@@ -412,40 +361,21 @@ export class FarmingSystem {
   // ---------- Сбор ----------
 
   /** Что даст сбор (без изменений) — чтобы заранее проверить место в сумке. */
-  peekHarvest(
-    mapId: string,
-    x: number,
-    y: number,
-  ): FarmResult<{ crop: CropDefinition; itemId: string; quantity: number }> {
+  peekHarvest(mapId: string, x: number, y: number): FarmResult<{ crop: CropDefinition; itemId: string; quantity: number }> {
     const c = this.cell(mapId, x, y);
     const inst = c?.crop;
-    if (!inst) return { ok: false, reason: "no_crop" };
-    if (inst.withered) return { ok: false, reason: "withered" };
+    if (!inst) return { ok: false, reason: 'no_crop' };
+    if (inst.withered) return { ok: false, reason: 'withered' };
     const crop = this.crop(inst.cropId);
-    if (!crop || !this.isRipe(inst)) return { ok: false, reason: "not_ripe" };
-    return {
-      ok: true,
-      crop,
-      itemId: crop.harvestItem,
-      quantity: crop.harvestQuantity ?? 1,
-    };
+    if (!crop || !this.isRipe(inst)) return { ok: false, reason: 'not_ripe' };
+    return { ok: true, crop, itemId: crop.harvestItem, quantity: crop.harvestQuantity ?? 1 };
   }
 
   /**
    * Собрать урожай. Повторно плодоносящие откатываются на regrowDays назад,
    * остальные освобождают клетку. Вскопанность и удобрение сохраняются.
    */
-  harvest(
-    mapId: string,
-    x: number,
-    y: number,
-  ): FarmResult<{
-    crop: CropDefinition;
-    itemId: string;
-    quantity: number;
-    firstOfCrop: boolean;
-    fertilizer?: string;
-  }> {
+  harvest(mapId: string, x: number, y: number): FarmResult<{ crop: CropDefinition; itemId: string; quantity: number; firstOfCrop: boolean; fertilizer?: string }> {
     const peek = this.peekHarvest(mapId, x, y);
     if (!peek.ok) return peek;
     const c = this.cell(mapId, x, y)!;
@@ -468,26 +398,11 @@ export class FarmingSystem {
    * roll — детерминированное число 0..1 (seed мира + клетка + день), поэтому
    * перезагрузка не меняет результат.
    */
-  rollQuality(
-    farmingLevel: number,
-    fertilizer: string | undefined,
-    roll: number,
-  ): Quality {
+  rollQuality(farmingLevel: number, fertilizer: string | undefined, roll: number): Quality {
     const q = this.config.quality;
-    const bonus =
-      this.config.fertilizers.find((f) => f.id === fertilizer)?.qualityBonus ??
-      0;
-    const exceptional =
-      farmingLevel >= q.exceptional.fromLevel
-        ? (farmingLevel - q.exceptional.fromLevel + 1) *
-            q.exceptional.perLevel +
-          bonus / 4
-        : 0;
-    const excellent =
-      farmingLevel >= q.excellent.fromLevel
-        ? (farmingLevel - q.excellent.fromLevel + 1) * q.excellent.perLevel +
-          bonus / 2
-        : 0;
+    const bonus = this.config.fertilizers.find((f) => f.id === fertilizer)?.qualityBonus ?? 0;
+    const exceptional = farmingLevel >= q.exceptional.fromLevel ? (farmingLevel - q.exceptional.fromLevel + 1) * q.exceptional.perLevel + bonus / 4 : 0;
+    const excellent = farmingLevel >= q.excellent.fromLevel ? (farmingLevel - q.excellent.fromLevel + 1) * q.excellent.perLevel + bonus / 2 : 0;
     const good = q.good.base + q.good.perLevel * farmingLevel + bonus;
     if (roll < exceptional) return 3;
     if (roll < exceptional + excellent) return 2;
@@ -499,10 +414,7 @@ export class FarmingSystem {
 
   serialize(): FarmingState {
     return {
-      cells: [...this.cells].map(([k, c]) => [
-        k,
-        { ...c, crop: c.crop ? { ...c.crop } : undefined },
-      ]),
+      cells: [...this.cells].map(([k, c]) => [k, { ...c, crop: c.crop ? { ...c.crop } : undefined }]),
       can: { ...this.can },
       planted: [...this.planted],
       harvested: [...this.harvested],
@@ -510,20 +422,9 @@ export class FarmingSystem {
   }
 
   deserialize(s: FarmingState): void {
-    this.cells = new Map(
-      (s.cells ?? []).map(([k, c]) => [
-        k,
-        { ...c, crop: c.crop ? { ...c.crop } : undefined },
-      ]),
-    );
+    this.cells = new Map((s.cells ?? []).map(([k, c]) => [k, { ...c, crop: c.crop ? { ...c.crop } : undefined }]));
     const cap = this.config.tools.wateringCan.capacity;
-    this.can = {
-      capacity: Math.max(cap, s.can?.capacity ?? cap),
-      water: Math.min(
-        s.can?.water ?? cap,
-        Math.max(cap, s.can?.capacity ?? cap),
-      ),
-    };
+    this.can = { capacity: Math.max(cap, s.can?.capacity ?? cap), water: Math.min(s.can?.water ?? cap, Math.max(cap, s.can?.capacity ?? cap)) };
     this.planted = new Set(s.planted ?? []);
     this.harvested = new Set(s.harvested ?? []);
   }
@@ -552,15 +453,6 @@ export function hashRoll(seed: number, text: string): number {
  * Автотайлы грядок: маска соседей N=1, E=2, S=4, W=8 → номер варианта 0..15.
  * Одна клетка, края, углы, полосы и сплошные участки получаются из одного набора 4×4.
  */
-export function soilMask(
-  isTilled: (x: number, y: number) => boolean,
-  x: number,
-  y: number,
-): number {
-  return (
-    (isTilled(x, y - 1) ? 1 : 0) |
-    (isTilled(x + 1, y) ? 2 : 0) |
-    (isTilled(x, y + 1) ? 4 : 0) |
-    (isTilled(x - 1, y) ? 8 : 0)
-  );
+export function soilMask(isTilled: (x: number, y: number) => boolean, x: number, y: number): number {
+  return (isTilled(x, y - 1) ? 1 : 0) | (isTilled(x + 1, y) ? 2 : 0) | (isTilled(x, y + 1) ? 4 : 0) | (isTilled(x - 1, y) ? 8 : 0);
 }

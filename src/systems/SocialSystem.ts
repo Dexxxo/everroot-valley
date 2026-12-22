@@ -18,34 +18,18 @@
  *
  * Всё содержание — в social.json; новые жители и истории добавляются данными.
  */
-import type {
-  Condition,
-  Effect,
-  KnowledgeEventSpec,
-  RelationshipStat,
-} from "../data/types";
-import type { ItemDefinition } from "../data/types";
-import {
-  evaluateCondition,
-  applyEffects,
-  interpolate,
-  type ScriptContext,
-  type ScriptExtension,
-} from "./CutsceneSystem";
-import { hashRoll } from "./FarmingSystem";
-import type { MemorySystem } from "./MemorySystem";
-import {
-  PLAYER_ID,
-  STAGE_STATUSES,
-  type RelationshipStatus,
-  type RelationshipSystem,
-} from "./RelationshipSystem";
-import type { ReputationSystem } from "./ReputationSystem";
-import type { SkillSystem } from "./ProgressionSystem";
+import type { Condition, Effect, KnowledgeEventSpec, RelationshipStat } from '../data/types';
+import type { ItemDefinition } from '../data/types';
+import { evaluateCondition, applyEffects, interpolate, type ScriptContext, type ScriptExtension } from './CutsceneSystem';
+import { hashRoll } from './FarmingSystem';
+import type { MemorySystem } from './MemorySystem';
+import { PLAYER_ID, STAGE_STATUSES, type RelationshipStatus, type RelationshipSystem } from './RelationshipSystem';
+import type { ReputationSystem } from './ReputationSystem';
+import type { SkillSystem } from './ProgressionSystem';
 
 // ---------- Данные ----------
 
-export type GiftTier = "love" | "like" | "neutral" | "dislike" | "hate";
+export type GiftTier = 'love' | 'like' | 'neutral' | 'dislike' | 'hate';
 
 export interface PersonalityData {
   openness: number;
@@ -78,9 +62,7 @@ export interface ResidentData {
   /** Бытовые реплики по месту, занятию, погоде, времени, сезону и настроению (этап 06.1). */
   smallTalk?: LineData[];
   /** Реплика после успешного подарка по уровню (этап 06.1). Эффекты подарка не меняет. */
-  giftFeedback?: Partial<
-    Record<GiftTier, { id: string; text: string; emotion?: string }>
-  >;
+  giftFeedback?: Partial<Record<GiftTier, { id: string; text: string; emotion?: string }>>;
 }
 
 /**
@@ -161,16 +143,7 @@ export interface DecisionKind {
   /** Вес шкал отношения к другому участнику (−100..100 → −1..1). */
   stats?: Partial<Record<RelationshipStat, number>>;
   /** Вес черт характера (0..1, центр 0,5). */
-  personality?: Partial<
-    Record<
-      | "openness"
-      | "conscientiousness"
-      | "extraversion"
-      | "agreeableness"
-      | "neuroticism",
-      number
-    >
-  >;
+  personality?: Partial<Record<'openness' | 'conscientiousness' | 'extraversion' | 'agreeableness' | 'neuroticism', number>>;
   /** Вес ценностей жителя. */
   values?: Record<string, number>;
   /** Вес общего отношения по памяти (−1..1). */
@@ -207,11 +180,11 @@ export interface AutonomousEvent {
    * расписанию (одна карта, рядом); household — живут вместе (общий дом тоже встреча);
    * letter — переписка; solo — событие одного жителя; offstage — оба вне города вместе.
    */
-  channel?: "meet" | "household" | "letter" | "solo" | "offstage";
+  channel?: 'meet' | 'household' | 'letter' | 'solo' | 'offstage';
   /** Встреча должна быть в этом месте (например, у лавки). */
   meetAt?: { map: string; x: number; y: number; radius: number };
   /** Слух можно пересказывать (по умолчанию) или он остаётся между участниками. */
-  gossipScope?: "shareable" | "private";
+  gossipScope?: 'shareable' | 'private';
 }
 
 export interface ChapterData {
@@ -280,7 +253,7 @@ export interface GossipEntry {
   eventId?: string;
   /** Кто из жителей знает слух. Нет поля — старое сохранение: известен всем. */
   knownBy?: string[];
-  scope?: "shareable" | "private";
+  scope?: 'shareable' | 'private';
   /** Герой уже слышал. */
   heard?: boolean;
 }
@@ -366,7 +339,7 @@ export interface RememberQuery {
   tag?: string;
   /** О ком воспоминание: player (по умолчанию) или id жителя. */
   about?: string;
-  valence?: "positive" | "negative";
+  valence?: 'positive' | 'negative';
   minSalience?: number;
   withinDays?: number;
 }
@@ -411,14 +384,9 @@ export class SocialSystem implements ScriptExtension {
       if (done.has(key)) continue;
       done.add(key);
       if (legacy && (rel.peek(r.a, r.b) || rel.peek(r.b, r.a))) continue;
-      const set = (
-        from: string,
-        to: string,
-        stats?: InitialRelation["stats"],
-      ) => {
+      const set = (from: string, to: string, stats?: InitialRelation['stats']) => {
         const x = rel.get(from, to);
-        for (const [k, v] of Object.entries(stats ?? {}))
-          x.stats[k as RelationshipStat] = v!;
+        for (const [k, v] of Object.entries(stats ?? {})) x.stats[k as RelationshipStat] = v!;
       };
       set(r.a, r.b, r.stats);
       set(r.b, r.a, r.back ?? r.stats);
@@ -444,15 +412,12 @@ export class SocialSystem implements ScriptExtension {
   }
 
   moodLabel(npc: string): string {
-    return this.config.moods.find((m) => m.id === this.mood(npc))?.label ?? "";
+    return this.config.moods.find((m) => m.id === this.mood(npc))?.label ?? '';
   }
 
   /** Эмоция портрета по настроению. */
   moodEmotion(npc: string): string {
-    return (
-      this.config.moods.find((m) => m.id === this.mood(npc))?.emotion ??
-      "neutral"
-    );
+    return this.config.moods.find((m) => m.id === this.mood(npc))?.emotion ?? 'neutral';
   }
 
   // ---------- Воля ----------
@@ -464,25 +429,16 @@ export class SocialSystem implements ScriptExtension {
   score(npc: string, about: string, kindId: string, bonus = 0): number {
     const kind = this.decisionsById.get(kindId);
     const res = this.residentsById.get(npc);
-    if (!kind || !res)
-      throw new Error(`Решение ${kindId} для ${npc}: нет данных`);
+    if (!kind || !res) throw new Error(`Решение ${kindId} для ${npc}: нет данных`);
     const rel = this.deps.relationships.peek(npc, about);
     let s = kind.base ?? 0;
-    for (const [k, w] of Object.entries(kind.stats ?? {}))
-      s += ((rel?.stats[k as RelationshipStat] ?? 0) / 100) * w!;
-    for (const [k, w] of Object.entries(kind.personality ?? {}))
-      s += ((res.personality[k as keyof PersonalityData] as number) - 0.5) * w!;
-    for (const [k, w] of Object.entries(kind.values ?? {}))
-      s += (res.personality.values[k] ?? 0) * w;
-    if (kind.memory)
-      s += this.deps.memory.sentiment(npc, about, this.today) * kind.memory;
+    for (const [k, w] of Object.entries(kind.stats ?? {})) s += ((rel?.stats[k as RelationshipStat] ?? 0) / 100) * w!;
+    for (const [k, w] of Object.entries(kind.personality ?? {})) s += ((res.personality[k as keyof PersonalityData] as number) - 0.5) * w!;
+    for (const [k, w] of Object.entries(kind.values ?? {})) s += (res.personality.values[k] ?? 0) * w;
+    if (kind.memory) s += this.deps.memory.sentiment(npc, about, this.today) * kind.memory;
     s += kind.moods?.[this.mood(npc)] ?? 0;
     const noise = kind.noise ?? 0.15;
-    s +=
-      (hashRoll(this.deps.seed(), `${kindId}|${npc}|${about}|${this.today}`) -
-        0.5) *
-      2 *
-      noise;
+    s += (hashRoll(this.deps.seed(), `${kindId}|${npc}|${about}|${this.today}`) - 0.5) * 2 * noise;
     return s + bonus;
   }
 
@@ -499,9 +455,7 @@ export class SocialSystem implements ScriptExtension {
   /** Отношение a к b: ступень + метки. */
   statusesOf(a: string, b: string): string[] {
     const rel = this.deps.relationships;
-    const tags = (rel.peek(a, b)?.statuses ?? []).filter(
-      (s) => !STAGE_STATUSES.includes(s),
-    );
+    const tags = (rel.peek(a, b)?.statuses ?? []).filter((s) => !STAGE_STATUSES.includes(s));
     return [rel.stage(a, b), ...tags];
   }
 
@@ -510,17 +464,10 @@ export class SocialSystem implements ScriptExtension {
   giftTier(npc: string, itemId: string): GiftTier {
     const res = this.residentsById.get(npc);
     const item = this.deps.item(itemId);
-    if (!res || !item) return "neutral";
-    const matches = (list?: string[]) =>
-      !!list?.some(
-        (x) =>
-          x === itemId ||
-          (x.startsWith("tag:") && item.tags?.includes(x.slice(4))) ||
-          (x.startsWith("category:") && item.category === x.slice(9)),
-      );
-    for (const t of ["love", "hate", "like", "dislike"] as GiftTier[])
-      if (matches(res.gifts[t])) return t;
-    return "neutral";
+    if (!res || !item) return 'neutral';
+    const matches = (list?: string[]) => !!list?.some((x) => x === itemId || (x.startsWith('tag:') && item.tags?.includes(x.slice(4))) || (x.startsWith('category:') && item.category === x.slice(9)));
+    for (const t of ['love', 'hate', 'like', 'dislike'] as GiftTier[]) if (matches(res.gifts[t])) return t;
+    return 'neutral';
   }
 
   isBirthday(npc: string): boolean {
@@ -529,16 +476,12 @@ export class SocialSystem implements ScriptExtension {
     return !!r && r.birthday.season === c.season && r.birthday.day === c.day;
   }
 
-  canGift(npc: string): { ok: true } | { ok: false; reason: "today" | "week" } {
+  canGift(npc: string): { ok: true } | { ok: false; reason: 'today' | 'week' } {
     const days = this.state.gifts[npc] ?? [];
     const t = this.today;
-    if (days.includes(t)) return { ok: false, reason: "today" };
+    if (days.includes(t)) return { ok: false, reason: 'today' };
     const weekStart = t - ((t - 1) % 7);
-    if (
-      !this.isBirthday(npc) &&
-      days.filter((d) => d >= weekStart).length >= this.config.gifts.perWeek
-    )
-      return { ok: false, reason: "week" };
+    if (!this.isBirthday(npc) && days.filter((d) => d >= weekStart).length >= this.config.gifts.perWeek) return { ok: false, reason: 'week' };
     return { ok: true };
   }
 
@@ -554,29 +497,20 @@ export class SocialSystem implements ScriptExtension {
         lineId?: string;
         birthday: boolean;
       }
-    | { error: "today" | "week" | "unknown" } {
+    | { error: 'today' | 'week' | 'unknown' } {
     const res = this.residentsById.get(npc);
-    if (!res || !this.deps.item(itemId)) return { error: "unknown" };
+    if (!res || !this.deps.item(itemId)) return { error: 'unknown' };
     const can = this.canGift(npc);
     if (!can.ok) return { error: can.reason };
     const tier = this.giftTier(npc, itemId);
     const cfg = this.config.gifts.tiers[tier];
     const birthday = this.isBirthday(npc);
     const mult = birthday ? this.config.gifts.birthdayMultiplier : 1;
-    for (const [k, v] of Object.entries(cfg.stats))
-      this.deps.relationships.adjust(
-        npc,
-        PLAYER_ID,
-        k as RelationshipStat,
-        v! * mult,
-        this.today,
-      );
+    for (const [k, v] of Object.entries(cfg.stats)) this.deps.relationships.adjust(npc, PLAYER_ID, k as RelationshipStat, v! * mult, this.today);
     if (cfg.mood) this.setMood(npc, cfg.mood, 1);
     (this.state.gifts[npc] ??= []).push(this.today);
-    this.state.gifts[npc] = this.state.gifts[npc].filter(
-      (d) => d > this.today - 14,
-    );
-    const knewDislike = this.state.known[npc]?.[itemId] === "dislike";
+    this.state.gifts[npc] = this.state.gifts[npc].filter((d) => d > this.today - 14);
+    const knewDislike = this.state.known[npc]?.[itemId] === 'dislike';
     (this.state.known[npc] ??= {})[itemId] = tier;
     const item = this.deps.item(itemId)!;
     // Память — только о значимом подарке (этап 06.1): знак по уровню, день рождения — важнее.
@@ -587,41 +521,31 @@ export class SocialSystem implements ScriptExtension {
       dislike: -0.3,
       hate: -0.6,
     };
-    const significant =
-      tier === "love" ||
-      tier === "hate" ||
-      birthday ||
-      (tier === "dislike" && knewDislike);
+    const significant = tier === 'love' || tier === 'hate' || birthday || (tier === 'dislike' && knewDislike);
     if (significant) {
       const label = {
-        love: "Очень понравился",
-        like: "Понравился",
-        neutral: "Подарок",
-        dislike: "Не понравился",
-        hate: "Неприятный",
+        love: 'Очень понравился',
+        like: 'Понравился',
+        neutral: 'Подарок',
+        dislike: 'Не понравился',
+        hate: 'Неприятный',
       }[tier];
       this.deps.memory.record({
         owner: npc,
-        type: "gift",
-        summary: `${birthday ? "На день рождения: " : ""}${label.toLowerCase()} подарок — ${item.name}`,
+        type: 'gift',
+        summary: `${birthday ? 'На день рождения: ' : ''}${label.toLowerCase()} подарок — ${item.name}`,
         subjects: [PLAYER_ID],
         importance: birthday ? 0.7 : 0.4,
         valence: valence[tier],
-        tags: ["gift", tier],
+        tags: ['gift', tier],
         day: this.today,
         eventId: `gift:${npc}:${this.today}`,
-        sourceKind: "participant",
-        scope: "private",
+        sourceKind: 'participant',
+        scope: 'private',
       });
-      this.addLog(
-        [npc],
-        birthday
-          ? `Подарок на день рождения: ${item.name}`
-          : `${label} подарок: ${item.name}`,
-        1,
-      );
+      this.addLog([npc], birthday ? `Подарок на день рождения: ${item.name}` : `${label} подарок: ${item.name}`, 1);
     }
-    if (tier === "love") this.eloquenceXp(`gift.love.${npc}.${itemId}`, 3);
+    if (tier === 'love') this.eloquenceXp(`gift.love.${npc}.${itemId}`, 3);
     const fb = res.giftFeedback?.[tier];
     return {
       tier,
@@ -644,26 +568,15 @@ export class SocialSystem implements ScriptExtension {
   /** Опыт за первый разговор с жителем за день (не за повторные разговоры). */
   dailyTalk(npc: string): number {
     const st = this.state.eloquenceToday;
-    if (st.day !== this.today)
-      this.state.eloquenceToday = { day: this.today, xp: 0, talked: [] };
+    if (st.day !== this.today) this.state.eloquenceToday = { day: this.today, xp: 0, talked: [] };
     if (this.state.eloquenceToday.talked.includes(npc)) return 0;
     this.state.eloquenceToday.talked.push(npc);
-    for (const [k, v] of Object.entries(this.config.dailyTalk ?? {}))
-      this.deps.relationships.adjust(
-        npc,
-        PLAYER_ID,
-        k as RelationshipStat,
-        v!,
-        this.today,
-      );
+    for (const [k, v] of Object.entries(this.config.dailyTalk ?? {})) this.deps.relationships.adjust(npc, PLAYER_ID, k as RelationshipStat, v!, this.today);
     return this.grantEloquence(this.config.eloquence.dailyTalkXp);
   }
 
   private grantEloquence(amount: number): number {
-    const st =
-      this.state.eloquenceToday.day === this.today
-        ? this.state.eloquenceToday
-        : (this.state.eloquenceToday = { day: this.today, xp: 0, talked: [] });
+    const st = this.state.eloquenceToday.day === this.today ? this.state.eloquenceToday : (this.state.eloquenceToday = { day: this.today, xp: 0, talked: [] });
     const room = Math.max(0, this.config.eloquence.maxPerDay - st.xp);
     const give = Math.min(room, amount);
     if (give <= 0) return 0;
@@ -688,15 +601,12 @@ export class SocialSystem implements ScriptExtension {
       entry.eventId = this.activeEvent;
     }
     this.state.log.push(entry);
-    if (this.state.log.length > 300)
-      this.state.log.splice(0, this.state.log.length - 300);
+    if (this.state.log.length > 300) this.state.log.splice(0, this.state.log.length - 300);
   }
 
   /** Записи дневника о жителе — только известное герою (скрытые события не показываются). */
   logFor(npc: string, includeHidden = false): SocialLogEntry[] {
-    return this.state.log.filter(
-      (l) => l.npcs.includes(npc) && (includeHidden || !l.hidden),
-    );
+    return this.state.log.filter((l) => l.npcs.includes(npc) && (includeHidden || !l.hidden));
   }
 
   chapterSeen(id: string): boolean {
@@ -727,24 +637,18 @@ export class SocialSystem implements ScriptExtension {
   /** Герой услышал слух: открываются скрытые записи дневника об этом событии. */
   hearGossip(g: GossipEntry): void {
     g.heard = true;
-    if (g.eventId)
-      for (const l of this.state.log)
-        if (l.eventId === g.eventId) l.hidden = false;
+    if (g.eventId) for (const l of this.state.log) if (l.eventId === g.eventId) l.hidden = false;
   }
 
   /** Глава, которую пора показать на этой карте в это время. */
-  pendingChapter(
-    mapId: string,
-    minute: number,
-  ): { arc: ArcData; chapter: ChapterData } | null {
+  pendingChapter(mapId: string, minute: number): { arc: ArcData; chapter: ChapterData } | null {
     const ctx = this.deps.scriptContext();
     for (const arc of this.config.arcs)
       for (const ch of arc.chapters) {
         if (this.chapterSeen(ch.id) || ch.trigger.map !== mapId) continue;
         if (ch.trigger.from && minute < hhmm(ch.trigger.from)) continue;
         if (ch.trigger.to && minute >= hhmm(ch.trigger.to)) continue;
-        if (evaluateCondition(ch.availableWhen, ctx))
-          return { arc, chapter: ch };
+        if (evaluateCondition(ch.availableWhen, ctx)) return { arc, chapter: ch };
       }
     return null;
   }
@@ -752,10 +656,7 @@ export class SocialSystem implements ScriptExtension {
   /** Описание главы для дневника — вариант, соответствующий исходу. */
   chapterSummary(ch: ChapterData): string {
     const ctx = this.deps.scriptContext();
-    return (
-      ch.summary.find((s) => !s.when || evaluateCondition(s.when, ctx))?.text ??
-      ""
-    );
+    return ch.summary.find((s) => !s.when || evaluateCondition(s.when, ctx))?.text ?? '';
   }
 
   // ---------- День ----------
@@ -778,18 +679,8 @@ export class SocialSystem implements ScriptExtension {
     return this.ticking;
   }
 
-  private met(
-    a: string,
-    b: string,
-    at?: AutonomousEvent["meetAt"],
-  ): Meeting | undefined {
-    return (this.deps.meetings?.() ?? []).find(
-      (m) =>
-        ((m.a === a && m.b === b) || (m.a === b && m.b === a)) &&
-        (!at ||
-          (m.map === at.map &&
-            Math.hypot(m.x - at.x, m.y - at.y) <= at.radius)),
-    );
+  private met(a: string, b: string, at?: AutonomousEvent['meetAt']): Meeting | undefined {
+    return (this.deps.meetings?.() ?? []).find((m) => ((m.a === a && m.b === b) || (m.a === b && m.b === a)) && (!at || (m.map === at.map && Math.hypot(m.x - at.x, m.y - at.y) <= at.radius)));
   }
 
   private async runTick(): Promise<string[]> {
@@ -802,10 +693,9 @@ export class SocialSystem implements ScriptExtension {
     const rel = this.deps.relationships;
     const seed = this.deps.seed();
     // 1. Привычные связи — только если пара действительно встретилась.
-    if (!step("ties")) {
+    if (!step('ties')) {
       for (const tie of this.config.ties) {
-        if (hashRoll(seed, `tie|${tie.a}|${tie.b}|${t}`) > tie.frequency)
-          continue;
+        if (hashRoll(seed, `tie|${tie.a}|${tie.b}|${t}`) > tie.frequency) continue;
         const ra = this.residentsById.get(tie.a);
         const rb = this.residentsById.get(tie.b);
         if (!ra || !rb || !this.met(tie.a, tie.b)) continue;
@@ -815,25 +705,13 @@ export class SocialSystem implements ScriptExtension {
           [tie.b, tie.a],
         ]) {
           const mood = this.mood(from);
-          const moodShift =
-            mood === "joyful"
-              ? 1
-              : mood === "angry" || mood === "upset"
-                ? -1
-                : 0;
-          rel.adjust(
-            from,
-            to,
-            "affection",
-            Math.round((compat - 0.5) * 2 + moodShift * 0.5),
-            t,
-          );
+          const moodShift = mood === 'joyful' ? 1 : mood === 'angry' || mood === 'upset' ? -1 : 0;
+          rel.adjust(from, to, 'affection', Math.round((compat - 0.5) * 2 + moodShift * 0.5), t);
           const r = rel.get(from, to);
-          if (r.stats.resentment > 0 && moodShift >= 0)
-            rel.adjust(from, to, "resentment", -1, t);
+          if (r.stats.resentment > 0 && moodShift >= 0) rel.adjust(from, to, 'resentment', -1, t);
         }
       }
-      done("ties");
+      done('ties');
     }
     // 2. Автономные события.
     const fired: string[] = [];
@@ -843,25 +721,13 @@ export class SocialSystem implements ScriptExtension {
       if (step(key)) continue;
       if (!tx.done.includes(`${key}:begin`)) {
         const last = this.state.autonomous[ev.id];
-        if (
-          last !== undefined &&
-          (ev.once || t - last < (ev.cooldownDays ?? 1))
-        )
-          continue;
+        if (last !== undefined && (ev.once || t - last < (ev.cooldownDays ?? 1))) continue;
         if (ev.when && !evaluateCondition(ev.when, ctx)) continue;
         if (hashRoll(seed, `auto|${ev.id}|${t}`) > ev.chance) continue;
         const [a, b] = ev.pair;
-        const channel = ev.channel ?? "meet";
-        if (
-          (channel === "meet" || channel === "household") &&
-          !this.met(a, b, ev.meetAt)
-        )
-          continue;
-        if (
-          ev.mutual &&
-          !(this.decide(a, b, ev.mutual) && this.decide(b, a, ev.mutual))
-        )
-          continue;
+        const channel = ev.channel ?? 'meet';
+        if ((channel === 'meet' || channel === 'household') && !this.met(a, b, ev.meetAt)) continue;
+        if (ev.mutual && !(this.decide(a, b, ev.mutual) && this.decide(b, a, ev.mutual))) continue;
         this.state.autonomous[ev.id] = t;
         done(`${key}:begin`);
       }
@@ -877,16 +743,14 @@ export class SocialSystem implements ScriptExtension {
       }
       // Слух: авторский текст или запись дневника — иначе скрытую запись герой не узнал бы никогда.
       const eventId = `${ev.id}@${t}`;
-      const gossip =
-        ev.gossip ??
-        [...this.state.log].reverse().find((l) => l.eventId === eventId)?.text;
+      const gossip = ev.gossip ?? [...this.state.log].reverse().find((l) => l.eventId === eventId)?.text;
       if (gossip && !this.state.gossip.some((g) => g.eventId === eventId)) {
         this.state.gossip.push({
           day: t,
           text: gossip,
           eventId,
-          knownBy: ev.channel === "solo" ? [ev.pair[0]] : [...ev.pair],
-          scope: ev.gossipScope ?? "shareable",
+          knownBy: ev.channel === 'solo' ? [ev.pair[0]] : [...ev.pair],
+          scope: ev.gossipScope ?? 'shareable',
         });
         if (this.state.gossip.length > 30) this.state.gossip.shift();
       }
@@ -894,10 +758,9 @@ export class SocialSystem implements ScriptExtension {
       fired.push(ev.id);
     }
     // 3. Пересказ при встречах: только то, что можно рассказывать, и только встретившимся.
-    if (!step("share")) {
-      for (const m of this.deps.meetings?.() ?? [])
-        this.shareOnMeeting(m.a, m.b, t);
-      done("share");
+    if (!step('share')) {
+      for (const m of this.deps.meetings?.() ?? []) this.shareOnMeeting(m.a, m.b, t);
+      done('share');
     }
     this.state.lastTick = t;
     return fired;
@@ -915,29 +778,11 @@ export class SocialSystem implements ScriptExtension {
     ]) {
       const fresh = this.deps.memory
         .of(from)
-        .filter(
-          (e) =>
-            e.eventId &&
-            e.scope === "shareable" &&
-            !e.supersededBy &&
-            !this.deps.memory.knows(to, e.eventId),
-        )
-        .sort(
-          (x, y) =>
-            (y.learnedDay ?? y.day) - (x.learnedDay ?? x.day) ||
-            y.importance - x.importance,
-        )
+        .filter((e) => e.eventId && e.scope === 'shareable' && !e.supersededBy && !this.deps.memory.knows(to, e.eventId))
+        .sort((x, y) => (y.learnedDay ?? y.day) - (x.learnedDay ?? x.day) || y.importance - x.importance)
         .slice(0, 2);
-      for (const e of fresh)
-        if (this.deps.memory.relay(e, to, day)?.created) n++;
-      for (const g of this.state.gossip)
-        if (
-          g.knownBy &&
-          g.scope !== "private" &&
-          g.knownBy.includes(from) &&
-          !g.knownBy.includes(to)
-        )
-          g.knownBy.push(to);
+      for (const e of fresh) if (this.deps.memory.relay(e, to, day)?.created) n++;
+      for (const g of this.state.gossip) if (g.knownBy && g.scope !== 'private' && g.knownBy.includes(from) && !g.knownBy.includes(to)) g.knownBy.push(to);
     }
     return n;
   }
@@ -946,14 +791,8 @@ export class SocialSystem implements ScriptExtension {
 
   /** Помнит ли житель такой поступок (с учётом затухания значимости). */
   remembers(q: RememberQuery): boolean {
-    const subject =
-      q.about === undefined || q.about === "player" ? PLAYER_ID : q.about;
-    const types =
-      q.type === undefined
-        ? [undefined]
-        : Array.isArray(q.type)
-          ? q.type
-          : [q.type];
+    const subject = q.about === undefined || q.about === 'player' ? PLAYER_ID : q.about;
+    const types = q.type === undefined ? [undefined] : Array.isArray(q.type) ? q.type : [q.type];
     const min = q.minSalience ?? 0.05;
     for (const type of types) {
       const list = this.deps.memory.recall(q.npc, this.today, {
@@ -966,8 +805,7 @@ export class SocialSystem implements ScriptExtension {
           (e) =>
             !e.supersededBy &&
             this.deps.memory.salience(e, this.today) >= min &&
-            (q.valence === undefined ||
-              (q.valence === "positive" ? e.valence > 0 : e.valence < 0)) &&
+            (q.valence === undefined || (q.valence === 'positive' ? e.valence > 0 : e.valence < 0)) &&
             (q.withinDays === undefined || this.today - e.day <= q.withinDays),
         )
       )
@@ -1014,14 +852,7 @@ export class SocialSystem implements ScriptExtension {
     const c = this.deps.calendar();
     const mood = this.mood(npc);
     const m = ctx.minute;
-    const period =
-      m < 360
-        ? "night"
-        : m < 720
-          ? "morning"
-          : m < 1020
-            ? "afternoon"
-            : "evening";
+    const period = m < 360 ? 'night' : m < 720 ? 'morning' : m < 1020 ? 'afternoon' : 'evening';
     const facts: Record<string, string | undefined> = {
       activity: ctx.activity ?? undefined,
       node: ctx.node ?? undefined,
@@ -1030,21 +861,16 @@ export class SocialSystem implements ScriptExtension {
       period,
       mood,
     };
-    const negative = ["sad", "upset", "angry"].includes(mood);
+    const negative = ['sad', 'upset', 'angry'].includes(mood);
     const tierOf = (l: LineData): number => {
       const keys = Object.keys(l.when);
-      if (keys.includes("mood") && negative) return 4;
-      if (keys.includes("activity") || keys.includes("node")) return 5;
+      if (keys.includes('mood') && negative) return 4;
+      if (keys.includes('activity') || keys.includes('node')) return 5;
       if (keys.length) return 6;
       return 7;
     };
     const ok = res.smallTalk.filter(
-      (l) =>
-        Object.entries(l.when).every(
-          ([k, v]) =>
-            facts[k] !== undefined &&
-            (Array.isArray(v) ? v.includes(facts[k]!) : v === facts[k]),
-        ) && !(negative && l.emotion === "happy"),
+      (l) => Object.entries(l.when).every(([k, v]) => facts[k] !== undefined && (Array.isArray(v) ? v.includes(facts[k]!) : v === facts[k])) && !(negative && l.emotion === 'happy'),
     );
     if (!ok.length) return undefined;
     const best = Math.min(...ok.map(tierOf));
@@ -1052,25 +878,13 @@ export class SocialSystem implements ScriptExtension {
     const st = this.state.lines?.[npc];
     const fresh = pool.filter((l) => !st?.recent.includes(l.id));
     if (fresh.length) pool = fresh;
-    const roll = hashRoll(
-      this.deps.seed(),
-      `line|${npc}|${this.today}|${best}|${st?.rot ?? 0}`,
-    );
+    const roll = hashRoll(this.deps.seed(), `line|${npc}|${this.today}|${best}|${st?.rot ?? 0}`);
     const l = pool[Math.min(pool.length - 1, Math.floor(roll * pool.length))];
-    const reason = [
-      "",
-      "",
-      "",
-      "",
-      "настроение",
-      "место/занятие",
-      "погода/время/сезон",
-      "запасная",
-    ][best];
+    const reason = ['', '', '', '', 'настроение', 'место/занятие', 'погода/время/сезон', 'запасная'][best];
     return {
       id: l.id,
       text: l.text,
-      emotion: l.emotion ?? "mood",
+      emotion: l.emotion ?? 'mood',
       tier: best,
       reason,
     };
@@ -1087,80 +901,66 @@ export class SocialSystem implements ScriptExtension {
 
   // ---------- Расширение сценариев ----------
 
-  condition(
-    c: Record<string, unknown>,
-    ctx: ScriptContext,
-  ): boolean | undefined {
-    if ("status" in c) {
+  condition(c: Record<string, unknown>, ctx: ScriptContext): boolean | undefined {
+    if ('status' in c) {
       const s = c.status as { a: string; b: string; is?: string; not?: string };
-      const a = s.a === "player" ? PLAYER_ID : s.a;
-      const b = s.b === "player" ? PLAYER_ID : s.b;
-      if (
-        s.is &&
-        !this.deps.relationships.has(a, b, s.is as RelationshipStatus)
-      )
-        return false;
-      if (
-        s.not &&
-        this.deps.relationships.has(a, b, s.not as RelationshipStatus)
-      )
-        return false;
+      const a = s.a === 'player' ? PLAYER_ID : s.a;
+      const b = s.b === 'player' ? PLAYER_ID : s.b;
+      if (s.is && !this.deps.relationships.has(a, b, s.is as RelationshipStatus)) return false;
+      if (s.not && this.deps.relationships.has(a, b, s.not as RelationshipStatus)) return false;
       return true;
     }
-    if ("skill" in c) {
+    if ('skill' in c) {
       const s = c.skill as { id: string; level: number };
       return this.deps.skills.level(s.id) >= s.level;
     }
-    if ("mood" in c) {
+    if ('mood' in c) {
       const m = c.mood as { npc: string; is: string | string[] };
       const cur = this.mood(m.npc);
       return Array.isArray(m.is) ? m.is.includes(cur) : cur === m.is;
     }
-    if ("chapter" in c) return this.chapterSeen(c.chapter as string);
-    if ("secret" in c) return this.state.secrets.includes(c.secret as string);
-    if ("season" in c) {
+    if ('chapter' in c) return this.chapterSeen(c.chapter as string);
+    if ('secret' in c) return this.state.secrets.includes(c.secret as string);
+    if ('season' in c) {
       const want = c.season as string | string[];
       const cur = this.deps.calendar().season;
       return Array.isArray(want) ? want.includes(cur) : want === cur;
     }
-    if ("weekday" in c) {
+    if ('weekday' in c) {
       const want = c.weekday as number | number[];
       const cur = this.deps.calendar().weekday ?? 0;
       return Array.isArray(want) ? want.includes(cur) : want === cur;
     }
-    if ("weather" in c) {
+    if ('weather' in c) {
       const want = c.weather as string | string[];
-      const cur = this.deps.calendar().weather ?? "sunny";
+      const cur = this.deps.calendar().weather ?? 'sunny';
       return Array.isArray(want) ? want.includes(cur) : want === cur;
     }
-    if ("remembers" in c) return this.remembers(c.remembers as RememberQuery);
-    if ("knows" in c) {
+    if ('remembers' in c) return this.remembers(c.remembers as RememberQuery);
+    if ('knows' in c) {
       const k = c.knows as { npc: string; event: string };
       const m = this.deps.memory.byEvent(k.npc, k.event);
       return !!m && !m.supersededBy;
     }
-    if ("reputation" in c) {
+    if ('reputation' in c) {
       const r = c.reputation as {
         community: string;
         gte?: number;
         lt?: number;
       };
       const v = this.deps.reputation.get(r.community);
-      return (
-        (r.gte === undefined || v >= r.gte) && (r.lt === undefined || v < r.lt)
-      );
+      return (r.gte === undefined || v >= r.gte) && (r.lt === undefined || v < r.lt);
     }
-    if ("minDay" in c) return this.today >= (c.minDay as number);
-    if ("seasonDay" in c)
-      return this.deps.calendar().day >= (c.seasonDay as number);
+    if ('minDay' in c) return this.today >= (c.minDay as number);
+    if ('seasonDay' in c) return this.deps.calendar().day >= (c.seasonDay as number);
     void ctx;
     return undefined;
   }
 
   effect(e: Record<string, unknown>, ctx: ScriptContext): boolean {
     const rel = this.deps.relationships;
-    const pid = (x: string) => (x === "player" ? PLAYER_ID : x);
-    if ("status" in e) {
+    const pid = (x: string) => (x === 'player' ? PLAYER_ID : x);
+    if ('status' in e) {
       const s = e.status as {
         a: string;
         b: string;
@@ -1171,12 +971,12 @@ export class SocialSystem implements ScriptExtension {
       if (s.set) rel.setStatus(pid(s.a), pid(s.b), s.set);
       return true;
     }
-    if ("mood" in e) {
+    if ('mood' in e) {
       const m = e.mood as { npc: string; mood: string; days?: number };
       this.setMood(m.npc, m.mood, m.days ?? 1);
       return true;
     }
-    if ("decide" in e) {
+    if ('decide' in e) {
       const d = e.decide as {
         npc: string;
         about: string;
@@ -1189,20 +989,20 @@ export class SocialSystem implements ScriptExtension {
       this.deps.setFlag(d.flag, yes);
       return true;
     }
-    if ("chapter" in e) {
+    if ('chapter' in e) {
       this.markChapter(e.chapter as string);
       return true;
     }
-    if ("secret" in e) {
+    if ('secret' in e) {
       this.revealSecret(e.secret as string);
       return true;
     }
-    if ("eloquenceXp" in e) {
+    if ('eloquenceXp' in e) {
       const x = e.eloquenceXp as { key: string; amount: number };
       this.eloquenceXp(x.key, x.amount);
       return true;
     }
-    if ("log" in e) {
+    if ('log' in e) {
       const l = e.log as { npc: string[]; text: string; importance?: number };
       this.addLog(l.npc, l.text, l.importance ?? 1);
       return true;
@@ -1213,63 +1013,50 @@ export class SocialSystem implements ScriptExtension {
       reaction?: { id?: string };
       line?: { id?: string };
     };
-    if ("reactionShown" in e) {
+    if ('reactionShown' in e) {
       if (npcVar.reaction?.id) this.markReaction(npcVar.reaction.id);
       return true;
     }
-    if ("lineShown" in e) {
-      if (npcVar.id && npcVar.line?.id)
-        this.markLine(npcVar.id, npcVar.line.id);
+    if ('lineShown' in e) {
+      if (npcVar.id && npcVar.line?.id) this.markLine(npcVar.id, npcVar.line.id);
       return true;
     }
-    if ("gossipHeard" in e) {
+    if ('gossipHeard' in e) {
       const g = npcVar.id ? this.gossipFor(npcVar.id) : undefined;
       if (g) this.hearGossip(g);
       return true;
     }
-    if ("supersede" in e) {
+    if ('supersede' in e) {
       const x = e.supersede as { owner: string; event: string; by: string };
       this.deps.memory.supersede(x.owner, x.event, x.by);
       return true;
     }
-    if ("tell" in e) {
+    if ('tell' in e) {
       // Явная передача знания сценарием (письмо, разговор в сцене).
       const x = e.tell as {
         from: string;
         to: string;
         event?: string;
         type?: string;
-        source?: "told" | "public";
+        source?: 'told' | 'public';
       };
-      const list = this.deps.memory
-        .of(x.from)
-        .filter(
-          (m) =>
-            (x.event ? m.eventId === x.event : m.type === x.type) && m.eventId,
-        );
-      for (const m of list)
-        this.deps.memory.relay(m, x.to, this.today, x.source ?? "told");
+      const list = this.deps.memory.of(x.from).filter((m) => (x.event ? m.eventId === x.event : m.type === x.type) && m.eventId);
+      for (const m of list) this.deps.memory.relay(m, x.to, this.today, x.source ?? 'told');
       return true;
     }
-    if ("witness" in e || "publicEvent" in e) {
+    if ('witness' in e || 'publicEvent' in e) {
       // Свидетели — жители, которые по расписанию сейчас рядом с героем; публичное событие —
       // явно названная аудитория (участники, хранитель записей).
       const w = (e.witness ?? e.publicEvent) as KnowledgeEventSpec;
-      const eventId = w.event.replace("{day}", String(this.today));
+      const eventId = w.event.replace('{day}', String(this.today));
       let who: string[];
-      if ("witness" in e) {
+      if ('witness' in e) {
         const at = this.deps.playerAt?.();
         who = this.residents
           .map((r) => r.id)
           .filter((id) => {
             const p = this.deps.present?.(id);
-            return (
-              !!at &&
-              !!p &&
-              !p.hidden &&
-              p.map === at.map &&
-              Math.hypot(p.x - at.x, p.y - at.y) <= (w.radius ?? 200)
-            );
+            return !!at && !!p && !p.hidden && p.map === at.map && Math.hypot(p.x - at.x, p.y - at.y) <= (w.radius ?? 200);
           });
       } else who = w.to ?? [];
       for (const owner of who) {
@@ -1284,8 +1071,8 @@ export class SocialSystem implements ScriptExtension {
           tags: w.tags ?? [],
           day: this.today,
           eventId,
-          sourceKind: "witness" in e ? "witness" : "public",
-          scope: w.scope ?? "shareable",
+          sourceKind: 'witness' in e ? 'witness' : 'public',
+          scope: w.scope ?? 'shareable',
         });
       }
       return true;
@@ -1314,51 +1101,48 @@ export class SocialSystem implements ScriptExtension {
       type: string;
       tag?: string;
       event: string;
-      scope: "shareable" | "private";
+      scope: 'shareable' | 'private';
       addTag?: (e: { summary: string }) => string | undefined;
     }[] = [
       {
-        owner: "npc.thomas",
-        type: "player_helped",
-        event: "quest.thomas_shelf",
-        scope: "shareable",
-        addTag: () => "shelf",
+        owner: 'npc.thomas',
+        type: 'player_helped',
+        event: 'quest.thomas_shelf',
+        scope: 'shareable',
+        addTag: () => 'shelf',
       },
       {
-        owner: "npc.thomas",
-        type: "player_help",
-        event: "festival.spring_harvest.soup",
-        scope: "shareable",
-        addTag: () => "soup",
+        owner: 'npc.thomas',
+        type: 'player_help',
+        event: 'festival.spring_harvest.soup',
+        scope: 'shareable',
+        addTag: () => 'soup',
       },
       {
-        type: "player_sided",
-        event: "fs.ch2.side",
-        scope: "shareable",
-        addTag: (e) =>
-          /Поезжайте|уехать/.test(e.summary) ? "side_selin" : "side_faris",
+        type: 'player_sided',
+        event: 'fs.ch2.side',
+        scope: 'shareable',
+        addTag: (e) => (/Поезжайте|уехать/.test(e.summary) ? 'side_selin' : 'side_faris'),
       },
-      { type: "player_neutral", event: "fs.ch2.side", scope: "private" },
+      { type: 'player_neutral', event: 'fs.ch2.side', scope: 'private' },
       {
-        type: "player_compromise",
-        event: "fs.ch2.compromise",
-        scope: "shareable",
-        addTag: () => "compromise",
+        type: 'player_compromise',
+        event: 'fs.ch2.compromise',
+        scope: 'shareable',
+        addTag: () => 'compromise',
       },
       {
-        owner: "npc.selin",
-        type: "player_bought_painting",
-        event: "festival.spring_harvest.painting",
-        scope: "shareable",
+        owner: 'npc.selin',
+        type: 'player_bought_painting',
+        event: 'festival.spring_harvest.painting',
+        scope: 'shareable',
       },
     ];
     let n = 0;
     for (const r of this.residents)
       for (const e of this.deps.memory.of(r.id)) {
         if (e.eventId) continue;
-        const rule = table.find(
-          (t) => t.type === e.type && (!t.owner || t.owner === r.id),
-        );
+        const rule = table.find((t) => t.type === e.type && (!t.owner || t.owner === r.id));
         if (!rule || this.deps.memory.byEvent(r.id, rule.event)) continue;
         e.eventId = rule.event;
         e.scope = rule.scope;
@@ -1375,20 +1159,14 @@ export class SocialSystem implements ScriptExtension {
 }
 
 function hhmm(s: string): number {
-  const [h, m] = s.split(":").map(Number);
+  const [h, m] = s.split(':').map(Number);
   return h * 60 + m;
 }
 
 /** Совместимость характеров 0..1 (чем ближе черты, тем легче общаться). */
 export function compatibility(a: PersonalityData, b: PersonalityData): number {
-  const keys = [
-    "openness",
-    "conscientiousness",
-    "extraversion",
-    "agreeableness",
-  ] as const;
-  const diff =
-    keys.reduce((s, k) => s + Math.abs(a[k] - b[k]), 0) / keys.length;
+  const keys = ['openness', 'conscientiousness', 'extraversion', 'agreeableness'] as const;
+  const diff = keys.reduce((s, k) => s + Math.abs(a[k] - b[k]), 0) / keys.length;
   const calm = 1 - (a.neuroticism + b.neuroticism) / 4;
   return Math.max(0, Math.min(1, (1 - diff) * 0.7 + calm * 0.3));
 }

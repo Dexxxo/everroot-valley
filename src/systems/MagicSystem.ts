@@ -1,4 +1,4 @@
-import type { StatsSystem } from "./CharacterStats";
+import type { StatsSystem } from './CharacterStats';
 
 /**
  * Магия: реестр заклинаний (SpellRegistry), мана (через StatsSystem), открытие
@@ -26,7 +26,7 @@ export interface SpellDefinition {
   manaCost: number;
   /** Перезарядка в игровых минутах. */
   cooldown: number;
-  target: "self" | "tile" | "area" | "object";
+  target: 'self' | 'tile' | 'area' | 'object';
   range: number;
   conditions: Record<string, unknown>[];
   animation: string;
@@ -34,7 +34,7 @@ export interface SpellDefinition {
   vfx: string;
   effects: SpellEffect[];
   unlock: string;
-  status?: "planned";
+  status?: 'planned';
 }
 
 export interface MagicSchool {
@@ -50,10 +50,7 @@ export interface SpellContext {
   magicPower: number;
 }
 
-export type SpellEffectHandler = (
-  effect: SpellEffect,
-  ctx: SpellContext,
-) => void;
+export type SpellEffectHandler = (effect: SpellEffect, ctx: SpellContext) => void;
 
 export class SpellRegistry {
   private readonly spells = new Map<string, SpellDefinition>();
@@ -88,15 +85,7 @@ export class SpellRegistry {
   }
 }
 
-export type CastBlock =
-  | "unknown"
-  | "planned"
-  | "locked"
-  | "level"
-  | "mana"
-  | "cooldown"
-  | "condition"
-  | "not_implemented";
+export type CastBlock = 'unknown' | 'planned' | 'locked' | 'level' | 'mana' | 'cooldown' | 'condition' | 'not_implemented';
 
 export interface MagicState {
   cooldowns: Record<string, number>;
@@ -119,9 +108,7 @@ export class MagicSystem {
   ) {}
 
   known(): SpellDefinition[] {
-    return this.registry
-      .all()
-      .filter((s) => s.status !== "planned" && this.deps.hasUnlock(s.unlock));
+    return this.registry.all().filter((s) => s.status !== 'planned' && this.deps.hasUnlock(s.unlock));
   }
 
   cooldownLeft(id: string): number {
@@ -130,33 +117,25 @@ export class MagicSystem {
 
   canCast(id: string): { ok: true } | { ok: false; reason: CastBlock } {
     const s = this.registry.get(id);
-    if (!s) return { ok: false, reason: "unknown" };
-    if (s.status === "planned") return { ok: false, reason: "planned" };
-    if (!this.deps.hasUnlock(s.unlock)) return { ok: false, reason: "locked" };
-    if (!this.registry.isImplemented(s))
-      return { ok: false, reason: "not_implemented" };
+    if (!s) return { ok: false, reason: 'unknown' };
+    if (s.status === 'planned') return { ok: false, reason: 'planned' };
+    if (!this.deps.hasUnlock(s.unlock)) return { ok: false, reason: 'locked' };
+    if (!this.registry.isImplemented(s)) return { ok: false, reason: 'not_implemented' };
     const school = this.registry.schools.find((x) => x.id === s.school);
-    if (school && this.deps.schoolLevel(school.skill) < s.requiredLevel)
-      return { ok: false, reason: "level" };
-    if (this.cooldownLeft(id) > 0) return { ok: false, reason: "cooldown" };
-    if (this.deps.stats.get("mana") < s.manaCost)
-      return { ok: false, reason: "mana" };
-    if (!s.conditions.every((c) => this.deps.checkCondition(c)))
-      return { ok: false, reason: "condition" };
+    if (school && this.deps.schoolLevel(school.skill) < s.requiredLevel) return { ok: false, reason: 'level' };
+    if (this.cooldownLeft(id) > 0) return { ok: false, reason: 'cooldown' };
+    if (this.deps.stats.get('mana') < s.manaCost) return { ok: false, reason: 'mana' };
+    if (!s.conditions.every((c) => this.deps.checkCondition(c))) return { ok: false, reason: 'condition' };
     return { ok: true };
   }
 
   /** Момент spell_release: списать ману, применить эффекты, запустить перезарядку. */
-  release(id: string, casterId = "player"): boolean {
+  release(id: string, casterId = 'player'): boolean {
     const check = this.canCast(id);
     if (!check.ok) return false;
     const s = this.registry.get(id)!;
-    if (!this.deps.stats.spend("mana", s.manaCost)) return false;
-    const ctx: SpellContext = {
-      casterId,
-      spell: s,
-      magicPower: this.deps.magicPower(),
-    };
+    if (!this.deps.stats.spend('mana', s.manaCost)) return false;
+    const ctx: SpellContext = { casterId, spell: s, magicPower: this.deps.magicPower() };
     for (const e of s.effects) this.registry.handler(e.handler)!(e, ctx);
     if (s.cooldown > 0) this.cooldowns.set(id, s.cooldown);
     return true;

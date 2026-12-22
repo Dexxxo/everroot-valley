@@ -1,5 +1,5 @@
-import type { Box } from "../data/types";
-import type { CollisionSystem } from "./CollisionSystem";
+import type { Box } from '../data/types';
+import type { CollisionSystem } from './CollisionSystem';
 
 /**
  * Навигация для автоматического подхода (игрок и будущие NPC).
@@ -50,9 +50,7 @@ export class NavigationSystem {
     const i = cy * this.cols + cx;
     if (this.cache[i] === -1) {
       const c = this.cellCenter(cx, cy);
-      this.cache[i] = this.collisions.isBlocked(this.inflated(c.x, c.y))
-        ? 1
-        : 0;
+      this.cache[i] = this.collisions.isBlocked(this.inflated(c.x, c.y)) ? 1 : 0;
     }
     return this.cache[i] === 0;
   }
@@ -64,12 +62,7 @@ export class NavigationSystem {
 
   private inflated(x: number, y: number): Box {
     const b = this.colliderAt(x, y);
-    return {
-      x: b.x - this.margin,
-      y: b.y - this.margin,
-      w: b.w + this.margin * 2,
-      h: b.h + this.margin * 2,
-    };
+    return { x: b.x - this.margin, y: b.y - this.margin, w: b.w + this.margin * 2, h: b.h + this.margin * 2 };
   }
 
   /**
@@ -83,10 +76,7 @@ export class NavigationSystem {
       const t = i / steps;
       const x = a.x + (b.x - a.x) * t;
       const y = a.y + (b.y - a.y) * t;
-      const blocked =
-        i === steps || i === 1
-          ? !this.canStand({ x, y })
-          : this.collisions.isBlocked(this.inflated(x, y));
+      const blocked = i === steps || i === 1 ? !this.canStand({ x, y }) : this.collisions.isBlocked(this.inflated(x, y));
       if (blocked) return false;
     }
     return true;
@@ -101,11 +91,7 @@ export class NavigationSystem {
       let bestD = Infinity;
       for (let dy = -r; dy <= r; dy++)
         for (let dx = -r; dx <= r; dx++) {
-          if (
-            Math.max(Math.abs(dx), Math.abs(dy)) !== r ||
-            !this.walkable(cx + dx, cy + dy)
-          )
-            continue;
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r || !this.walkable(cx + dx, cy + dy)) continue;
           const c = this.cellCenter(cx + dx, cy + dy);
           const d = Math.hypot(c.x - p.x, c.y - p.y);
           if (d < bestD) {
@@ -170,12 +156,7 @@ export class NavigationSystem {
         const ny = cy + dy;
         if (!this.walkable(nx, ny)) continue;
         // Запрет срезания углов: для диагонали обе ортогональные соседки должны быть свободны.
-        if (
-          dx !== 0 &&
-          dy !== 0 &&
-          (!this.walkable(cx + dx, cy) || !this.walkable(cx, cy + dy))
-        )
-          continue;
+        if (dx !== 0 && dy !== 0 && (!this.walkable(cx + dx, cy) || !this.walkable(cx, cy + dy))) continue;
         const nk = key(nx, ny);
         if (closed.has(nk)) continue;
         const g = gScore.get(cur)! + (dx !== 0 && dy !== 0 ? Math.SQRT2 : 1);

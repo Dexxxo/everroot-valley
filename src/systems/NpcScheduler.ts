@@ -10,8 +10,8 @@
  *
  * Потребностей (голод, сон, гигиена) у NPC нет: поведение задают расписание, цели и события.
  */
-import type { Direction } from "../data/types";
-import { parseHHMM } from "./EconomySystem";
+import type { Direction } from '../data/types';
+import { parseHHMM } from './EconomySystem';
 
 export interface NpcNode {
   map: string;
@@ -52,7 +52,7 @@ export interface NpcDefinitionData {
   speed: number;
   startNode: string;
   nodes: Record<string, NpcNode>;
-  links: [string, string, "walk" | "door"][];
+  links: [string, string, 'walk' | 'door'][];
   schedule: NpcScheduleEntry[];
   /**
    * Варианты расписания по обстоятельствам (сюжет, сезон): первый подходящий
@@ -80,9 +80,7 @@ export interface NpcState {
   activity?: string;
 }
 
-export type NpcEvent =
-  | { type: "door"; id: string; from: string; to: string }
-  | { type: "arrived"; id: string; node: string };
+export type NpcEvent = { type: 'door'; id: string; from: string; to: string } | { type: 'arrived'; id: string; node: string };
 
 export class NpcScheduler {
   private readonly defs = new Map<string, NpcDefinitionData>();
@@ -92,24 +90,13 @@ export class NpcScheduler {
   /** Проверка условий вариантов расписания (задаёт сессия). */
   conditionCheck: (c: unknown) => boolean = () => false;
   /** Временный распорядок на день (праздник): если вернул записи, они важнее вариантов. */
-  scheduleOverride: (id: string) => NpcScheduleEntry[] | undefined = () =>
-    undefined;
+  scheduleOverride: (id: string) => NpcScheduleEntry[] | undefined = () => undefined;
 
   constructor(defs: NpcDefinitionData[]) {
     for (const d of defs) {
-      if (!d.nodes[d.startNode])
-        throw new Error(`NPC ${d.id}: нет стартового узла ${d.startNode}`);
-      for (const [a, b] of d.links)
-        if (!d.nodes[a] || !d.nodes[b])
-          throw new Error(`NPC ${d.id}: связь с неизвестным узлом ${a}–${b}`);
-      for (const e of [
-        d.schedule,
-        ...(d.variants ?? []).map((v) => v.schedule),
-      ].flat())
-        if (!d.nodes[e.node])
-          throw new Error(
-            `NPC ${d.id}: в расписании неизвестный узел ${e.node}`,
-          );
+      if (!d.nodes[d.startNode]) throw new Error(`NPC ${d.id}: нет стартового узла ${d.startNode}`);
+      for (const [a, b] of d.links) if (!d.nodes[a] || !d.nodes[b]) throw new Error(`NPC ${d.id}: связь с неизвестным узлом ${a}–${b}`);
+      for (const e of [d.schedule, ...(d.variants ?? []).map((v) => v.schedule)].flat()) if (!d.nodes[e.node]) throw new Error(`NPC ${d.id}: в расписании неизвестный узел ${e.node}`);
       this.defs.set(d.id, d);
     }
     this.reset();
@@ -130,19 +117,14 @@ export class NpcScheduler {
   /** Узел, где NPC должен быть в эту минуту (последняя запись расписания не позже minute). */
   goalAt(id: string, minute: number): { node: string; activity?: string } {
     const d = this.defs.get(id)!;
-    const schedule =
-      this.scheduleOverride(id) ??
-      d.variants?.find((v) => this.conditionCheck(v.when))?.schedule ??
-      d.schedule;
+    const schedule = this.scheduleOverride(id) ?? d.variants?.find((v) => this.conditionCheck(v.when))?.schedule ?? d.schedule;
     let best: NpcScheduleEntry | undefined;
     for (const e of schedule) {
       if (e.when !== undefined && !this.conditionCheck(e.when)) continue;
       const t = parseHHMM(e.at);
       if (t <= minute && (!best || t >= parseHHMM(best.at))) best = e;
     }
-    return best
-      ? { node: best.node, activity: best.activity }
-      : { node: d.startNode };
+    return best ? { node: best.node, activity: best.activity } : { node: d.startNode };
   }
 
   /** Путь по графу узлов (BFS), без начального узла. */
@@ -172,28 +154,18 @@ export class NpcScheduler {
     return [];
   }
 
-  linkKind(id: string, a: string, b: string): "walk" | "door" {
+  linkKind(id: string, a: string, b: string): 'walk' | 'door' {
     const d = this.defs.get(id)!;
-    return (
-      d.links.find(
-        ([x, y]) => (x === a && y === b) || (x === b && y === a),
-      )?.[2] ?? "walk"
-    );
+    return d.links.find(([x, y]) => (x === a && y === b) || (x === b && y === a))?.[2] ?? 'walk';
   }
 
   /** Следующий узел маршрута и способ туда попасть. */
-  nextStep(
-    id: string,
-  ): { node: string; target: NpcNode; kind: "walk" | "door" } | null {
+  nextStep(id: string): { node: string; target: NpcNode; kind: 'walk' | 'door' } | null {
     const s = this.states.get(id);
     if (!s || !s.route.length) return null;
     const d = this.defs.get(id)!;
     const node = s.route[0];
-    return {
-      node,
-      target: d.nodes[node],
-      kind: this.linkKind(id, s.node, node),
-    };
+    return { node, target: d.nodes[node], kind: this.linkKind(id, s.node, node) };
   }
 
   /** Сцена берёт NPC под своё управление (он на карте игрока) или отпускает. */
@@ -233,7 +205,7 @@ export class NpcScheduler {
     s.y = n.y;
     s.hidden = !!n.hidden;
     if (n.facing && !s.route.length) s.facing = n.facing;
-    return s.route.length ? [] : [{ type: "arrived", id: s.id, node }];
+    return s.route.length ? [] : [{ type: 'arrived', id: s.id, node }];
   }
 
   /** Обновление за dt реальных секунд игрового времени (часы идут). */
@@ -251,12 +223,9 @@ export class NpcScheduler {
       let guard = 8;
       while (s.route.length && guard-- > 0) {
         const step = this.nextStep(s.id)!;
-        if (step.kind === "door") {
+        if (step.kind === 'door') {
           const from = s.node;
-          events.push(
-            { type: "door", id: s.id, from, to: step.node },
-            ...this.reach(s, step.node),
-          );
+          events.push({ type: 'door', id: s.id, from, to: step.node }, ...this.reach(s, step.node));
           continue;
         }
         if (this.driven.has(s.id)) break;
@@ -270,14 +239,7 @@ export class NpcScheduler {
         }
         s.x += (dx / dist) * travel;
         s.y += (dy / dist) * travel;
-        s.facing =
-          Math.abs(dx) > Math.abs(dy)
-            ? dx < 0
-              ? "left"
-              : "right"
-            : dy < 0
-              ? "up"
-              : "down";
+        s.facing = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down';
         break;
       }
     }
@@ -311,36 +273,19 @@ export class NpcScheduler {
 
   private initial(d: NpcDefinitionData): NpcState {
     const n = d.nodes[d.startNode];
-    return {
-      id: d.id,
-      node: d.startNode,
-      goal: d.startNode,
-      route: [],
-      map: n.map,
-      x: n.x,
-      y: n.y,
-      hidden: !!n.hidden,
-      facing: n.facing ?? "down",
-    };
+    return { id: d.id, node: d.startNode, goal: d.startNode, route: [], map: n.map, x: n.x, y: n.y, hidden: !!n.hidden, facing: n.facing ?? 'down' };
   }
 
   serialize(): NpcState[] {
-    return [...this.states.values()].map((s) => ({
-      ...s,
-      route: [...s.route],
-    }));
+    return [...this.states.values()].map((s) => ({ ...s, route: [...s.route] }));
   }
 
   deserialize(list: NpcState[]): void {
     this.reset();
-    for (const s of list ?? [])
-      if (this.defs.has(s.id) && this.defs.get(s.id)!.nodes[s.node])
-        this.states.set(s.id, { ...s, route: [...(s.route ?? [])] });
+    for (const s of list ?? []) if (this.defs.has(s.id) && this.defs.get(s.id)!.nodes[s.node]) this.states.set(s.id, { ...s, route: [...(s.route ?? [])] });
   }
 
   reset(): void {
-    this.states = new Map(
-      [...this.defs.values()].map((d) => [d.id, this.initial(d)]),
-    );
+    this.states = new Map([...this.defs.values()].map((d) => [d.id, this.initial(d)]));
   }
 }

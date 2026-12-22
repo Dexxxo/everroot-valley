@@ -1,11 +1,11 @@
-import type { CalendarState } from "../core/CalendarSystem";
-import type { GameClockState } from "../core/GameClock";
-import type { WorldStateData } from "../core/WorldState";
-import type { Direction, HeroVariantId } from "../data/types";
-import type { InventoryState } from "./InventorySystem";
-import type { RelationshipState } from "./RelationshipSystem";
-import type { MemoryState } from "./MemorySystem";
-import type { ReputationState } from "./ReputationSystem";
+import type { CalendarState } from '../core/CalendarSystem';
+import type { GameClockState } from '../core/GameClock';
+import type { WorldStateData } from '../core/WorldState';
+import type { Direction, HeroVariantId } from '../data/types';
+import type { InventoryState } from './InventorySystem';
+import type { RelationshipState } from './RelationshipSystem';
+import type { MemoryState } from './MemorySystem';
+import type { ReputationState } from './ReputationSystem';
 
 /**
  * Сохранение и загрузка. Хранилище — IndexedDB (запасной вариант — localStorage,
@@ -28,13 +28,7 @@ export interface SaveData {
   savedAt: number;
   /** Суммарное реальное время в игре, мс. */
   playTimeMs: number;
-  player: PlayerProfile & {
-    mapId: string;
-    x: number;
-    y: number;
-    facing: Direction;
-    gold: number;
-  };
+  player: PlayerProfile & { mapId: string; x: number; y: number; facing: Direction; gold: number };
   clock: GameClockState;
   calendar: CalendarState;
   world: WorldStateData;
@@ -84,23 +78,20 @@ export class MemoryStorageAdapter implements StorageAdapter {
 export class IndexedDBStorageAdapter implements StorageAdapter {
   private dbPromise: Promise<IDBDatabase> | null = null;
   constructor(
-    private readonly dbName = "everroot-valley",
-    private readonly storeName = "kv",
+    private readonly dbName = 'everroot-valley',
+    private readonly storeName = 'kv',
     private readonly factory: IDBFactory = globalThis.indexedDB,
   ) {}
 
-  static isAvailable(
-    factory: IDBFactory | undefined = globalThis.indexedDB,
-  ): boolean {
-    return typeof factory !== "undefined" && factory !== null;
+  static isAvailable(factory: IDBFactory | undefined = globalThis.indexedDB): boolean {
+    return typeof factory !== 'undefined' && factory !== null;
   }
 
   private db(): Promise<IDBDatabase> {
     if (!this.dbPromise) {
       this.dbPromise = new Promise((resolve, reject) => {
         const req = this.factory.open(this.dbName, 1);
-        req.onupgradeneeded = () =>
-          req.result.createObjectStore(this.storeName);
+        req.onupgradeneeded = () => req.result.createObjectStore(this.storeName);
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
@@ -108,10 +99,7 @@ export class IndexedDBStorageAdapter implements StorageAdapter {
     return this.dbPromise;
   }
 
-  private async tx<T>(
-    mode: IDBTransactionMode,
-    fn: (store: IDBObjectStore) => IDBRequest<T>,
-  ): Promise<T> {
+  private async tx<T>(mode: IDBTransactionMode, fn: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
     const db = await this.db();
     return new Promise((resolve, reject) => {
       const transaction = db.transaction(this.storeName, mode);
@@ -122,21 +110,21 @@ export class IndexedDBStorageAdapter implements StorageAdapter {
   }
 
   async get<T>(key: string): Promise<T | undefined> {
-    return (await this.tx("readonly", (s) => s.get(key))) as T | undefined;
+    return (await this.tx('readonly', (s) => s.get(key))) as T | undefined;
   }
   async set<T>(key: string, value: T): Promise<void> {
-    await this.tx("readwrite", (s) => s.put(value, key));
+    await this.tx('readwrite', (s) => s.put(value, key));
   }
   async delete(key: string): Promise<void> {
-    await this.tx("readwrite", (s) => s.delete(key));
+    await this.tx('readwrite', (s) => s.delete(key));
   }
   async keys(): Promise<string[]> {
-    return (await this.tx("readonly", (s) => s.getAllKeys())).map(String);
+    return (await this.tx('readonly', (s) => s.getAllKeys())).map(String);
   }
 }
 
 export class LocalStorageAdapter implements StorageAdapter {
-  constructor(private readonly prefix = "everroot:") {}
+  constructor(private readonly prefix = 'everroot:') {}
   async get<T>(key: string): Promise<T | undefined> {
     const raw = localStorage.getItem(this.prefix + key);
     return raw === null ? undefined : (JSON.parse(raw) as T);
@@ -176,10 +164,7 @@ export class FallbackStorage implements StorageAdapter {
         return await op(this.chain[this.index]);
       } catch (err) {
         if (this.index >= this.chain.length - 1) throw err;
-        console.warn(
-          "[SaveSystem] хранилище недоступно, переключаюсь на запасное",
-          err,
-        );
+        console.warn('[SaveSystem] хранилище недоступно, переключаюсь на запасное', err);
         this.index++;
       }
     }
@@ -202,14 +187,12 @@ export class FallbackStorage implements StorageAdapter {
 export function createDefaultStorage(): StorageAdapter {
   const chain: StorageAdapter[] = [];
   try {
-    if (IndexedDBStorageAdapter.isAvailable())
-      chain.push(new IndexedDBStorageAdapter());
+    if (IndexedDBStorageAdapter.isAvailable()) chain.push(new IndexedDBStorageAdapter());
   } catch {
     /* недоступно */
   }
   try {
-    if (typeof localStorage !== "undefined")
-      chain.push(new LocalStorageAdapter());
+    if (typeof localStorage !== 'undefined') chain.push(new LocalStorageAdapter());
   } catch {
     /* недоступно */
   }
@@ -232,20 +215,13 @@ export const MIGRATIONS: Record<number, Migration> = {
     version: 2,
     ext: {
       ...(d.ext ?? {}),
-      stats: d.ext?.stats ?? {
-        values: { health: 100, energy: 100, mana: 100 },
-      },
+      stats: d.ext?.stats ?? { values: { health: 100, energy: 100, mana: 100 } },
       effects: d.ext?.effects ?? { active: [] },
       skills: d.ext?.skills ?? { xp: {} },
       unlocks: d.ext?.unlocks ?? { unlocked: [] },
       magic: d.ext?.magic ?? { cooldowns: {} },
-      building: d.ext?.building ?? {
-        placed: [],
-        rooms: {},
-        seededMaps: [],
-        nextUid: 1,
-      },
-      quests: d.ext?.quests ?? { active: ["quest.settle_in"] },
+      building: d.ext?.building ?? { placed: [], rooms: {}, seededMaps: [], nextUid: 1 },
+      quests: d.ext?.quests ?? { active: ['quest.settle_in'] },
     },
   }),
   /**
@@ -259,52 +235,28 @@ export const MIGRATIONS: Record<number, Migration> = {
     version: 3,
     inventory: {
       ...d.inventory,
-      slots: (d.inventory?.slots ?? []).map((s: any) =>
-        s ? { ...s, quality: s.quality ?? 0 } : null,
-      ),
+      slots: (d.inventory?.slots ?? []).map((s: any) => (s ? { ...s, quality: s.quality ?? 0 } : null)),
     },
     ext: {
       ...(d.ext ?? {}),
       quests: {
         ...(d.ext?.quests ?? {}),
-        active: [
-          ...new Set([...(d.ext?.quests?.active ?? []), "quest.first_field"]),
-        ],
+        active: [...new Set([...(d.ext?.quests?.active ?? []), 'quest.first_field'])],
       },
-      day: d.ext?.day ?? {
-        lastEnded: Math.max(
-          0,
-          (d.calendar
-            ? (d.calendar.year - 1) * 4 * 28 +
-              ["spring", "summer", "autumn", "winter"].indexOf(
-                d.calendar.season,
-              ) *
-                28 +
-              d.calendar.day
-            : 1) - 1,
-        ),
-      },
+      day: d.ext?.day ?? { lastEnded: Math.max(0, (d.calendar ? ((d.calendar.year - 1) * 4 * 28 + ['spring', 'summer', 'autumn', 'winter'].indexOf(d.calendar.season) * 28 + d.calendar.day) : 1) - 1) },
     },
   }),
 };
 
-export function migrate(
-  data: any,
-  targetVersion = SAVE_VERSION,
-  migrations = MIGRATIONS,
-): SaveData {
+export function migrate(data: any, targetVersion = SAVE_VERSION, migrations = MIGRATIONS): SaveData {
   let current = data;
-  if (typeof current?.version !== "number")
-    throw new Error("Повреждённое сохранение: нет версии");
+  if (typeof current?.version !== 'number') throw new Error('Повреждённое сохранение: нет версии');
   if (current.version > targetVersion) {
-    throw new Error(
-      `Сохранение создано более новой версией игры (${current.version} > ${targetVersion})`,
-    );
+    throw new Error(`Сохранение создано более новой версией игры (${current.version} > ${targetVersion})`);
   }
   while (current.version < targetVersion) {
     const step = migrations[current.version];
-    if (!step)
-      throw new Error(`Нет миграции сохранения с версии ${current.version}`);
+    if (!step) throw new Error(`Нет миграции сохранения с версии ${current.version}`);
     current = step(current);
   }
   return current as SaveData;
@@ -312,20 +264,14 @@ export function migrate(
 
 // ---------- Система ----------
 
-const SAVE_PREFIX = "save:";
-export const AUTOSAVE_SLOT = "auto";
+const SAVE_PREFIX = 'save:';
+export const AUTOSAVE_SLOT = 'auto';
 
 export class SaveSystem {
   constructor(private readonly storage: StorageAdapter) {}
 
-  async save(
-    data: Omit<SaveData, "version" | "savedAt"> & { savedAt?: number },
-  ): Promise<SaveData> {
-    const full: SaveData = {
-      ...data,
-      version: SAVE_VERSION,
-      savedAt: data.savedAt ?? Date.now(),
-    };
+  async save(data: Omit<SaveData, 'version' | 'savedAt'> & { savedAt?: number }): Promise<SaveData> {
+    const full: SaveData = { ...data, version: SAVE_VERSION, savedAt: data.savedAt ?? Date.now() };
     validateSave(full);
     await this.storage.set(SAVE_PREFIX + full.slot, full);
     return full;
@@ -344,19 +290,14 @@ export class SaveSystem {
   }
 
   async list(): Promise<SaveSummary[]> {
-    const keys = (await this.storage.keys()).filter((k) =>
-      k.startsWith(SAVE_PREFIX),
-    );
+    const keys = (await this.storage.keys()).filter((k) => k.startsWith(SAVE_PREFIX));
     const out: SaveSummary[] = [];
     for (const key of keys) {
       try {
         const data = await this.load(key.slice(SAVE_PREFIX.length));
         if (data) out.push(summarize(data));
       } catch (err) {
-        console.warn(
-          `[SaveSystem] пропущено повреждённое сохранение ${key}`,
-          err,
-        );
+        console.warn(`[SaveSystem] пропущено повреждённое сохранение ${key}`, err);
       }
     }
     return out.sort((a, b) => b.savedAt - a.savedAt);
@@ -374,12 +315,12 @@ export class SaveSystem {
 
   // Настройки хранятся отдельно от сохранений.
   async loadSettings<T>(defaults: T): Promise<T> {
-    const stored = await this.storage.get<Partial<T>>("settings");
+    const stored = await this.storage.get<Partial<T>>('settings');
     return { ...defaults, ...(stored ?? {}) };
   }
 
   async saveSettings<T>(settings: T): Promise<void> {
-    await this.storage.set("settings", settings);
+    await this.storage.set('settings', settings);
   }
 }
 
@@ -396,14 +337,12 @@ function summarize(d: SaveData): SaveSummary {
 
 export function validateSave(d: SaveData): void {
   const problems: string[] = [];
-  if (!d.slot) problems.push("slot");
-  if (!d.player?.name) problems.push("player.name");
-  if (!d.player?.hero) problems.push("player.hero");
-  if (!Number.isFinite(d.player?.x) || !Number.isFinite(d.player?.y))
-    problems.push("player.position");
-  if (!d.calendar?.season) problems.push("calendar");
-  if (!Number.isFinite(d.clock?.minute)) problems.push("clock");
-  if (!d.world) problems.push("world");
-  if (problems.length)
-    throw new Error(`Некорректное сохранение: ${problems.join(", ")}`);
+  if (!d.slot) problems.push('slot');
+  if (!d.player?.name) problems.push('player.name');
+  if (!d.player?.hero) problems.push('player.hero');
+  if (!Number.isFinite(d.player?.x) || !Number.isFinite(d.player?.y)) problems.push('player.position');
+  if (!d.calendar?.season) problems.push('calendar');
+  if (!Number.isFinite(d.clock?.minute)) problems.push('clock');
+  if (!d.world) problems.push('world');
+  if (problems.length) throw new Error(`Некорректное сохранение: ${problems.join(', ')}`);
 }

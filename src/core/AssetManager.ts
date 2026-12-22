@@ -1,6 +1,6 @@
-import { ImageSource, Rectangle, Texture } from "pixi.js";
-import type { AssetEntry, AssetManifest, FrameLayout } from "../data/types";
-import { paintPlaceholder, type Painter } from "./PlaceholderFactory";
+import { ImageSource, Rectangle, Texture } from 'pixi.js';
+import type { AssetEntry, AssetManifest, FrameLayout } from '../data/types';
+import { paintPlaceholder, type Painter } from './PlaceholderFactory';
 
 /**
  * Загрузка графики по манифесту (public/data/assets.json).
@@ -11,7 +11,7 @@ import { paintPlaceholder, type Painter } from "./PlaceholderFactory";
  * Чтобы заменить заглушку, достаточно положить файл по пути из манифеста:
  * код и данные менять не нужно.
  */
-export type AssetStatus = "final" | "placeholder";
+export type AssetStatus = 'final' | 'placeholder';
 
 interface LoadedAsset {
   entry: AssetEntry;
@@ -33,18 +33,16 @@ export class AssetManager {
 
   constructor(private readonly baseUrl: string) {}
 
-  async init(manifestPath = "data/assets.json"): Promise<void> {
+  async init(manifestPath = 'data/assets.json'): Promise<void> {
     const res = await fetch(this.baseUrl + manifestPath);
-    if (!res.ok)
-      throw new Error(`Не удалось загрузить манифест ассетов: ${res.status}`);
+    if (!res.ok) throw new Error(`Не удалось загрузить манифест ассетов: ${res.status}`);
     this.applyManifest((await res.json()) as AssetManifest);
   }
 
   applyManifest(manifest: AssetManifest): void {
     for (const layout of manifest.layouts) this.layouts.set(layout.id, layout);
     for (const entry of manifest.assets) {
-      if (this.entries.has(entry.id))
-        throw new Error(`Повторный id ассета: ${entry.id}`);
+      if (this.entries.has(entry.id)) throw new Error(`Повторный id ассета: ${entry.id}`);
       this.entries.set(entry.id, entry);
     }
   }
@@ -116,17 +114,7 @@ export class AssetManager {
     for (let i = 0; i < e.frames; i++) {
       const x = (i % cols) * e.frameWidth;
       const y = Math.floor(i / cols) * e.frameHeight;
-      frames.push(
-        new Texture({
-          source: src,
-          frame: new Rectangle(
-            x * sx,
-            y * sy,
-            e.frameWidth * sx,
-            e.frameHeight * sy,
-          ),
-        }),
-      );
+      frames.push(new Texture({ source: src, frame: new Rectangle(x * sx, y * sy, e.frameWidth * sx, e.frameHeight * sy) }));
     }
     asset.frames = frames;
     return frames;
@@ -142,9 +130,8 @@ export class AssetManager {
   /** URL для DOM-интерфейса (портреты, фоны сцен, рамки панелей). */
   url(id: string): string {
     const asset = this.require(id);
-    if (!asset.url && asset.canvas)
-      asset.url = asset.canvas.toDataURL("image/png");
-    return asset.url ?? "";
+    if (!asset.url && asset.canvas) asset.url = asset.canvas.toDataURL('image/png');
+    return asset.url ?? '';
   }
 
   status(id: string): AssetStatus | undefined {
@@ -152,14 +139,12 @@ export class AssetManager {
   }
 
   isFinal(id: string): boolean {
-    return this.status(id) === "final";
+    return this.status(id) === 'final';
   }
 
   /** Отсутствующие ассеты среди загруженных — для отладочной панели. */
   missing(): AssetEntry[] {
-    return [...this.loaded.values()]
-      .filter((a) => a.status === "placeholder")
-      .map((a) => a.entry);
+    return [...this.loaded.values()].filter((a) => a.status === 'placeholder').map((a) => a.entry);
   }
 
   get loadedCount(): number {
@@ -170,9 +155,7 @@ export class AssetManager {
     const asset = this.loaded.get(id);
     if (asset) return asset;
     // Ассет не был загружен заранее — синхронно создаём заглушку, чтобы игра не падала.
-    console.warn(
-      `[AssetManager] ассет ${id} запрошен до загрузки — используется заглушка`,
-    );
+    console.warn(`[AssetManager] ассет ${id} запрошен до загрузки — используется заглушка`);
     return this.makePlaceholder(this.entry(id));
   }
 
@@ -181,9 +164,7 @@ export class AssetManager {
     if (ready) return Promise.resolve(ready);
     let p = this.pending.get(id);
     if (!p) {
-      p = this.fetchAsset(this.entry(id)).finally(() =>
-        this.pending.delete(id),
-      );
+      p = this.fetchAsset(this.entry(id)).finally(() => this.pending.delete(id));
       this.pending.set(id, p);
     }
     return p;
@@ -192,9 +173,8 @@ export class AssetManager {
   private async fetchAsset(entry: AssetEntry): Promise<LoadedAsset> {
     try {
       const res = await fetch(this.baseUrl + entry.path);
-      const type = res.headers.get("content-type") ?? "";
-      if (!res.ok || !type.startsWith("image/"))
-        throw new Error(`нет файла (${res.status})`);
+      const type = res.headers.get('content-type') ?? '';
+      if (!res.ok || !type.startsWith('image/')) throw new Error(`нет файла (${res.status})`);
       const blob = await res.blob();
       const bitmap = await createImageBitmap(blob);
       if (bitmap.width !== entry.width || bitmap.height !== entry.height) {
@@ -202,16 +182,8 @@ export class AssetManager {
           `[AssetManager] ${entry.id}: размер ${bitmap.width}×${bitmap.height}, в манифесте ${entry.width}×${entry.height}`,
         );
       }
-      const source = new ImageSource({
-        resource: bitmap,
-        scaleMode: entry.filter === "nearest" ? "nearest" : "linear",
-      });
-      const asset: LoadedAsset = {
-        entry,
-        status: "final",
-        texture: new Texture({ source }),
-        url: URL.createObjectURL(blob),
-      };
+      const source = new ImageSource({ resource: bitmap, scaleMode: entry.filter === 'nearest' ? 'nearest' : 'linear' });
+      const asset: LoadedAsset = { entry, status: 'final', texture: new Texture({ source }), url: URL.createObjectURL(blob) };
       this.loaded.set(entry.id, asset);
       return asset;
     } catch {
@@ -222,16 +194,8 @@ export class AssetManager {
   private makePlaceholder(entry: AssetEntry): LoadedAsset {
     const layout = entry.layout ? this.layouts.get(entry.layout) : undefined;
     const canvas = paintPlaceholder(entry, layout, this.painters.get(entry.id));
-    const source = new ImageSource({
-      resource: canvas,
-      scaleMode: entry.filter === "nearest" ? "nearest" : "linear",
-    });
-    const asset: LoadedAsset = {
-      entry,
-      status: "placeholder",
-      texture: new Texture({ source }),
-      canvas,
-    };
+    const source = new ImageSource({ resource: canvas, scaleMode: entry.filter === 'nearest' ? 'nearest' : 'linear' });
+    const asset: LoadedAsset = { entry, status: 'placeholder', texture: new Texture({ source }), canvas };
     this.loaded.set(entry.id, asset);
     return asset;
   }

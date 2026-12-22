@@ -1,4 +1,4 @@
-import type { EventsConfig } from "../systems/EventSystem";
+import type { EventsConfig } from '../systems/EventSystem';
 import type {
   CastMember,
   EntityDefinition,
@@ -8,25 +8,22 @@ import type {
   ItemDefinition,
   LightingConfig,
   ScriptBundle,
-} from "../data/types";
-import type { MotorConfig } from "../world/CharacterMotor";
-import type { FurnitureCatalog } from "../systems/BuildingSystem";
-import type { StatusEffectDefinition } from "../systems/CharacterStats";
-import type {
-  SkillDefinition,
-  UnlockDefinition,
-} from "../systems/ProgressionSystem";
-import type { MagicSchool, SpellDefinition } from "../systems/MagicSystem";
-import type { QuestDataDefinition } from "../systems/QuestSystem";
-import type { SurfaceCatalog } from "../systems/EnvironmentSystem";
-import { ScriptLibrary } from "../systems/CutsceneSystem";
-import type { CalendarState } from "./CalendarSystem";
+} from '../data/types';
+import type { MotorConfig } from '../world/CharacterMotor';
+import type { FurnitureCatalog } from '../systems/BuildingSystem';
+import type { StatusEffectDefinition } from '../systems/CharacterStats';
+import type { SkillDefinition, UnlockDefinition } from '../systems/ProgressionSystem';
+import type { MagicSchool, SpellDefinition } from '../systems/MagicSystem';
+import type { QuestDataDefinition } from '../systems/QuestSystem';
+import type { SurfaceCatalog } from '../systems/EnvironmentSystem';
+import { ScriptLibrary } from '../systems/CutsceneSystem';
+import type { CalendarState } from './CalendarSystem';
 
-import type { FarmingConfig } from "../systems/FarmingSystem";
-import type { EconomyConfig } from "../systems/EconomySystem";
-import type { WeatherDefinition } from "../systems/WeatherSystem";
-import type { NpcDefinitionData } from "../systems/NpcScheduler";
-import type { SocialConfig } from "../systems/SocialSystem";
+import type { FarmingConfig } from '../systems/FarmingSystem';
+import type { EconomyConfig } from '../systems/EconomySystem';
+import type { WeatherDefinition } from '../systems/WeatherSystem';
+import type { NpcDefinitionData } from '../systems/NpcScheduler';
+import type { SocialConfig } from '../systems/SocialSystem';
 
 /**
  * База игрового контента. Всё загружается из public/data — код не содержит
@@ -48,13 +45,10 @@ export interface ContentIndex {
     quests?: string[];
   };
   scripts_daily: { exhausted: string };
-  stage2: Record<
-    "furniture" | "effects" | "skills" | "spells" | "unlocks" | "quests",
-    string
-  >;
-  stage3: Record<"farming" | "economy" | "weather" | "npcs" | "mail", string>;
-  stage4: Record<"social", string>;
-  stage5?: Record<"events", string>;
+  stage2: Record<'furniture' | 'effects' | 'skills' | 'spells' | 'unlocks' | 'quests', string>;
+  stage3: Record<'farming' | 'economy' | 'weather' | 'npcs' | 'mail', string>;
+  stage4: Record<'social', string>;
+  stage5?: Record<'events', string>;
 }
 
 export interface LetterDefinition {
@@ -71,34 +65,14 @@ export interface MenuConfig {
   designWidth: number;
   designHeight: number;
   music?: string;
-  layers: {
-    asset: string;
-    depth: number;
-    drift?: number;
-    wrap?: boolean;
-    sway?: number;
-    shimmer?: boolean;
-  }[];
-  particles?: {
-    asset: string;
-    count: number;
-    wind: [number, number];
-    fall: [number, number];
-    spin: number;
-  };
+  layers: { asset: string; depth: number; drift?: number; wrap?: boolean; sway?: number; shimmer?: boolean }[];
+  particles?: { asset: string; count: number; wind: [number, number]; fall: [number, number]; spin: number };
 }
 
 export interface CharacterConfig {
   movement: MotorConfig;
-  interaction: {
-    reach: number;
-    actionBufferSize: number;
-    actionBufferMs: number;
-  };
-  stats: Record<
-    "health" | "energy" | "mana",
-    { max: number; start: number; hiddenUntilUnlock?: string }
-  >;
+  interaction: { reach: number; actionBufferSize: number; actionBufferMs: number };
+  stats: Record<'health' | 'energy' | 'mana', { max: number; start: number; hiddenUntilUnlock?: string }>;
   camera: { smoothing: number; lookAhead: number; targetShortSide: number };
   loop: { fixedStep: number; maxStepsPerFrame: number };
 }
@@ -139,36 +113,21 @@ export class ContentDatabase {
 
   async json<T>(path: string): Promise<T> {
     const res = await fetch(`${this.baseUrl}data/${path}`);
-    if (!res.ok)
-      throw new Error(`Не удалось загрузить data/${path}: ${res.status}`);
+    if (!res.ok) throw new Error(`Не удалось загрузить data/${path}: ${res.status}`);
     return (await res.json()) as T;
   }
 
   async load(): Promise<void> {
-    const [
-      index,
-      heroes,
-      entities,
-      items,
-      cast,
-      lighting,
-      menu,
-      credits,
-      character,
-    ] = await Promise.all([
-      this.json<ContentIndex>("content.json"),
-      this.json<{
-        heroes: HeroDefinition[];
-        favoriteActivities: FavoriteActivity[];
-        limits: ContentDatabase["limits"];
-      }>("heroes.json"),
-      this.json<{ entities: EntityDefinition[] }>("entities.json"),
-      this.json<{ items: ItemDefinition[] }>("items.json"),
-      this.json<{ cast: CastMember[] }>("cast.json"),
-      this.json<LightingConfig>("lighting.json"),
-      this.json<MenuConfig>("menu.json"),
-      this.json<CreditsData>("credits.json"),
-      this.json<CharacterConfig>("config/character.json"),
+    const [index, heroes, entities, items, cast, lighting, menu, credits, character] = await Promise.all([
+      this.json<ContentIndex>('content.json'),
+      this.json<{ heroes: HeroDefinition[]; favoriteActivities: FavoriteActivity[]; limits: ContentDatabase['limits'] }>('heroes.json'),
+      this.json<{ entities: EntityDefinition[] }>('entities.json'),
+      this.json<{ items: ItemDefinition[] }>('items.json'),
+      this.json<{ cast: CastMember[] }>('cast.json'),
+      this.json<LightingConfig>('lighting.json'),
+      this.json<MenuConfig>('menu.json'),
+      this.json<CreditsData>('credits.json'),
+      this.json<CharacterConfig>('config/character.json'),
     ]);
     this.index = index;
     this.heroes = heroes.heroes;
@@ -182,16 +141,15 @@ export class ContentDatabase {
     this.credits = credits;
     this.character = character;
     const st = index.stage2;
-    const [furniture, effects, skills, spells, unlocks, quests, surfaces] =
-      await Promise.all([
-        this.json<FurnitureCatalog>(st.furniture),
-        this.json<{ effects: StatusEffectDefinition[] }>(st.effects),
-        this.json<ContentDatabase["skills"]>(st.skills),
-        this.json<ContentDatabase["spells"]>(st.spells),
-        this.json<{ unlocks: UnlockDefinition[] }>(st.unlocks),
-        this.json<{ quests: QuestDataDefinition[] }>(st.quests),
-        this.json<SurfaceCatalog>("surfaces.json"),
-      ]);
+    const [furniture, effects, skills, spells, unlocks, quests, surfaces] = await Promise.all([
+      this.json<FurnitureCatalog>(st.furniture),
+      this.json<{ effects: StatusEffectDefinition[] }>(st.effects),
+      this.json<ContentDatabase['skills']>(st.skills),
+      this.json<ContentDatabase['spells']>(st.spells),
+      this.json<{ unlocks: UnlockDefinition[] }>(st.unlocks),
+      this.json<{ quests: QuestDataDefinition[] }>(st.quests),
+      this.json<SurfaceCatalog>('surfaces.json'),
+    ]);
     this.furniture = furniture;
     this.statusEffects = effects.effects;
     this.skills = skills;
@@ -213,11 +171,8 @@ export class ContentDatabase {
     this.npcs = npcs.npcs;
     this.letters = mail.letters;
     this.social = await this.json<SocialConfig>(index.stage4.social);
-    if (index.stage5?.events)
-      this.events = await this.json<EventsConfig>(index.stage5.events);
-    const bundles = await Promise.all(
-      index.scripts.map((p) => this.json<ScriptBundle>(p)),
-    );
+    if (index.stage5?.events) this.events = await this.json<EventsConfig>(index.stage5.events);
+    const bundles = await Promise.all(index.scripts.map((p) => this.json<ScriptBundle>(p)));
     for (const b of bundles) this.scripts.add(b.scripts);
   }
 

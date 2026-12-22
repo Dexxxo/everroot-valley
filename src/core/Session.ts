@@ -1,15 +1,15 @@
-import { CalendarSystem } from "./CalendarSystem";
-import { GameClock } from "./GameClock";
-import { WorldState } from "./WorldState";
-import type { ContentDatabase } from "./Content";
-import type { Direction, HeroVariantId } from "../data/types";
-import { InventorySystem } from "../systems/InventorySystem";
-import { MemorySystem } from "../systems/MemorySystem";
-import { RelationshipSystem } from "../systems/RelationshipSystem";
-import { ReputationSystem } from "../systems/ReputationSystem";
-import type { PlayerProfile, SaveData } from "../systems/SaveSystem";
-import type { ScriptContext } from "../systems/CutsceneSystem";
-import { SessionSystems } from "./SessionSystems";
+import { CalendarSystem } from './CalendarSystem';
+import { GameClock } from './GameClock';
+import { WorldState } from './WorldState';
+import type { ContentDatabase } from './Content';
+import type { Direction, HeroVariantId } from '../data/types';
+import { InventorySystem } from '../systems/InventorySystem';
+import { MemorySystem } from '../systems/MemorySystem';
+import { RelationshipSystem } from '../systems/RelationshipSystem';
+import { ReputationSystem } from '../systems/ReputationSystem';
+import type { PlayerProfile, SaveData } from '../systems/SaveSystem';
+import type { ScriptContext } from '../systems/CutsceneSystem';
+import { SessionSystems } from './SessionSystems';
 
 /**
  * Игровая сессия: всё состояние одной партии. Создаётся при новой игре или загрузке
@@ -35,7 +35,7 @@ export class GameSession {
   readonly reputation = new ReputationSystem();
   mapId: string;
   position = { x: 0, y: 0 };
-  facing: Direction = "down";
+  facing: Direction = 'down';
   /** Точка появления, если позиция не задана (новая игра, переход между картами). */
   pendingSpawn: string | null = null;
   gold = 0;
@@ -54,10 +54,7 @@ export class GameSession {
     this.mapId = content.index.newGame.map;
   }
 
-  static newGame(
-    content: ContentDatabase,
-    profile: PlayerProfile,
-  ): GameSession {
+  static newGame(content: ContentDatabase, profile: PlayerProfile): GameSession {
     const s = new GameSession(content, profile);
     const ng = content.index.newGame;
     s.calendar.deserialize(ng.calendar);
@@ -68,8 +65,7 @@ export class GameSession {
     s.inventory.size = size;
     s.inventory.slots = new Array(size).fill(null);
     for (const [id, qty] of ng.inventory ?? []) {
-      if (s.inventory.add(id, qty) > 0)
-        throw new Error(`Стартовый набор не помещается в сумку: ${id}`);
+      if (s.inventory.add(id, qty) > 0) throw new Error(`Стартовый набор не помещается в сумку: ${id}`);
     }
     s.systems = new SessionSystems(s, content);
     return s;
@@ -100,25 +96,17 @@ export class GameSession {
 
   registerHook(hook: SaveHook): void {
     this.hooks.set(hook.key, hook);
-    if (hook.key in this.pendingHookData)
-      hook.load(this.pendingHookData[hook.key]);
+    if (hook.key in this.pendingHookData) hook.load(this.pendingHookData[hook.key]);
     else hook.reset();
   }
 
-  toSave(slot: string): Omit<SaveData, "version" | "savedAt"> {
+  toSave(slot: string): Omit<SaveData, 'version' | 'savedAt'> {
     const ext: Record<string, unknown> = { ...this.pendingHookData };
     for (const [key, hook] of this.hooks) ext[key] = hook.save();
     return {
       slot,
       playTimeMs: Math.round(this.playTimeMs),
-      player: {
-        ...this.profile,
-        mapId: this.mapId,
-        x: this.position.x,
-        y: this.position.y,
-        facing: this.facing,
-        gold: this.gold,
-      },
+      player: { ...this.profile, mapId: this.mapId, x: this.position.x, y: this.position.y, facing: this.facing, gold: this.gold },
       clock: this.clock.serialize(),
       calendar: this.calendar.serialize(),
       world: this.world.serialize(),
@@ -138,11 +126,10 @@ export class GameSession {
     const out: Record<string, any> = {};
     for (const sl of this.inventory.slots) {
       if (!sl) continue;
-      const parts = sl.itemId.split(".");
+      const parts = sl.itemId.split('.');
       let o = out;
       for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]] ??= {};
-      o[parts[parts.length - 1]] =
-        (o[parts[parts.length - 1]] ?? 0) + sl.quantity;
+      o[parts[parts.length - 1]] = (o[parts[parts.length - 1]] ?? 0) + sl.quantity;
     }
     return out;
   }
@@ -157,14 +144,10 @@ export class GameSession {
         favoriteActivity: this.profile.favoriteActivity,
         hero: this.profile.hero,
         heroKey,
-        gender: heroKey === "female" ? "f" : "m",
+        gender: heroKey === 'female' ? 'f' : 'm',
         gold: this.gold,
       },
-      calendar: {
-        ...this.calendar.serialize(),
-        weekday: this.calendar.weekday,
-        totalDays: this.calendar.totalDays,
-      },
+      calendar: { ...this.calendar.serialize(), weekday: this.calendar.weekday, totalDays: this.calendar.totalDays },
       time: { minute: this.clock.displayMinute },
       season: this.calendar.season,
       inv: this.inventoryVars(),
@@ -179,10 +162,10 @@ export class GameSession {
     const social = this.systems?.social;
     const npc = (this.extraVars.npc as { id?: string } | undefined)?.id;
     const g = npc ? social?.gossipFor(npc)?.text : social?.latestGossip();
-    return g ?? "Ничего особенного не слышно.";
+    return g ?? 'Ничего особенного не слышно.';
   }
 
-  scriptContext(onAction?: ScriptContext["onAction"]): ScriptContext {
+  scriptContext(onAction?: ScriptContext['onAction']): ScriptContext {
     return {
       world: this.world,
       relationships: this.relationships,
@@ -196,6 +179,6 @@ export class GameSession {
   }
 }
 
-export function heroKeyOf(id: HeroVariantId): "male" | "female" {
-  return id === "hero.female" ? "female" : "male";
+export function heroKeyOf(id: HeroVariantId): 'male' | 'female' {
+  return id === 'hero.female' ? 'female' : 'male';
 }

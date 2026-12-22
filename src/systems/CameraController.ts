@@ -63,13 +63,10 @@ export class CameraController {
 
   private clamp(): void {
     // Если карта меньше экрана — центрируем её.
-    if (this.mapWidth <= this.viewWidth)
-      this.x = (this.mapWidth - this.viewWidth) / 2;
+    if (this.mapWidth <= this.viewWidth) this.x = (this.mapWidth - this.viewWidth) / 2;
     else this.x = Math.max(0, Math.min(this.mapWidth - this.viewWidth, this.x));
-    if (this.mapHeight <= this.viewHeight)
-      this.y = (this.mapHeight - this.viewHeight) / 2;
-    else
-      this.y = Math.max(0, Math.min(this.mapHeight - this.viewHeight, this.y));
+    if (this.mapHeight <= this.viewHeight) this.y = (this.mapHeight - this.viewHeight) / 2;
+    else this.y = Math.max(0, Math.min(this.mapHeight - this.viewHeight, this.y));
   }
 }
 
@@ -78,12 +75,7 @@ export class CameraController {
  * `targetShortSide` пикселей мира (270 ≈ 17 тайлов — как в Stardew Valley при 1080p ×4).
  * Размеры передаются в физических пикселях устройства.
  */
-export function computeIntegerScale(
-  deviceWidth: number,
-  deviceHeight: number,
-  targetShortSide = 270,
-  override?: number,
-): number {
+export function computeIntegerScale(deviceWidth: number, deviceHeight: number, targetShortSide = 270, override?: number): number {
   if (override && override >= 1) return Math.floor(override);
   const shortSide = Math.min(deviceWidth, deviceHeight);
   return Math.max(1, Math.round(shortSide / targetShortSide));

@@ -14,10 +14,9 @@
  *  - supersededBy — событие, после которого факт устарел (план отменён и т. п.).
  * Эмоция (valence) принадлежит владельцу: при пересказе не копируется.
  */
-export type MemorySource =
-  "participant" | "witness" | "told" | "public" | "legacy";
-export type MemoryScope = "private" | "shareable" | "public";
-export type MemoryCertainty = "known" | "reported" | "unverified";
+export type MemorySource = 'participant' | 'witness' | 'told' | 'public' | 'legacy';
+export type MemoryScope = 'private' | 'shareable' | 'public';
+export type MemoryCertainty = 'known' | 'reported' | 'unverified';
 
 export interface MemoryEntry {
   id: string;
@@ -84,10 +83,8 @@ export class MemorySystem {
     if (p.eventId) {
       const old = this.byEvent(p.owner, p.eventId);
       if (old) {
-        if (p.certainty === "known" && old.certainty !== "known")
-          old.certainty = "known";
-        if ((p.importance ?? 0) > old.importance)
-          old.importance = clamp(p.importance!, 0, 1);
+        if (p.certainty === 'known' && old.certainty !== 'known') old.certainty = 'known';
+        if ((p.importance ?? 0) > old.importance) old.importance = clamp(p.importance!, 0, 1);
         return { entry: old, created: false };
       }
     }
@@ -101,9 +98,9 @@ export class MemorySystem {
       valence: clamp(p.valence ?? 0, -1, 1),
       day: p.day,
       tags: p.tags ?? [],
-      sourceKind: p.sourceKind ?? "participant",
-      scope: p.scope ?? "private",
-      certainty: p.certainty ?? "known",
+      sourceKind: p.sourceKind ?? 'participant',
+      scope: p.scope ?? 'private',
+      certainty: p.certainty ?? 'known',
       learnedDay: p.learnedDay ?? p.day,
     };
     if (p.eventId) entry.eventId = p.eventId;
@@ -133,18 +130,8 @@ export class MemorySystem {
    * копируется (valence 0), важность чуть ниже, certainty — reported. Без eventId у
    * источника пересказ невозможен (нечем защититься от повторов).
    */
-  relay(
-    from: MemoryEntry,
-    to: string,
-    day: number,
-    sourceKind: MemorySource = "told",
-  ): { entry: MemoryEntry; created: boolean } | null {
-    if (
-      !from.eventId ||
-      (from.scope ?? "private") === "private" ||
-      from.owner === to
-    )
-      return null;
+  relay(from: MemoryEntry, to: string, day: number, sourceKind: MemorySource = 'told'): { entry: MemoryEntry; created: boolean } | null {
+    if (!from.eventId || (from.scope ?? 'private') === 'private' || from.owner === to) return null;
     return this.record({
       owner: to,
       type: from.type,
@@ -157,10 +144,10 @@ export class MemorySystem {
       learnedDay: day,
       eventId: from.eventId,
       sourceKind,
-      sourceNpc: sourceKind === "told" ? from.owner : undefined,
+      sourceNpc: sourceKind === 'told' ? from.owner : undefined,
       parentMemoryId: from.id,
       scope: from.scope,
-      certainty: sourceKind === "told" ? "reported" : "known",
+      certainty: sourceKind === 'told' ? 'reported' : 'known',
     });
   }
 
@@ -176,12 +163,7 @@ export class MemorySystem {
   salience(entry: MemoryEntry, today: number): number {
     const age = Math.max(0, today - entry.day);
     const decay = this.baseDecayPerDay * (1 - entry.importance);
-    return clamp(
-      entry.importance * Math.exp(-decay * age) +
-        (entry.importance >= 0.9 ? 0.1 : 0),
-      0,
-      1,
-    );
+    return clamp(entry.importance * Math.exp(-decay * age) + (entry.importance >= 0.9 ? 0.1 : 0), 0, 1);
   }
 
   recall(
@@ -195,13 +177,7 @@ export class MemorySystem {
     } = {},
   ): MemoryEntry[] {
     return this.entries
-      .filter(
-        (e) =>
-          e.owner === owner &&
-          (!filter.subject || e.subjects.includes(filter.subject)) &&
-          (!filter.type || e.type === filter.type) &&
-          (!filter.tag || e.tags.includes(filter.tag)),
-      )
+      .filter((e) => e.owner === owner && (!filter.subject || e.subjects.includes(filter.subject)) && (!filter.type || e.type === filter.type) && (!filter.tag || e.tags.includes(filter.tag)))
       .sort((a, b) => this.salience(b, today) - this.salience(a, today))
       .slice(0, filter.limit ?? Infinity);
   }
@@ -233,9 +209,9 @@ export class MemorySystem {
   deserialize(state: MemoryState): void {
     // Старые записи (до 06.1) — legacy: источник неизвестен, наружу не пересказываются.
     this.entries = (state.entries ?? []).map((e) => ({
-      sourceKind: "legacy" as const,
-      scope: "private" as const,
-      certainty: "known" as const,
+      sourceKind: 'legacy' as const,
+      scope: 'private' as const,
+      certainty: 'known' as const,
       ...e,
     }));
     this.nextId = state.nextId ?? this.entries.length + 1;
@@ -245,9 +221,7 @@ export class MemorySystem {
     const own = this.entries.filter((e) => e.owner === owner);
     if (own.length <= this.capacityPerOwner) return;
     own.sort((a, b) => this.salience(a, today) - this.salience(b, today));
-    const drop = new Set(
-      own.slice(0, own.length - this.capacityPerOwner).map((e) => e.id),
-    );
+    const drop = new Set(own.slice(0, own.length - this.capacityPerOwner).map((e) => e.id));
     this.entries = this.entries.filter((e) => !drop.has(e.id));
   }
 }
