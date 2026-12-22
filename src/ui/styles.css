@@ -1989,3 +1989,12 @@ body.touch .item-transfer .inv-caption { font-size: 0.85rem; }
 .cal-list li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed rgba(90, 60, 30, 0.2); }
 .cal-list li small { opacity: 0.7; }
 .cal-list li.done { opacity: 0.6; }
+
+/* Этап 05.2: компактная сворачиваемая панель заданий */
+.hud-quests { max-width: 250px; max-height: 42vh; overflow-y: auto; font-size: 14px; padding: 8px 12px 10px; }
+.hud-quests .hud-quest + .hud-quest { margin-top: 6px; }
+.hud-quests.collapsed { min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; overflow: visible; }
+.hud-quests.collapsed::before, .hud-quests.collapsed::after { display: none; }
+.hud-quests.collapsed .hud-quests-toggle { margin: 0; font-size: 15px; padding: 4px 12px 5px; }
+.hud-quest-more { margin-top: 6px; font-size: 12px; opacity: 0.75; font-style: italic; }
+body.touch .hud-quests { max-width: 200px; max-height: 34vh; }

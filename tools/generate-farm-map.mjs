@@ -52,11 +52,30 @@ const isFree = (x0, y0, x1, y1) => {
   return true;
 };
 
+
+// Этап 05.2: плавный детерминированный шум — пятна травы и земли вместо «белого шума».
+// Не тратит значения rnd(): координаты объектов и остальная карта остаются прежними.
+function hash2(x, y, salt) {
+  let h = (x * 374761393 + y * 668265263 + salt * 2246822519) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+function noise2(x, y, cell, salt) {
+  const gx = Math.floor(x / cell), gy = Math.floor(y / cell);
+  const fx = (x - gx * cell) / cell, fy = (y - gy * cell) / cell;
+  const sm = (t) => t * t * (3 - 2 * t);
+  const a = hash2(gx, gy, salt), b = hash2(gx + 1, gy, salt), c = hash2(gx, gy + 1, salt), d = hash2(gx + 1, gy + 1, salt);
+  const top = a + (b - a) * sm(fx), bot = c + (d - c) * sm(fx);
+  return top + (bot - top) * sm(fy);
+}
+
 // ---------- Основа: трава ----------
 for (let y = 0; y < H; y++)
   for (let x = 0; x < W; x++) {
     const r = rnd();
-    ground[idx(x, y)] = r < 0.5 ? T.grass_a : r < 0.8 ? T.grass_b : T.grass_c;
+    const n = noise2(x, y, 6, 3) * 0.75 + noise2(x, y, 2, 9) * 0.25 + (r - 0.5) * 0.12;
+    ground[idx(x, y)] = n < 0.5 ? T.grass_a : n < 0.68 ? T.grass_b : T.grass_c;
   }
 
 // ---------- Выход в поселение (восток) ----------
@@ -86,9 +105,9 @@ const setPath = (x, y, tile) => {
   reserved[idx(x, y)] = 1;
   pathTiles.push([x, y]);
 };
-for (let y = 11; y <= 15; y++) setPath(16, y, (y % 2 ? T.stone_path_a : T.stone_path_b));
+for (let y = 11; y <= 15; y++) setPath(16, y, hash2(16, y, 41) < 0.55 ? T.stone_path_a : T.stone_path_b);
 for (let x = 13; x <= 19; x++) if (x !== 16) setPath(x, 11, T.stone_path_b); // площадка у крыльца
-for (let x = 17; x <= 40; x++) setPath(x, 15, (x % 3 ? T.stone_path_a : T.stone_path_b));
+for (let x = 17; x <= 40; x++) setPath(x, 15, hash2(x, 15, 41) < 0.6 ? T.stone_path_a : T.stone_path_b);
 for (let y = 16; y <= 21; y++) setPath(40, y, T.dirt);
 for (let x = 40; x < W; x++) {
   setPath(x, 21, T.dirt_road);
@@ -123,7 +142,10 @@ for (let y = FIELD.y0; y <= FIELD.y1; y++)
   for (let x = FIELD.x0; x <= FIELD.x1; x++) {
     const i = idx(x, y);
     if (reserved[i]) continue;
-    ground[i] = chance(0.15) ? T.dirt : T.grass_overgrown;
+    // Земля проступает пятнами старых борозд, а не одиночными клетками.
+    const bare = chance(0.15);
+    const patch = noise2(x, y, 4, 17);
+    ground[i] = patch > 0.66 || (bare && patch > 0.5) ? T.dirt : T.grass_overgrown;
   }
 // Пятна высокой травы — простое «облачное» распределение
 const blobs = Array.from({ length: 14 }, () => ({
@@ -250,7 +272,7 @@ for (let y = FIELD.y0; y <= FIELD.y1; y++)
 const zones = [
   { name: 'spawn.house_door', type: 'spawn', x: HOUSE.anchorX - 8, y: HOUSE.anchorY + 6, width: 16, height: 16, facing: 'down' },
   { name: 'spawn.from_settlement', type: 'spawn', x: (W - 4) * TS, y: 21 * TS, width: 16, height: 16, facing: 'left' },
-  { name: 'exit.settlement', type: 'exit', x: (W - 1) * TS, y: EXIT_Y0 * TS, width: TS, height: (EXIT_Y1 - EXIT_Y0 + 1) * TS, target: 'map.settlement', script: 'dialogue.exit.locked' },
+  { name: 'exit.settlement', type: 'exit', x: (W - 1) * TS, y: EXIT_Y0 * TS, width: TS, height: (EXIT_Y1 - EXIT_Y0 + 1) * TS, target: 'map.settlement', spawn: 'spawn.from_farm', facing: 'right' },
 ].map((z) => ({
   id: nextObjectId++,
   name: z.name,
@@ -261,11 +283,17 @@ const zones = [
   height: z.height,
   rotation: 0,
   visible: true,
-  properties: [
-    ...(z.facing ? [{ name: 'facing', type: 'string', value: z.facing }] : []),
-    ...(z.target ? [{ name: 'target', type: 'string', value: z.target }] : []),
-    ...(z.script ? [{ name: 'script', type: 'string', value: z.script }] : []),
-  ],
+  properties: z.spawn
+    ? [
+        { name: 'target', type: 'string', value: z.target },
+        { name: 'spawn', type: 'string', value: z.spawn },
+        { name: 'facing', type: 'string', value: z.facing },
+      ]
+    : [
+        ...(z.facing ? [{ name: 'facing', type: 'string', value: z.facing }] : []),
+        ...(z.target ? [{ name: 'target', type: 'string', value: z.target }] : []),
+        ...(z.script ? [{ name: 'script', type: 'string', value: z.script }] : []),
+      ],
 }));
 
 const gid = (arr) => arr.map((t) => (t < 0 ? 0 : t + 1));

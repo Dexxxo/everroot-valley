@@ -49,7 +49,27 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
   const detail = new Array(W * H).fill(-1);
   const set = (a, x, y, t) => x >= 0 && y >= 0 && x < W && y < H && (a[y * W + x] = t);
   const get = (a, x, y) => a[y * W + x];
-  for (let i = 0; i < W * H; i++) ground[i] = [FT.grass_a, FT.grass_a, FT.grass_b, FT.grass_c][Math.floor(rnd() * 4)];
+  // Этап 05.2: трава пятнами (плавный шум) — rnd() расходуется как раньше, объекты на местах.
+  const hash2 = (x, y, salt) => {
+    let h = (x * 374761393 + y * 668265263 + salt * 2246822519) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+  const noise2 = (x, y, cell, salt) => {
+    const gx = Math.floor(x / cell), gy = Math.floor(y / cell);
+    const fx = (x - gx * cell) / cell, fy = (y - gy * cell) / cell;
+    const sm = (t) => t * t * (3 - 2 * t);
+    const a = hash2(gx, gy, salt), b = hash2(gx + 1, gy, salt), c = hash2(gx, gy + 1, salt), d = hash2(gx + 1, gy + 1, salt);
+    const top = a + (b - a) * sm(fx), bot = c + (d - c) * sm(fx);
+    return top + (bot - top) * sm(fy);
+  };
+  for (let i = 0; i < W * H; i++) {
+    const r = rnd();
+    const x = i % W, y = Math.floor(i / W);
+    const n = noise2(x, y, 6, 5) * 0.8 + (r - 0.5) * 0.15;
+    ground[i] = n < 0.5 ? FT.grass_a : n < 0.68 ? FT.grass_b : FT.grass_c;
+  }
   // Лес по краям (проходы: запад к ферме).
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
@@ -60,7 +80,7 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
   for (let x = 0; x < 16; x++) for (const y of [21, 22]) set(ground, x, y, FT.dirt_road);
   for (let x = 0; x < 16; x++) for (const y of [20, 23]) set(ground, x, y, FT.path_edge_grass);
   // Площадь из камня.
-  for (let y = 16; y <= 24; y++) for (let x = 16; x <= 38; x++) set(ground, x, y, (x + y) % 3 ? FT.stone_path_a : FT.stone_path_b);
+  for (let y = 16; y <= 24; y++) for (let x = 16; x <= 38; x++) set(ground, x, y, hash2(x, y, 41) < 0.62 ? FT.stone_path_a : FT.stone_path_b);
   // Дорожки к домам.
   for (let y = 13; y <= 16; y++) for (const x of [9, 10]) set(ground, x, y, FT.stone_path_a);
   for (let x = 10; x <= 16; x++) for (const y of [16]) set(ground, x, y, FT.stone_path_b);
@@ -70,7 +90,8 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
     const x = 3 + Math.floor(rnd() * (W - 6));
     const y = 4 + Math.floor(rnd() * (H - 7));
     if (get(detail, x, y) >= 0 || ![FT.grass_a, FT.grass_b, FT.grass_c].includes(get(ground, x, y))) continue;
-    set(ground, x, y, [FT.flowers_yellow, FT.flowers_white, FT.flowers_pink, FT.flowers_blue, FT.clover][Math.floor(rnd() * 5)]);
+    // Прозрачные цветы — в слой декораций поверх травы (раньше заменяли траву: чёрные квадраты).
+    set(detail, x, y, [FT.flowers_yellow, FT.flowers_white, FT.flowers_pink, FT.flowers_blue, FT.clover][Math.floor(rnd() * 5)]);
   }
 
   let oid = 1;

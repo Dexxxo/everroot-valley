@@ -2,6 +2,7 @@ import { Container, RenderTexture, Sprite, type Renderer } from 'pixi.js';
 import type { AssetManager } from '../core/AssetManager';
 import { paintTilesetPlaceholder } from '../core/PlaceholderFactory';
 import type { TileMapData } from './TileMap';
+import { FringeCache, groundKind, polishedCell, type PolishInput } from './GroundPolish';
 
 const CHUNK = 1024;
 
@@ -16,6 +17,8 @@ export class TileMapRenderer {
   readonly aboveRoom = new Container();
   readonly above = new Container();
   private textures: RenderTexture[] = [];
+  private fringes: FringeCache | null = null;
+  private fringeKey = '';
 
   constructor(
     private readonly renderer: Renderer,
@@ -41,7 +44,22 @@ export class TileMapRenderer {
     const ts = map.tileSize;
     const pxW = map.width * ts;
     const pxH = map.height * ts;
-    for (const layer of map.layers) {
+    // Полировка слоя земли (этап 05.2): подложка под прозрачные тайлы, мягкие кромки, вариации.
+    const names = new Map([...map.tileset.tiles.values()].map((t) => [t.id, t.name]));
+    const kinds = new Map([...names].map(([id, n]) => [id, groundKind(n)]));
+    const underlay = [...names].find(([, n]) => n === 'grass_a')?.[0] ?? -1;
+    const groundIndex = map.layers.findIndex((l) => l.name.toLowerCase() === 'ground');
+    const polish = underlay >= 0 && groundIndex >= 0;
+    if (polish && this.fringeKey !== map.tileset.assetId) {
+      this.fringes?.destroy();
+      this.fringes = new FringeCache(this.renderer, ts);
+      this.fringeKey = map.tileset.assetId;
+    }
+    for (const [li, layer] of map.layers.entries()) {
+      const input: PolishInput | null =
+        polish && li === groundIndex
+          ? { width: map.width, height: map.height, tileSize: ts, data: layer.data, frames, kindOf: (t) => kinds.get(t) ?? 'other', underlay }
+          : null;
       if (layer.pass === 'hidden' || !layer.data.some((t) => t >= 0)) continue;
       const target = layer.pass === 'above' ? this.above : layer.pass === 'aboveRoom' ? this.aboveRoom : this.below;
       for (let cy = 0; cy < pxH; cy += CHUNK) {
@@ -52,6 +70,10 @@ export class TileMapRenderer {
           let any = false;
           for (let ty = cy / ts; ty < (cy + hgt) / ts; ty++) {
             for (let tx = cx / ts; tx < (cx + w) / ts; tx++) {
+              if (input) {
+                if (polishedCell(input, this.fringes!, tx, ty, cx, cy, batch)) any = true;
+                continue;
+              }
               const tile = layer.data[ty * map.width + tx];
               if (tile < 0 || !frames[tile]) continue;
               const s = new Sprite(frames[tile]);
@@ -85,6 +107,8 @@ export class TileMapRenderer {
 
   destroy(): void {
     this.destroyContent();
+    this.fringes?.destroy();
+    this.fringes = null;
     this.below.destroy();
     this.aboveRoom.destroy();
     this.above.destroy();

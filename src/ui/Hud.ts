@@ -31,7 +31,16 @@ export class Hud {
   private readonly minimapDot: HTMLElement;
   private readonly minimapWrap: HTMLElement;
   /** На сенсорных экранах список заданий по умолчанию свёрнут в одну кнопку. */
-  private questCollapsed = document.body.classList.contains('touch');
+  /** Свёрнута ли панель заданий: выбор игрока запоминается; на телефоне по умолчанию свёрнута. */
+  private questCollapsed = (() => {
+    try {
+      const v = localStorage.getItem('everroot.ui.questsCollapsed');
+      if (v !== null) return v === '1';
+    } catch {
+      /* хранилище недоступно */
+    }
+    return document.body.classList.contains('touch') || window.innerWidth < 900;
+  })();
 
   constructor(
     private readonly game: Game,
@@ -160,20 +169,32 @@ export class Hud {
       return;
     }
     this.questEl.hidden = false;
+    this.questEl.classList.toggle('collapsed', this.questCollapsed);
     const toggle = h('button', {
       class: 'hud-quests-toggle',
       type: 'button',
-      text: 'Задания',
+      text: this.questCollapsed ? `Задания · ${quests.length} ▸` : 'Задания ▾',
+      title: this.questCollapsed ? 'Показать задания' : 'Свернуть задания',
       'aria-expanded': String(!this.questCollapsed),
       onclick: () => {
         this.questCollapsed = !this.questCollapsed;
+        try {
+          localStorage.setItem('everroot.ui.questsCollapsed', this.questCollapsed ? '1' : '0');
+        } catch {
+          /* не страшно */
+        }
         this.refreshQuests();
       },
     });
+    // Развёрнуто — компактно: до трёх заданий, только невыполненные шаги (до трёх на задание).
+    const MAX = 3;
+    const shown = quests.slice(0, MAX);
     const items = this.questCollapsed
       ? []
-      : quests.map((q) => {
-          const v = evaluateQuest(q, (k) => world.getFlag(k), sys.check);
+      : shown.map((q) => {
+          const full = evaluateQuest(q, (k) => world.getFlag(k), sys.check);
+          const open = full.objectives.filter((o) => !o.done);
+          const v = { ...full, objectives: (open.length ? open : full.objectives).slice(0, 3) };
           return h(
             'div',
             { class: 'hud-quest' },
@@ -193,6 +214,7 @@ export class Hud {
             ),
           );
         });
+    if (!this.questCollapsed && quests.length > MAX) items.push(h('div', { class: 'hud-quest-more', text: `Ещё ${quests.length - MAX} — в дневнике (J)` }));
     this.questEl.replaceChildren(toggle, ...items);
   }
 

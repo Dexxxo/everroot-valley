@@ -2,19 +2,19 @@
   "keyframes": [
     {
       "time": "05:00",
-      "color": "#4b5a8c"
+      "color": "#6f7aae"
     },
     {
       "time": "06:00",
-      "color": "#b88f9a"
+      "color": "#ecd8cf"
     },
     {
       "time": "07:00",
-      "color": "#f0c8a8"
+      "color": "#fbeadc"
     },
     {
       "time": "08:30",
-      "color": "#fff2dc"
+      "color": "#fff6ea"
     },
     {
       "time": "12:00",
@@ -26,27 +26,27 @@
     },
     {
       "time": "18:00",
-      "color": "#ffd9a0"
+      "color": "#ffe2b4"
     },
     {
       "time": "19:00",
-      "color": "#f0a878"
+      "color": "#f6bb92"
     },
     {
       "time": "20:00",
-      "color": "#a87a98"
+      "color": "#b894a8"
     },
     {
       "time": "21:00",
-      "color": "#6a6a9e"
+      "color": "#7e80b0"
     },
     {
       "time": "22:00",
-      "color": "#525c90"
+      "color": "#6872a6"
     },
     {
       "time": "26:00",
-      "color": "#454f80"
+      "color": "#5e689a"
     }
   ],
   "phases": [
