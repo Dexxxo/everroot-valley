@@ -201,7 +201,8 @@ for (const n of npcs) {
       Object.keys(l.animations).forEach((c) => clips.add(c));
     }
   }
-  const usedActivities = new Set([n.schedule, ...(n.variants ?? []).map((v) => v.schedule)].flat().map((e) => e.activity).filter(Boolean));
+  const festSchedules = (index.stage5 ? data(index.stage5.events).festivals : []).map((f) => f.npcs?.[n.id]?.schedule ?? []);
+  const usedActivities = new Set([n.schedule, ...(n.variants ?? []).map((v) => v.schedule), ...festSchedules].flat().map((e) => e.activity).filter(Boolean));
   for (const [act, def] of Object.entries(n.activities ?? {})) {
     if (!clips.has(def.clip)) err(`${n.id}: занятие ${act} использует неизвестный клип ${def.clip}`);
     if (!usedActivities.has(act)) err(`${n.id}: занятие ${act} не встречается в расписании`);

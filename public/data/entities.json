@@ -605,13 +605,13 @@
     },
     {
       "id": "entity.festival_contest_table",
-      "name": "Стол конкурса урожая",
-      "sprite": "festival.contest_table",
+      "name": "Палатка урожая",
+      "sprite": "decor.festival_stall_harvest",
       "collider": {
         "x": -30,
-        "y": -10,
+        "y": -12,
         "w": 60,
-        "h": 9
+        "h": 11
       },
       "interaction": {
         "prompt": "Конкурс урожая",
@@ -632,7 +632,7 @@
     {
       "id": "entity.festival_stall_jewelry",
       "name": "Палатка Фариса",
-      "sprite": "festival.stall_jewelry",
+      "sprite": "decor.festival_stall_jeweler",
       "collider": {
         "x": -30,
         "y": -12,
@@ -658,13 +658,13 @@
     },
     {
       "id": "entity.festival_art_display",
-      "name": "Картины Селин",
-      "sprite": "festival.art_display",
+      "name": "Галерея Селин",
+      "sprite": "decor.festival_stall_art",
       "collider": {
         "x": -30,
-        "y": -8,
+        "y": -12,
         "w": 60,
-        "h": 7
+        "h": 11
       },
       "interaction": {
         "prompt": "Посмотреть картины",
@@ -681,13 +681,13 @@
     },
     {
       "id": "entity.festival_produce",
-      "name": "Ящики с урожаем",
-      "sprite": "festival.produce_crate",
+      "name": "Корзина с урожаем",
+      "sprite": "decor.festival_harvest_basket",
       "collider": {
-        "x": -14,
-        "y": -10,
-        "w": 28,
-        "h": 9
+        "x": -12,
+        "y": -8,
+        "w": 24,
+        "h": 7
       },
       "tags": [
         "festival",
@@ -697,9 +697,9 @@
     {
       "id": "entity.festival_bunting",
       "name": "Флажки",
-      "sprite": "festival.bunting",
+      "sprite": "decor.festival_bunting",
       "collider": {
-        "x": -32,
+        "x": -46,
         "y": -4,
         "w": 4,
         "h": 4
@@ -712,7 +712,7 @@
     {
       "id": "entity.festival_banner",
       "name": "Баннер ярмарки",
-      "sprite": "festival.banner_spring",
+      "sprite": "decor.festival_banner",
       "collider": {
         "x": -4,
         "y": -4,
@@ -730,82 +730,14 @@
       ]
     },
     {
-      "id": "entity.festival_flower_tub",
-      "name": "Кадка с цветами",
-      "sprite": "festival.flower_tub",
+      "id": "entity.festival_lantern_stall",
+      "name": "Фонарики",
+      "sprite": "decor.festival_harvest_basket",
       "collider": {
         "x": -12,
         "y": -8,
         "w": 24,
         "h": 7
-      },
-      "tags": [
-        "festival",
-        "decor"
-      ]
-    },
-    {
-      "id": "entity.festival_picnic",
-      "name": "Праздничный стол",
-      "sprite": "festival.picnic_table",
-      "collider": {
-        "x": -22,
-        "y": -10,
-        "w": 44,
-        "h": 9
-      },
-      "interaction": {
-        "prompt": "Угощение",
-        "range": 20,
-        "offset": [
-          0,
-          4
-        ],
-        "script": "dialogue.festival.picnic"
-      },
-      "tags": [
-        "festival"
-      ]
-    },
-    {
-      "id": "entity.festival_hay_bench",
-      "name": "Скамья из сена",
-      "sprite": "festival.hay_bench",
-      "collider": {
-        "x": -22,
-        "y": -8,
-        "w": 44,
-        "h": 7
-      },
-      "tags": [
-        "festival",
-        "decor"
-      ]
-    },
-    {
-      "id": "entity.festival_lanterns",
-      "name": "Гирлянда фонариков",
-      "sprite": "festival.lantern_string",
-      "collider": {
-        "x": -32,
-        "y": -4,
-        "w": 4,
-        "h": 4
-      },
-      "tags": [
-        "festival",
-        "decor"
-      ]
-    },
-    {
-      "id": "entity.festival_lantern_stall",
-      "name": "Фонарики",
-      "sprite": "festival.produce_crate",
-      "collider": {
-        "x": -14,
-        "y": -10,
-        "w": 28,
-        "h": 9
       },
       "interaction": {
         "prompt": "Бумажные фонарики",
@@ -822,6 +754,82 @@
       "tags": [
         "festival",
         "shop"
+      ]
+    },
+    {
+      "id": "entity.festival_registration",
+      "name": "Стойка регистрации",
+      "sprite": "decor.festival_stall_registration",
+      "collider": {
+        "x": -30,
+        "y": -12,
+        "w": 60,
+        "h": 11
+      },
+      "interaction": {
+        "prompt": "Стойка ярмарки",
+        "range": 22,
+        "offset": [
+          0,
+          4
+        ],
+        "script": "dialogue.festival.registration"
+      },
+      "tags": [
+        "festival"
+      ]
+    },
+    {
+      "id": "entity.festival_prize_display",
+      "name": "Призы конкурса",
+      "sprite": "decor.festival_prize_display",
+      "collider": {
+        "x": -20,
+        "y": -10,
+        "w": 40,
+        "h": 9
+      },
+      "interaction": {
+        "prompt": "Посмотреть призы",
+        "range": 20,
+        "script": "dialogue.festival.prizes"
+      },
+      "tags": [
+        "festival"
+      ]
+    },
+    {
+      "id": "entity.festival_flower_arch",
+      "name": "Цветочная арка",
+      "sprite": "decor.festival_flower_arch",
+      "collider": {
+        "x": -30,
+        "y": -6,
+        "w": 60,
+        "h": 5
+      },
+      "tags": [
+        "festival",
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.festival_art_easel",
+      "name": "Мольберт Селин",
+      "sprite": "decor.festival_art_easel",
+      "collider": {
+        "x": -10,
+        "y": -6,
+        "w": 20,
+        "h": 5
+      },
+      "interaction": {
+        "prompt": "Посмотреть картину",
+        "range": 18,
+        "script": "dialogue.festival.art_stand"
+      },
+      "tags": [
+        "festival"
       ]
     }
   ]

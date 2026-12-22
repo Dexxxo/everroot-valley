@@ -86,7 +86,20 @@
           "node": "home",
           "activity": "rest"
         }
-      ]
+      ],
+      "sheets": [
+        "npc.thomas.work_seeds"
+      ],
+      "activities": {
+        "work": {
+          "clip": "work",
+          "label": "разбирает семена"
+        },
+        "judge": {
+          "clip": "work",
+          "label": "оценивает урожай"
+        }
+      }
     },
     {
       "id": "npc.faris",
@@ -329,8 +342,8 @@
         },
         "easel": {
           "map": "map.settlement",
-          "x": 444,
-          "y": 330,
+          "x": 276,
+          "y": 316,
           "facing": "right"
         },
         "bench": {
@@ -684,8 +697,8 @@
         },
         "easel_side": {
           "map": "map.settlement",
-          "x": 478,
-          "y": 330,
+          "x": 318,
+          "y": 318,
           "facing": "left"
         },
         "square": {

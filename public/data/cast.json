@@ -25,7 +25,9 @@
           "neutral": "npc.thomas.portrait.default.neutral",
           "happy": "npc.thomas.portrait.default.happy",
           "thoughtful": "npc.thomas.portrait.default.thoughtful",
-          "surprised": "npc.thomas.portrait.default.surprised"
+          "surprised": "npc.thomas.portrait.default.surprised",
+          "sad": "npc.thomas.portrait.default.sad",
+          "angry": "npc.thomas.portrait.default.angry"
         }
       }
     },

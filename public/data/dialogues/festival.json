@@ -471,49 +471,6 @@
       ]
     },
     {
-      "id": "dialogue.festival.picnic",
-      "mode": "dialogue",
-      "steps": [
-        {
-          "op": "if",
-          "condition": {
-            "flag": "festival.picnic.ate"
-          },
-          "goto": "p_again"
-        },
-        {
-          "op": "narrate",
-          "text": "Пирог с ревенём ещё тёплый. Кто-то наливает вам морса и не спрашивает, кто вы."
-        },
-        {
-          "op": "effects",
-          "effects": [
-            {
-              "set": "festival.picnic.ate",
-              "value": true
-            },
-            {
-              "reputation": {
-                "community": "evervud",
-                "delta": 1
-              }
-            }
-          ]
-        },
-        {
-          "op": "end"
-        },
-        {
-          "op": "label",
-          "name": "p_again"
-        },
-        {
-          "op": "narrate",
-          "text": "Пирогов почти не осталось. Совесть не позволяет взять третий."
-        }
-      ]
-    },
-    {
       "id": "dialogue.festival.summer.lanterns",
       "mode": "dialogue",
       "steps": [
@@ -921,6 +878,75 @@
         },
         {
           "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.festival.registration",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "if",
+          "condition": {
+            "contest": {
+              "festival": "festival.spring_harvest",
+              "rewarded": true
+            }
+          },
+          "goto": "done"
+        },
+        {
+          "op": "narrate",
+          "text": "Листок на стойке: «Конкурс урожая. Экспонаты принимает Томас у палатки урожая до 15:30. Итоги — в 16:00»."
+        },
+        {
+          "op": "if",
+          "condition": {
+            "contest": {
+              "festival": "festival.spring_harvest",
+              "entered": true
+            }
+          },
+          "goto": "in"
+        },
+        {
+          "op": "narrate",
+          "text": "Ниже — список участников. Вашего имени там пока нет."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "in"
+        },
+        {
+          "op": "narrate",
+          "text": "В списке участников — ваше имя и «{festival.item}»."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "done"
+        },
+        {
+          "op": "narrate",
+          "text": "На листке появились итоги. Первое место — {festival.winner}."
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.festival.prizes",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Розетки трёх цветов, кошелёк с монетами и мешочек удобрения по особому рецепту Томаса. Подписано: «Победителям конкурса урожая»."
         }
       ]
     }

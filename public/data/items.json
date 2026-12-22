@@ -425,7 +425,7 @@
       "id": "item.festival_ribbon_gold",
       "name": "Золотая лента ярмарки",
       "description": "Первое место на ярмарке весеннего урожая. Томас вручал её с таким лицом, будто отдаёт собственную медаль.",
-      "icon": "item.festival_ribbon_gold",
+      "icon": "item.festival_ribbon",
       "category": "quest",
       "maxStack": 9,
       "basePrice": 0
@@ -434,7 +434,7 @@
       "id": "item.festival_ribbon_silver",
       "name": "Серебряная лента ярмарки",
       "description": "Второе место на ярмарке весеннего урожая.",
-      "icon": "item.festival_ribbon_silver",
+      "icon": "item.festival_ribbon",
       "category": "quest",
       "maxStack": 9,
       "basePrice": 0
@@ -443,7 +443,7 @@
       "id": "item.festival_ribbon_bronze",
       "name": "Бронзовая лента ярмарки",
       "description": "Третье место на ярмарке весеннего урожая.",
-      "icon": "item.festival_ribbon_bronze",
+      "icon": "item.festival_ribbon",
       "category": "quest",
       "maxStack": 9,
       "basePrice": 0
