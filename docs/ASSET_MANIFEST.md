@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 248 из 254.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
+**Готово файлов: 284 из 290.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -230,6 +230,16 @@
 | `crop.turnip` | turnip.png | `public/assets/crops/turnip.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Репа: 6 кадров 16×16 в ряд — семена, всход, молодое растение, развитое растение, зрелый урожай (корнеплод виден над землёй), увядшее. Низ кадра = низ клетки грядки, растение по центру. | P0 | 3 | готово |
 | `crop.radish` | radish.png | `public/assets/crops/radish.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Редис: 6 кадров 16×16 в ряд — семена, всход, молодое растение, развитое растение, зрелый урожай (красный корнеплод), увядшее. Формат как у crop.parsnip, плюс кадр увядания. | P0 | 3 | готово |
 | `crop.peas` | peas.png | `public/assets/crops/peas.png` | 112×32 | PNG (nearest) | да | 7 | 16×32 | низ по центру (8, 32) | — | Горох на опоре-шпалере: 7 кадров 16×32 — семена, всход, молодое растение, развитое растение, цветение, зрелые стручки, увядшее. После сбора растение возвращается к кадру «молодое растение» и плодоносит снова. | P1 | 3 | готово |
+| `crop.cucumber` | cucumber.png | `public/assets/crops/cucumber.png` | 112×16 | PNG (nearest) | да | 7 | 16×16 | низ по центру (8, 16) | — | Огурец: лежащее растение с усиками, жёлтые цветы, зелёные продолговатые плоды; кадры seed, sprout, young, grown, flower, ripe, withered. | P1 | 3 | готово |
+| `crop.corn` | corn.png | `public/assets/crops/corn.png` | 112×32 | PNG (nearest) | да | 7 | 16×32 | низ по центру (8, 32) | — | Кукуруза: высокий стебель с жёлтыми початками в зелёной обёртке; кадры seed, sprout, young, grown, flower, ripe, withered. | P1 | 3 | готово |
+| `crop.zucchini` | zucchini.png | `public/assets/crops/zucchini.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Кабачок: раскидистые широкие листья, продолговатый светло-зелёный плод; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
+| `crop.sunflower` | sunflower.png | `public/assets/crops/sunflower.png` | 96×32 | PNG (nearest) | да | 6 | 16×32 | низ по центру (8, 32) | — | Подсолнечник: высокий стебель с жёлтой головкой, семена в центре; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
+| `crop.carrot` | carrot.png | `public/assets/crops/carrot.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Морковь: ажурная ботва над оранжевым корнеплодом; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
+| `crop.beet` | beet.png | `public/assets/crops/beet.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Свёкла: бордовая верхушка корнеплода и широкие листья с пурпурными жилками; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
+| `crop.cabbage` | cabbage.png | `public/assets/crops/cabbage.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Капуста: круглая плотная зелёная розетка, светлый центр; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
+| `crop.buckwheat` | buckwheat.png | `public/assets/crops/buckwheat.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Гречиха: тонкие разветвлённые стебли с бело-розовыми цветами и бурыми зёрнами; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
+| `crop.leek` | leek.png | `public/assets/crops/leek.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Порей: морозостойкая зелень с толстым белым стеблем; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
+| `crop.frostroot` | frostroot.png | `public/assets/crops/frostroot.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Снежный корень: вымышленный бело-голубой корнеплод с сизыми листьями, без магии; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
 
 ## Инструменты
 
@@ -277,6 +287,32 @@
 | `item.fertilizer_quality` | item_fertilizer_quality.png | `public/assets/items/item_fertilizer_quality.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: мешочек хорошего удобрения (зелёная завязка). 16×16. | P1 | 5 | готово |
 | `item.paper_lantern` | item_paper_lantern.png | `public/assets/items/item_paper_lantern.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: бумажный фонарик тёплого цвета. 16×16. | P1 | 5 | готово |
 | `item.festival_ribbon` | item_festival_ribbon.png | `public/assets/items/item_festival_ribbon.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Готовая графика ChatGPT (EVERWOOD_FESTIVAL_ART.md). Иконка: розетка-лента призёра ярмарки (1–3 место). | P1 | 5 | готово |
+| `item.seeds_strawberry` | item_seeds_strawberry.png | `public/assets/items/item_seeds_strawberry.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена клубники | P1 | 3 | готово |
+| `item.strawberry` | item_strawberry.png | `public/assets/items/item_strawberry.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Клубника | P1 | 3 | готово |
+| `item.seeds_tomato` | item_seeds_tomato.png | `public/assets/items/item_seeds_tomato.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена томата | P1 | 3 | готово |
+| `item.tomato` | item_tomato.png | `public/assets/items/item_tomato.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Томат | P1 | 3 | готово |
+| `item.seeds_cucumber` | item_seeds_cucumber.png | `public/assets/items/item_seeds_cucumber.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена огурца | P1 | 3 | готово |
+| `item.cucumber` | item_cucumber.png | `public/assets/items/item_cucumber.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Огурец | P1 | 3 | готово |
+| `item.seeds_corn` | item_seeds_corn.png | `public/assets/items/item_seeds_corn.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена кукурузы | P1 | 3 | готово |
+| `item.corn` | item_corn.png | `public/assets/items/item_corn.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Кукуруза | P1 | 3 | готово |
+| `item.seeds_zucchini` | item_seeds_zucchini.png | `public/assets/items/item_seeds_zucchini.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена кабачка | P1 | 3 | готово |
+| `item.zucchini` | item_zucchini.png | `public/assets/items/item_zucchini.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Кабачок | P1 | 3 | готово |
+| `item.seeds_sunflower` | item_seeds_sunflower.png | `public/assets/items/item_seeds_sunflower.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена подсолнечника | P1 | 3 | готово |
+| `item.sunflower` | item_sunflower.png | `public/assets/items/item_sunflower.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Подсолнечник | P1 | 3 | готово |
+| `item.seeds_carrot` | item_seeds_carrot.png | `public/assets/items/item_seeds_carrot.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена моркови | P1 | 3 | готово |
+| `item.carrot` | item_carrot.png | `public/assets/items/item_carrot.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Морковь | P1 | 3 | готово |
+| `item.seeds_beet` | item_seeds_beet.png | `public/assets/items/item_seeds_beet.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена свёклы | P1 | 3 | готово |
+| `item.beet` | item_beet.png | `public/assets/items/item_beet.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Свёкла | P1 | 3 | готово |
+| `item.seeds_pumpkin` | item_seeds_pumpkin.png | `public/assets/items/item_seeds_pumpkin.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена тыквы | P1 | 3 | готово |
+| `item.pumpkin` | item_pumpkin.png | `public/assets/items/item_pumpkin.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Тыква | P1 | 3 | готово |
+| `item.seeds_cabbage` | item_seeds_cabbage.png | `public/assets/items/item_seeds_cabbage.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена капусты | P1 | 3 | готово |
+| `item.cabbage` | item_cabbage.png | `public/assets/items/item_cabbage.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Капуста | P1 | 3 | готово |
+| `item.seeds_buckwheat` | item_seeds_buckwheat.png | `public/assets/items/item_seeds_buckwheat.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена гречихи | P1 | 3 | готово |
+| `item.buckwheat` | item_buckwheat.png | `public/assets/items/item_buckwheat.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Гречиха | P1 | 3 | готово |
+| `item.seeds_leek` | item_seeds_leek.png | `public/assets/items/item_seeds_leek.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена порея | P1 | 3 | готово |
+| `item.leek` | item_leek.png | `public/assets/items/item_leek.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Порей | P1 | 3 | готово |
+| `item.seeds_frostroot` | item_seeds_frostroot.png | `public/assets/items/item_seeds_frostroot.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Семена снежного корня | P1 | 3 | готово |
+| `item.frostroot` | item_frostroot.png | `public/assets/items/item_frostroot.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Снежный корень | P1 | 3 | готово |
 
 ## Освещение и магические эффекты
 

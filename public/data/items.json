@@ -4,20 +4,27 @@
     {
       "id": "item.parsnip_seeds",
       "name": "Семена пастернака",
-      "description": "Весенняя культура. Созревает за 4 дня. (культура появится на следующих этапах)",
+      "description": "Весна. Первый урожай через 4 политых дн.",
       "icon": "item.parsnip_seeds",
       "category": "seed",
       "maxStack": 999,
-      "basePrice": 10
+      "basePrice": 10,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
     },
     {
       "id": "item.parsnip",
       "name": "Пастернак",
-      "description": "Сладкий корнеплод долины. (культура появится на следующих этапах)",
+      "description": "Пастернак с фермерской грядки.",
       "icon": "item.parsnip",
       "category": "crop",
       "maxStack": 999,
-      "basePrice": 35
+      "basePrice": 35,
+      "tags": [
+        "vegetable"
+      ]
     },
     {
       "id": "item.wood",
@@ -488,6 +495,331 @@
       "category": "gift",
       "maxStack": 9,
       "basePrice": 40
+    },
+    {
+      "id": "item.seeds_strawberry",
+      "name": "Семена клубники",
+      "description": "Весна. Первый урожай через 7 политых дн. Повторный урожай каждые 4 политых дн.",
+      "icon": "item.seeds_strawberry",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 27,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.strawberry",
+      "name": "Клубника",
+      "description": "Клубника с фермерской грядки.",
+      "icon": "item.strawberry",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 55,
+      "tags": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "item.seeds_tomato",
+      "name": "Семена томата",
+      "description": "Лето. Первый урожай через 8 политых дн. Повторный урожай каждые 4 политых дн.",
+      "icon": "item.seeds_tomato",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 40,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.tomato",
+      "name": "Томат",
+      "description": "Томат с фермерской грядки.",
+      "icon": "item.tomato",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 55,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_cucumber",
+      "name": "Семена огурца",
+      "description": "Лето. Первый урожай через 6 политых дн. Повторный урожай каждые 3 политых дн.",
+      "icon": "item.seeds_cucumber",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 32,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.cucumber",
+      "name": "Огурец",
+      "description": "Огурец с фермерской грядки.",
+      "icon": "item.cucumber",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 36,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_corn",
+      "name": "Семена кукурузы",
+      "description": "Лето и Осень. Первый урожай через 10 политых дн. Повторный урожай каждые 5 политых дн.",
+      "icon": "item.seeds_corn",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 47,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.corn",
+      "name": "Кукуруза",
+      "description": "Кукуруза с фермерской грядки.",
+      "icon": "item.corn",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 68,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_zucchini",
+      "name": "Семена кабачка",
+      "description": "Лето. Первый урожай через 5 политых дн.",
+      "icon": "item.seeds_zucchini",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 17,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.zucchini",
+      "name": "Кабачок",
+      "description": "Кабачок с фермерской грядки.",
+      "icon": "item.zucchini",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 72,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_sunflower",
+      "name": "Семена подсолнечника",
+      "description": "Лето. Первый урожай через 9 политых дн.",
+      "icon": "item.seeds_sunflower",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 30,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.sunflower",
+      "name": "Подсолнечник",
+      "description": "Спелая головка подсолнечника с семенами.",
+      "icon": "item.sunflower",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 138,
+      "tags": [
+        "flower"
+      ]
+    },
+    {
+      "id": "item.seeds_carrot",
+      "name": "Семена моркови",
+      "description": "Осень. Первый урожай через 4 политых дн.",
+      "icon": "item.seeds_carrot",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 13,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.carrot",
+      "name": "Морковь",
+      "description": "Морковь с фермерской грядки.",
+      "icon": "item.carrot",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 53,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_beet",
+      "name": "Семена свёклы",
+      "description": "Осень. Первый урожай через 5 политых дн.",
+      "icon": "item.seeds_beet",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 19,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.beet",
+      "name": "Свёкла",
+      "description": "Свёкла с фермерской грядки.",
+      "icon": "item.beet",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 82,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_pumpkin",
+      "name": "Семена тыквы",
+      "description": "Осень. Первый урожай через 11 политых дн.",
+      "icon": "item.seeds_pumpkin",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 47,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.pumpkin",
+      "name": "Тыква",
+      "description": "Тыква с фермерской грядки.",
+      "icon": "item.pumpkin",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 205,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_cabbage",
+      "name": "Семена капусты",
+      "description": "Осень. Первый урожай через 7 политых дн.",
+      "icon": "item.seeds_cabbage",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 22,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.cabbage",
+      "name": "Капуста",
+      "description": "Капуста с фермерской грядки.",
+      "icon": "item.cabbage",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 105,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_buckwheat",
+      "name": "Семена гречихи",
+      "description": "Осень. Первый урожай через 6 политых дн.",
+      "icon": "item.seeds_buckwheat",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 21,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.buckwheat",
+      "name": "Гречиха",
+      "description": "Зёрна гречихи для домашней кухни.",
+      "icon": "item.buckwheat",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 90,
+      "tags": [
+        "grain"
+      ]
+    },
+    {
+      "id": "item.seeds_leek",
+      "name": "Семена порея",
+      "description": "Зима. Первый урожай через 6 политых дн.",
+      "icon": "item.seeds_leek",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 16,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.leek",
+      "name": "Порей",
+      "description": "Порей с фермерской грядки.",
+      "icon": "item.leek",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 66,
+      "tags": [
+        "vegetable"
+      ]
+    },
+    {
+      "id": "item.seeds_frostroot",
+      "name": "Семена снежного корня",
+      "description": "Зима. Первый урожай через 8 политых дн.",
+      "icon": "item.seeds_frostroot",
+      "category": "seed",
+      "maxStack": 999,
+      "basePrice": 22,
+      "use": {
+        "type": "seed",
+        "clip": "plant"
+      }
+    },
+    {
+      "id": "item.frostroot",
+      "name": "Снежный корень",
+      "description": "Светлый корнеплод, который растёт даже в мороз.",
+      "icon": "item.frostroot",
+      "category": "crop",
+      "maxStack": 999,
+      "basePrice": 100,
+      "tags": [
+        "vegetable"
+      ]
     }
   ]
 }

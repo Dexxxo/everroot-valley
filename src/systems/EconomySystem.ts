@@ -27,6 +27,8 @@ export interface ShopStockEntry {
   requires?: string;
   /** Флаг мира (последствия сюжета), без которого товар не виден. */
   requiresFlag?: string;
+  /** Сезоны продажи (этап 06.5). Нет поля — круглый год. */
+  seasons?: string[];
 }
 
 export interface ShopDefinition {
@@ -239,9 +241,16 @@ export class ShopSystem {
   /** Проверка флагов мира для товаров с requiresFlag (задаёт сессия). */
   hasFlag: (f: string) => boolean = () => false;
 
-  /** Товары, видимые сейчас (с учётом открытий и последствий сюжета). */
+  /** Сезон по календарю сессии (задаёт сессия; не дата браузера). */
+  season: () => string = () => 'spring';
+
+  /**
+   * Товары, видимые сейчас (с учётом открытий, последствий сюжета и сезона). Тот же фильтр
+   * проверяет и совершает покупку — скрытый товар не купить и через вызов напрямую.
+   */
   stock(id: string, hasUnlock: (u: string) => boolean): ShopStockEntry[] {
-    return (this.shops.get(id)?.stock ?? []).filter((s) => (!s.requires || hasUnlock(s.requires)) && (!s.requiresFlag || this.hasFlag(s.requiresFlag)));
+    const season = this.season();
+    return (this.shops.get(id)?.stock ?? []).filter((s) => (!s.requires || hasUnlock(s.requires)) && (!s.requiresFlag || this.hasFlag(s.requiresFlag)) && (!s.seasons || s.seasons.includes(season)));
   }
 
   /** Проверка покупки без изменений. */

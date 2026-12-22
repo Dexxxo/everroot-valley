@@ -173,6 +173,13 @@ for (const c of farming.crops) {
   if (itemsById.get(c.seedItem)?.use?.type !== 'seed') err(`${c.seedItem}: у семян нет use.type = seed`);
 }
 for (const f of farming.fertilizers) needItem(f.item, f.id);
+// Этап 06.5: культуры, напоминания о сезоне.
+for (const c of farming.crops) {
+  for (const x of c.seasons) if (!['spring', 'summer', 'autumn', 'winter'].includes(x)) err(`${c.id}: неизвестный сезон ${x}`);
+  const a = manifest.assets.find((z) => z.id === c.sprite);
+  if (a && (c.ripeFrame >= a.frames || (c.witheredFrame ?? 0) >= a.frames)) err(`${c.id}: кадр вне ленты ${c.sprite}`);
+}
+for (const m of farming.seasonReminders?.messages ?? []) if (!m.title || !m.text) err(`seasonReminders/${m.season}: нет текста`);
 const economy = data(index.stage3.economy);
 const unlockIds = new Set(data('unlocks.json').unlocks.map((u) => u.id));
 const npcs = data(index.stage3.npcs).npcs;
@@ -180,6 +187,11 @@ for (const shop of economy.shops) {
   for (const st of shop.stock) {
     needItem(st.item, shop.id);
     if (st.requires && !unlockIds.has(st.requires)) err(`${shop.id}: нет открытия ${st.requires}`);
+    // Этап 06.5: сезоны продажи семян входят в сезоны культуры.
+    for (const x of st.seasons ?? []) if (!['spring', 'summer', 'autumn', 'winter'].includes(x)) err(`${shop.id}/${st.item}: неизвестный сезон ${x}`);
+    const crop = farming.crops.find((c) => c.seedItem === st.item);
+    if (crop && st.seasons) for (const x of st.seasons) if (!crop.seasons.includes(x)) err(`${shop.id}/${st.item}: продаётся в ${x}, а ${crop.id} там не растёт`);
+    if (crop && !st.seasons) err(`${shop.id}/${st.item}: семенам нужен список сезонов`);
   }
   if (shop.keeper && !npcs.some((n) => n.id === shop.keeper)) err(`${shop.id}: нет NPC ${shop.keeper}`);
 }

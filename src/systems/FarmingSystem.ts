@@ -59,6 +59,8 @@ export interface QualityConfig {
 }
 
 export interface FarmingConfig {
+  /** Напоминания Томаса о смене сезона (этап 06.5): одно письмо на сезон и год. */
+  seasonReminders?: { dayOfSeason: number; from: string; messages: { season: string; title: string; text: string }[] };
   farmMaps: string[];
   /** Карты под открытым небом: дождь поливает грядки только здесь. */
   outdoorMaps: string[];
@@ -167,6 +169,24 @@ export class FarmingSystem {
   /** Полный срок роста до первого урожая (сумма стадий). */
   growDays(c: CropDefinition): number {
     return c.stages.reduce((s, st) => s + st.days, 0);
+  }
+
+  /**
+   * Сколько дней, считая сегодняшний посев, культура ещё может расти до смены на
+   * неподходящий сезон — с учётом следующих разрешённых сезонов подряд (кукуруза лето→осень,
+   * горох весна→лето). Посадка в день d при поливе каждый день созреет на d + growDays.
+   */
+  daysAvailable(c: CropDefinition, season: string, day: number, daysPerSeason = 28): number {
+    const order = ['spring', 'summer', 'autumn', 'winter'];
+    if (!c.seasons.includes(season)) return 0;
+    let total = daysPerSeason - day;
+    let i = order.indexOf(season);
+    for (let k = 0; k < 3; k++) {
+      i = (i + 1) % 4;
+      if (!c.seasons.includes(order[i])) break;
+      total += daysPerSeason;
+    }
+    return total;
   }
 
   isFarmMap(mapId: string): boolean {

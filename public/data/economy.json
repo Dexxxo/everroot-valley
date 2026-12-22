@@ -40,16 +40,125 @@
       "stock": [
         {
           "item": "item.seeds_turnip",
-          "price": 20
+          "price": 20,
+          "seasons": [
+            "spring"
+          ]
         },
         {
           "item": "item.seeds_radish",
-          "price": 30
+          "price": 30,
+          "seasons": [
+            "spring"
+          ]
         },
         {
           "item": "item.seeds_peas",
           "price": 50,
-          "requires": "unlock.crop.peas"
+          "requires": "unlock.crop.peas",
+          "seasons": [
+            "spring",
+            "summer"
+          ]
+        },
+        {
+          "item": "item.parsnip_seeds",
+          "price": 20,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "item": "item.seeds_strawberry",
+          "price": 55,
+          "seasons": [
+            "spring"
+          ]
+        },
+        {
+          "item": "item.seeds_tomato",
+          "price": 80,
+          "seasons": [
+            "summer"
+          ]
+        },
+        {
+          "item": "item.seeds_cucumber",
+          "price": 65,
+          "seasons": [
+            "summer"
+          ]
+        },
+        {
+          "item": "item.seeds_corn",
+          "price": 95,
+          "seasons": [
+            "summer",
+            "autumn"
+          ]
+        },
+        {
+          "item": "item.seeds_zucchini",
+          "price": 35,
+          "seasons": [
+            "summer"
+          ]
+        },
+        {
+          "item": "item.seeds_sunflower",
+          "price": 60,
+          "seasons": [
+            "summer"
+          ]
+        },
+        {
+          "item": "item.seeds_carrot",
+          "price": 26,
+          "seasons": [
+            "autumn"
+          ]
+        },
+        {
+          "item": "item.seeds_beet",
+          "price": 38,
+          "seasons": [
+            "autumn"
+          ]
+        },
+        {
+          "item": "item.seeds_pumpkin",
+          "price": 95,
+          "seasons": [
+            "autumn"
+          ]
+        },
+        {
+          "item": "item.seeds_cabbage",
+          "price": 45,
+          "seasons": [
+            "autumn"
+          ]
+        },
+        {
+          "item": "item.seeds_buckwheat",
+          "price": 42,
+          "seasons": [
+            "autumn"
+          ]
+        },
+        {
+          "item": "item.seeds_leek",
+          "price": 32,
+          "seasons": [
+            "winter"
+          ]
+        },
+        {
+          "item": "item.seeds_frostroot",
+          "price": 45,
+          "seasons": [
+            "winter"
+          ]
         },
         {
           "item": "item.fertilizer_basic",

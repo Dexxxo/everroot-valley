@@ -98,10 +98,14 @@ export function openShop(game: Game, shopId: string, keeperPresent: () => boolea
             if (crop) {
               const days = sys.farming.growDays(crop);
               const seasons = crop.seasons.map((x) => t(`season.${x}`)).join(', ');
-              note = `Растёт ${days} дн.${crop.regrowDays ? `, затем каждые ${crop.regrowDays}` : ''} · ${seasons}`;
+              note = `Нужно ${days} полив${plural(days, '', 'а', 'ов')} до урожая${crop.regrowDays ? `, затем сбор каждые ${crop.regrowDays} дн.` : ''} · ${seasons}`;
+              // Этап 06.5: остаток сезона с учётом следующего разрешённого сезона. Оценка не обещает
+              // ни дождя, ни полива; рискованную посадку не запрещаем.
               const left = DAYS_PER_SEASON - s.calendar.day;
+              const avail = sys.farming.daysAvailable(crop, s.calendar.season, s.calendar.day, DAYS_PER_SEASON);
               if (!crop.seasons.includes(s.calendar.season)) warn = 'Сейчас не сезон для этой культуры.';
-              else if (days > left && !crop.seasons.includes(nextSeason(s.calendar.season))) warn = `До конца сезона ${left} дн. — может не успеть созреть.`;
+              else if (days > avail) warn = `Осталось ${left} дн. сезона — при ежедневном поливе не успеет созреть.`;
+              else note += ` · осталось ${left} дн. сезона${avail > left ? ', переживёт смену сезона' : ''}`;
             }
             const qty = h('input', { type: 'number', min: '1', max: '99', value: '1', class: 'shop-qty', 'aria-label': `Количество: ${item.name}` }) as HTMLInputElement;
             const step = (d: number) => {
@@ -159,10 +163,6 @@ export function openShop(game: Game, shopId: string, keeperPresent: () => boolea
   );
 }
 
-function nextSeason(season: string): string {
-  const order = ['spring', 'summer', 'autumn', 'winter'];
-  return order[(order.indexOf(season) + 1) % 4];
-}
 
 /** Утренний отчёт о продажах. Возвращает промис, который разрешится по закрытию. */
 export function showShippingReport(game: Game, record: ShippingRecord): Promise<void> {
@@ -213,4 +213,13 @@ export function openLetter(game: Game, letter: LetterDefinition, onClose: () => 
       ),
     onClose,
   );
+}
+
+/** Русское окончание по числу: 1 полив, 2 полива, 5 поливов. */
+function plural(n: number, one: string, few: string, many: string): string {
+  const a = n % 10;
+  const b = n % 100;
+  if (a === 1 && b !== 11) return one;
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+  return many;
 }

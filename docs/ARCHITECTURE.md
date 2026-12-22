@@ -139,6 +139,12 @@ requestAnimationFrame
 
 Новый житель = запись в `social.json` (характер, ценности, вкусы, тайны, день рождения), `cast.json` (портреты), при необходимости `npcs.json` (маршрут) и сценарии. Движок не меняется.
 
+### Сезоны фермы (этап 06.5)
+
+- **Культуры** — `farming.json → crops`. Поле `seasons` у культуры, `growDay` → смена календаря → `applySeason`: созревшее ночью последнего дня в неподходящем сезоне увядает.
+- **Витрина** — `ShopStockEntry.seasons`. Используется фильтр `ShopSystem.stock()`, на нём же стоят `check` и `buy`. Сезон задаётся из сессии (`shops.season`).
+- **Письма о сезоне** — `SessionSystems.deliverMail` добавляет письмо `letter.season.<сезон>.y<год>` начиная с `seasonReminders.dayOfSeason`. `unreadMail` и `readMail` находят письмо и в контенте, и среди сезонных. Хранится только id в `mail.delivered`.
+
 ### Жизнь города (этап 06.3)
 
 - `SocialSystem.planTown()` строит план на новый день (вызывается в `endDay` после `npcs.startDay`, при необходимости — лениво). Для проверки используется `deps.scheduled(npc, minute)` — проекция расписания с вариантами и праздниками.

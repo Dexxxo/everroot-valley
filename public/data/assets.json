@@ -6362,6 +6362,834 @@
       "placeholder": {
         "color": "#6a8a4a"
       }
+    },
+    {
+      "id": "item.seeds_strawberry",
+      "category": "items",
+      "path": "assets/items/item_seeds_strawberry.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена клубники",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.strawberry",
+      "category": "items",
+      "path": "assets/items/item_strawberry.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Клубника",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.seeds_tomato",
+      "category": "items",
+      "path": "assets/items/item_seeds_tomato.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена томата",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.tomato",
+      "category": "items",
+      "path": "assets/items/item_tomato.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Томат",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.seeds_cucumber",
+      "category": "items",
+      "path": "assets/items/item_seeds_cucumber.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена огурца",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.cucumber",
+      "category": "items",
+      "path": "assets/items/item_cucumber.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Огурец",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.cucumber",
+      "category": "vegetation",
+      "path": "assets/crops/cucumber.png",
+      "width": 112,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 7,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Огурец: лежащее растение с усиками, жёлтые цветы, зелёные продолговатые плоды; кадры seed, sprout, young, grown, flower, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_corn",
+      "category": "items",
+      "path": "assets/items/item_seeds_corn.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена кукурузы",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.corn",
+      "category": "items",
+      "path": "assets/items/item_corn.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Кукуруза",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.corn",
+      "category": "vegetation",
+      "path": "assets/crops/corn.png",
+      "width": 112,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 7,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Кукуруза: высокий стебель с жёлтыми початками в зелёной обёртке; кадры seed, sprout, young, grown, flower, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_zucchini",
+      "category": "items",
+      "path": "assets/items/item_seeds_zucchini.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена кабачка",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.zucchini",
+      "category": "items",
+      "path": "assets/items/item_zucchini.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Кабачок",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.zucchini",
+      "category": "vegetation",
+      "path": "assets/crops/zucchini.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Кабачок: раскидистые широкие листья, продолговатый светло-зелёный плод; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_sunflower",
+      "category": "items",
+      "path": "assets/items/item_seeds_sunflower.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена подсолнечника",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.sunflower",
+      "category": "items",
+      "path": "assets/items/item_sunflower.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Подсолнечник",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.sunflower",
+      "category": "vegetation",
+      "path": "assets/crops/sunflower.png",
+      "width": 96,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Подсолнечник: высокий стебель с жёлтой головкой, семена в центре; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_carrot",
+      "category": "items",
+      "path": "assets/items/item_seeds_carrot.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена моркови",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.carrot",
+      "category": "items",
+      "path": "assets/items/item_carrot.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Морковь",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.carrot",
+      "category": "vegetation",
+      "path": "assets/crops/carrot.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Морковь: ажурная ботва над оранжевым корнеплодом; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_beet",
+      "category": "items",
+      "path": "assets/items/item_seeds_beet.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена свёклы",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.beet",
+      "category": "items",
+      "path": "assets/items/item_beet.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Свёкла",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.beet",
+      "category": "vegetation",
+      "path": "assets/crops/beet.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Свёкла: бордовая верхушка корнеплода и широкие листья с пурпурными жилками; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_pumpkin",
+      "category": "items",
+      "path": "assets/items/item_seeds_pumpkin.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена тыквы",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.pumpkin",
+      "category": "items",
+      "path": "assets/items/item_pumpkin.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Тыква",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.seeds_cabbage",
+      "category": "items",
+      "path": "assets/items/item_seeds_cabbage.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена капусты",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.cabbage",
+      "category": "items",
+      "path": "assets/items/item_cabbage.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Капуста",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.cabbage",
+      "category": "vegetation",
+      "path": "assets/crops/cabbage.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Капуста: круглая плотная зелёная розетка, светлый центр; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_buckwheat",
+      "category": "items",
+      "path": "assets/items/item_seeds_buckwheat.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена гречихи",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.buckwheat",
+      "category": "items",
+      "path": "assets/items/item_buckwheat.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Гречиха",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.buckwheat",
+      "category": "vegetation",
+      "path": "assets/crops/buckwheat.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Гречиха: тонкие разветвлённые стебли с бело-розовыми цветами и бурыми зёрнами; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_leek",
+      "category": "items",
+      "path": "assets/items/item_seeds_leek.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена порея",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.leek",
+      "category": "items",
+      "path": "assets/items/item_leek.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Порей",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.leek",
+      "category": "vegetation",
+      "path": "assets/crops/leek.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Порей: морозостойкая зелень с толстым белым стеблем; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
+    },
+    {
+      "id": "item.seeds_frostroot",
+      "category": "items",
+      "path": "assets/items/item_seeds_frostroot.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Семена снежного корня",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "item.frostroot",
+      "category": "items",
+      "path": "assets/items/item_frostroot.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Снежный корень",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#9d9a70"
+      }
+    },
+    {
+      "id": "crop.frostroot",
+      "category": "vegetation",
+      "path": "assets/crops/frostroot.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Снежный корень: вымышленный бело-голубой корнеплод с сизыми листьями, без магии; кадры seed, sprout, young, grown, ripe, withered.",
+      "priority": "P1",
+      "stage": 3,
+      "placeholder": {
+        "color": "#75874e"
+      }
     }
   ]
 }

@@ -72,6 +72,7 @@ export class SessionSystems {
     this.shipping = new ShippingBin(lookup, this.prices, content.economy.shippingSlots);
     this.shops = new ShopSystem(content.economy.shops, lookup);
     this.shops.hasFlag = (f) => Boolean(session.world.getFlag(f));
+    this.shops.season = () => session.calendar.season;
     this.weather = new WeatherSystem(content.weather);
     this.npcs = new NpcScheduler(content.npcs);
     this.quests = new QuestTracker(content.quests);
@@ -305,6 +306,21 @@ export class SessionSystems {
     if (res.completed.length) this.evaluateUnlocks();
   }
 
+  /**
+   * Сезонное письмо Томаса (этап 06.5): id `letter.season.<сезон>.y<год>` — одно на сезон и
+   * год, без копий в каждый день. Текст из farming.json → seasonReminders.
+   */
+  private seasonalLetter(id: string): LetterDefinition | undefined {
+    const m = /^letter\.season\.(\w+)\.y(\d+)$/.exec(id);
+    const rem = this.farming.config.seasonReminders;
+    const msg = m && rem?.messages.find((x) => x.season === m[1]);
+    return msg ? { id, from: rem!.from, title: msg.title, text: msg.text } : undefined;
+  }
+
+  private letter(id: string): LetterDefinition | undefined {
+    return this.content.letters.find((x) => x.id === id) ?? this.seasonalLetter(id);
+  }
+
   /** Доставить письма, условия которых выполнены. Возвращает новые. */
   deliverMail(): LetterDefinition[] {
     const out: LetterDefinition[] = [];
@@ -314,17 +330,29 @@ export class SessionSystems {
       this.mail.delivered.push(l.id);
       out.push(l);
     }
+    // Напоминание о смене сезона: с дня 24 текущего сезона. Старый сейв получает только
+    // актуальное письмо, просроченные прошлых сезонов не рассылаются.
+    const rem = this.farming.config.seasonReminders;
+    const cal = this.session.calendar;
+    if (rem && cal.day >= rem.dayOfSeason) {
+      const id = `letter.season.${cal.season}.y${cal.year}`;
+      const l = this.seasonalLetter(id);
+      if (l && !this.mail.delivered.includes(id)) {
+        this.mail.delivered.push(id);
+        out.push(l);
+      }
+    }
     return out;
   }
 
   unreadMail(): LetterDefinition[] {
-    return this.content.letters.filter((l) => this.mail.delivered.includes(l.id) && !this.mail.read.includes(l.id));
+    return this.mail.delivered.filter((id) => !this.mail.read.includes(id)).map((id) => this.letter(id)).filter((l): l is LetterDefinition => !!l);
   }
 
   readMail(id: string): void {
     if (this.mail.read.includes(id)) return;
     this.mail.read.push(id);
-    const l = this.content.letters.find((x) => x.id === id);
+    const l = this.letter(id);
     if (l?.setsFlag) this.session.world.setFlag(l.setsFlag, true);
     this.evaluateUnlocks();
     this.updateQuests();

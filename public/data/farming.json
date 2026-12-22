@@ -178,10 +178,537 @@
       "witheredFrame": 6,
       "regrowDays": 3,
       "harvestXp": 6
+    },
+    {
+      "id": "crop.parsnip",
+      "name": "Пастернак",
+      "seedItem": "item.parsnip_seeds",
+      "harvestItem": "item.parsnip",
+      "seasons": [
+        "spring"
+      ],
+      "sprite": "crop.parsnip",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 1,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "harvestXp": 7
+    },
+    {
+      "id": "crop.strawberry",
+      "name": "Клубника",
+      "seedItem": "item.seeds_strawberry",
+      "harvestItem": "item.strawberry",
+      "seasons": [
+        "spring"
+      ],
+      "sprite": "crop.strawberry",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "regrowDays": 4,
+      "harvestXp": 8
+    },
+    {
+      "id": "crop.tomato",
+      "name": "Томат",
+      "seedItem": "item.seeds_tomato",
+      "harvestItem": "item.tomato",
+      "seasons": [
+        "summer"
+      ],
+      "sprite": "crop.tomato",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 3,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "regrowDays": 4,
+      "harvestXp": 10
+    },
+    {
+      "id": "crop.cucumber",
+      "name": "Огурец",
+      "seedItem": "item.seeds_cucumber",
+      "harvestItem": "item.cucumber",
+      "seasons": [
+        "summer"
+      ],
+      "sprite": "crop.cucumber",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        },
+        {
+          "id": "flower",
+          "days": 1,
+          "frame": 4
+        }
+      ],
+      "ripeFrame": 5,
+      "witheredFrame": 6,
+      "regrowDays": 3,
+      "harvestXp": 6
+    },
+    {
+      "id": "crop.corn",
+      "name": "Кукуруза",
+      "seedItem": "item.seeds_corn",
+      "harvestItem": "item.corn",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "sprite": "crop.corn",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 3,
+          "frame": 3
+        },
+        {
+          "id": "flower",
+          "days": 2,
+          "frame": 4
+        }
+      ],
+      "ripeFrame": 5,
+      "witheredFrame": 6,
+      "regrowDays": 5,
+      "harvestXp": 9
+    },
+    {
+      "id": "crop.zucchini",
+      "name": "Кабачок",
+      "seedItem": "item.seeds_zucchini",
+      "harvestItem": "item.zucchini",
+      "seasons": [
+        "summer"
+      ],
+      "sprite": "crop.zucchini",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 10
+    },
+    {
+      "id": "crop.sunflower",
+      "name": "Подсолнечник",
+      "seedItem": "item.seeds_sunflower",
+      "harvestItem": "item.sunflower",
+      "seasons": [
+        "summer"
+      ],
+      "sprite": "crop.sunflower",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 3,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 3,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 15
+    },
+    {
+      "id": "crop.carrot",
+      "name": "Морковь",
+      "seedItem": "item.seeds_carrot",
+      "harvestItem": "item.carrot",
+      "seasons": [
+        "autumn"
+      ],
+      "sprite": "crop.carrot",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 1,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 8
+    },
+    {
+      "id": "crop.beet",
+      "name": "Свёкла",
+      "seedItem": "item.seeds_beet",
+      "harvestItem": "item.beet",
+      "seasons": [
+        "autumn"
+      ],
+      "sprite": "crop.beet",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 1,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 10
+    },
+    {
+      "id": "crop.pumpkin",
+      "name": "Тыква",
+      "seedItem": "item.seeds_pumpkin",
+      "harvestItem": "item.pumpkin",
+      "seasons": [
+        "autumn"
+      ],
+      "sprite": "crop.pumpkin",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 3,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 5,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "harvestXp": 18
+    },
+    {
+      "id": "crop.cabbage",
+      "name": "Капуста",
+      "seedItem": "item.seeds_cabbage",
+      "harvestItem": "item.cabbage",
+      "seasons": [
+        "autumn"
+      ],
+      "sprite": "crop.cabbage",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 12
+    },
+    {
+      "id": "crop.buckwheat",
+      "name": "Гречиха",
+      "seedItem": "item.seeds_buckwheat",
+      "harvestItem": "item.buckwheat",
+      "seasons": [
+        "autumn"
+      ],
+      "sprite": "crop.buckwheat",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 11
+    },
+    {
+      "id": "crop.leek",
+      "name": "Порей",
+      "seedItem": "item.seeds_leek",
+      "harvestItem": "item.leek",
+      "seasons": [
+        "winter"
+      ],
+      "sprite": "crop.leek",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 1,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 2,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 9
+    },
+    {
+      "id": "crop.frostroot",
+      "name": "Снежный корень",
+      "seedItem": "item.seeds_frostroot",
+      "harvestItem": "item.frostroot",
+      "seasons": [
+        "winter"
+      ],
+      "sprite": "crop.frostroot",
+      "stages": [
+        {
+          "id": "seed",
+          "days": 1,
+          "frame": 0
+        },
+        {
+          "id": "sprout",
+          "days": 2,
+          "frame": 1
+        },
+        {
+          "id": "young",
+          "days": 2,
+          "frame": 2
+        },
+        {
+          "id": "grown",
+          "days": 3,
+          "frame": 3
+        }
+      ],
+      "ripeFrame": 4,
+      "witheredFrame": 5,
+      "harvestXp": 12
     }
   ],
   "animationFallbacks": {
     "plant": "interact",
     "harvest": "interact"
+  },
+  "seasonReminders": {
+    "dayOfSeason": 24,
+    "from": "Томас, семенная лавка",
+    "messages": [
+      {
+        "season": "spring",
+        "title": "Скоро лето",
+        "text": "Сосед! Через пять дней лето. Репу, редис, пастернак и клубнику стоит собрать до смены сезона. Горох переживёт лето. Привезу томаты, огурцы, кукурузу, кабачки и подсолнечник. — Томас"
+      },
+      {
+        "season": "summer",
+        "title": "Осенние семена",
+        "text": "Собери летние культуры до холодов. Кукуруза останется на осенней грядке. На прилавке появятся морковь, свёкла, тыква, капуста и гречиха. — Томас"
+      },
+      {
+        "season": "autumn",
+        "title": "Готовимся к зиме",
+        "text": "До первых морозов собери осенний урожай. Зимой можно перерыв устроить, а можно посадить порей и снежный корень. Семена будут с первого дня зимы. — Томас"
+      },
+      {
+        "season": "winter",
+        "title": "Скоро весна",
+        "text": "До весны пять дней. Убери порей и снежный корень до смены сезона. На полках снова будут весенние семена. — Томас"
+      }
+    ]
   }
 }
