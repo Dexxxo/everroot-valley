@@ -1,0 +1,118 @@
+{
+  "status": "candidate_not_runtime",
+  "baseCommit": "d96c142b5aa921c6671d5e686a30b74ccbdf952c",
+  "assetId": "veg.rock_weed_lifecycle",
+  "path": "assets/vegetation/lifecycle/rock_weed_lifecycle.png",
+  "size": [
+    128,
+    128
+  ],
+  "frame": [
+    32,
+    32
+  ],
+  "grid": [
+    4,
+    4
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "filter": "nearest",
+  "frames": [
+    "small_intact",
+    "small_cracked",
+    "small_deep_crack",
+    "small_rubble",
+    "large_intact",
+    "large_cracked",
+    "large_deep_crack",
+    "large_rubble",
+    "stone_pickup",
+    "quartz_pickup",
+    "fiber_pickup",
+    "chip_fx",
+    "weed_cut_spring",
+    "weed_cut_summer",
+    "weed_cut_autumn",
+    "weed_cut_winter"
+  ],
+  "entities": [
+    {
+      "id": "entity.rock_small",
+      "tool": "item.tool.pickaxe",
+      "hp": 2,
+      "frames": {
+        "intact": 0,
+        "lightCrack": 1,
+        "damaged": 2,
+        "rubble": 3
+      },
+      "rewards": [
+        {
+          "itemId": "item.stone",
+          "quantity": 2
+        },
+        {
+          "itemId": "item.quartz",
+          "quantity": 1,
+          "probability": 0.25
+        }
+      ]
+    },
+    {
+      "id": "entity.rock_large",
+      "tool": "item.tool.pickaxe",
+      "hp": 4,
+      "frames": {
+        "intact": 4,
+        "damaged": 5,
+        "deepDamage": 6,
+        "rubble": 7
+      },
+      "rewards": [
+        {
+          "itemId": "item.stone",
+          "quantity": 8
+        },
+        {
+          "itemId": "item.quartz",
+          "quantity": 2,
+          "probability": 0.6
+        }
+      ]
+    },
+    {
+      "id": "entity.weeds",
+      "tool": "item.tool.scythe",
+      "hp": 1,
+      "cutFramesBySeason": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "rewards": [
+        {
+          "itemId": "item.fiber",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "pickupFrames": {
+    "item.stone": 8,
+    "item.quartz": 9,
+    "item.fiber": 10
+  },
+  "chipFxFrame": 11,
+  "regrowth": "deferred",
+  "unlockNewOre": false,
+  "balance": "candidate hit counts only; yields/probabilities copied from existing item data",
+  "notes": [
+    "At native 16px scale the light crack is intentionally subtle; use frame 2 as persistent damage after the first small-rock hit. Frame 1 can be used briefly as impact feedback.",
+    "Stone/quartz/fiber pickups use existing item IDs and quantities; no replacement icons or extra ore types.",
+    "Native export fixed scale within each rock progression and seasonal stubble family."
+  ]
+}
