@@ -34,6 +34,7 @@ import { applyTileCollisions, findZone, loadTiledMap, surfaceAt, type TileMapDat
 import { TileMapRenderer } from '../world/TileMapRenderer';
 import { FurnitureLayer, FxLayer, LightLayer, RoomRenderer, mapLightSources, registerSoftPlaceholders, type LightSource } from '../world/WorldLayers';
 import { CutsceneScene } from './CutsceneScene';
+import { ResourceField, RESOURCE_ASSETS } from '../world/ResourceField';
 
 export interface WorldSceneOptions {
   /** Сохранить игру сразу после входа (новая игра после вступления). */
@@ -89,6 +90,7 @@ export class WorldScene implements Scene {
   private nav!: NavigationSystem;
   private readonly entities = new EntityManager();
   private readonly entityViews = new Map<string, Sprite>();
+  private resources?: ResourceField;
   private player!: Character;
   private shadow!: Sprite;
   private camera!: CameraController;
@@ -232,6 +234,7 @@ export class WorldScene implements Scene {
     this.build?.exit();
     this.hud.el.remove();
     this.touch.destroy();
+    this.resources?.destroy();
     this.furniture.destroy(this.collisions);
     this.tileRenderer.destroy();
     this.root.destroy({ children: true });
@@ -245,7 +248,7 @@ export class WorldScene implements Scene {
     const map = await loadTiledMap(game.base, game.content.mapPath(mapId));
     this.map = map;
     TileMapRenderer.registerTilesetPlaceholder(game.assets, map);
-    const spriteIds = new Set<string>([map.tileset.assetId]);
+    const spriteIds = new Set<string>([map.tileset.assetId, ...RESOURCE_ASSETS]);
     // Праздник (этап 05): декор появляется на карте на весь день события.
     const objects = [...map.objects, ...this.sys.events.decorationsFor(mapId)];
     for (const o of objects) spriteIds.add(this.entities.getDefinition(o.entity).sprite);
@@ -286,6 +289,7 @@ export class WorldScene implements Scene {
 
     this.tinted.removeChildren();
     this.tinted.addChild(this.tileRenderer.below, this.farmLayer.soilRoot, this.rooms.root, this.tileRenderer.aboveRoom, this.objectLayer, this.fx.root, this.tileRenderer.above);
+    this.resources?.destroy();
     this.objectLayer.removeChildren();
     this.objectLayer.addChild(this.player.view!, this.shadow);
 
@@ -300,6 +304,23 @@ export class WorldScene implements Scene {
       this.entityViews.set(e.id, this.createEntityView(e));
     }
     this.furniture.rebuild(mapId, this.collisions);
+    this.resources = new ResourceField({
+      assets: game.assets, layer: this.objectLayer, collision: this.collisions, world: this.session.world,
+      season: () => this.session.calendar.seasonIndex,
+      navChanged: () => this.nav.invalidate(),
+      addItem: (item, quantity) => this.session.inventory.add(item, quantity),
+      collected: (item, quantity) => {
+        this.game.toast(`+${quantity} ${this.game.content.item(item)?.name ?? item}`);
+        this.hud.renderToolbar();
+        this.popItem(item, 0);
+      },
+      bonusRoll: (id) => hashRoll(this.sys.weather.seed, `bonus|${id}`),
+      cleared: () => {
+        this.session.world.incrementFlag('debris.cleared');
+        this.hud.refreshQuests();
+      },
+    });
+    for (const e of this.entities.byMap(mapId)) this.resources.register(e, this.entityViews.get(e.id)!);
     this.nav.invalidate();
     this.farmLayer.rebuild(mapId);
     this.npcs.sync(mapId, this.collisions);
@@ -311,7 +332,7 @@ export class WorldScene implements Scene {
     this.waterTiles = [];
     for (let y = 0; y < map.height; y++)
       for (let x = 0; x < map.width; x++) if (surfaceAt(map, x * ts + 8, y * ts + 8) === 'water') this.waterTiles.push({ x: x * ts + 8, y: y * ts + 8 });
-    this.treeTops = [...this.entities.byMap(mapId)].filter((e) => e.def.tags?.includes('tree')).map((e) => ({ x: e.x, y: e.y - 40 }));
+    this.treeTops = [...this.entities.byMap(mapId)].filter((e) => e.def.tags?.includes('tree') && this.resources?.isStanding(e.id)).map((e) => ({ x: e.x, y: e.y - 40 }));
 
     this.camera = new CameraController(map.width * ts, map.height * ts);
     this.camera.smoothing = game.content.character.camera.smoothing;
@@ -870,6 +891,7 @@ export class WorldScene implements Scene {
     }
     this.npcs.fixedUpdate(dt, this.nav, this.map.id, this.collisions);
     this.npcs.sync(this.map.id, this.collisions);
+    this.resources?.update(dt, this.player.motor);
 
     this.checkZones();
 
@@ -1290,15 +1312,20 @@ export class WorldScene implements Scene {
       onEvent: (ev) => {
         if (applied || (ev !== 'tool_impact' && ev !== 'water_release')) return;
         applied = true; // ровно одно применение за взмах
-        sys.stats.spend('energy', cost);
         const front = this.frontBox(12);
         if (ev === 'water_release') {
           this.fx.spawn('fx.water.pour', front.x + 8, front.y + 6, { life: 0.5 });
           void this.game.audio.playSfx('sfx.water_pour');
         } else {
-          this.fx.spawn('fx.tool.impact', front.x + 8, front.y + 6, { life: 0.4 });
-          this.hitDebris(item, front);
+          const hit = this.resources?.hit(item.id, front, this.player.motor);
+          if (!hit) return;
+          this.fx.spawn('fx.tool.impact', hit.point.x, hit.point.y, { life: 0.4 });
+          void this.game.audio.playSfx(hit.sound);
+          this.treeTops = this.entities.byMap(this.map.id)
+            .filter(e => e.def.tags?.includes('tree') && this.resources?.isStanding(e.id))
+            .map(e => ({ x: e.x, y: e.y - 40 }));
         }
+        sys.stats.spend('energy', cost);
         if (use.skill) sys.skills.addXp(use.skill, use.xp ?? 1);
         this.session.world.setFlag('tool.used', true);
         this.hud.updateStats();
@@ -1311,40 +1338,6 @@ export class WorldScene implements Scene {
     const m = this.player.motor;
     const d = directionVector(m.facing);
     return { x: m.x + d.x * dist - 8, y: m.y - 6 + d.y * dist - 6, w: 16, h: 12 };
-  }
-
-  private hitDebris(item: ItemDefinition, front: Box): void {
-    const use = item.use!;
-    const targets = use.targets ?? [];
-    if (!targets.length) return;
-    const hit = this.entities.byMap(this.map.id).find((e) => {
-      if (!(e.def.tags ?? []).some((tg) => targets.includes(tg))) return false;
-      const c = worldCollider(e) ?? { x: e.x - 6, y: e.y - 6, w: 12, h: 6 };
-      return boxesOverlap(c, front);
-    });
-    if (!hit) return;
-    const world = this.session.world;
-    world.updateEntity(hit.id, { removed: true });
-    this.collisions.removeStatic(hit.id);
-    this.entityViews.get(hit.id)?.destroy();
-    this.entityViews.delete(hit.id);
-    this.entities.remove(hit.id);
-    this.nav.invalidate();
-    const reward = use.yield?.[hit.def.id];
-    if (reward) {
-      const left = this.session.inventory.add(reward[0], reward[1]);
-      const name = this.game.content.item(reward[0])?.name ?? reward[0];
-      this.game.toast(left ? 'Сумка полна' : `+${reward[1] - left} ${name}`);
-      this.hud.renderToolbar();
-    }
-    const bonus = use.bonusYield?.[hit.def.id];
-    if (bonus && hashRoll(this.sys.weather.seed, `bonus|${hit.id}`) < bonus[2] && this.session.inventory.add(bonus[0], bonus[1]) === 0) {
-      this.game.toast(`Находка: ${this.game.content.item(bonus[0])?.name ?? bonus[0]}`);
-      this.hud.renderToolbar();
-    }
-    world.incrementFlag('debris.cleared');
-    void this.game.audio.playSfx(hit.def.tags?.includes('breakable') ? 'sfx.tool_mine' : hit.def.tags?.includes('cuttable') ? 'sfx.tool_cut' : 'sfx.tool_chop');
-    this.hud.refreshQuests();
   }
 
   /** Сотворить заклинание: эффект применяется на событии spell_release, ровно один раз. */

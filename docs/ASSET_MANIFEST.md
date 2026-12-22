@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 284 из 290.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
+**Готово файлов: 286 из 292.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -240,6 +240,8 @@
 | `crop.buckwheat` | buckwheat.png | `public/assets/crops/buckwheat.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Гречиха: тонкие разветвлённые стебли с бело-розовыми цветами и бурыми зёрнами; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
 | `crop.leek` | leek.png | `public/assets/crops/leek.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Порей: морозостойкая зелень с толстым белым стеблем; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
 | `crop.frostroot` | frostroot.png | `public/assets/crops/frostroot.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Снежный корень: вымышленный бело-голубой корнеплод с сизыми листьями, без магии; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
+| `veg.tree_lifecycle` | tree_lifecycle.png | `public/assets/vegetation/seasons/tree_lifecycle.png` | 256×256 | PNG (nearest) | да | 16 | 64×64 | низ по центру (32, 64) | — | Состояния дерева, пни, брёвна, древесина и зимние варианты. | P1 | 6 | готово |
+| `veg.rock_weed_lifecycle` | rock_weed_lifecycle.png | `public/assets/vegetation/lifecycle/rock_weed_lifecycle.png` | 128×128 | PNG (nearest) | да | 16 | 32×32 | низ по центру (16, 32) | — | Стадии разрушения камней, сорняков и подбираемые ресурсы. | P1 | 6 | готово |
 
 ## Инструменты
 
