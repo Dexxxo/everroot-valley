@@ -7190,6 +7190,54 @@
       "placeholder": {
         "color": "#75874e"
       }
+    },
+    {
+      "id": "veg.tree_lifecycle",
+      "category": "vegetation",
+      "path": "assets/vegetation/seasons/tree_lifecycle.png",
+      "width": 256,
+      "height": 256,
+      "format": "png",
+      "transparent": true,
+      "frames": 16,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Состояния дерева, пни, брёвна, древесина и зимние варианты.",
+      "priority": "P1",
+      "stage": 6,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#88715a"
+      }
+    },
+    {
+      "id": "veg.rock_weed_lifecycle",
+      "category": "vegetation",
+      "path": "assets/vegetation/lifecycle/rock_weed_lifecycle.png",
+      "width": 128,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 16,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Стадии разрушения камней, сорняков и подбираемые ресурсы.",
+      "priority": "P1",
+      "stage": 6,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#88715a"
+      }
     }
   ]
 }
