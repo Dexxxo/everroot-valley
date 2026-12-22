@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 293 из 299.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
+**Готово файлов: 294 из 300.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -249,6 +249,7 @@
 | `veg.seasonal.orchard_apple` | orchard_apple.png | `public/assets/vegetation/seasons/orchard_apple.png` | 224×64 | PNG (nearest) | да | 4 | 56×64 | низ по центру (28, 64) | — | Яблоня (декор, без сбора), 4 сезона. | P0 | 1 | готово |
 | `veg.seasonal.spruce_full` | spruce_full.png | `public/assets/vegetation/seasons/spruce_full.png` | 192×64 | PNG (nearest) | да | 4 | 48×64 | низ по центру (24, 64) | — | Густая ель (декор), 4 сезона. | P0 | 1 | готово |
 | `veg.seasonal.berry_shrub` | berry_shrub.png | `public/assets/vegetation/seasons/berry_shrub.png` | 192×32 | PNG (nearest) | да | 4 | 48×32 | низ по центру (24, 32) | — | Ягодный куст (декор, без сбора), 4 сезона. | P0 | 1 | готово |
+| `veg.rock_weed_lifecycle` | rock_weed_lifecycle.png | `public/assets/vegetation/lifecycle/rock_weed_lifecycle.png` | 128×128 | PNG (nearest) | да | 16 | 32×32 | низ по центру (16, 32) | — | Добыча: малый и большой камень (целый, трещина, глубокая трещина, осыпь), камень/кварц/волокно на земле, осколки, стерня сорняков по сезонам. 4×4 кадра 32×32. | P0 | 1 | готово |
 
 ## Инструменты
 

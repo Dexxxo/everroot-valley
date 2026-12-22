@@ -1,5 +1,9 @@
 /**
- * Лесозаготовка (живое окружение): жизненный цикл рубимого дерева.
+ * Общий жизненный цикл объектов мира: деревья (лесозаготовка), камни и сорняки (добыча).
+ * Одно состояние в WorldState, одни подбираемые предметы на земле для дров, камня, кварца
+ * и волокна. Отдельных систем на каждый ресурс нет: вид объекта задаётся данными.
+ *
+ * Деревья:
  *
  *   standing → (удары топора, hp) → felled: пень + лежащий ствол → ствол разрублен (дрова на
  *   землю) → пень выкорчеван (дрова на землю) → место свободно.
@@ -12,6 +16,7 @@
  */
 import type { Box } from '../data/types';
 import type { WorldState } from '../core/WorldState';
+import { hashRoll } from './FarmingSystem';
 
 export type FallDir = 'left' | 'right' | 'up' | 'down' | 'collapse';
 
@@ -28,7 +33,7 @@ export interface SpeciesConfig {
   frames: { stump: number; horizontal: number; vertical: number; winterStump: number };
 }
 
-export interface ForestryConfig {
+export interface WorldObjectsConfig {
   /** Лист кадров пня, ствола, дров и щепок. */
   atlas: string;
   frames: { woodPickup: number; woodChips: number; winterHorizontal: number; winterVertical: number };
@@ -40,6 +45,50 @@ export interface ForestryConfig {
   /** Размер ствола на земле (px): длина вдоль падения и толщина. */
   log: { length: number; thickness: number };
   stump: { w: number; h: number };
+  /** Камни и сорняки (добыча): тот же модуль, те же подбираемые предметы. */
+  resources?: ResourcesConfig;
+}
+
+export interface ResourceKind {
+  /** Успешных ударов до разрушения. */
+  hp: number;
+  /** Кадр повреждения по числу полученных ударов (1-й удар → [0], …). */
+  damageFrames?: number[];
+  /** Кадр краткой вспышки при ударе (мелкая трещина). */
+  impactFrame?: number;
+  /** Кадр разрушения (осыпь), показывается при распаде. */
+  rubbleFrame?: number;
+  /** Сорняки: стерня по сезону (весна, лето, осень, зима). */
+  cutFramesBySeason?: number[];
+  /** Звук удара. */
+  sfx: string;
+}
+
+export interface ResourcesConfig {
+  atlas: string;
+  /** Карты, где объекты разрушаются по циклу (иначе — прежняя расчистка). */
+  maps: string[];
+  chipFrame: number;
+  /** Кадр предмета на земле: item → кадр атласа ресурсов. */
+  pickupFrames: Record<string, number>;
+  kinds: Record<string, ResourceKind>;
+}
+
+/** Награда объекта: предмет, количество, шанс (нет — всегда). */
+export interface Reward {
+  item: string;
+  qty: number;
+  chance?: number;
+}
+
+/** Срезанные сорняки: стерня до конца дня, без коллизии и наград. */
+export interface Stubble {
+  id: string;
+  mapId: string;
+  x: number;
+  y: number;
+  frame: number;
+  day: number;
 }
 
 export interface TreeState {
@@ -66,14 +115,24 @@ export type HitResult =
   | { kind: 'none' }
   | { kind: 'damaged'; part: 'tree' | 'log' | 'stump'; hp: number; max: number }
   | { kind: 'felled'; dir: FallDir }
-  | { kind: 'cleared'; part: 'log' | 'stump'; pickup: Pickup; treeGone: boolean };
+  | { kind: 'cleared'; part: 'log' | 'stump'; pickup: Pickup; treeGone: boolean }
+  | { kind: 'broken'; hp: number; pickups: Pickup[]; stubble?: Stubble };
 
-const PICKUPS_KEY = '__forestry_pickups';
+const PICKUPS_KEY = '__world_pickups';
+const STUBBLE_KEY = '__world_stubble';
 
-export class ForestrySystem {
+export interface LifecycleDeps {
+  /** Награды объекта (из данных инструмента: yield и bonusYield). */
+  rewards: (defId: string) => Reward[];
+  /** Зерно мира: бонус (кварц) считается один раз на объект и не перебрасывается. */
+  seed: () => number;
+}
+
+export class WorldObjectLifecycle {
   constructor(
-    readonly config: ForestryConfig,
+    readonly config: WorldObjectsConfig,
     private readonly world: WorldState,
+    private readonly deps: LifecycleDeps = { rewards: () => [], seed: () => 0 },
   ) {}
 
   species(defId: string): SpeciesConfig | undefined {
@@ -173,6 +232,64 @@ export class ForestrySystem {
     const treeGone = !!(s.log?.cleared && s.stump?.cleared);
     if (treeGone) this.world.updateEntity(id, { removed: true });
     return { kind: 'cleared', part, pickup, treeGone };
+  }
+
+  // ---------- Камни и сорняки ----------
+
+  resourceKind(defId: string): ResourceKind | undefined {
+    return this.config.resources?.kinds[defId];
+  }
+
+  /** Объект разрушается по циклу на этой карте. */
+  isResource(defId: string, mapId: string): boolean {
+    return !!this.resourceKind(defId) && !!this.config.resources?.maps.includes(mapId);
+  }
+
+  /** Сколько успешных ударов уже получил объект. */
+  hits(id: string): number {
+    return ((this.world.getEntityOverride(id)?.data?.life as { hits?: number } | undefined)?.hits ?? 0) as number;
+  }
+
+  /**
+   * Удар по камню или сорняку. Последний удар атомарно: объект убран, награды лежат на
+   * земле (id — объект + предмет, повтор не добавляет), бонус — по зерну мира и id объекта
+   * (как раньше), у сорняка — стерня до конца дня.
+   */
+  hitResource(id: string, defId: string, x: number, y: number, mapId: string, seasonIndex: number, today: number): HitResult {
+    const kind = this.resourceKind(defId);
+    const ov = this.world.getEntityOverride(id);
+    if (!kind || ov?.removed) return { kind: 'none' };
+    const hits = this.hits(id) + 1;
+    if (hits < kind.hp) {
+      this.world.updateEntity(id, { data: { life: { hits } } });
+      return { kind: 'damaged', part: 'tree', hp: kind.hp - hits, max: kind.hp };
+    }
+    this.world.updateEntity(id, { removed: true, data: { life: { hits, cleared: true } } });
+    const offsets = [
+      [-5, 1],
+      [6, 3],
+      [0, 6],
+    ];
+    const pickups: Pickup[] = [];
+    for (const [i, r] of this.deps.rewards(defId).entries()) {
+      if (r.chance !== undefined && hashRoll(this.deps.seed(), `bonus|${id}`) >= r.chance) continue;
+      const [dx, dy] = offsets[i % offsets.length];
+      pickups.push(this.addPickup({ id: `${id}#${r.item}`, mapId, item: r.item, qty: r.qty, x: x + dx, y: y + dy }));
+    }
+    let stubble: Stubble | undefined;
+    if (kind.cutFramesBySeason) {
+      stubble = { id, mapId, x, y, frame: kind.cutFramesBySeason[seasonIndex % kind.cutFramesBySeason.length], day: today };
+      const list = this.stubble().filter((st) => st.day >= today && st.id !== id);
+      list.push(stubble);
+      this.world.updateEntity(STUBBLE_KEY, { data: { list } });
+    }
+    return { kind: 'broken', hp: 0, pickups, stubble };
+  }
+
+  /** Стерня на карте за сегодняшний день (к следующему дню исчезает). */
+  stubble(mapId?: string, today?: number): Stubble[] {
+    const all = (this.world.getEntityOverride(STUBBLE_KEY)?.data?.list as Stubble[] | undefined) ?? [];
+    return all.filter((st) => (!mapId || st.mapId === mapId) && (today === undefined || st.day === today));
   }
 
   // ---------- Подбираемые предметы ----------

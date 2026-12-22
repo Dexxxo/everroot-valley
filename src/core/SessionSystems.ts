@@ -13,7 +13,7 @@ import { NpcScheduler, type NpcState } from '../systems/NpcScheduler';
 import { SocialSystem, type Meeting, type Presence, type SocialState } from '../systems/SocialSystem';
 import { composeExtensions, EventSystem, type EventsState } from '../systems/EventSystem';
 import { FriendshipSystem, type FriendshipState } from '../systems/FriendshipSystem';
-import { ForestrySystem } from '../systems/ForestrySystem';
+import { WorldObjectLifecycle, type Reward } from '../systems/WorldObjectLifecycle';
 import type { ScriptExtension } from '../systems/CutsceneSystem';
 import { evaluateCondition } from '../systems/CutsceneSystem';
 import type { LetterDefinition } from './Content';
@@ -48,8 +48,8 @@ export class SessionSystems {
   readonly events: EventSystem;
   /** Развитие отношений героя с жителями: значимые поступки, дружба, конфликты (этап 06.2). */
   readonly friendship: FriendshipSystem;
-  /** Лесозаготовка: деревья, пни, стволы и дрова на земле (состояние — в WorldState). */
-  readonly forestry: ForestrySystem | null;
+  /** Объекты мира: деревья, камни, сорняки и предметы на земле (состояние — в WorldState). */
+  readonly lifecycle: WorldObjectLifecycle | null;
   /** Расширение сценариев: события + социальная симуляция. */
   readonly extension: ScriptExtension;
   /** Почта: доставленные и прочитанные письма. */
@@ -137,7 +137,19 @@ export class SessionSystems {
       setFlag: (k, v) => session.world.setFlag(k, v as never),
     });
     this.extension = composeExtensions(this.events, this.social, this.friendship);
-    this.forestry = content.farming.forestry ? new ForestrySystem(content.farming.forestry, session.world) : null;
+    // Награды камней и сорняков — из данных инструментов (yield, bonusYield), один источник.
+    const rewards = (defId: string): Reward[] => {
+      const out: Reward[] = [];
+      for (const it of content.items) {
+        const u = it.use;
+        if (!u?.yield?.[defId]) continue;
+        out.push({ item: u.yield[defId][0], qty: u.yield[defId][1] });
+        const b = u.bonusYield?.[defId];
+        if (b) out.push({ item: b[0], qty: b[1], chance: b[2] });
+      }
+      return out;
+    };
+    this.lifecycle = content.farming.worldObjects ? new WorldObjectLifecycle(content.farming.worldObjects, session.world, { rewards, seed: () => this.weather.seed }) : null;
     this.npcs.scheduleOverride = (id) => this.events.scheduleFor(id);
 
     // Универсальные обработчики эффектов заклинаний.

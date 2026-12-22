@@ -711,7 +711,7 @@
       }
     ]
   },
-  "forestry": {
+  "worldObjects": {
     "atlas": "veg.tree_lifecycle",
     "frames": {
       "woodPickup": 8,
@@ -757,6 +757,49 @@
           "horizontal": 5,
           "vertical": 6,
           "winterStump": 13
+        }
+      }
+    },
+    "resources": {
+      "atlas": "veg.rock_weed_lifecycle",
+      "maps": [
+        "map.farm"
+      ],
+      "chipFrame": 11,
+      "pickupFrames": {
+        "item.stone": 8,
+        "item.quartz": 9,
+        "item.fiber": 10
+      },
+      "kinds": {
+        "entity.rock_small": {
+          "hp": 2,
+          "damageFrames": [
+            2
+          ],
+          "impactFrame": 1,
+          "rubbleFrame": 3,
+          "sfx": "sfx.tool_mine"
+        },
+        "entity.rock_large": {
+          "hp": 4,
+          "damageFrames": [
+            5,
+            6,
+            6
+          ],
+          "rubbleFrame": 7,
+          "sfx": "sfx.tool_mine"
+        },
+        "entity.weeds": {
+          "hp": 1,
+          "cutFramesBySeason": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "sfx": "sfx.tool_cut"
         }
       }
     }

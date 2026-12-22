@@ -7370,6 +7370,26 @@
       "purpose": "Ягодный куст (декор, без сбора), 4 сезона.",
       "priority": "P0",
       "stage": 1
+    },
+    {
+      "id": "veg.rock_weed_lifecycle",
+      "category": "vegetation",
+      "path": "assets/vegetation/lifecycle/rock_weed_lifecycle.png",
+      "width": 128,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 16,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Добыча: малый и большой камень (целый, трещина, глубокая трещина, осыпь), камень/кварц/волокно на земле, осколки, стерня сорняков по сезонам. 4×4 кадра 32×32.",
+      "priority": "P0",
+      "stage": 1
     }
   ]
 }

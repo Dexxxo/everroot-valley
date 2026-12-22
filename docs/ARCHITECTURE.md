@@ -70,6 +70,7 @@ docs/                   документация и эталоны стиля
 | NPCSystem, RelationshipSystem, ReputationSystem, MemorySystem | `systems/*` | модели данных и точки интеграции |
 | FarmingSystem (SoilSystem) | `systems/FarmingSystem.ts`, `world/FarmLayer.ts` | реализован: клетки, полив, посадка, рост, сбор, качество, лейка, автотайлы |
 | FarmActionController | `world/FarmActions.ts` | реализован: единая последовательность фермерских действий |
+| WorldObjectLifecycle | `systems/WorldObjectLifecycle.ts`, `world/WorldObjectView.ts` | реализован: деревья, камни, сорняки, предметы на земле — общий жизненный цикл из данных |
 | EconomySystem / ShopSystem | `systems/EconomySystem.ts`, `ui/FarmPanels.ts` | реализован: цены с качеством, ящик продажи, отчёт, магазины из данных |
 | WeatherSystem | `systems/WeatherSystem.ts` | реализован: прогноз по seed и дню, дождь поливает грядки под открытым небом |
 | NpcScheduler + NpcController | `systems/NpcScheduler.ts`, `world/NpcController.ts` | реализован: граф узлов, расписание, двери, настоящее движение на карте игрока |
@@ -138,6 +139,10 @@ requestAnimationFrame
 - **расписания по обстоятельствам** — `npcs.json → variants` (первый подходящий вариант по условию заменяет обычное расписание).
 
 Новый житель = запись в `social.json` (характер, ценности, вкусы, тайны, день рождения), `cast.json` (портреты), при необходимости `npcs.json` (маршрут) и сценарии. Движок не меняется.
+
+### Объекты мира (0.6.6)
+
+`WorldObjectLifecycle` хранит состояние объекта в переопределении сущности (`data.forestry` у дерева, `data.life` у камня и сорняка). Предметы на земле лежат в служебной записи `__world_pickups`, стерня — в `__world_stubble`. Удар меняет состояние сразу и атомарно: последний удар ставит `removed` и кладёт награды с id «объект#предмет», поэтому повтор и перезагрузка не дают дублей. Награды камней и сорняков берутся из `yield`/`bonusYield` инструмента. `WorldObjectView` только выводит вид из состояния: кадры трещин, падение, осыпь, осколки, подбор рядом с игроком. Сцена направляет удар инструмента сначала в модуль (по тегам `choppable`, `breakable`, `cuttable`), прежний `hitDebris` — только для объектов вне модуля. Энергия и опыт списываются за взмах, как раньше.
 
 ### Сезоны фермы (этап 06.5)
 

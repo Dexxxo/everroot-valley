@@ -1,7 +1,8 @@
 /**
- * Лесозаготовка на экране: удары по дереву (покачивание, щепки, звук), падение, пень и
- * лежащий ствол, дрова на земле и их подбор. Логика и сохранение — в ForestrySystem; здесь
- * только то, что из состояния выводится, плюс короткие анимации, которые не влияют на итог.
+ * Объекты мира на экране: удары (покачивание, осколки, звук), падение дерева, пень и ствол,
+ * трещины и осыпь камней, стерня сорняков, предметы на земле и их подбор. Логика и
+ * сохранение — в WorldObjectLifecycle; здесь только вывод из состояния и короткие анимации,
+ * которые не влияют на итог.
  */
 import { Container, Sprite, type Texture } from 'pixi.js';
 import type { AssetManager } from '../core/AssetManager';
@@ -9,7 +10,7 @@ import type { Entity } from '../core/EntityManager';
 import { worldCollider } from '../core/EntityManager';
 import type { Box } from '../data/types';
 import { boxesOverlap, type CollisionSystem } from '../systems/CollisionSystem';
-import type { FallDir, ForestrySystem, HitResult, Pickup, TreeState } from '../systems/ForestrySystem';
+import type { FallDir, WorldObjectLifecycle, HitResult, Pickup, TreeState } from '../systems/WorldObjectLifecycle';
 
 interface TreeViews {
   entity: Entity;
@@ -21,7 +22,7 @@ interface Anim {
   sprite: Sprite;
   t: number;
   dur: number;
-  kind: 'shake' | 'fall' | 'chip' | 'fade';
+  kind: 'shake' | 'fall' | 'chip' | 'fade' | 'flash' | 'drop';
   dir?: FallDir;
   baseX: number;
   baseY: number;
@@ -41,11 +42,12 @@ export interface ForestryHost {
   playSfx(id: string): void;
   /** Можно ли положить ствол на это место (карта, зоны переходов, грядки, NPC, герой). */
   freeForLog(box: Box, ownId: string): boolean;
-  /** Ствол разрублен — одно дерево расчищено (задания). */
-  onLogCleared(): void;
+  /** Объект расчищен (ствол дерева разрублен, камень разбит, сорняк срезан) — задания. */
+  onCleared(): void;
+  today(): number;
 }
 
-export class ForestryView {
+export class WorldObjectView {
   private trees = new Map<string, TreeViews>();
   private pickupViews = new Map<string, Sprite>();
   private anims: Anim[] = [];
@@ -54,20 +56,29 @@ export class ForestryView {
   private mapId = '';
 
   constructor(
-    private readonly forestry: ForestrySystem,
+    private readonly forestry: WorldObjectLifecycle,
     private readonly host: ForestryHost,
   ) {}
 
+  /** Камни и сорняки на карте: ещё стоящие объекты (вид меняется по ударам). */
+  private resources = new Map<string, Entity>();
+  private stubbleViews = new Map<string, Sprite>();
+  /** Разрушаются (осыпь): коллизия снимается по окончании короткой анимации. */
+  private breaking = new Set<string>();
+  /** Только что выпавшие предметы: подбираются после короткой паузы, чтобы их было видно. */
+  private fresh = new Map<string, number>();
+  private clock = 0;
+
   assetIds(): string[] {
-    return [this.forestry.config.atlas];
+    return [this.forestry.config.atlas, ...(this.forestry.config.resources ? [this.forestry.config.resources.atlas] : [])];
   }
 
-  private frame(i: number): Texture {
-    return this.host.assets.frames(this.forestry.config.atlas)[i];
+  private frame(i: number, atlas = this.forestry.config.atlas): Texture {
+    return this.host.assets.frames(atlas)[i];
   }
 
-  private sprite(frame: number, x: number, y: number, z = y): Sprite {
-    const s = new Sprite(this.frame(frame));
+  private sprite(frame: number, x: number, y: number, z = y, atlas = this.forestry.config.atlas): Sprite {
+    const s = new Sprite(this.frame(frame, atlas));
     s.anchor.set(0.5, 1);
     s.position.set(Math.round(x), Math.round(y));
     s.zIndex = z;
@@ -81,8 +92,13 @@ export class ForestryView {
       t.log?.destroy();
     }
     for (const p of this.pickupViews.values()) p.destroy();
-    for (const a of this.anims) if (a.kind === 'chip') a.sprite.destroy();
+    for (const p of this.stubbleViews.values()) p.destroy();
+    for (const a of this.anims) if (a.kind === 'chip' || a.kind === 'fade' || a.kind === 'drop') a.sprite.destroy();
     this.trees.clear();
+    this.resources.clear();
+    this.stubbleViews.clear();
+    this.breaking.clear();
+    this.fresh.clear();
     this.pickupViews.clear();
     this.anims = [];
     this.falling.clear();
@@ -93,12 +109,47 @@ export class ForestryView {
     this.clear();
     this.mapId = mapId;
     for (const e of entities) {
+      if (this.forestry.isResource(e.def.id, mapId)) {
+        this.resources.set(e.id, e);
+        this.showDamage(e, false);
+        continue;
+      }
       if (!this.forestry.isChoppable(e.def.id, mapId)) continue;
       const st = this.forestry.state(e.id, e.def.id);
       this.trees.set(e.id, { entity: e });
       if (st.felled) this.showFelled(e, st, false);
     }
     for (const p of this.forestry.pickups(mapId)) this.showPickup(p);
+    for (const st of this.forestry.stubble(mapId, this.host.today())) {
+      const res = this.forestry.config.resources!;
+      this.stubbleViews.set(st.id, this.sprite(st.frame, st.x, st.y + 2, st.y - 4, res.atlas));
+    }
+  }
+
+  /** Камень с трещинами: кадр по числу полученных ударов (целый — прежний рисунок). */
+  private showDamage(e: Entity, flash: boolean): void {
+    const kind = this.forestry.resourceKind(e.def.id);
+    const view = this.host.entityViews.get(e.id);
+    const hits = this.forestry.hits(e.id);
+    if (!kind || !view || !hits || !kind.damageFrames) return;
+    const res = this.forestry.config.resources!;
+    const fr = kind.damageFrames[Math.min(hits, kind.damageFrames.length) - 1];
+    const apply = () => {
+      if (view.destroyed) return;
+      view.texture = this.frame(fr, res.atlas);
+      view.anchor.set(0.5, 1);
+      view.width = 32;
+      view.height = 32;
+      view.y = e.y + 2;
+    };
+    if (flash && kind.impactFrame !== undefined && hits === 1) {
+      view.texture = this.frame(kind.impactFrame, res.atlas);
+      view.anchor.set(0.5, 1);
+      view.width = 32;
+      view.height = 32;
+      view.y = e.y + 2;
+      this.anims.push({ sprite: view, t: 0, dur: 0.12, kind: 'flash', baseX: view.x, baseY: view.y, done: apply });
+    } else apply();
   }
 
   /** Пень и ствол (с коллизиями); стоящее дерево и его коллизия убираются. */
@@ -127,14 +178,22 @@ export class ForestryView {
     if (invalidate) this.host.invalidateNav();
   }
 
-  private showPickup(p: Pickup): void {
+  private showPickup(p: Pickup, bounce = false): void {
     if (this.pickupViews.has(p.id)) return;
-    const s = this.sprite(this.forestry.config.frames.woodPickup, p.x, p.y + 2, p.y - 1);
+    const res = this.forestry.config.resources;
+    const fr = res?.pickupFrames[p.item];
+    const s = fr !== undefined ? this.sprite(fr, p.x, p.y + 2, p.y - 1, res!.atlas) : this.sprite(this.forestry.config.frames.woodPickup, p.x, p.y + 2, p.y - 1);
+    if (fr !== undefined) s.scale.set(0.75);
     this.pickupViews.set(p.id, s);
+    // Падение на землю — только вид: предмет уже лежит в состоянии мира.
+    if (bounce) {
+      this.anims.push({ sprite: s, t: 0, dur: 0.35, kind: 'drop', baseX: s.x, baseY: s.y });
+      this.fresh.set(p.id, this.clock + 0.6);
+    }
   }
 
   /** Есть ли повал. дерево/пень/ствол/дрова — для отладки и тестов. */
-  debug(): { trees: string[]; logs: string[]; stumps: string[]; pickups: string[]; falling: string[] } {
+  debug(): { trees: string[]; logs: string[]; stumps: string[]; pickups: string[]; falling: string[]; resources: string[]; stubble: string[] } {
     const t = [...this.trees.values()];
     return {
       trees: t.filter((x) => this.host.entityViews.has(x.entity.id)).map((x) => x.entity.id),
@@ -142,6 +201,8 @@ export class ForestryView {
       stumps: t.filter((x) => x.stump).map((x) => x.entity.id),
       pickups: [...this.pickupViews.keys()],
       falling: [...this.falling],
+      resources: [...this.resources.keys()],
+      stubble: [...this.stubbleViews.keys()],
     };
   }
 
@@ -149,9 +210,17 @@ export class ForestryView {
    * Удар топора по области перед героем. Возвращает true, если цель — дерево, пень или
    * ствол жизненного цикла (тогда обычная расчистка не вызывается).
    */
-  hit(front: Box, playerDir: 'left' | 'right' | 'up' | 'down', playerBox: Box): boolean {
-    const col = this.host.collisions();
-    void col;
+  hit(front: Box, playerDir: 'left' | 'right' | 'up' | 'down', playerBox: Box, targets: string[] = ['choppable']): boolean {
+    // Камни и сорняки: тот же модуль; инструмент выбирает по тегам объекта.
+    for (const e of this.resources.values()) {
+      if (!(e.def.tags ?? []).some((tg) => targets.includes(tg))) continue;
+      const box = worldCollider(e) ?? { x: e.x - 6, y: e.y - 6, w: 12, h: 6 };
+      if (!boxesOverlap(box, front)) continue;
+      if (this.breaking.has(e.id)) return true;
+      this.applyResource(e);
+      return true;
+    }
+    if (!targets.includes('choppable')) return false;
     // Сначала ствол и пень (лежат ниже кроны), затем стоящее дерево.
     for (const tv of this.trees.values()) {
       const e = tv.entity;
@@ -191,6 +260,51 @@ export class ForestryView {
     return 'collapse';
   }
 
+  private applyResource(e: Entity): void {
+    const kind = this.forestry.resourceKind(e.def.id)!;
+    const res = this.forestry.config.resources!;
+    const r = this.forestry.hitResource(e.id, e.def.id, e.x, e.y, this.mapId, this.host.seasonIndex(), this.host.today());
+    const view = this.host.entityViews.get(e.id);
+    this.host.playSfx(kind.sfx);
+    this.chips(e.x, e.y - 8, 4, res.atlas, res.chipFrame);
+    if (r.kind === 'damaged') {
+      if (view) this.shake(view, 1.5);
+      this.showDamage(e, true);
+      return;
+    }
+    if (r.kind !== 'broken') return;
+    this.resources.delete(e.id);
+    this.host.entityViews.delete(e.id);
+    this.host.onCleared();
+    for (const p of r.pickups) this.showPickup(p, true);
+    if (r.stubble) {
+      // Сорняк: сразу стерня по сезону, коллизии больше нет.
+      view?.destroy();
+      this.host.collisions().removeStatic(e.id);
+      this.host.invalidateNav();
+      this.stubbleViews.set(e.id, this.sprite(r.stubble.frame, e.x, e.y + 2, e.y - 4, res.atlas));
+      return;
+    }
+    // Камень: короткая осыпь, проход открывается по её окончании.
+    this.breaking.add(e.id);
+    const finish = () => {
+      this.breaking.delete(e.id);
+      this.host.collisions().removeStatic(e.id);
+      this.host.invalidateNav();
+    };
+    if (view && kind.rubbleFrame !== undefined) {
+      view.texture = this.frame(kind.rubbleFrame, res.atlas);
+      view.anchor.set(0.5, 1);
+      view.width = 32;
+      view.height = 32;
+      view.y = e.y + 2;
+      this.anims.push({ sprite: view, t: 0, dur: 0.3, kind: 'fade', baseX: view.x, baseY: view.y, done: finish });
+    } else {
+      view?.destroy();
+      finish();
+    }
+  }
+
   private applyPart(tv: TreeViews, part: 'log' | 'stump'): void {
     const e = tv.entity;
     const r = this.forestry.hitPart(e.id, e.def.id, part, e.x, e.y, this.mapId);
@@ -206,9 +320,9 @@ export class ForestryView {
       else tv.stump = undefined;
       this.host.collisions().removeStatic(`${e.id}#${part}`);
       this.host.invalidateNav();
-      this.anims.push({ sprite, t: 0, dur: 0.25, kind: 'fade', baseX: sprite.x, baseY: sprite.y, done: () => sprite.destroy() });
+      this.anims.push({ sprite, t: 0, dur: 0.25, kind: 'fade', baseX: sprite.x, baseY: sprite.y });
       this.showPickup(r.pickup);
-      if (part === 'log') this.host.onLogCleared();
+      if (part === 'log') this.host.onCleared();
     }
   }
 
@@ -244,9 +358,9 @@ export class ForestryView {
     this.anims.push({ sprite, t: 0, dur: 0.28, kind: 'shake', baseX: sprite.x, baseY: sprite.y, vx: amp });
   }
 
-  private chips(x: number, y: number, n = 4): void {
+  private chips(x: number, y: number, n = 4, atlas = this.forestry.config.atlas, frame = this.forestry.config.frames.woodChips): void {
     for (let i = 0; i < n; i++) {
-      const s = this.sprite(this.forestry.config.frames.woodChips, x, y + 16, y + 40);
+      const s = this.sprite(frame, x, y + 16, y + 40, atlas);
       s.scale.set(0.5);
       this.anims.push({ sprite: s, t: 0, dur: 0.4, kind: 'chip', baseX: x, baseY: y + 16, vx: (Math.random() - 0.5) * 70, vy: -40 - Math.random() * 40 });
     }
@@ -268,6 +382,7 @@ export class ForestryView {
         a.sprite.alpha = 1 - k;
       }
       if (a.kind === 'fade') a.sprite.alpha = 1 - k;
+      if (a.kind === 'drop') a.sprite.y = a.baseY - Math.sin(k * Math.PI) * 6;
       if (a.kind === 'fall') {
         const ease = k * k; // ускоряется к земле
         if (a.dir === 'left' || a.dir === 'right') a.sprite.rotation = (a.dir === 'right' ? 1 : -1) * ease * (Math.PI / 2);
@@ -280,12 +395,15 @@ export class ForestryView {
       if (k >= 1) {
         this.anims.splice(this.anims.indexOf(a), 1);
         if (a.kind === 'shake') a.sprite.x = a.baseX;
-        if (a.kind === 'chip') a.sprite.destroy();
+        if (a.kind === 'drop') a.sprite.y = a.baseY;
         a.done?.();
+        if (a.kind === 'chip' || a.kind === 'fade') a.sprite.destroy();
       }
     }
-    // Подбор: подойти к дровам.
+    // Подбор: подойти к предмету на земле.
+    this.clock += dt;
     for (const [id, s] of this.pickupViews) {
+      if ((this.fresh.get(id) ?? 0) > this.clock) continue;
       if (Math.abs(s.x - player.x) > 12 || Math.abs(s.y - 2 - player.y) > 10) continue;
       const p = this.forestry.pickups(this.mapId).find((x) => x.id === id);
       if (!p) {

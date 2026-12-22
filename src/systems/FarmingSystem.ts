@@ -61,8 +61,8 @@ export interface QualityConfig {
 export interface FarmingConfig {
   /** Напоминания Томаса о смене сезона (этап 06.5): одно письмо на сезон и год. */
   seasonReminders?: { dayOfSeason: number; from: string; messages: { season: string; title: string; text: string }[] };
-  /** Лесозаготовка: жизненный цикл рубимого дерева. */
-  forestry?: import('./ForestrySystem').ForestryConfig;
+  /** Объекты мира: деревья, камни, сорняки, предметы на земле. */
+  worldObjects?: import('./WorldObjectLifecycle').WorldObjectsConfig;
   farmMaps: string[];
   /** Карты под открытым небом: дождь поливает грядки только здесь. */
   outdoorMaps: string[];

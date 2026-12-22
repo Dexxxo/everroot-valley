@@ -32,8 +32,8 @@ import { ActionBuffer } from '../world/CharacterStateMachine';
 import { CharacterView } from '../world/CharacterView';
 import { applyTileCollisions, findZone, loadTiledMap, surfaceAt, type TileMapData } from '../world/TileMap';
 import { TileMapRenderer } from '../world/TileMapRenderer';
-import { ForestryView } from '../world/ForestryView';
-import type { Pickup } from '../systems/ForestrySystem';
+import { WorldObjectView } from '../world/WorldObjectView';
+import type { Pickup } from '../systems/WorldObjectLifecycle';
 import { FurnitureLayer, FxLayer, LightLayer, RoomRenderer, mapLightSources, registerSoftPlaceholders, type LightSource } from '../world/WorldLayers';
 import { CutsceneScene } from './CutsceneScene';
 
@@ -75,7 +75,7 @@ export class WorldScene implements Scene {
   private readonly objectLayer = new Container();
   private farmLayer!: FarmLayer;
   /** Лесозаготовка: удары, падение, пень, ствол, дрова на земле. */
-  private forest: ForestryView | null = null;
+  private forest: WorldObjectView | null = null;
   private fullBagToastAt = -10;
   /** Сезон, с которым построены тайлы текущей карты. */
   private tileSeason = '';
@@ -176,9 +176,9 @@ export class WorldScene implements Scene {
     this.lights = new LightLayer(game.assets);
     this.fx = new FxLayer(game.assets);
     this.farmLayer = new FarmLayer(game.assets, this.sys.farming, this.objectLayer, () => this.map?.tileset.assetId ?? 'tiles.farm');
-    if (this.sys.forestry) {
+    if (this.sys.lifecycle) {
       const scene = this;
-      this.forest = new ForestryView(this.sys.forestry, {
+      this.forest = new WorldObjectView(this.sys.lifecycle, {
         assets: game.assets,
         objectLayer: this.objectLayer,
         entityViews: this.entityViews,
@@ -188,11 +188,12 @@ export class WorldScene implements Scene {
         seasonIndex: () => scene.session.calendar.seasonIndex,
         playSfx: (id) => void game.audio.playSfx(id),
         freeForLog: (box, own) => scene.freeForLog(box, own),
-        onLogCleared: () => {
-          // Расчистка участка: одно дерево — один раз (когда разрублен ствол).
+        onCleared: () => {
+          // Расчистка участка: один объект — один раз (ствол дерева, камень, сорняк).
           scene.session.world.incrementFlag('debris.cleared');
           scene.hud.refreshQuests();
         },
+        today: () => scene.session.calendar.totalDays,
       });
     }
     this.npcs = new NpcController(game.assets, this.sys.npcs, this.objectLayer, game.content.character.movement);
@@ -1334,7 +1335,7 @@ export class WorldScene implements Scene {
         } else {
           this.fx.spawn('fx.tool.impact', front.x + 8, front.y + 6, { life: 0.4 });
           // Дерево, ствол и пень фермы — жизненный цикл; остальное — прежняя расчистка.
-          const forestHit = (use.targets ?? []).includes('choppable') && !!this.forest?.hit(front, this.player.motor.facing, this.player.motor.colliderAt(this.player.motor.x, this.player.motor.y));
+          const forestHit = !!this.forest?.hit(front, this.player.motor.facing, this.player.motor.colliderAt(this.player.motor.x, this.player.motor.y), use.targets ?? []);
           if (!forestHit) this.hitDebris(item, front);
         }
         if (use.skill) sys.skills.addXp(use.skill, use.xp ?? 1);
@@ -1356,7 +1357,7 @@ export class WorldScene implements Scene {
 
   /** Подобрать дрова: сколько влезло — в сумку, остаток остаётся на земле. */
   private collectPickup(p: Pickup): void {
-    const r = this.sys.forestry!.collect(p.id, (item, qty) => this.session.inventory.add(item, qty));
+    const r = this.sys.lifecycle!.collect(p.id, (item, qty) => this.session.inventory.add(item, qty));
     const name = this.game.content.item(p.item)?.name ?? p.item;
     if (r.taken > 0) {
       this.game.toast(`+${r.taken} ${name}${r.left ? ` (ещё ${r.left} на земле)` : ''}`);
@@ -1366,7 +1367,7 @@ export class WorldScene implements Scene {
       this.hud.refreshQuests();
     } else if (this.time - this.fullBagToastAt > 3) {
       this.fullBagToastAt = this.time;
-      this.game.toast('Сумка полна — дрова остаются на земле');
+      this.game.toast('Сумка полна — предметы остаются на земле');
     }
   }
 
@@ -1398,8 +1399,8 @@ export class WorldScene implements Scene {
     if (!targets.length) return;
     const hit = this.entities.byMap(this.map.id).find((e) => {
       if (!(e.def.tags ?? []).some((tg) => targets.includes(tg))) return false;
-      // Рубимые деревья — только через жизненный цикл; в городе деревья под защитой.
-      if (this.sys.forestry?.species(e.def.id)) return false;
+      // Объекты жизненного цикла — только через общий модуль; деревья в городе под защитой.
+      if (this.sys.lifecycle?.species(e.def.id) || this.sys.lifecycle?.isResource(e.def.id, this.map.id)) return false;
       const c = worldCollider(e) ?? { x: e.x - 6, y: e.y - 6, w: 12, h: 6 };
       return boxesOverlap(c, front);
     });
