@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 243 из 254.** Отсутствуют: P0 — 0, P1 — 5, P2 — 6, P3 — 0.
+**Готово файлов: 248 из 254.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -65,7 +65,7 @@
 | `ui.icon.effects` | icon_effects.png | `public/assets/ui/icon_effects.png` | 144×16 | PNG (nearest) | да | 9 | 16×16 | левый верх (0, 0) | — | Иконки временных эффектов 16×16: скорость, удача, инструменты, экономия энергии, защита, здоровье, мана, магическая сила, качество. | P1 | 2 | готово |
 | `ui.build.cell` | build_cell.png | `public/assets/ui/build_cell.png` | 32×16 | PNG (nearest) | да | 2 | 16×16 | левый верх (0, 0) | — | Клетка строительной сетки 16×16: можно (зелёная), нельзя (красная). | P1 | 2 | готово |
 | `ui.build.toolbar_icons` | build_toolbar_icons.png | `public/assets/ui/build_toolbar_icons.png` | 192×32 | PNG (linear) | да | 6 | 32×32 | левый верх (0, 0) | — | Иконки режима строительства 32×32: разместить, переместить, повернуть, убрать, пол, обои. | P1 | 2 | готово |
-| `ui.quality` | quality_marks.png | `public/assets/ui/quality_marks.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Метка качества в углу иконки предмета: 4 кадра 8×8 — обычное (пусто/прозрачно), хорошее (серебряная звезда), отличное (золотая), исключительное (фиолетовая сияющая). | P1 | 3 | заглушка |
+| `ui.quality` | quality_marks.png | `public/assets/ui/quality_marks.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Метка качества в углу иконки предмета: 4 кадра 8×8 — обычное (пусто/прозрачно), хорошее (серебряная звезда), отличное (золотая), исключительное (фиолетовая сияющая). | P1 | 3 | готово |
 | `ui.panel.shipping_report` | panel_shipping_report.png | `public/assets/ui/panel_shipping_report.png` | 480×360 | PNG (linear) | да | 1 | 480×360 | центр (240, 180) | — | Фон отчёта о продажах после сна: пергаментный лист с декоративной рамкой из колосьев и монет, свободное поле под список (рамка ≤ 40 px по краям). Показывается поверх затемнённого экрана утром. | P2 | 3 | заглушка |
 | `ui.panel.trade` | panel_trade.png | `public/assets/ui/panel_trade.png` | 560×380 | PNG (linear) | да | 1 | 560×380 | центр (280, 190) | — | Фон окна торговли в лавке: пергамент с деревянной планкой-вывеской сверху (место под название лавки), слева поле под товары, справа под сумку. Рамка ≤ 40 px. | P2 | 3 | заглушка |
 
@@ -272,10 +272,10 @@
 | `item.quartz` | item_quartz.png | `public/assets/items/item_quartz.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: кварц — прозрачный кристалл. 16×16. | P1 | 4 | готово |
 | `item.ring_copper` | item_ring_copper.png | `public/assets/items/item_ring_copper.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: медное колечко. 16×16. | P1 | 4 | готово |
 | `item.pendant_quartz` | item_pendant_quartz.png | `public/assets/items/item_pendant_quartz.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка предмета: кулон: кварц в серебре на цепочке. 16×16. | P1 | 4 | готово |
-| `item.festival_brooch` | item_festival_brooch.png | `public/assets/items/item_festival_brooch.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: брошь «Первоцвет» — медь и жёлтый камень. 16×16. | P1 | 5 | заглушка |
-| `item.painting_spring_meadow` | item_painting_spring_meadow.png | `public/assets/items/item_painting_spring_meadow.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: маленькая картина в раме — весенний луг. 16×16. | P1 | 5 | заглушка |
+| `item.festival_brooch` | item_festival_brooch.png | `public/assets/items/item_festival_brooch.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: брошь «Первоцвет» — медь и жёлтый камень. 16×16. | P1 | 5 | готово |
+| `item.painting_spring_meadow` | item_painting_spring_meadow.png | `public/assets/items/item_painting_spring_meadow.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: маленькая картина в раме — весенний луг. 16×16. | P1 | 5 | готово |
 | `item.fertilizer_quality` | item_fertilizer_quality.png | `public/assets/items/item_fertilizer_quality.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: мешочек хорошего удобрения (зелёная завязка). 16×16. | P1 | 5 | готово |
-| `item.paper_lantern` | item_paper_lantern.png | `public/assets/items/item_paper_lantern.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: бумажный фонарик тёплого цвета. 16×16. | P1 | 5 | заглушка |
+| `item.paper_lantern` | item_paper_lantern.png | `public/assets/items/item_paper_lantern.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Иконка: бумажный фонарик тёплого цвета. 16×16. | P1 | 5 | готово |
 | `item.festival_ribbon` | item_festival_ribbon.png | `public/assets/items/item_festival_ribbon.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Готовая графика ChatGPT (EVERWOOD_FESTIVAL_ART.md). Иконка: розетка-лента призёра ярмарки (1–3 место). | P1 | 5 | готово |
 
 ## Освещение и магические эффекты
