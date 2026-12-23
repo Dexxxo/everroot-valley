@@ -1,0 +1,822 @@
+{
+  "version": 1,
+  "status": "design_candidate_not_runtime",
+  "scripts": [
+    {
+      "id": "dialogue.w2.survey_offer",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Южную тропу расчистили. А в старой описи до сих пор написано просто: «лес». Это всё равно что записать весь Эвервуд одним домом.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Слева от тропы растут дубы, справа каменистая земля. Нужно посмотреть, где удобнее ходить, и отметить оба места. Не нужно рубить деревья или отбивать камни.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Осмотрю лес, когда будет время.",
+              "goto": "accept",
+              "effects": [
+                {
+                  "set": "story.w2.survey.accepted",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "Сейчас у меня другие дела.",
+              "goto": "later"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "accept"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Договорились. Не спешите. Мне важнее точность, чем дата в книге.",
+          "emotion": "happy"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "later"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Разумеется. Тропа от этого никуда не денется.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w2.survey_west",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "На западной стороне леса преобладают широколиственные деревья. Здесь можно наблюдать за лесом, не трогая его."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Отметить западную часть на схеме.",
+              "goto": "mark"
+            },
+            {
+              "text": "Осмотрю позже.",
+              "goto": "later"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "mark"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.survey.west",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "narrate",
+          "text": "Западная часть отмечена. Запись сохранена в журнале."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "later"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w2.survey_east",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "На восточной стороне среди деревьев заметны группы камней. Эта часть отличается от западной: добывать камень удобнее здесь, где его больше."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Отметить восточную часть на схеме.",
+              "goto": "mark"
+            },
+            {
+              "text": "Осмотрю позже.",
+              "goto": "later"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "mark"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.survey.east",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "narrate",
+          "text": "Восточная часть отмечена. Запись сохранена в журнале."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "later"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w2.survey_return",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Две разные отметки. Вот теперь это хоть похоже на карту. А каким, по-вашему, стоит сделать лес для жителей?",
+          "emotion": "neutral"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Сохранить красивые места для прогулок.",
+              "goto": "walk",
+              "effects": [
+                {
+                  "set": "story.w2.survey.proposal",
+                  "value": "walk"
+                }
+              ]
+            },
+            {
+              "text": "Обозначить места, где удобно добывать ресурсы.",
+              "goto": "work",
+              "effects": [
+                {
+                  "set": "story.w2.survey.proposal",
+                  "value": "work"
+                }
+              ]
+            },
+            {
+              "text": "Сначала отметить безопасные тропы и ничего больше.",
+              "goto": "paths",
+              "effects": [
+                {
+                  "set": "story.w2.survey.proposal",
+                  "value": "paths"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "walk"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Тогда отметим, какие места стоит оставлять тихими. Но окончательное решение не за одной подписью.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "work"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Делу нужен хороший путь. И всё же сначала согласуем, что можно брать и где.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "paths"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Сдержанный план. Не обещать лишнего — тоже полезное решение.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "finish"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Я положу исправленную схему к описи. Это только черновик, не решение о новой земле.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.survey.done",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "story_w2_forest",
+                "summary": "Фермер проверил две разные части южного леса и предложил своё направление для будущего плана.",
+                "importance": 0.45,
+                "valence": 0.2,
+                "tags": [
+                  "story",
+                  "forest"
+                ],
+                "event": "dialogue.w2.survey_return",
+                "scope": "private",
+                "source": "participant"
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w2.square_debate",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "left",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Фарис, есть две отметки по лесу. Хочу понять, как сделать дорогу удобной, не превратив её в склад.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Удобной? Поставьте хороший указатель. Мой первый заказ в Эвервуде опоздал на полдня, потому что мастерскую искали за огородом Томаса.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "И всё же одна табличка не решит, куда вести людей.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "А если мне нарисуют ещё одну карту, на которой я заблужусь, я её оправлю в серебро. Пусть хоть красиво выглядит.",
+          "emotion": "happy"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Сначала маршрут, потом оформление.",
+              "goto": "route",
+              "effects": [
+                {
+                  "set": "story.w2.debate.choice",
+                  "value": "route"
+                }
+              ]
+            },
+            {
+              "text": "Красивый знак тоже помогает запомнить место.",
+              "goto": "sign",
+              "effects": [
+                {
+                  "set": "story.w2.debate.choice",
+                  "value": "sign"
+                }
+              ]
+            },
+            {
+              "text": "Пусть каждый предложит свой вариант.",
+              "goto": "listen",
+              "effects": [
+                {
+                  "set": "story.w2.debate.choice",
+                  "value": "listen"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "route"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Справедливо. Красота не заменит прямой путь.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Так и запишу: сначала проверить маршрут.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "sign"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Вот! У человека с вкусом и дорога другая.",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Только не будем вешать его там, где нет развилки.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "listen"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Хорошо, но мой вариант точно не будет в форме огромной стрелы.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "И это уже первое условие. Остальные обсудим позже.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "finish"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.debate.seen",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "story_w2_forest",
+                "summary": "Обсудили будущий указатель с Фарисом и фермером.",
+                "importance": 0.45,
+                "valence": 0.2,
+                "tags": [
+                  "story",
+                  "forest"
+                ],
+                "event": "dialogue.w2.square_debate",
+                "scope": "private",
+                "source": "participant"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "story_w2_forest",
+                "summary": "Обсудили будущий указатель с Ольденом и фермером.",
+                "importance": 0.45,
+                "valence": 0.2,
+                "tags": [
+                  "story",
+                  "forest"
+                ],
+                "event": "dialogue.w2.square_debate",
+                "scope": "private",
+                "source": "participant"
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w2.selin_map",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Если рисовать схему южного леса, я бы выбрала два цвета: один для дубов, другой для камня. Простую схему иногда легче прочитать, чем красивую картину.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Вы сами там были? Что вам больше запомнилось?",
+          "emotion": "neutral"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Тишина между дубами.",
+              "goto": "quiet",
+              "effects": [
+                {
+                  "set": "story.w2.selin.impression",
+                  "value": "quiet"
+                }
+              ]
+            },
+            {
+              "text": "Камни и контраст зелени.",
+              "goto": "contrast",
+              "effects": [
+                {
+                  "set": "story.w2.selin.impression",
+                  "value": "contrast"
+                }
+              ]
+            },
+            {
+              "text": "То, что до леса теперь можно добраться.",
+              "goto": "path",
+              "effects": [
+                {
+                  "set": "story.w2.selin.impression",
+                  "value": "path"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "quiet"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Тишину на бумаге трудно изобразить. Но можно оставить больше свободного места.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "contrast"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Да, цвета рядом с камнем совершенно другие. Там хочется взять не тот зелёный, что на площади.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "path"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Тогда пусть схема прежде всего помогает прийти. А заметить красоту человек сможет сам.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "finish"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.selin.seen",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "story_w2_forest",
+                "summary": "Фермер рассказал о собственном впечатлении от южного леса.",
+                "importance": 0.45,
+                "valence": 0.2,
+                "tags": [
+                  "story",
+                  "forest"
+                ],
+                "event": "dialogue.w2.selin_map",
+                "scope": "private",
+                "source": "participant"
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w2.thomas_forest",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Вы уже ходили в южный лес? Полезно. Только не тащите всё сразу. Полный рюкзак — хороший способ узнать, насколько длинная дорога домой.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Хочу приносить древесину по мере надобности.",
+              "goto": "wood",
+              "effects": [
+                {
+                  "set": "story.w2.thomas.plan",
+                  "value": "wood"
+                }
+              ]
+            },
+            {
+              "text": "Мне удобнее ходить за камнем.",
+              "goto": "stone",
+              "effects": [
+                {
+                  "set": "story.w2.thomas.plan",
+                  "value": "stone"
+                }
+              ]
+            },
+            {
+              "text": "Я пока просто исследую окрестности.",
+              "goto": "explore",
+              "effects": [
+                {
+                  "set": "story.w2.thomas.plan",
+                  "value": "explore"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "wood"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Дельный подход. Ветки тоже считаются древесиной.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "stone"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Тогда сначала проверьте, хватает ли места в сумке.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "explore"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "И правильно. Не всё хорошее обязано помещаться в ящик.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "finish"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.thomas.seen",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "story_w2_forest",
+                "summary": "Фермер рассказал Томасу, как собирается пользоваться южной тропой.",
+                "importance": 0.45,
+                "valence": 0.2,
+                "tags": [
+                  "story",
+                  "forest"
+                ],
+                "event": "dialogue.w2.thomas_forest",
+                "scope": "private",
+                "source": "participant"
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "dialogue.w2.survey_offer",
+      "when": [
+        "totalDays >= 8",
+        "olden.walk.done",
+        "routeOpen(route.south_forest)",
+        "not story.w2.survey.accepted",
+        "not story.w2.survey.done"
+      ],
+      "location": "Фактический доступный узел Ольдена; ручной разговор; не во время сцены"
+    },
+    {
+      "id": "dialogue.w2.survey_west",
+      "when": [
+        "story.w2.survey.accepted",
+        "not story.w2.survey.west"
+      ],
+      "location": "Кандидатный постоянный пункт осмотра west на свободной тропе map.south_forest; точку проверить в игре"
+    },
+    {
+      "id": "dialogue.w2.survey_east",
+      "when": [
+        "story.w2.survey.accepted",
+        "not story.w2.survey.east"
+      ],
+      "location": "Кандидатный постоянный пункт осмотра east на свободной тропе map.south_forest; точку проверить в игре"
+    },
+    {
+      "id": "dialogue.w2.survey_return",
+      "when": [
+        "story.w2.survey.accepted",
+        "story.w2.survey.west",
+        "story.w2.survey.east",
+        "not story.w2.survey.done"
+      ],
+      "location": "Фактический доступный узел Ольдена; ручной разговор"
+    },
+    {
+      "id": "dialogue.w2.square_debate",
+      "when": [
+        "story.w2.survey.done",
+        "at least 1 calendar day after survey return",
+        "npc.faris.met",
+        "npc.village_head.met",
+        "not story.w2.debate.seen"
+      ],
+      "location": "Ольден square (590,436), Фарис square (548,436), оба фактически на месте после 18:08 до 18:45; не в осадки, не в праздник; добровольное участие"
+    },
+    {
+      "id": "dialogue.w2.selin_map",
+      "when": [
+        "story.w2.survey.done",
+        "npc.selin.met",
+        "existing fs.ch1 introduction complete or canonical acquaintance",
+        "not story.w2.selin.seen"
+      ],
+      "location": "Селин на доступном узле; ручная беседа, не разрешать вне карты при отъезде"
+    },
+    {
+      "id": "dialogue.w2.thomas_forest",
+      "when": [
+        "story.w2.survey.done",
+        "npc.thomas.met",
+        "not story.w2.thomas.seen"
+      ],
+      "location": "Томас у прилавка, вне активной торговли; ручная беседа"
+    }
+  ]
+}
