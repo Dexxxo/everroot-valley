@@ -14,6 +14,7 @@ export const GOAL_ORDER = [
   'quest.olden.walk',
   'quest.thomas_shelf',
   'quest.story.w1.registry',
+  'quest.story.w2.forest_survey',
   'quest.settle_in',
 ];
 

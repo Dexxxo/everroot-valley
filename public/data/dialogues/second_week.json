@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "scripts": [
+    {
+      "id": "dialogue.w2.survey_west",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "На западной стороне леса преобладают широколиственные деревья. Здесь можно наблюдать за лесом, не трогая его."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Отметить западную часть на схеме.",
+              "goto": "mark"
+            },
+            {
+              "text": "Осмотрю позже.",
+              "goto": "later"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "mark"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.survey.west",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "narrate",
+          "text": "Западная часть отмечена. Запись сохранена в журнале."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "later"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w2.survey_east",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "На восточной стороне среди деревьев заметны группы камней. Эта часть отличается от западной: добывать камень удобнее здесь, где его больше."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Отметить восточную часть на схеме.",
+              "goto": "mark"
+            },
+            {
+              "text": "Осмотрю позже.",
+              "goto": "later"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "mark"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.survey.east",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "narrate",
+          "text": "Восточная часть отмечена. Запись сохранена в журнале."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "later"
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w2.square_debate",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "left",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Фарис, есть две отметки по лесу. Хочу понять, как сделать дорогу удобной, не превратив её в склад.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Удобной? Поставьте хороший указатель. Мой первый заказ в Эвервуде опоздал на полдня, потому что мастерскую искали за огородом Томаса.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "И всё же одна табличка не решит, куда вести людей.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "А если мне нарисуют ещё одну карту, на которой я заблужусь, я её оправлю в серебро. Пусть хоть красиво выглядит.",
+          "emotion": "happy"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Сначала маршрут, потом оформление.",
+              "goto": "route",
+              "effects": [
+                {
+                  "set": "story.w2.debate.choice",
+                  "value": "route"
+                }
+              ]
+            },
+            {
+              "text": "Красивый знак тоже помогает запомнить место.",
+              "goto": "sign",
+              "effects": [
+                {
+                  "set": "story.w2.debate.choice",
+                  "value": "sign"
+                }
+              ]
+            },
+            {
+              "text": "Пусть каждый предложит свой вариант.",
+              "goto": "listen",
+              "effects": [
+                {
+                  "set": "story.w2.debate.choice",
+                  "value": "listen"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "route"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Справедливо. Красота не заменит прямой путь.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Так и запишу: сначала проверить маршрут.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "sign"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Вот! У человека с вкусом и дорога другая.",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Только не будем вешать его там, где нет развилки.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "listen"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Хорошо, но мой вариант точно не будет в форме огромной стрелы.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "И это уже первое условие. Остальные обсудим позже.",
+          "emotion": "neutral"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "finish"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.debate.seen",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "story_w2_forest",
+                "summary": "Обсудили будущий указатель с Фарисом и фермером.",
+                "importance": 0.45,
+                "valence": 0.2,
+                "tags": [
+                  "story",
+                  "forest"
+                ],
+                "event": "dialogue.w2.square_debate",
+                "scope": "private",
+                "source": "participant"
+              }
+            },
+            {
+              "memory": {
+                "owner": "npc.faris",
+                "type": "story_w2_forest",
+                "summary": "Обсудили будущий указатель с Ольденом и фермером.",
+                "importance": 0.45,
+                "valence": 0.2,
+                "tags": [
+                  "story",
+                  "forest"
+                ],
+                "event": "dialogue.w2.square_debate",
+                "scope": "private",
+                "source": "participant"
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    }
+  ]
+}

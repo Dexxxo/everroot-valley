@@ -4717,6 +4717,29 @@
               "goto": "s_apology"
             },
             {
+              "text": "Я побывал{g:|а} в южном лесу.",
+              "goto": "w2_selin",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "story.w2.survey.done"
+                  },
+                  {
+                    "flag": "npc.selin.met"
+                  },
+                  {
+                    "chapter": "fs.ch1"
+                  },
+                  {
+                    "not": {
+                      "flag": "story.w2.selin.seen"
+                    }
+                  }
+                ]
+              },
+              "_w2": true
+            },
+            {
               "text": "До встречи.",
               "goto": "s_bye"
             }
@@ -4876,6 +4899,154 @@
         {
           "op": "goto",
           "label": "s_menu"
+        },
+        {
+          "op": "label",
+          "name": "w2_selin",
+          "_w2": true
+        },
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "right",
+          "emotion": "thoughtful",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Если рисовать схему южного леса, я бы выбрала два цвета: один для дубов, другой для камня. Простую схему иногда легче прочитать, чем красивую картину.",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Вы сами там были? Что вам больше запомнилось?",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Тишина между дубами.",
+              "goto": "w2s_quiet",
+              "effects": [
+                {
+                  "set": "story.w2.selin.impression",
+                  "value": "quiet"
+                }
+              ]
+            },
+            {
+              "text": "Камни и контраст зелени.",
+              "goto": "w2s_contrast",
+              "effects": [
+                {
+                  "set": "story.w2.selin.impression",
+                  "value": "contrast"
+                }
+              ]
+            },
+            {
+              "text": "То, что до леса теперь можно добраться.",
+              "goto": "w2s_path",
+              "effects": [
+                {
+                  "set": "story.w2.selin.impression",
+                  "value": "path"
+                }
+              ]
+            }
+          ],
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2s_quiet",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Тишину на бумаге трудно изобразить. Но можно оставить больше свободного места.",
+          "emotion": "happy",
+          "_w2": true
+        },
+        {
+          "op": "goto",
+          "label": "w2s_finish",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2s_contrast",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Да, цвета рядом с камнем совершенно другие. Там хочется взять не тот зелёный, что на площади.",
+          "emotion": "happy",
+          "_w2": true
+        },
+        {
+          "op": "goto",
+          "label": "w2s_finish",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2s_path",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Тогда пусть схема прежде всего помогает прийти. А заметить красоту человек сможет сам.",
+          "emotion": "happy",
+          "_w2": true
+        },
+        {
+          "op": "goto",
+          "label": "w2s_finish",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2s_finish",
+          "_w2": true
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.selin.seen",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "story_w2_forest",
+                "summary": "Фермер рассказал о собственном впечатлении от южного леса.",
+                "importance": 0.45,
+                "valence": 0.2,
+                "tags": [
+                  "story",
+                  "forest"
+                ],
+                "event": "dialogue.w2.selin_map",
+                "scope": "private",
+                "source": "participant"
+              }
+            }
+          ],
+          "_w2": true
+        },
+        {
+          "op": "end",
+          "_w2": true
         }
       ]
     },

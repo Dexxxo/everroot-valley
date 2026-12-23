@@ -159,7 +159,21 @@ export class SessionSystems {
       setFlag: (k, v) => session.world.setFlag(k, v),
       notify: (t) => this.onNotify(t),
     });
-    this.extension = composeExtensions(this.events, this.social, this.friendship, this.hobbies);
+    // 0.7.1: «через день после…» — эффект { setDay: флаг } и условие { daysSince: { flag, gte } }.
+    const days: ScriptExtension = {
+      condition: (c) => {
+        if (!('daysSince' in c)) return undefined;
+        const q = c.daysSince as { flag: string; gte: number };
+        const v = session.world.getFlag(q.flag);
+        return typeof v === 'number' && session.calendar.totalDays - v >= q.gte;
+      },
+      effect: (e) => {
+        if (!('setDay' in e)) return false;
+        session.world.setFlag(e.setDay as string, session.calendar.totalDays);
+        return true;
+      },
+    };
+    this.extension = composeExtensions(this.events, this.social, this.friendship, this.hobbies, days);
     // Награды камней и сорняков — из данных инструментов (yield, bonusYield), один источник.
     const rewards = (defId: string): Reward[] => {
       const out: Reward[] = [];

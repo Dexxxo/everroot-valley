@@ -551,6 +551,29 @@
               "goto": "t_apology"
             },
             {
+              "text": "Я побывал{g:|а} в южном лесу.",
+              "goto": "w2_thomas",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "story.w2.survey.done"
+                  },
+                  {
+                    "flag": "npc.thomas.met"
+                  },
+                  {
+                    "var": "npc.atCounter"
+                  },
+                  {
+                    "not": {
+                      "flag": "story.w2.thomas.seen"
+                    }
+                  }
+                ]
+              },
+              "_w2": true
+            },
+            {
               "text": "До встречи.",
               "goto": "bye"
             }
@@ -1112,6 +1135,147 @@
         {
           "op": "goto",
           "label": "menu"
+        },
+        {
+          "op": "label",
+          "name": "w2_thomas",
+          "_w2": true
+        },
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Вы уже ходили в южный лес? Полезно. Только не тащите всё сразу. Полный рюкзак — хороший способ узнать, насколько длинная дорога домой.",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Хочу приносить древесину по мере надобности.",
+              "goto": "w2t_wood",
+              "effects": [
+                {
+                  "set": "story.w2.thomas.plan",
+                  "value": "wood"
+                }
+              ]
+            },
+            {
+              "text": "Мне удобнее ходить за камнем.",
+              "goto": "w2t_stone",
+              "effects": [
+                {
+                  "set": "story.w2.thomas.plan",
+                  "value": "stone"
+                }
+              ]
+            },
+            {
+              "text": "Я пока просто исследую окрестности.",
+              "goto": "w2t_explore",
+              "effects": [
+                {
+                  "set": "story.w2.thomas.plan",
+                  "value": "explore"
+                }
+              ]
+            }
+          ],
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2t_wood",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Дельный подход. Ветки тоже считаются древесиной.",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "goto",
+          "label": "w2t_finish",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2t_stone",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Тогда сначала проверьте, хватает ли места в сумке.",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "goto",
+          "label": "w2t_finish",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2t_explore",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "И правильно. Не всё хорошее обязано помещаться в ящик.",
+          "emotion": "happy",
+          "_w2": true
+        },
+        {
+          "op": "goto",
+          "label": "w2t_finish",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2t_finish",
+          "_w2": true
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.thomas.seen",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "story_w2_forest",
+                "summary": "Фермер рассказал Томасу, как собирается пользоваться южной тропой.",
+                "importance": 0.45,
+                "valence": 0.2,
+                "tags": [
+                  "story",
+                  "forest"
+                ],
+                "event": "dialogue.w2.thomas_forest",
+                "scope": "private",
+                "source": "participant"
+              }
+            }
+          ],
+          "_w2": true
+        },
+        {
+          "op": "end",
+          "_w2": true
         }
       ]
     },
@@ -1815,6 +1979,83 @@
               "goto": "o_apology"
             },
             {
+              "text": "Как дела с описью леса?",
+              "goto": "w2_offer",
+              "condition": {
+                "all": [
+                  {
+                    "minDay": 8
+                  },
+                  {
+                    "flag": "olden.walk.done"
+                  },
+                  {
+                    "flag": "everwood.route.route.south_forest.open"
+                  },
+                  {
+                    "not": {
+                      "flag": "story.w2.survey.accepted"
+                    }
+                  },
+                  {
+                    "not": {
+                      "flag": "story.w2.survey.done"
+                    }
+                  }
+                ]
+              },
+              "_w2": true
+            },
+            {
+              "text": "Я осмотрел{g:|а} обе стороны леса.",
+              "goto": "w2_return",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "story.w2.survey.west"
+                  },
+                  {
+                    "flag": "story.w2.survey.east"
+                  },
+                  {
+                    "not": {
+                      "flag": "story.w2.survey.done"
+                    }
+                  }
+                ]
+              },
+              "_w2": true
+            },
+            {
+              "text": "Где именно смотреть в лесу?",
+              "goto": "w2_where",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "story.w2.survey.accepted"
+                  },
+                  {
+                    "not": {
+                      "all": [
+                        {
+                          "flag": "story.w2.survey.west"
+                        },
+                        {
+                          "flag": "story.w2.survey.east"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "flag": "story.w2.survey.done"
+                    }
+                  }
+                ]
+              },
+              "_w2": true
+            },
+            {
               "text": "У вас была ко мне ещё просьба?",
               "goto": "w1_offer",
               "condition": {
@@ -2157,6 +2398,251 @@
         {
           "op": "goto",
           "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "w2_offer",
+          "_w2": true
+        },
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "right",
+          "emotion": "thoughtful",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Южную тропу расчистили. А в старой описи до сих пор написано просто: «лес». Это всё равно что записать весь Эвервуд одним домом.",
+          "emotion": "thoughtful",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Слева от тропы растут дубы, справа каменистая земля. Нужно посмотреть, где удобнее ходить, и отметить оба места. Не нужно рубить деревья или отбивать камни.",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Осмотрю лес, когда будет время.",
+              "goto": "w2o_accept",
+              "effects": [
+                {
+                  "set": "story.w2.survey.accepted",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "text": "Сейчас у меня другие дела.",
+              "goto": "w2o_later"
+            }
+          ],
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2o_accept",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Договорились. Не спешите. Мне важнее точность, чем дата в книге.",
+          "emotion": "happy",
+          "_w2": true
+        },
+        {
+          "op": "end",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2o_later",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Разумеется. Тропа от этого никуда не денется.",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "end",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2_return",
+          "_w2": true
+        },
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "right",
+          "emotion": "thoughtful",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Две разные отметки. Вот теперь это хоть похоже на карту. А каким, по-вашему, стоит сделать лес для жителей?",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Сохранить красивые места для прогулок.",
+              "goto": "w2r_walk",
+              "effects": [
+                {
+                  "set": "story.w2.survey.proposal",
+                  "value": "walk"
+                }
+              ]
+            },
+            {
+              "text": "Обозначить места, где удобно добывать ресурсы.",
+              "goto": "w2r_work",
+              "effects": [
+                {
+                  "set": "story.w2.survey.proposal",
+                  "value": "work"
+                }
+              ]
+            },
+            {
+              "text": "Сначала отметить безопасные тропы и ничего больше.",
+              "goto": "w2r_paths",
+              "effects": [
+                {
+                  "set": "story.w2.survey.proposal",
+                  "value": "paths"
+                }
+              ]
+            }
+          ],
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2r_walk",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Тогда отметим, какие места стоит оставлять тихими. Но окончательное решение не за одной подписью.",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "goto",
+          "label": "w2r_finish",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2r_work",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Делу нужен хороший путь. И всё же сначала согласуем, что можно брать и где.",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "goto",
+          "label": "w2r_finish",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2r_paths",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Сдержанный план. Не обещать лишнего — тоже полезное решение.",
+          "emotion": "neutral",
+          "_w2": true
+        },
+        {
+          "op": "goto",
+          "label": "w2r_finish",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2r_finish",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Я положу исправленную схему к описи. Это только черновик, не решение о новой земле.",
+          "emotion": "happy",
+          "_w2": true
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w2.survey.done",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "story_w2_forest",
+                "summary": "Фермер проверил две разные части южного леса и предложил своё направление для будущего плана.",
+                "importance": 0.45,
+                "valence": 0.2,
+                "tags": [
+                  "story",
+                  "forest"
+                ],
+                "event": "dialogue.w2.survey_return",
+                "scope": "private",
+                "source": "participant"
+              }
+            },
+            {
+              "setDay": "story.w2.survey.done_day"
+            }
+          ],
+          "_w2": true
+        },
+        {
+          "op": "end",
+          "_w2": true
+        },
+        {
+          "op": "label",
+          "name": "w2_where",
+          "_w2": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Тропа от поляны расходится: налево — к дубам, направо — к камням. В конце каждой ветки остановитесь и осмотритесь.",
+          "_w2": true
+        },
+        {
+          "op": "goto",
+          "label": "o_menu",
+          "_w2": true
         },
         {
           "op": "label",

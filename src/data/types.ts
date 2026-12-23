@@ -201,8 +201,8 @@ export interface EntityCatalog {
 
 export interface MapZone {
   id: string;
-  /** spawn — точка появления; exit — переход; trigger — сценарий; room — комната (полы/обои); buildable — участок строительства. */
-  type: 'spawn' | 'exit' | 'trigger' | 'room' | 'buildable';
+  /** spawn — точка появления; exit — переход; trigger — сценарий; room — комната (полы/обои); buildable — участок строительства; inspect — точка осмотра (prompt, script, condition, doneFlag). */
+  type: 'spawn' | 'exit' | 'trigger' | 'room' | 'buildable' | 'inspect';
   box: Box;
   /** Для exit: целевая карта; для trigger: сценарий. */
   target?: string;

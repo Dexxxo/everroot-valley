@@ -466,6 +466,41 @@
       ]
     },
     {
+      "id": "quest.story.w2.forest_survey",
+      "title": "Две стороны леса",
+      "description": "Ольден просит отметить на схеме западную дубовую часть и восточную каменистую часть южного леса. Осматривайте места, не повреждая ресурсы, затем вернитесь к Ольдену.",
+      "giver": "npc.village_head",
+      "availableWhen": {
+        "flag": "story.w2.survey.accepted"
+      },
+      "objectives": [
+        {
+          "id": "west",
+          "text": "Осмотреть западную часть леса",
+          "check": {
+            "flag": "story.w2.survey.west"
+          }
+        },
+        {
+          "id": "east",
+          "text": "Осмотреть восточную часть леса",
+          "check": {
+            "flag": "story.w2.survey.east"
+          }
+        },
+        {
+          "id": "report",
+          "text": "Передать наблюдения Ольдену",
+          "check": {
+            "flag": "story.w2.survey.done"
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 45
+      }
+    },
+    {
       "id": "quest.story.w1.registry",
       "title": "Две одинаковые метки",
       "description": "Ольден сверяет старую опись перед заселением. Осмотрите двери двух пустующих домов с улицы и расскажите ему, какие номера сохранились.",

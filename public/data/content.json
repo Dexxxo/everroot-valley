@@ -6,7 +6,8 @@
     "dialogues/settlement.json",
     "dialogues/faris_selin.json",
     "dialogues/festival.json",
-    "dialogues/first_week.json"
+    "dialogues/first_week.json",
+    "dialogues/second_week.json"
   ],
   "maps": {
     "map.farm": "maps/farm.tmj",

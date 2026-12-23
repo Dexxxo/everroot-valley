@@ -205,7 +205,27 @@ for (let y = 0; y < H; y++)
     if (noise2(x, y, 4, 41) > 0.62 && hash2(x, y, 42) < 0.55) set(detail, x, y, FT.tall_grass);
   }
 
+// 0.7.2: точки осмотра для «Двух сторон леса» — на концах западной и восточной троп
+// (ближайшая к цели клетка тропы), без новой графики и без привязки к рубимым деревьям.
+function trailEnd(tx, ty) {
+  let best = null;
+  for (let y = ty - 3; y <= ty + 3; y++)
+    for (let x = tx - 3; x <= tx + 3; x++)
+      if (get(ground, x, y) === FT.dirt_road) {
+        const d = Math.hypot(x - tx, y - ty);
+        if (!best || d < best.d) best = { x, y, d };
+      }
+  return best;
+}
+const inspect = (name, t, prompt, script, flag) => ({
+  id: oid++, name, type: 'inspect', x: t.x * TS - 8, y: t.y * TS - 4, width: 32, height: 24, rotation: 0, visible: true,
+  properties: [prop('prompt', prompt), prop('script', script), prop('condition', 'story.w2.survey.accepted'), prop('doneFlag', flag)],
+});
+const westPt = trailEnd(8, 17), eastPt = trailEnd(37, 16);
+
 const zones = [
+  inspect('inspect.survey_west', westPt, 'Осмотреть дубраву', 'dialogue.w2.survey_west', 'story.w2.survey.west'),
+  inspect('inspect.survey_east', eastPt, 'Осмотреть каменистую опушку', 'dialogue.w2.survey_east', 'story.w2.survey.east'),
   { id: oid++, name: 'spawn.from_farm', type: 'spawn', x: 23 * TS, y: 3 * TS, width: 16, height: 16, rotation: 0, visible: true, properties: [prop('facing', 'down')] },
   { id: oid++, name: 'exit.farm', type: 'exit', x: ENTRY.x0 * TS, y: 0, width: (ENTRY.x1 - ENTRY.x0 + 1) * TS, height: TS, rotation: 0, visible: true, properties: [prop('target', 'map.farm'), prop('spawn', 'spawn.from_south_forest'), prop('facing', 'up')] },
 ];

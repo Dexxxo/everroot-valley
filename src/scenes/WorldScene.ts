@@ -1163,6 +1163,19 @@ export class WorldScene implements Scene {
       }
     }
     list.push(...this.stage3Interactables());
+    // 0.7.2: точки осмотра (зоны inspect) — видны, пока их условие выполнено.
+    for (const z of this.activeInspectZones()) {
+      const c = { x: z.box.x + z.box.w / 2, y: z.box.y + z.box.h / 2 };
+      list.push({
+        key: `zone:${z.id}`,
+        prompt: String(z.props?.prompt ?? 'Осмотреть'),
+        area: z.box,
+        bounds: z.box,
+        approaches: [c, { x: c.x, y: c.y + 12 }, { x: c.x - 14, y: c.y }, { x: c.x + 14, y: c.y }],
+        ignore: new Set(),
+        run: () => this.runDialogue(z.script!),
+      });
+    }
     return list;
   }
 
@@ -2218,10 +2231,22 @@ export class WorldScene implements Scene {
     else void audio.setAmbience('water', null, 0, 1200);
   }
 
+  /** Зоны осмотра этой карты, доступные сейчас (флаг-условие есть, флаг «готово» ещё нет). */
+  private activeInspectZones(): MapZone[] {
+    const w = this.session.world;
+    return this.map.zones.filter(
+      (z) => z.type === 'inspect' && z.script && (!z.condition || w.getFlag(z.condition)) && !(z.props?.doneFlag && w.getFlag(String(z.props.doneFlag))),
+    );
+  }
+
   private updateAmbient(dt: number): void {
     this.ambientTimer += dt;
     if (this.ambientTimer < 1) return;
     this.ambientTimer = 0;
+    // Мягкие искры над активными точками осмотра — чтобы место было видно без новой графики.
+    for (const z of this.activeInspectZones()) {
+      if (Math.random() < 0.6) this.fx.spawn('fx.status.sparkle', z.box.x + z.box.w / 2 + (Math.random() - 0.5) * 10, z.box.y + z.box.h / 2 - 8, { life: 0.9, vy: -10, z: z.box.y + z.box.h });
+    }
     const amb = this.game.content.surfaces.ambient;
     const view = { x: this.camera.x, y: this.camera.y, w: this.camera.viewWidth, h: this.camera.viewHeight };
     const inView = (p: Point) => p.x > view.x && p.x < view.x + view.w && p.y > view.y && p.y < view.y + view.h;

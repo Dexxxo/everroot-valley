@@ -1180,6 +1180,70 @@
       "script": "dialogue.encounter.thomas_ribbon"
     },
     {
+      "id": "enc.w2.square_debate",
+      "title": "Указатель или маршрут",
+      "map": "map.settlement",
+      "from": "18:08",
+      "to": "18:45",
+      "story": true,
+      "availableWhen": {
+        "all": [
+          {
+            "flag": "story.w2.survey.done"
+          },
+          {
+            "daysSince": {
+              "flag": "story.w2.survey.done_day",
+              "gte": 1
+            }
+          },
+          {
+            "flag": "npc.faris.met"
+          },
+          {
+            "flag": "npc.village_head.met"
+          },
+          {
+            "not": {
+              "flag": "story.w2.debate.seen"
+            }
+          },
+          {
+            "not": {
+              "festival": "festival.spring_harvest"
+            }
+          },
+          {
+            "not": {
+              "festival": "festival.summer_lanterns"
+            }
+          }
+        ]
+      },
+      "present": [
+        {
+          "npc": "npc.village_head",
+          "nodes": [
+            "square"
+          ],
+          "near": 170
+        },
+        {
+          "npc": "npc.faris",
+          "nodes": [
+            "square"
+          ],
+          "near": 170
+        }
+      ],
+      "noWeather": [
+        "rain",
+        "storm",
+        "snow"
+      ],
+      "script": "dialogue.w2.square_debate"
+    },
+    {
       "id": "enc.w1.first_sale",
       "title": "Первая выручка",
       "map": "map.shop",
