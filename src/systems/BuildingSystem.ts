@@ -144,6 +144,8 @@ export interface BuildContext {
   playerCell: [number, number] | null;
   ledger: ItemLedger;
   hasUnlock(id: string): boolean;
+  /** 07.0 F: на предмете кто-то сидит или спит — двигать, поворачивать и убирать нельзя. */
+  inUse?(uid: string): boolean;
 }
 
 export type BuildError =
@@ -162,7 +164,9 @@ export type BuildError =
   | 'surface_mismatch'
   | 'locked_style'
   | 'nothing_to_undo'
-  | 'nothing_to_redo';
+  | 'nothing_to_redo'
+  | 'in_use'
+  | 'decor_no_room';
 
 export type BuildResult = { ok: true } | { ok: false; error: BuildError };
 const OK: BuildResult = { ok: true };
@@ -264,9 +268,15 @@ export class BuildingSystem {
     return o;
   }
 
+  /**
+   * 07.0 F: направление доступно, только если у него есть настоящий рисунок. Сцена
+   * сообщает о заглушках; без этого считается, что рисунки на месте.
+   */
+  artAvailable: (spriteId: string) => boolean = () => true;
+
   allowedOrientations(furnitureId: string): FacingDirection[] {
     const def = this.defs.get(furnitureId);
-    return def ? ORDER.filter((o) => def.orientations[o]) : [];
+    return def ? ORDER.filter((o) => def.orientations[o] && this.artAvailable(def.orientations[o]!.sprite)) : [];
   }
 
   /** Следующая допустимая ориентация (поворот). */
@@ -398,6 +408,12 @@ export class BuildingSystem {
   move(ctx: BuildContext, uid: string, tx: number, ty: number, orientation?: FacingDirection): BuildResult {
     const p = this.placed.get(uid);
     if (!p) return fail('not_found');
+    if (ctx.inUse?.(uid)) return fail('in_use');
+    if (orientation && orientation !== p.orientation) {
+      const decor = Object.values(p.surfaces).filter(Boolean).length;
+      const room = this.orientationDef({ ...p, orientation }).surfaces?.length ?? 0;
+      if (decor > room) return fail('decor_no_room');
+    }
     const from = { tx: p.tx, ty: p.ty, orientation: p.orientation };
     const to = { tx, ty, orientation: orientation ?? p.orientation };
     const moveTo = (c: BuildContext, target: typeof from): BuildResult => {
@@ -424,6 +440,7 @@ export class BuildingSystem {
   remove(ctx: BuildContext, uid: string): BuildResult {
     const snapshot = this.placed.get(uid);
     if (!snapshot) return fail('not_found');
+    if (ctx.inUse?.(uid)) return fail('in_use');
     const saved = structuredClone(snapshot);
     return this.execute(ctx, {
       label: 'remove',

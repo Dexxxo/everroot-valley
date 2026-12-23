@@ -2159,3 +2159,12 @@ body.touch .hud-buttons.open .hud-btn { min-width: 150px; height: 40px; font-siz
   .modal .actions { position: sticky; bottom: -8px; padding: 4px 0; background: linear-gradient(180deg, transparent, var(--parch, #ecd3ab) 35%); }
   .panel .hint, .panel p { font-size: 12px; margin: 3px 0; line-height: 1.3; }
 }
+
+/* 07.0 F: поворот мебели на телефоне */
+.build-rotate { display: none; }
+body.touch .build-rotate:not([hidden]) {
+  display: grid; place-items: center; position: fixed; right: calc(16px + env(safe-area-inset-right)); bottom: calc(50% - 32px);
+  width: 64px; height: 64px; border-radius: 50%; z-index: 60; font-size: 34px; line-height: 1;
+  color: #3b2414; background: #f4e3c1; border: 3px solid #7a4a2a; box-shadow: 0 3px 0 #5a3420, 0 6px 14px rgba(0,0,0,.35);
+}
+body.touch .build-rotate:active { transform: translateY(2px); box-shadow: 0 1px 0 #5a3420; }

@@ -23,6 +23,8 @@ export const BUILD_ERRORS: Record<BuildError, string> = {
   overlap: 'Место занято другой мебелью',
   player_in_way: 'Здесь стоит персонаж',
   blocks_exit: 'Так перекроется проход к выходу',
+  in_use: 'Сейчас этим пользуются — подождите',
+  decor_no_room: 'В таком положении декору негде стоять — сначала уберите его',
   no_item: 'Нет нужного предмета в сумке',
   inventory_full: 'В сумке нет места для вещей',
   not_found: 'Объект не найден',
@@ -123,7 +125,16 @@ export class BuildMode {
     this.toolsEl = h('div', { class: 'build-tools' });
     this.bar = h('div', { class: 'panel build-bar' }, this.toolsEl, this.catalog, this.status);
     this.banner = h('div', { class: 'build-banner', text: 'Режим строительства · время остановлено' });
+    // 07.0 F: на телефоне крупная кнопка поворота — только когда выбран предмет.
+    this.rotateBtn = h('button', { class: 'build-rotate', type: 'button', text: '↻', title: 'Повернуть (R)', 'aria-label': 'Повернуть', hidden: true });
+    this.rotateBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      this.rotateGhost();
+    });
   }
+
+  private readonly rotateBtn: HTMLButtonElement;
 
   private get building() {
     return this.game.session!.systems.building;
@@ -141,6 +152,11 @@ export class BuildMode {
       playerCell: this.host.playerCell(),
       ledger: inventoryLedger(s.inventory, (id) => this.game.content.item(id)),
       hasUnlock: s.systems.hasUnlock,
+      inUse: (uid) => {
+        const p = this.building.get(uid);
+        if (!p) return false;
+        return (this.building.orientationDef(p).slots ?? []).some((sl) => !s.systems.reservations.isFree(uid, sl.id));
+      },
     };
   }
 
@@ -148,7 +164,8 @@ export class BuildMode {
     this.host.worldLayer.addChild(this.overlay);
     this.host.objectLayer.addChild(this.ghost);
     this.drawGrid();
-    this.game.ui.append(this.bar, this.banner);
+    this.game.ui.append(this.bar, this.banner, this.rotateBtn);
+    this.building.artAvailable = (id) => this.game.assets.status(id) !== 'placeholder';
     window.addEventListener('keydown', this.onKey, true);
     window.addEventListener('pointermove', this.onPointerMove);
     window.addEventListener('pointerdown', this.onPointerDown);
@@ -168,6 +185,7 @@ export class BuildMode {
     this.ghost.removeFromParent();
     this.bar.remove();
     this.banner.remove();
+    this.rotateBtn.remove();
     this.host.onExit();
   }
 
@@ -340,6 +358,7 @@ export class BuildMode {
 
   private updateGhost(): void {
     const id = this.ghostFurniture();
+    this.rotateBtn.hidden = !id || this.building.allowedOrientations(id).length < 2;
     this.cells.clear();
     if (!id || !this.hover) {
       this.ghost.visible = false;

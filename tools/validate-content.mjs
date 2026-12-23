@@ -136,6 +136,17 @@ for (const f of furniture.furniture) {
     for (const s of o.slots ?? []) if (!manifest.layouts[0].animations[s.animation]) err(`${f.id}/${dir}: анимация ${s.animation} не описана в раскладке`);
   }
 }
+// 07.0 F: новая мебель — сразу в четырёх направлениях. Старые предметы получают недостающие
+// направления только вместе с рисунком ChatGPT (поворот растра не подделывается).
+const LEGACY_FURNITURE = new Set(['furniture.bed_simple', 'furniture.table_small', 'furniture.chest_wood', 'furniture.lamp_floor', 'furniture.door_wood', 'furniture.sofa_two']);
+const waitingDirections = [];
+for (const f of furniture.furniture) {
+  const missing = ['down', 'up', 'left', 'right'].filter((d) => !f.orientations[d]);
+  if (!missing.length) continue;
+  if (LEGACY_FURNITURE.has(f.id)) waitingDirections.push(`${f.id.replace('furniture.', '')}: ${missing.join(', ')}`);
+  else err(`${f.id}: новой мебели нужны все 4 направления (нет: ${missing.join(', ')})`);
+}
+if (waitingDirections.length) console.log(`Мебель ждёт рисунков направлений (${waitingDirections.reduce((n, w) => n + w.split(',').length, 0)}): ${waitingDirections.join('; ')}`);
 for (const d of furniture.decor) needAsset(d.sprite, d.id);
 for (const st of [...furniture.floors, ...furniture.wallpapers]) needAsset(st.asset, st.id);
 const effectIds = new Set(data('status_effects.json').effects.map((e) => e.id));

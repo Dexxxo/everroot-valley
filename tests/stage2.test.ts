@@ -101,6 +101,27 @@ function room(invSize = 36) {
 }
 
 describe('BuildingSystem', () => {
+  it('07.0 F: занятую мебель нельзя двигать, поворачивать и убирать; при отказе всё как было', () => {
+    const { b, inv, ctx } = room();
+    inv.add('item.furniture.chair_wood', 1);
+    const r = b.place(ctx, 'map.test', 'furniture.chair_wood', 2, 2, 'down');
+    const busy: BuildContext = { ...ctx, inUse: (uid) => uid === r.uid };
+    expect(b.rotate(busy, r.uid!)).toMatchObject({ ok: false, error: 'in_use' });
+    expect(b.move(busy, r.uid!, 4, 2)).toMatchObject({ ok: false, error: 'in_use' });
+    expect(b.remove(busy, r.uid!)).toMatchObject({ ok: false, error: 'in_use' });
+    expect(b.get(r.uid!)).toMatchObject({ tx: 2, ty: 2, orientation: 'down' });
+    expect(b.rotate(ctx, r.uid!).ok).toBe(true);
+  });
+
+  it('07.0 F: направления без рисунка не предлагаются', () => {
+    const { b } = room();
+    expect(b.allowedOrientations('furniture.chair_wood')).toHaveLength(4);
+    b.artAvailable = (sprite) => !sprite.endsWith('.up');
+    expect(b.allowedOrientations('furniture.chair_wood')).not.toContain('up');
+    expect(b.nextOrientation('furniture.chair_wood', 'down')).not.toBe('up');
+  });
+
+
   it('размещение забирает предмет, перемещение и поворот бесплатны', () => {
     const { b, inv, ctx } = room();
     inv.add('item.furniture.chair_wood', 1);
