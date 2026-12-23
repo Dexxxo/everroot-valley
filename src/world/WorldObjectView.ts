@@ -329,6 +329,7 @@ export class WorldObjectView {
       return;
     }
     if (r.kind !== 'broken') return;
+    if (!r.stubble) this.host.playSfx('sfx.rock_break');
     this.resources.delete(e.id);
     this.host.entityViews.delete(e.id);
     this.host.onCleared();
@@ -389,6 +390,8 @@ export class WorldObjectView {
     this.host.playSfx('sfx.tool_chop');
     if (r.kind === 'damaged' && view) this.shake(view, 2.5);
     if (r.kind === 'felled' && view) {
+      const thud = this.forestry.config.fallDurationMs * 0.8;
+      setTimeout(() => this.host.playSfx('sfx.tree_fall'), thud);
       // Логически дерево уже лежит; анимация падения — от стоящего рисунка.
       const e = tv.entity;
       this.falling.add(e.id);
@@ -480,6 +483,7 @@ export class WorldObjectView {
         continue;
       }
       collect(p);
+      this.host.playSfx('sfx.pickup');
       if (!this.forestry.pickups(this.mapId).some((x) => x.id === id)) {
         s.destroy();
         this.pickupViews.delete(id);

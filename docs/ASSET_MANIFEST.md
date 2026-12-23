@@ -523,32 +523,41 @@
 | `music.farm_spring_day` | `public/audio/music/farm_spring_day.ogg` | music | Ферма весной днём. |
 | `music.farm_night` | `public/audio/music/farm_night.ogg` | music | Ферма ночью. |
 | `ambience.farm_day` | `public/audio/ambience/farm_day_birds.ogg` | ambience | Птицы, ветер в листве. |
-| `sfx.ui_click` | `public/audio/sfx/ui_click.ogg` | sfx | Нажатие кнопки. |
-| `sfx.ui_hover` | `public/audio/sfx/ui_hover.ogg` | sfx | Наведение на кнопку. |
-| `sfx.text_advance` | `public/audio/sfx/page_turn.ogg` | sfx | Пролистывание реплики. |
-| `sfx.cart` | `public/audio/sfx/cart_wheels.ogg` | sfx | Скрип телеги во вступлении. |
-| `sfx.door` | `public/audio/sfx/door_wood.ogg` | sfx | Деревянная дверь. |
-| `sfx.mailbox` | `public/audio/sfx/mailbox.ogg` | sfx | Почтовый ящик. |
-| `sfx.save` | `public/audio/sfx/save_chime.ogg` | sfx | Сохранение игры. |
-| `sfx.footstep_grass` | `public/audio/sfx/footstep_grass.ogg` | sfx | Шаг по траве |
-| `sfx.footstep_path` | `public/audio/sfx/footstep_stone.ogg` | sfx | Шаг по камню/дорожке |
-| `sfx.footstep_dirt` | `public/audio/sfx/footstep_dirt.ogg` | sfx | Шаг по земле |
-| `sfx.footstep_wood` | `public/audio/sfx/footstep_wood.ogg` | sfx | Шаг по деревянному полу |
-| `sfx.footstep_sand` | `public/audio/sfx/footstep_sand.ogg` | sfx | Шаг по песку |
-| `sfx.tool_chop` | `public/audio/sfx/tool_chop.ogg` | sfx | Удар топором |
-| `sfx.tool_mine` | `public/audio/sfx/tool_mine.ogg` | sfx | Удар киркой |
-| `sfx.tool_cut` | `public/audio/sfx/tool_cut.ogg` | sfx | Срезание травы |
-| `sfx.water_pour` | `public/audio/sfx/water_pour.ogg` | sfx | Полив |
-| `sfx.chest_open` | `public/audio/sfx/chest_open.ogg` | sfx | Сундук |
-| `sfx.lamp_toggle` | `public/audio/sfx/lamp_toggle.ogg` | sfx | Светильник |
-| `sfx.build_place` | `public/audio/sfx/build_place.ogg` | sfx | Размещение мебели |
-| `sfx.build_error` | `public/audio/sfx/build_error.ogg` | sfx | Нельзя разместить |
-| `sfx.spell_glow` | `public/audio/sfx/spell_glow.ogg` | sfx | Заклинание «Светлячок» |
-| `sfx.spell_nature` | `public/audio/sfx/spell_nature.ogg` | sfx | Магия природы |
-| `sfx.spell_ancient` | `public/audio/sfx/spell_ancient.ogg` | sfx | Древняя магия |
-| `sfx.eat` | `public/audio/sfx/eat_drink.ogg` | sfx | Еда/питьё |
-| `sfx.effect_gain` | `public/audio/sfx/effect_gain.ogg` | sfx | Получение эффекта |
-| `sfx.hoe` | `public/audio/sfx/hoe.ogg` | sfx | Мотыга входит в землю: глухой мягкий удар |
-| `sfx.plant` | `public/audio/sfx/plant.ogg` | sfx | Семена в лунку: лёгкий шорох земли |
-| `sfx.harvest` | `public/audio/sfx/harvest.ogg` | sfx | Сбор урожая: сочный «чпок» и шелест ботвы |
-| `sfx.coins` | `public/audio/sfx/coins.ogg` | sfx | Монеты: короткий приятный звон |
+| `sfx.ui_click` | `public/audio/sfx/ui_click.mp3` | sfx | Нажатие кнопки интерфейса |
+| `sfx.ui_hover` | `public/audio/sfx/ui_hover.mp3` | sfx | Наведение на кнопку |
+| `sfx.text_advance` | `public/audio/sfx/text_advance.mp3` | sfx | Следующая реплика диалога |
+| `sfx.cart` | `public/audio/sfx/cart.mp3` | sfx | Повозка во вступлении |
+| `sfx.door` | `public/audio/sfx/door.mp3` | sfx | Деревянная дверь |
+| `sfx.mailbox` | `public/audio/sfx/mailbox.mp3` | sfx | Почтовый ящик: письмо |
+| `sfx.save` | `public/audio/sfx/save.mp3` | sfx | Сохранение |
+| `sfx.footstep_grass` | `public/audio/sfx/footstep_grass_1.mp3` | sfx | Шаги по траве |
+| `sfx.footstep_path` | `public/audio/sfx/footstep_path_1.mp3` | sfx | Шаги по камню |
+| `sfx.footstep_dirt` | `public/audio/sfx/footstep_dirt_1.mp3` | sfx | Шаги по земле и грунтовой дороге |
+| `sfx.footstep_wood` | `public/audio/sfx/footstep_wood_1.mp3` | sfx | Шаги по деревянному полу |
+| `sfx.footstep_sand` | `public/audio/sfx/footstep_sand.mp3` | sfx | Шаги по песку |
+| `sfx.tool_chop` | `public/audio/sfx/tool_chop_1.mp3` | sfx | Удар топора по дереву |
+| `sfx.tool_mine` | `public/audio/sfx/tool_mine.mp3` | sfx | Удар кирки по камню |
+| `sfx.tool_cut` | `public/audio/sfx/tool_cut.mp3` | sfx | Коса срезает траву |
+| `sfx.water_pour` | `public/audio/sfx/water_pour.mp3` | sfx | Полив из лейки |
+| `sfx.chest_open` | `public/audio/sfx/chest_open.mp3` | sfx | Сундук |
+| `sfx.lamp_toggle` | `public/audio/sfx/lamp_toggle.mp3` | sfx | Лампа: зажечь/погасить |
+| `sfx.build_place` | `public/audio/sfx/build_place.mp3` | sfx | Мебель поставлена |
+| `sfx.build_error` | `public/audio/sfx/build_error.mp3` | sfx | Нельзя поставить |
+| `sfx.spell_glow` | `public/audio/sfx/spell_glow.mp3` | sfx | Заклинание: свет |
+| `sfx.spell_nature` | `public/audio/sfx/spell_nature.mp3` | sfx | Заклинание: природа |
+| `sfx.spell_ancient` | `public/audio/sfx/spell_ancient.mp3` | sfx | Заклинание: древняя магия |
+| `sfx.eat` | `public/audio/sfx/eat.mp3` | sfx | Еда и питьё |
+| `sfx.effect_gain` | `public/audio/sfx/effect_gain.mp3` | sfx | Получен эффект |
+| `sfx.hoe` | `public/audio/sfx/hoe_1.mp3` | sfx | Мотыга рыхлит землю |
+| `sfx.plant` | `public/audio/sfx/plant.mp3` | sfx | Посадка семени |
+| `sfx.harvest` | `public/audio/sfx/harvest.mp3` | sfx | Сбор урожая |
+| `sfx.coins` | `public/audio/sfx/coins.mp3` | sfx | Покупка и продажа |
+| `sfx.ui_cancel` | `public/audio/sfx/ui_cancel.mp3` | sfx | Закрыть окно / отмена |
+| `sfx.knock` | `public/audio/sfx/knock.mp3` | sfx | Стук в чужую дверь |
+| `sfx.sleep` | `public/audio/sfx/sleep.mp3` | sfx | Конец дня, сон |
+| `sfx.rock_break` | `public/audio/sfx/rock_break.mp3` | sfx | Камень рассыпался |
+| `sfx.tree_fall` | `public/audio/sfx/tree_fall.mp3` | sfx | Дерево упало |
+| `sfx.tool_miss` | `public/audio/sfx/tool_miss.mp3` | sfx | Взмах мимо цели |
+| `sfx.pickup` | `public/audio/sfx/pickup.mp3` | sfx | Подобрать предмет с земли |
+| `sfx.quest_complete` | `public/audio/sfx/quest_complete.mp3` | sfx | Задание выполнено |
+| `sfx.letter_new` | `public/audio/sfx/letter_new.mp3` | sfx | Пришло письмо |

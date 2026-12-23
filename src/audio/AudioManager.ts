@@ -10,6 +10,10 @@ export interface AudioTrack {
   kind: 'music' | 'sfx' | 'ambience';
   loop?: boolean;
   volume?: number;
+  /** Варианты того же звука (шаги, удары): каждый раз случайный, без повтора подряд. */
+  variants?: string[];
+  /** Разброс высоты тона ±доля (0.06 — ±6 %), чтобы повторы не звучали одинаково. */
+  pitch?: number;
   purpose: string;
 }
 
@@ -85,14 +89,26 @@ export class AudioManager {
     this.currentMusic = null;
   }
 
+  private lastVariant = new Map<string, number>();
+
   async playSfx(id: string): Promise<void> {
     if (!this.ctx) return;
-    const buffer = await this.buffer(id);
+    const track = this.tracks.get(id);
+    let key = id;
+    if (track?.variants?.length) {
+      const n = track.variants.length;
+      let i = Math.floor(Math.random() * n);
+      if (n > 1 && i === this.lastVariant.get(id)) i = (i + 1) % n;
+      this.lastVariant.set(id, i);
+      key = `${id}#${i}`;
+    }
+    const buffer = await this.buffer(key);
     if (!buffer || !this.ctx) return;
     const source = this.ctx.createBufferSource();
     const gain = this.ctx.createGain();
-    gain.gain.value = this.tracks.get(id)?.volume ?? 1;
+    gain.gain.value = track?.volume ?? 1;
     source.buffer = buffer;
+    if (track?.pitch) source.playbackRate.value = 1 + (Math.random() * 2 - 1) * track.pitch;
     source.connect(gain).connect(this.sfx);
     source.start();
   }
@@ -112,11 +128,13 @@ export class AudioManager {
     return p;
   }
 
-  private async decode(id: string): Promise<AudioBuffer | null> {
+  private async decode(key: string): Promise<AudioBuffer | null> {
+    const [id, vi] = key.split('#');
     const track = this.tracks.get(id);
     if (!track || !this.ctx) return this.warn(id, 'не описан в audio.json');
+    const path = vi !== undefined && track.variants ? track.variants[Number(vi)] : track.path;
     try {
-      const res = await fetch(this.baseUrl + track.path);
+      const res = await fetch(this.baseUrl + path);
       const type = res.headers.get('content-type') ?? '';
       if (!res.ok || type.startsWith('text/')) return this.warn(id, 'файл отсутствует');
       return await this.ctx.decodeAudioData(await res.arrayBuffer());

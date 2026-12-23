@@ -43,179 +43,357 @@
     },
     {
       "id": "sfx.ui_click",
-      "path": "audio/sfx/ui_click.ogg",
+      "path": "audio/sfx/ui_click.mp3",
       "kind": "sfx",
-      "purpose": "Нажатие кнопки."
+      "purpose": "Нажатие кнопки интерфейса",
+      "volume": 0.6,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): select_1"
     },
     {
       "id": "sfx.ui_hover",
-      "path": "audio/sfx/ui_hover.ogg",
+      "path": "audio/sfx/ui_hover.mp3",
       "kind": "sfx",
-      "volume": 0.5,
-      "purpose": "Наведение на кнопку."
+      "volume": 0.25,
+      "purpose": "Наведение на кнопку",
+      "pitch": 0.04,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): pop_1"
     },
     {
       "id": "sfx.text_advance",
-      "path": "audio/sfx/page_turn.ogg",
+      "path": "audio/sfx/text_advance.mp3",
       "kind": "sfx",
-      "volume": 0.5,
-      "purpose": "Пролистывание реплики."
+      "volume": 0.35,
+      "purpose": "Следующая реплика диалога",
+      "pitch": 0.05,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): page_turn"
     },
     {
       "id": "sfx.cart",
-      "path": "audio/sfx/cart_wheels.ogg",
+      "path": "audio/sfx/cart.mp3",
       "kind": "sfx",
-      "purpose": "Скрип телеги во вступлении."
+      "purpose": "Повозка во вступлении",
+      "volume": 0.5,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): rattle"
     },
     {
       "id": "sfx.door",
-      "path": "audio/sfx/door_wood.ogg",
+      "path": "audio/sfx/door.mp3",
       "kind": "sfx",
-      "purpose": "Деревянная дверь."
+      "purpose": "Деревянная дверь",
+      "volume": 0.6,
+      "pitch": 0.04,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): creaky_door_short"
     },
     {
       "id": "sfx.mailbox",
-      "path": "audio/sfx/mailbox.ogg",
+      "path": "audio/sfx/mailbox.mp3",
       "kind": "sfx",
-      "purpose": "Почтовый ящик."
+      "purpose": "Почтовый ящик: письмо",
+      "volume": 0.6,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): map_open"
     },
     {
       "id": "sfx.save",
-      "path": "audio/sfx/save_chime.ogg",
+      "path": "audio/sfx/save.mp3",
       "kind": "sfx",
-      "purpose": "Сохранение игры."
+      "purpose": "Сохранение",
+      "volume": 0.5,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): music_box_chime_quick"
     },
     {
       "id": "sfx.footstep_grass",
-      "path": "audio/sfx/footstep_grass.ogg",
+      "path": "audio/sfx/footstep_grass_1.mp3",
       "kind": "sfx",
-      "purpose": "Шаг по траве"
+      "purpose": "Шаги по траве",
+      "volume": 0.22,
+      "variants": [
+        "audio/sfx/footstep_grass_1.mp3",
+        "audio/sfx/footstep_grass_2.mp3"
+      ],
+      "pitch": 0.08,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): land_in_grass, grass_shuffle"
     },
     {
       "id": "sfx.footstep_path",
-      "path": "audio/sfx/footstep_stone.ogg",
+      "path": "audio/sfx/footstep_path_1.mp3",
       "kind": "sfx",
-      "purpose": "Шаг по камню/дорожке"
+      "purpose": "Шаги по камню",
+      "volume": 0.3,
+      "variants": [
+        "audio/sfx/footstep_path_1.mp3",
+        "audio/sfx/footstep_path_2.mp3",
+        "audio/sfx/footstep_path_3.mp3",
+        "audio/sfx/footstep_path_4.mp3"
+      ],
+      "pitch": 0.05,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): foley_footstep_concrete_1, foley_footstep_concrete_2, foley_footstep_concrete_3, foley_footstep_concrete_4"
     },
     {
       "id": "sfx.footstep_dirt",
-      "path": "audio/sfx/footstep_dirt.ogg",
+      "path": "audio/sfx/footstep_dirt_1.mp3",
       "kind": "sfx",
-      "purpose": "Шаг по земле"
+      "purpose": "Шаги по земле и грунтовой дороге",
+      "volume": 0.22,
+      "variants": [
+        "audio/sfx/footstep_dirt_1.mp3",
+        "audio/sfx/footstep_dirt_2.mp3",
+        "audio/sfx/footstep_dirt_3.mp3",
+        "audio/sfx/footstep_dirt_4.mp3"
+      ],
+      "pitch": 0.05,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): foley_footstep_gravel_1, foley_footstep_gravel_2, foley_footstep_gravel_3, foley_footstep_gravel_4"
     },
     {
       "id": "sfx.footstep_wood",
-      "path": "audio/sfx/footstep_wood.ogg",
+      "path": "audio/sfx/footstep_wood_1.mp3",
       "kind": "sfx",
-      "purpose": "Шаг по деревянному полу"
+      "purpose": "Шаги по деревянному полу",
+      "volume": 0.3,
+      "variants": [
+        "audio/sfx/footstep_wood_1.mp3",
+        "audio/sfx/footstep_wood_2.mp3",
+        "audio/sfx/footstep_wood_3.mp3",
+        "audio/sfx/footstep_wood_4.mp3"
+      ],
+      "pitch": 0.05,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): foley_footstep_vinyl_1, foley_footstep_vinyl_2, foley_footstep_vinyl_3, foley_footstep_vinyl_4"
     },
     {
       "id": "sfx.footstep_sand",
-      "path": "audio/sfx/footstep_sand.ogg",
+      "path": "audio/sfx/footstep_sand.mp3",
       "kind": "sfx",
-      "purpose": "Шаг по песку"
+      "purpose": "Шаги по песку",
+      "volume": 0.25,
+      "pitch": 0.08,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): land_in_sand"
     },
     {
       "id": "sfx.tool_chop",
-      "path": "audio/sfx/tool_chop.ogg",
+      "path": "audio/sfx/tool_chop_1.mp3",
       "kind": "sfx",
-      "purpose": "Удар топором"
+      "purpose": "Удар топора по дереву",
+      "volume": 0.75,
+      "variants": [
+        "audio/sfx/tool_chop_1.mp3",
+        "audio/sfx/tool_chop_2.mp3"
+      ],
+      "pitch": 0.06,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): baseball_bat_on_wood, wood_on_wood"
     },
     {
       "id": "sfx.tool_mine",
-      "path": "audio/sfx/tool_mine.ogg",
+      "path": "audio/sfx/tool_mine.mp3",
       "kind": "sfx",
-      "purpose": "Удар киркой"
+      "purpose": "Удар кирки по камню",
+      "volume": 0.75,
+      "pitch": 0.06,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): stone_on_stone"
     },
     {
       "id": "sfx.tool_cut",
-      "path": "audio/sfx/tool_cut.ogg",
+      "path": "audio/sfx/tool_cut.mp3",
       "kind": "sfx",
-      "purpose": "Срезание травы"
+      "purpose": "Коса срезает траву",
+      "volume": 0.6,
+      "pitch": 0.08,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): leaves_chop"
     },
     {
       "id": "sfx.water_pour",
-      "path": "audio/sfx/water_pour.ogg",
+      "path": "audio/sfx/water_pour.mp3",
       "kind": "sfx",
-      "purpose": "Полив"
+      "purpose": "Полив из лейки",
+      "volume": 0.5,
+      "pitch": 0.05,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): water_splashing"
     },
     {
       "id": "sfx.chest_open",
-      "path": "audio/sfx/chest_open.ogg",
+      "path": "audio/sfx/chest_open.mp3",
       "kind": "sfx",
-      "purpose": "Сундук"
+      "purpose": "Сундук",
+      "volume": 0.6,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): chest_open"
     },
     {
       "id": "sfx.lamp_toggle",
-      "path": "audio/sfx/lamp_toggle.ogg",
+      "path": "audio/sfx/lamp_toggle.mp3",
       "kind": "sfx",
-      "purpose": "Светильник"
+      "purpose": "Лампа: зажечь/погасить",
+      "volume": 0.5,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): light_match"
     },
     {
       "id": "sfx.build_place",
-      "path": "audio/sfx/build_place.ogg",
+      "path": "audio/sfx/build_place.mp3",
       "kind": "sfx",
-      "purpose": "Размещение мебели"
+      "purpose": "Мебель поставлена",
+      "volume": 0.6,
+      "pitch": 0.05,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): wood_small_drop"
     },
     {
       "id": "sfx.build_error",
-      "path": "audio/sfx/build_error.ogg",
+      "path": "audio/sfx/build_error.mp3",
       "kind": "sfx",
-      "purpose": "Нельзя разместить"
+      "purpose": "Нельзя поставить",
+      "volume": 0.45,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): xylophone_negative_quick"
     },
     {
       "id": "sfx.spell_glow",
-      "path": "audio/sfx/spell_glow.ogg",
+      "path": "audio/sfx/spell_glow.mp3",
       "kind": "sfx",
-      "purpose": "Заклинание «Светлячок»"
+      "purpose": "Заклинание: свет",
+      "volume": 0.55,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): music_box_chime_positive"
     },
     {
       "id": "sfx.spell_nature",
-      "path": "audio/sfx/spell_nature.ogg",
+      "path": "audio/sfx/spell_nature.mp3",
       "kind": "sfx",
-      "purpose": "Магия природы"
+      "purpose": "Заклинание: природа",
+      "volume": 0.55,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): vibraphone_mystery"
     },
     {
       "id": "sfx.spell_ancient",
-      "path": "audio/sfx/spell_ancient.ogg",
+      "path": "audio/sfx/spell_ancient.mp3",
       "kind": "sfx",
-      "purpose": "Древняя магия"
+      "purpose": "Заклинание: древняя магия",
+      "volume": 0.55,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): harpsichord_mystery"
     },
     {
       "id": "sfx.eat",
-      "path": "audio/sfx/eat_drink.ogg",
+      "path": "audio/sfx/eat.mp3",
       "kind": "sfx",
-      "purpose": "Еда/питьё"
+      "purpose": "Еда и питьё",
+      "volume": 0.55,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): munching_food"
     },
     {
       "id": "sfx.effect_gain",
-      "path": "audio/sfx/effect_gain.ogg",
+      "path": "audio/sfx/effect_gain.mp3",
       "kind": "sfx",
-      "purpose": "Получение эффекта"
+      "purpose": "Получен эффект",
+      "volume": 0.5,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): vibraphone_chime_quick"
     },
     {
       "id": "sfx.hoe",
-      "path": "audio/sfx/hoe.ogg",
+      "path": "audio/sfx/hoe_1.mp3",
       "kind": "sfx",
-      "purpose": "Мотыга входит в землю: глухой мягкий удар"
+      "purpose": "Мотыга рыхлит землю",
+      "volume": 0.6,
+      "variants": [
+        "audio/sfx/hoe_1.mp3",
+        "audio/sfx/hoe_2.mp3"
+      ],
+      "pitch": 0.06,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): shovel_dig, shovel_dig"
     },
     {
       "id": "sfx.plant",
-      "path": "audio/sfx/plant.ogg",
+      "path": "audio/sfx/plant.mp3",
       "kind": "sfx",
-      "purpose": "Семена в лунку: лёгкий шорох земли"
+      "purpose": "Посадка семени",
+      "volume": 0.6,
+      "pitch": 0.08,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): plop_quick"
     },
     {
       "id": "sfx.harvest",
-      "path": "audio/sfx/harvest.ogg",
+      "path": "audio/sfx/harvest.mp3",
       "kind": "sfx",
-      "purpose": "Сбор урожая: сочный «чпок» и шелест ботвы"
+      "purpose": "Сбор урожая",
+      "volume": 0.6,
+      "pitch": 0.06,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): leaf_scrunch_1"
     },
     {
       "id": "sfx.coins",
-      "path": "audio/sfx/coins.ogg",
+      "path": "audio/sfx/coins.mp3",
       "kind": "sfx",
-      "purpose": "Монеты: короткий приятный звон"
+      "purpose": "Покупка и продажа",
+      "volume": 0.6,
+      "pitch": 0.04,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): coins_gather_quick"
+    },
+    {
+      "id": "sfx.ui_cancel",
+      "kind": "sfx",
+      "path": "audio/sfx/ui_cancel.mp3",
+      "volume": 0.5,
+      "purpose": "Закрыть окно / отмена",
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): cancel"
+    },
+    {
+      "id": "sfx.knock",
+      "kind": "sfx",
+      "path": "audio/sfx/knock.mp3",
+      "volume": 0.7,
+      "purpose": "Стук в чужую дверь",
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): triple_knock"
+    },
+    {
+      "id": "sfx.sleep",
+      "kind": "sfx",
+      "path": "audio/sfx/sleep.mp3",
+      "volume": 0.55,
+      "purpose": "Конец дня, сон",
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): music_box_inn"
+    },
+    {
+      "id": "sfx.rock_break",
+      "kind": "sfx",
+      "path": "audio/sfx/rock_break.mp3",
+      "volume": 0.7,
+      "purpose": "Камень рассыпался",
+      "pitch": 0.04,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): bricks_drop"
+    },
+    {
+      "id": "sfx.tree_fall",
+      "kind": "sfx",
+      "path": "audio/sfx/tree_fall.mp3",
+      "volume": 0.8,
+      "purpose": "Дерево упало",
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): impact_heavy_dull"
+    },
+    {
+      "id": "sfx.tool_miss",
+      "kind": "sfx",
+      "path": "audio/sfx/tool_miss.mp3",
+      "volume": 0.35,
+      "purpose": "Взмах мимо цели",
+      "pitch": 0.08,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): whoosh_1"
+    },
+    {
+      "id": "sfx.pickup",
+      "kind": "sfx",
+      "path": "audio/sfx/pickup.mp3",
+      "volume": 0.55,
+      "purpose": "Подобрать предмет с земли",
+      "pitch": 0.06,
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): wood_small_pickup"
+    },
+    {
+      "id": "sfx.quest_complete",
+      "kind": "sfx",
+      "path": "audio/sfx/quest_complete.mp3",
+      "volume": 0.55,
+      "purpose": "Задание выполнено",
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): vibraphone_level_complete"
+    },
+    {
+      "id": "sfx.letter_new",
+      "kind": "sfx",
+      "path": "audio/sfx/letter_new.mp3",
+      "volume": 0.45,
+      "purpose": "Пришло письмо",
+      "source": "Chequered Ink, 400 Sounds Pack / 96 Extra SFX (CC0): xylophone_chime_positive"
     }
   ]
 }

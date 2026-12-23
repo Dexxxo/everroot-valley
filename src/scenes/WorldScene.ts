@@ -239,7 +239,11 @@ export class WorldScene implements Scene {
     game.app.canvas.addEventListener('pointerdown', this.onPointerDown);
     game.app.canvas.addEventListener('contextmenu', this.onContextMenu);
 
-    this.sys.onNotify = (text) => game.toast(text, 3000);
+    this.sys.onNotify = (text) => {
+      game.toast(text, 3000);
+      if (text.startsWith('Задание выполнено')) void game.audio.playSfx('sfx.quest_complete');
+      else if (text.includes(': уровень ')) void game.audio.playSfx('sfx.effect_gain');
+    };
     s.clock.listener = {
       onTick: (minute) => this.onClockTick(minute),
       onDayEnd: () => void this.endDay('exhausted'),
@@ -1190,6 +1194,7 @@ export class WorldScene implements Scene {
   private async runEntity(e: Entity): Promise<void> {
     const def = e.def.interaction;
     if (!def) return;
+    if (def.prompt === 'Постучать') void this.game.audio.playSfx('sfx.knock');
     if (def.hours) {
       const m = this.session.clock.displayMinute;
       const [oh, om] = def.hours.open.split(':').map(Number);
@@ -1382,6 +1387,7 @@ export class WorldScene implements Scene {
           if (!contact) {
             // Промах: короткий взмах без энергии, опыта, щепок и звука дерева/камня.
             this.missCount++;
+            void this.game.audio.playSfx('sfx.tool_miss');
             if (this.missCount === 1 || this.missCount % 4 === 0) this.game.toast(this.missHint(use.targets ?? []));
             this.session.world.setFlag('tool.used', true);
             return;
@@ -1719,7 +1725,10 @@ export class WorldScene implements Scene {
     const w = this.sys.weather.definition(report.weather);
     if (report.rained > 0) this.game.toast(`${w?.label ?? 'Дождь'}: грядки политы`);
     else if (w && report.weather !== 'sunny') this.game.toast(w.label);
-    if (report.letters.length) this.game.toast('В почтовом ящике письмо');
+    if (report.letters.length) {
+      this.game.toast('В почтовом ящике письмо');
+      void this.game.audio.playSfx('sfx.letter_new');
+    }
     for (const n of report.events ?? []) this.game.toast(n);
     if (report.withered > 0) this.game.toast('Новый сезон: часть растений увяла');
   }
@@ -1769,6 +1778,7 @@ export class WorldScene implements Scene {
       s.clock.pause('transition');
       this.player.state.force('transition');
       this.cancelAuto();
+      void this.game.audio.playSfx('sfx.sleep');
       await this.game.fade('black', 700);
       // Единый процесс завершения дня: продажи, рост, календарь, погода, полив, силы, задания.
       const report = await sys.endDay(reason);
