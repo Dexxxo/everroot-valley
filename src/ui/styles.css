@@ -1081,10 +1081,11 @@ input[type='range'] {
 }
 
 .hud-portrait img {
+  /* Квадратный HUD-портрет 128×128: целиком в круглой рамке, лицо по центру (P0). */
   width: 100%;
-  height: 200%;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 0;
+  object-position: 50% 40%;
 }
 
 .hud-bars {

@@ -59,6 +59,8 @@ export interface AssetEntry {
   /** Имя раскладки кадров (см. layouts в assets.json). */
   layout?: string;
   placeholder?: AssetPlaceholderHint;
+  /** 07.0: 4 кадра по горизонтали — весна, лето, осень, зима; кадр выбирается по календарю. */
+  seasonal?: boolean;
 }
 
 export type FacingDirection = 'down' | 'left' | 'right' | 'up';

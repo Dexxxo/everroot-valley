@@ -257,12 +257,12 @@
     {
       "id": "entity.house_thomas",
       "name": "Дом Томаса",
-      "sprite": "building.house_thomas",
+      "sprite": "building.house_thomas.seasonal",
       "collider": {
-        "x": -40,
-        "y": -46,
-        "w": 80,
-        "h": 44
+        "x": -53,
+        "y": -36,
+        "w": 86,
+        "h": 34
       },
       "interaction": {
         "prompt": "Постучать",

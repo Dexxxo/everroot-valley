@@ -25,6 +25,30 @@ export interface ReactionRequest {
   y: number;
 }
 
+/** Что лежит в клетке поверх исходной карты (для фактической поверхности под ногами). */
+export interface SurfaceContext {
+  /** Поверхность исходного тайла (surfaceAt). */
+  base: string | undefined;
+  /** Грядка FarmingSystem в этой клетке. */
+  soil?: { watered: boolean } | null;
+  /** Срезанная трава / стерня. */
+  cut?: boolean;
+  /** Зимний рисунок земли на улице действительно показан. */
+  snowVisible?: boolean;
+}
+
+/**
+ * Фактическая поверхность — то, что игрок видит под ногами. Приоритет: грядка (политая —
+ * влажная почва, сухая — земля), срезанная трава, снег на улице зимой, исходный тайл.
+ * Звук и частицы шагов берутся только отсюда: трава шуршит лишь на настоящей траве.
+ */
+export function resolveSurface(c: SurfaceContext): string | undefined {
+  if (c.soil) return c.soil.watered ? 'wet_soil' : 'dirt';
+  if (c.cut && (c.base === 'grass' || c.base === 'tall_grass')) return 'grass';
+  if (c.snowVisible && (c.base === 'grass' || c.base === 'tall_grass' || c.base === 'dirt')) return 'snow';
+  return c.base;
+}
+
 export class EnvironmentalReactionSystem {
   private readonly byId = new Map<string, SurfaceDefinition>();
   private lastSoundAt = -Infinity;

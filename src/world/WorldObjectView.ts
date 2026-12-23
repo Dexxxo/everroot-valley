@@ -228,53 +228,69 @@ export class WorldObjectView {
    */
   /** Сила текущего удара (улучшенный инструмент снимает больше прочности). */
   private power = 1;
+  /** Точка контакта последнего попадания (для эффекта удара в сцене). */
+  lastContact: { x: number; y: number } | null = null;
 
+  /**
+   * Удар инструмента. Цель выбирается среди всех подходящих в зоне удара — ближайшая к
+   * центру зоны по точке контакта (основание ствола, середина бревна, пень, камень), крона не
+   * в счёт. Падающее дерево и рассыпающийся камень — не цель: удар считается промахом.
+   * Возвращает true при попадании; точка контакта — в lastContact.
+   */
   hit(front: Box, playerDir: 'left' | 'right' | 'up' | 'down', playerBox: Box, targets: string[] = ['choppable'], power = 1): boolean {
     this.power = power;
+    this.lastContact = null;
+    const cx = front.x + front.w / 2;
+    const cy = front.y + front.h / 2;
+    const cands: { d: number; at: { x: number; y: number }; run: () => void }[] = [];
+    const add = (box: Box, at: { x: number; y: number }, run: () => void) => {
+      if (boxesOverlap(box, front)) cands.push({ d: Math.hypot(at.x - cx, at.y - cy), at, run });
+    };
     // Камни и сорняки: тот же модуль; инструмент выбирает по тегам объекта.
     for (const e of this.resources.values()) {
-      if (!(e.def.tags ?? []).some((tg) => targets.includes(tg))) continue;
-      const box = worldCollider(e) ?? { x: e.x - 6, y: e.y - 6, w: 12, h: 6 };
-      if (!boxesOverlap(box, front)) continue;
-      if (this.breaking.has(e.id)) return true;
-      this.applyResource(e);
-      return true;
+      if (!(e.def.tags ?? []).some((tg) => targets.includes(tg)) || this.breaking.has(e.id)) continue;
+      add(worldCollider(e) ?? { x: e.x - 6, y: e.y - 6, w: 12, h: 6 }, { x: e.x, y: e.y - 5 }, () => this.applyResource(e));
     }
-    if (!targets.includes('choppable')) return false;
-    // Сначала ствол и пень (лежат ниже кроны), затем стоящее дерево.
-    for (const tv of this.trees.values()) {
-      const e = tv.entity;
-      if (this.falling.has(e.id)) continue;
-      const st = this.forestry.state(e.id, e.def.id);
-      if (!st.felled) continue;
-      if (tv.log && st.log && boxesOverlap(st.log.box, front)) return this.applyPart(tv, 'log'), true;
-      if (tv.stump && boxesOverlap(this.forestry.stumpBox(e.x, e.y), front)) return this.applyPart(tv, 'stump'), true;
-    }
-    for (const tv of this.trees.values()) {
-      const e = tv.entity;
-      const st = this.forestry.state(e.id, e.def.id);
-      if (st.felled) continue;
-      const box = worldCollider(e) ?? { x: e.x - 6, y: e.y - 6, w: 12, h: 6 };
-      if (!boxesOverlap(box, front)) continue;
-      if (this.falling.has(e.id)) return true; // уже падает — удар уходит в пустоту
-      if (this.forestry.growthStage(e.id, this.host.today()) !== 'mature') {
-        const pickup = this.forestry.removeYoung(e.id, this.host.today());
-        if (pickup) {
-          this.trees.delete(e.id);
-          this.host.entityViews.get(e.id)?.destroy();
-          this.host.entityViews.delete(e.id);
-          this.host.collisions().removeStatic(e.id);
-          this.host.invalidateNav();
-          this.showPickup(pickup, true);
-          this.host.playSfx('sfx.tool_chop');
+    if (targets.includes('choppable')) {
+      for (const tv of this.trees.values()) {
+        const e = tv.entity;
+        if (this.falling.has(e.id)) continue;
+        const st = this.forestry.state(e.id, e.def.id);
+        if (st.felled) {
+          if (tv.log && st.log) {
+            const lb = st.log.box;
+            add(lb, { x: lb.x + lb.w / 2, y: lb.y + lb.h / 2 }, () => this.applyPart(tv, 'log'));
+          }
+          if (tv.stump) add(this.forestry.stumpBox(e.x, e.y), { x: e.x, y: e.y - 4 }, () => this.applyPart(tv, 'stump'));
+          continue;
         }
-        return true;
+        add(worldCollider(e) ?? { x: e.x - 6, y: e.y - 6, w: 12, h: 6 }, { x: e.x, y: e.y - 8 }, () => this.chopStanding(tv, playerDir, playerBox));
       }
-      const r = this.forestry.hitTree(e.id, e.def.id, e.x, e.y, () => this.chooseDir(e, playerDir, playerBox), this.host.season(), this.host.today(), this.power);
-      this.feedback(e.x, e.y - 18, tv, r);
-      return true;
     }
-    return false;
+    if (!cands.length) return false;
+    cands.sort((p, q) => p.d - q.d);
+    this.lastContact = cands[0].at;
+    cands[0].run();
+    return true;
+  }
+
+  private chopStanding(tv: TreeViews, playerDir: 'left' | 'right' | 'up' | 'down', playerBox: Box): void {
+    const e = tv.entity;
+    if (this.forestry.growthStage(e.id, this.host.today()) !== 'mature') {
+      const pickup = this.forestry.removeYoung(e.id, this.host.today());
+      if (pickup) {
+        this.trees.delete(e.id);
+        this.host.entityViews.get(e.id)?.destroy();
+        this.host.entityViews.delete(e.id);
+        this.host.collisions().removeStatic(e.id);
+        this.host.invalidateNav();
+        this.showPickup(pickup, true);
+        this.host.playSfx('sfx.tool_chop');
+      }
+      return;
+    }
+    const r = this.forestry.hitTree(e.id, e.def.id, e.x, e.y, () => this.chooseDir(e, playerDir, playerBox), this.host.season(), this.host.today(), this.power);
+    this.feedback(e.x, e.y - 18, tv, r);
   }
 
   /** Направление падения: от героя, затем вбок, затем к герою (если не задевает его); иначе — на месте. */
@@ -369,7 +385,14 @@ export class WorldObjectView {
       // Логически дерево уже лежит; анимация падения — от стоящего рисунка.
       const e = tv.entity;
       this.falling.add(e.id);
-      this.host.collisions().removeStatic(e.id);
+      // P0: место падения занято с первого кадра — пень и будущий ствол уже коллайдеры,
+      // герой не вбежит под падающее дерево и не застрянет в бревне.
+      const col = this.host.collisions();
+      col.removeStatic(e.id);
+      const st = this.forestry.state(e.id, e.def.id);
+      col.addStatic(`${e.id}#stump`, this.forestry.stumpBox(e.x, e.y));
+      if (st.log && !st.log.cleared) col.addStatic(`${e.id}#log`, st.log.box);
+      this.host.invalidateNav();
       this.anims.push({
         sprite: view,
         t: 0,
@@ -419,12 +442,16 @@ export class WorldObjectView {
       if (a.kind === 'drop') a.sprite.y = a.baseY - Math.sin(k * Math.PI) * 6;
       if (a.kind === 'fall') {
         const ease = k * k; // ускоряется к земле
+        // Вбок — поворот вокруг основания. Вверх, вниз и оседание — без сплющивания рисунка
+        // (P0): лёгкий наклон и опускание, во второй половине крона растворяется над лежащим
+        // стволом. Отдельные рисованные фазы заменят это, когда будут готовы.
         if (a.dir === 'left' || a.dir === 'right') a.sprite.rotation = (a.dir === 'right' ? 1 : -1) * ease * (Math.PI / 2);
-        else if (a.dir === 'down') a.sprite.scale.y = 1 - ease * 0.85;
-        else if (a.dir === 'up') {
-          a.sprite.scale.y = 1 - ease * 0.6;
-          a.sprite.alpha = 1 - ease * 0.3;
-        } else a.sprite.scale.y = 1 - ease * 0.7;
+        else {
+          const tilt = a.dir === 'down' ? 0.18 : a.dir === 'up' ? -0.18 : 0.08;
+          a.sprite.rotation = tilt * ease;
+          a.sprite.y = a.baseY + (a.dir === 'up' ? -4 : 6) * ease;
+          a.sprite.alpha = k < 0.45 ? 1 : Math.max(0, 1 - (k - 0.45) / 0.55);
+        }
       }
       if (k >= 1) {
         this.anims.splice(this.anims.indexOf(a), 1);

@@ -9,7 +9,7 @@ import type { BuildArea, PlacedFurniture, WorldSlot } from '../systems/BuildingS
 import { CameraController } from '../systems/CameraController';
 import { CollisionSystem, boxesOverlap } from '../systems/CollisionSystem';
 import { ScriptRunner, interpolate } from '../systems/CutsceneSystem';
-import { EnvironmentalReactionSystem } from '../systems/EnvironmentSystem';
+import { EnvironmentalReactionSystem, resolveSurface } from '../systems/EnvironmentSystem';
 import { LightingModel, rgbToNumber } from '../systems/LightingSystem';
 import { NavigationSystem, PathFollower, type Point } from '../systems/NavigationSystem';
 import { AUTOSAVE_SLOT } from '../systems/SaveSystem';
@@ -79,6 +79,8 @@ export class WorldScene implements Scene {
   private fullBagToastAt = -10;
   /** Сезон, с которым построены тайлы текущей карты. */
   private tileSeason = '';
+  /** Промахи подряд (подсказка не на каждый взмах). */
+  private missCount = 0;
   private npcs!: NpcController;
   private farm!: FarmActionController;
   /** Действие сцены, отложенное до конца диалога (открыть лавку). */
@@ -794,13 +796,36 @@ export class WorldScene implements Scene {
     }
   }
 
+  /**
+   * Сезонный объект: ассет на 4 кадра (весна, лето, осень, зима) — растительность по тегам или
+   * любой ассет с seasonal: true (здания 07.0). Меняется только рисунок: якорь, коллайдер,
+   * двери и точки взаимодействия берутся из данных и от сезона не зависят.
+   */
+  private isSeasonal(e: Entity): boolean {
+    const assets = this.game.assets;
+    if (assets.frames(e.def.sprite).length !== 4) return false;
+    return !!assets.entry(e.def.sprite).seasonal || (e.def.tags ?? []).some((tg) => SEASONAL_TAGS.includes(tg));
+  }
+
+  /** Смена сезона на открытой карте: перерисовать сезонные объекты, не пересоздавая их. */
+  private refreshSeasonEntities(): void {
+    const i = this.session.calendar.seasonIndex;
+    for (const e of this.entities.byMap(this.map.id)) {
+      const v = this.entityViews.get(e.id);
+      if (!v || v.destroyed || !this.isSeasonal(e)) continue;
+      const entry = this.game.assets.entry(e.def.sprite);
+      if (v.width !== entry.frameWidth || v.height !== entry.frameHeight) continue; // молодое дерево — свой кадр
+      v.texture = this.game.assets.frames(e.def.sprite)[i];
+    }
+  }
+
   private createEntityView(e: Entity): Sprite {
     const assets = this.game.assets;
     const entry = assets.entry(e.def.sprite);
     const frames = assets.frames(e.def.sprite);
     let frame = 0;
     const tags = e.def.tags ?? [];
-    if (frames.length === 4 && tags.some((tg) => SEASONAL_TAGS.includes(tg))) frame = this.session.calendar.seasonIndex;
+    if (this.isSeasonal(e)) frame = this.session.calendar.seasonIndex;
     else if (frames.length > 1 && tags.includes('debris')) frame = hashString(e.id) % frames.length;
     const lifecycle = this.sys.lifecycle;
     const stage = lifecycle?.growthStage(e.id, this.session.calendar.totalDays) ?? 'mature';
@@ -1336,16 +1361,28 @@ export class WorldScene implements Scene {
       onEvent: (ev) => {
         if (applied || (ev !== 'tool_impact' && ev !== 'water_release')) return;
         applied = true; // ровно одно применение за взмах
-        sys.stats.spend('energy', cost);
         const front = this.frontBox(12);
         if (ev === 'water_release') {
+          sys.stats.spend('energy', cost);
           this.fx.spawn('fx.water.pour', front.x + 8, front.y + 6, { life: 0.5 });
           void this.game.audio.playSfx('sfx.water_pour');
         } else {
-          this.fx.spawn('fx.tool.impact', front.x + 8, front.y + 6, { life: 0.4 });
-          // Дерево, ствол и пень фермы — жизненный цикл; остальное — прежняя расчистка.
-          const forestHit = !!this.forest?.hit(front, this.player.motor.facing, this.player.motor.colliderAt(this.player.motor.x, this.player.motor.y), use.targets ?? [], use.power ?? 1);
-          if (!forestHit) this.hitDebris(item, front);
+          // P0: в кадре удара либо попадание по настоящей цели, либо промах. Дерево, ствол,
+          // пень, камень и сорняк фермы — общий модуль; остальное — прежняя расчистка.
+          const contact =
+            (this.forest?.hit(front, this.player.motor.facing, this.player.motor.colliderAt(this.player.motor.x, this.player.motor.y), use.targets ?? [], use.power ?? 1)
+              ? this.forest.lastContact
+              : null) ?? this.hitDebris(item, front);
+          if (!contact) {
+            // Промах: короткий взмах без энергии, опыта, щепок и звука дерева/камня.
+            this.missCount++;
+            if (this.missCount === 1 || this.missCount % 4 === 0) this.game.toast(this.missHint(use.targets ?? []));
+            this.session.world.setFlag('tool.used', true);
+            return;
+          }
+          this.missCount = 0;
+          sys.stats.spend('energy', cost);
+          this.fx.spawn('fx.tool.impact', contact.x, contact.y, { life: 0.4, z: contact.y + 1 });
         }
         if (use.skill) sys.skills.addXp(use.skill, use.xp ?? 1);
         this.session.world.setFlag('tool.used', true);
@@ -1353,6 +1390,14 @@ export class WorldScene implements Scene {
       },
     });
     if (use.overlay && view) view.setOverlay(null);
+  }
+
+  /** Подсказка после промаха: какую цель ищет инструмент. */
+  private missHint(targets: string[]): string {
+    if (targets.includes('choppable')) return 'Мимо. Подойди к стволу и встань к нему лицом.';
+    if (targets.includes('breakable')) return 'Мимо. Подойди вплотную к камню.';
+    if (targets.includes('cuttable')) return 'Мимо. Коса срезает сорняки перед тобой.';
+    return 'Мимо.';
   }
 
   /** Grass only: never replace a road, cultivated crop, furniture or doorway. */
@@ -1444,6 +1489,7 @@ export class WorldScene implements Scene {
   private async refreshSeasonTiles(): Promise<void> {
     const season = this.session.calendar.season;
     this.tileSeason = season;
+    this.refreshSeasonEntities();
     if (this.map.tileset.assetId !== 'tiles.farm' || this.map.indoor) return;
     await this.game.assets.load([`tiles.farm.${season}`]);
     if (this.session.calendar.season === season) this.tileRenderer.build(this.map);
@@ -1487,10 +1533,11 @@ export class WorldScene implements Scene {
     return { x: m.x + d.x * dist - 8, y: m.y - 6 + d.y * dist - 6, w: 16, h: 12 };
   }
 
-  private hitDebris(item: ItemDefinition, front: Box): void {
+  /** Прежняя расчистка (ветки, старые пни). Возвращает точку контакта или null при промахе. */
+  private hitDebris(item: ItemDefinition, front: Box): { x: number; y: number } | null {
     const use = item.use!;
     const targets = use.targets ?? [];
-    if (!targets.length) return;
+    if (!targets.length) return null;
     const hit = this.entities.byMap(this.map.id).find((e) => {
       if (!(e.def.tags ?? []).some((tg) => targets.includes(tg))) return false;
       // Объекты жизненного цикла — только через общий модуль; деревья в городе под защитой.
@@ -1498,7 +1545,7 @@ export class WorldScene implements Scene {
       const c = worldCollider(e) ?? { x: e.x - 6, y: e.y - 6, w: 12, h: 6 };
       return boxesOverlap(c, front);
     });
-    if (!hit) return;
+    if (!hit) return null;
     const world = this.session.world;
     world.updateEntity(hit.id, { removed: true });
     this.collisions.removeStatic(hit.id);
@@ -1521,6 +1568,7 @@ export class WorldScene implements Scene {
     world.incrementFlag('debris.cleared');
     void this.game.audio.playSfx(hit.def.tags?.includes('breakable') ? 'sfx.tool_mine' : hit.def.tags?.includes('cuttable') ? 'sfx.tool_cut' : 'sfx.tool_chop');
     this.hud.refreshQuests();
+    return { x: hit.x, y: hit.y - 4 };
   }
 
   /** Сотворить заклинание: эффект применяется на событии spell_release, ровно один раз. */
@@ -1974,9 +2022,21 @@ export class WorldScene implements Scene {
 
   // ---------- Окружение ----------
 
+  /** Фактическая поверхность точки: грядки, стерня и снег поверх исходной карты (P0). */
+  surfaceUnder(x: number, y: number): string | undefined {
+    const tx = Math.floor(x / this.map.tileSize);
+    const ty = Math.floor(y / this.map.tileSize);
+    const cell = this.sys.farming.cell(this.map.id, tx, ty);
+    const today = this.session.calendar.totalDays;
+    const cut = !!this.sys.lifecycle?.stubble(this.map.id, today).some((s) => Math.floor(s.x / this.map.tileSize) === tx && Math.floor((s.y - 2) / this.map.tileSize) === ty);
+    const season = this.session.calendar.season;
+    const snowVisible = season === 'winter' && !this.map.indoor && this.map.tileset.assetId === 'tiles.farm' && this.game.assets.isFinal('tiles.farm.winter');
+    return resolveSurface({ base: surfaceAt(this.map, x, y), soil: cell?.tilled ? { watered: !!cell.watered } : null, cut, snowVisible });
+  }
+
   private onFootstep(): void {
     const m = this.player.motor;
-    const req = this.env.footstep(surfaceAt(this.map, m.x, m.y - 2), m.x, m.y, this.time * 1000);
+    const req = this.env.footstep(this.surfaceUnder(m.x, m.y - 2), m.x, m.y, this.time * 1000);
     if (req.sound) void this.game.audio.playSfx(req.sound);
     if (req.particle) this.fx.spawn(req.particle, m.x + (Math.random() - 0.5) * 6, m.y - 1, { life: 0.4, vy: -6, z: m.y - 0.5 });
   }

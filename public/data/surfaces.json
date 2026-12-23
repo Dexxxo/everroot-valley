@@ -9,6 +9,7 @@
     { "id": "sand", "footstep": "sfx.footstep_sand", "particle": "fx.dust", "particleChance": 0.2 },
     { "id": "wood", "footstep": "sfx.footstep_wood" },
     { "id": "mud", "footstep": "sfx.footstep_dirt", "particle": "fx.splash", "particleChance": 0.5 },
+    { "id": "wet_soil", "footstep": "sfx.footstep_dirt", "particle": "fx.splash", "particleChance": 0.12 },
     { "id": "water", "footstep": "sfx.footstep_dirt", "particle": "fx.splash", "particleChance": 0.9 },
     { "id": "snow", "footstep": "sfx.footstep_dirt", "particle": "fx.footprint_snow", "particleChance": 1 },
     { "id": "none" }

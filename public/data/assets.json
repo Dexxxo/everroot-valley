@@ -4573,6 +4573,30 @@
       }
     },
     {
+      "id": "building.house_thomas.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/house_thomas.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Дом Томаса, 4 сезона по горизонтали (весна, лето, осень, зима), одна модель: меняются только растения и снег. Дверь у x=56, якорь (56,112). Праздничный декор — отдельный слой. docs/THOMAS_SEASONAL_HOUSE_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "placeholder": {
+        "color": "#a0603a"
+      },
+      "seasonal": true
+    },
+    {
       "id": "building.house_village_a",
       "category": "buildings",
       "path": "assets/buildings/house_village_a.png",
