@@ -37,7 +37,7 @@ import type { Pickup } from '../systems/WorldObjectLifecycle';
 import { FurnitureLayer, FxLayer, LightLayer, RoomRenderer, mapLightSources, registerSoftPlaceholders, type LightSource } from '../world/WorldLayers';
 import { CutsceneScene } from './CutsceneScene';
 import { SUPPLY_CRATE_ID, SUPPLY_PENDING, takeSupplyCrate } from '../core/Session';
-import { resolveLights } from '../systems/LightGroups';
+import { groupLevel, resolveLights, type LightGroupDef } from '../systems/LightGroups';
 import { MusicDirector, pickAmbience, type MusicContext } from '../systems/MusicDirector';
 
 export interface WorldSceneOptions {
@@ -214,7 +214,7 @@ export class WorldScene implements Scene {
     const toolOverlays = game.content.items.map((i) => i.use?.overlay).filter(Boolean) as string[];
     await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...(this.forest?.assetIds() ?? []), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', 'weather.rain', 'weather.cloud_shadow', `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
 
-    this.worldLayer.addChild(this.tinted, this.lights.root, this.overlayLayer);
+    this.worldLayer.addChild(this.tinted, this.emissive, this.lights.root, this.overlayLayer);
     this.overlayLayer.addChild(this.debugLayer);
 
     // Персонаж (общий класс с будущими NPC).
@@ -300,6 +300,10 @@ export class WorldScene implements Scene {
     const supply = crate && crate.map === mapId && this.session.world.getFlag(SUPPLY_PENDING) ? [{ id: SUPPLY_CRATE_ID, entity: 'entity.supply_crate', x: crate.x, y: crate.y }] : [];
     const objects = [...map.objects, ...supply, ...this.sys.events.decorationsFor(mapId, (id) => map.objects.find((o) => o.id === id)), ...(this.sys.lifecycle?.plantedTrees(mapId) ?? [])];
     for (const o of objects) spriteIds.add(this.entities.getDefinition(o.entity).sprite);
+    for (const o of objects) {
+      const f = game.content.lightGroups?.facades?.[o.entity];
+      if (f) [f.unlit, ...f.patches.map((p) => p.asset)].forEach((id) => spriteIds.add(id));
+    }
     for (const l of map.lights) spriteIds.add(l.asset);
     await game.assets.load([...spriteIds]);
 
@@ -354,6 +358,7 @@ export class WorldScene implements Scene {
       if (box) this.collisions.addStatic(e.id, box);
       this.entityViews.set(e.id, this.createEntityView(e));
     }
+    this.buildFacadePatches();
     this.groundCover.clear();
     for (const e of this.entities.byMap(mapId)) if (e.def.tags?.includes('understory')) this.groundCover.add(`${Math.floor(e.x / 16)},${Math.floor((e.y - 1) / 16)}`);
     this.forest?.rebuild(mapId, this.entities.byMap(mapId));
@@ -668,9 +673,25 @@ export class WorldScene implements Scene {
     if (this.time < this.chapterCheckAt || this.modal !== 'none' || !['idle', 'moving'].includes(this.player.state.state) || this.farm.busy) return;
     this.chapterCheckAt = this.time + 0.5;
     // Сцены праздника и уникальные встречи (этап 05): отмечаются до запуска — не повторятся после загрузки.
-    const scene = this.sys.events.pendingScene(this.map.id, this.session.clock.displayMinute);
+    const ev = this.sys.events;
+    const minute = this.session.clock.displayMinute;
+    const weather = this.sys.weather.forecast(this.session.calendar.totalDays, this.session.calendar.season);
+    // Порядок: сцена праздника → глава арки → встреча. Встречи ждут, пока жители реально
+    // на месте; авторских сцен — не больше одной за день.
+    const present = (req: { npc: string; nodes?: string[]; near?: number }) => {
+      const st = this.sys.npcs.state(req.npc);
+      if (!st || st.map !== this.map.id || st.hidden || st.route.length) return false;
+      if (req.nodes && !req.nodes.includes(st.node)) return false;
+      if (req.near !== undefined && Math.hypot(st.x - this.player.motor.x, st.y - this.player.motor.y) > req.near) return false;
+      return true;
+    };
+    const fest = ev.pendingScene(this.map.id, minute, () => false, weather);
+    const festOnly = fest && !fest.id.startsWith('enc:') ? fest : undefined;
+    const pendCh = festOnly ? null : ev.storySeenToday() ? null : this.sys.social.pendingChapter(this.map.id, minute, present);
+    const scene = festOnly ?? (pendCh ? undefined : ev.pendingScene(this.map.id, minute, present, weather));
     if (scene) {
       this.sys.events.markScene(scene.id);
+      if (scene.story) ev.markStoryDay();
       this.game.toast(scene.title);
       await this.runDialogue(scene.script);
       this.sys.updateQuests();
@@ -678,9 +699,10 @@ export class WorldScene implements Scene {
       this.hud.renderToolbar();
       return;
     }
-    const pend = this.sys.social.pendingChapter(this.map.id, this.session.clock.displayMinute);
+    const pend = pendCh;
     if (!pend) return;
     this.sys.social.markChapter(pend.chapter.id);
+    ev.markStoryDay();
     this.game.toast(`${pend.arc.title}: «${pend.chapter.title}»`);
     await this.runDialogue(pend.chapter.script);
     this.sys.updateQuests();
@@ -830,8 +852,42 @@ export class WorldScene implements Scene {
    */
   private isSeasonal(e: Entity): boolean {
     const assets = this.game.assets;
-    if (assets.frames(e.def.sprite).length !== 4) return false;
-    return !!assets.entry(e.def.sprite).seasonal || (e.def.tags ?? []).some((tg) => SEASONAL_TAGS.includes(tg));
+    const sp = this.spriteOf(e);
+    if (assets.frames(sp).length !== 4) return false;
+    return !!assets.entry(sp).seasonal || (e.def.tags ?? []).some((tg) => SEASONAL_TAGS.includes(tg));
+  }
+
+  /** Рисунок объекта: погашенный фасад, если он есть и загружен, иначе обычный. */
+  private spriteOf(e: Entity): string {
+    const f = this.game.content.lightGroups?.facades?.[e.def.id];
+    return f && this.game.assets.isFinal(f.unlit) ? f.unlit : e.def.sprite;
+  }
+
+  /** Патчи горящих стёкол поверх погашенных фасадов (не затемняются ночным тоном). */
+  private readonly emissive = new Container();
+  private facadePatches: { entity: string; group: LightGroupDef; asset: string; sprite: Sprite; level: number }[] = [];
+
+  private buildFacadePatches(): void {
+    for (const p of this.facadePatches) p.sprite.destroy();
+    this.facadePatches = [];
+    const lg = this.game.content.lightGroups;
+    if (!lg?.facades) return;
+    const assets = this.game.assets;
+    for (const e of this.entities.byMap(this.map.id)) {
+      const f = lg.facades[e.def.id];
+      if (!f || this.spriteOf(e) !== f.unlit) continue;
+      for (const patch of f.patches) {
+        const group = lg.groups.find((g) => g.id === patch.group && g.anchor === e.id && g.map === this.map.id);
+        if (!group || !assets.isFinal(patch.asset)) continue;
+        const entry = assets.entry(patch.asset);
+        const sp = new Sprite(assets.frames(patch.asset)[this.session.calendar.seasonIndex]);
+        sp.anchor.set(entry.anchor[0], entry.anchor[1]);
+        sp.position.set(Math.round(e.x), Math.round(e.y));
+        sp.alpha = 0;
+        this.emissive.addChild(sp);
+        this.facadePatches.push({ entity: e.id, group, asset: patch.asset, sprite: sp, level: -1 });
+      }
+    }
   }
 
   /** Смена сезона на открытой карте: перерисовать сезонные объекты, не пересоздавая их. */
@@ -840,16 +896,19 @@ export class WorldScene implements Scene {
     for (const e of this.entities.byMap(this.map.id)) {
       const v = this.entityViews.get(e.id);
       if (!v || v.destroyed || !this.isSeasonal(e)) continue;
-      const entry = this.game.assets.entry(e.def.sprite);
+      const sp = this.spriteOf(e);
+      const entry = this.game.assets.entry(sp);
       if (v.width !== entry.frameWidth || v.height !== entry.frameHeight) continue; // молодое дерево — свой кадр
-      v.texture = this.game.assets.frames(e.def.sprite)[i];
+      v.texture = this.game.assets.frames(sp)[i];
     }
+    for (const p of this.facadePatches) p.sprite.texture = this.game.assets.frames(p.asset)[i];
   }
 
   private createEntityView(e: Entity): Sprite {
     const assets = this.game.assets;
-    const entry = assets.entry(e.def.sprite);
-    const frames = assets.frames(e.def.sprite);
+    const spriteId = this.spriteOf(e);
+    const entry = assets.entry(spriteId);
+    const frames = assets.frames(spriteId);
     let frame = 0;
     const tags = e.def.tags ?? [];
     if (this.isSeasonal(e)) frame = this.session.calendar.seasonIndex;
@@ -1002,6 +1061,8 @@ export class WorldScene implements Scene {
     if (minute % 60 === 0) sys.evaluateUnlocks();
     void this.townTick(minute);
     this.hud.update(this.lighting.phaseAt(this.session.clock.displayMinute));
+    // Цель «Сейчас» зависит от времени (вечер → сон) и состояния грядок — обновлять по часам.
+    this.hud.refreshQuests();
   }
 
   /** Встречи жителей (этап 06.3): не останавливают время; герой видит их, если рядом. */
@@ -1732,6 +1793,9 @@ export class WorldScene implements Scene {
       s.clock.resume('dialogue');
       this.player.state.finish();
       this.modal = prevModal === 'transition' ? 'transition' : 'none';
+      // Диалог мог поставить флаги заданий (осмотр, сдача) — цель «Сейчас» сразу по ним.
+      this.sys.updateQuests();
+      this.hud.refreshQuests();
       this.hud.setVisible(true);
       this.touch.el.hidden = false;
       this.game.input.reset();
@@ -2188,6 +2252,13 @@ export class WorldScene implements Scene {
         eventOpen: (id: string) => open && f!.id === id,
         anyEvent: open,
       };
+      // Стёкла погашенных фасадов: плавно загораются и гаснут вместе со своей группой.
+      for (const p of this.facadePatches) {
+        const target = groupLevel(p.group.rule, world) > 0 ? 1 : 0;
+        p.level = p.level < 0 ? target : p.level + (target - p.level) * 0.08;
+        if (Math.abs(target - p.level) < 0.01) p.level = target;
+        p.sprite.alpha = p.level;
+      }
       const ents = this.entities.byMap(this.map.id).map((e) => ({ id: e.id, defId: e.def.id, x: e.x, y: e.y }));
       for (const r of resolveLights(lg, this.map.id, (id) => this.entities.get(id), ents, world))
         list.push({ id: r.id, x: r.x, y: r.y, asset: r.asset, radius: r.radius, color: r.color, when: 'night', on: r.level > 0, level: r.level });

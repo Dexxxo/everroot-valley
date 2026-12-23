@@ -195,7 +195,7 @@ export interface ChapterData {
   /** Когда глава становится доступной (сезон, день, прошлые главы, флаги, отношения). */
   availableWhen: Condition;
   /** Где и когда сцена запускается сама: карта и окно времени. */
-  trigger: { map: string; from?: string; to?: string };
+  trigger: { map: string; from?: string; to?: string; present?: { npc: string; nodes?: string[]; near?: number }[] };
   script: string;
 }
 
@@ -740,14 +740,17 @@ export class SocialSystem implements ScriptExtension {
   }
 
   /** Глава, которую пора показать на этой карте в это время. */
-  pendingChapter(mapId: string, minute: number): { arc: ArcData; chapter: ChapterData } | null {
+  pendingChapter(mapId: string, minute: number, present?: (req: { npc: string; nodes?: string[]; near?: number }) => boolean): { arc: ArcData; chapter: ChapterData } | null {
     const ctx = this.deps.scriptContext();
     for (const arc of this.config.arcs)
       for (const ch of arc.chapters) {
         if (this.chapterSeen(ch.id) || ch.trigger.map !== mapId) continue;
         if (ch.trigger.from && minute < hhmm(ch.trigger.from)) continue;
         if (ch.trigger.to && minute >= hhmm(ch.trigger.to)) continue;
-        if (evaluateCondition(ch.availableWhen, ctx)) return { arc, chapter: ch };
+        if (!evaluateCondition(ch.availableWhen, ctx)) continue;
+        // 0.7.1: глава с участием жителя ждёт, пока он действительно здесь.
+        if (ch.trigger.present?.length && !(present && ch.trigger.present.every((p) => present(p)))) continue;
+        return { arc, chapter: ch };
       }
     return null;
   }

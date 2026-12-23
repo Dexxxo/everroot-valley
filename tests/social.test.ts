@@ -205,7 +205,9 @@ describe('История Фариса и Селин', () => {
     const soc = s.systems.social;
     expect(soc.pendingChapter('map.settlement', 600)).toBeNull();
     at(s, 3);
-    expect(soc.pendingChapter('map.settlement', 600)?.chapter.id).toBe('fs.ch1');
+    // 0.7.1: глава ждёт, пока Селин действительно у мольберта
+    expect(soc.pendingChapter('map.settlement', 600, () => false)).toBeNull();
+    expect(soc.pendingChapter('map.settlement', 600, () => true)?.chapter.id).toBe('fs.ch1');
     expect(soc.pendingChapter('map.settlement', 1100)).toBeNull(); // вне окна времени
     expect(soc.pendingChapter('map.farm', 600)).toBeNull();
     soc.markChapter('fs.ch1');

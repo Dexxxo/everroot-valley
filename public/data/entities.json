@@ -294,7 +294,7 @@
           0,
           4
         ],
-        "script": "dialogue.settlement.empty_house"
+        "script": "dialogue.w1.door_a"
       },
       "tags": [
         "building",
@@ -314,7 +314,7 @@
       "interaction": {
         "prompt": "Осмотреть",
         "range": 20,
-        "script": "dialogue.settlement.empty_house_b",
+        "script": "dialogue.w1.door_b",
         "offset": [
           0,
           4

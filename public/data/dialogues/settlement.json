@@ -1815,6 +1815,80 @@
               "goto": "o_apology"
             },
             {
+              "text": "У вас была ко мне ещё просьба?",
+              "goto": "w1_offer",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "olden.walk.done"
+                  },
+                  {
+                    "minDay": 5
+                  },
+                  {
+                    "not": {
+                      "flag": "story.w1.registry.accepted"
+                    }
+                  },
+                  {
+                    "not": {
+                      "flag": "story.w1.registry.done"
+                    }
+                  }
+                ]
+              },
+              "_w1": true
+            },
+            {
+              "text": "Я осмотрел{g:|а} обе метки.",
+              "goto": "w1_return",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "story.w1.registry.house_a"
+                  },
+                  {
+                    "flag": "story.w1.registry.house_b"
+                  },
+                  {
+                    "not": {
+                      "flag": "story.w1.registry.done"
+                    }
+                  }
+                ]
+              },
+              "_w1": true
+            },
+            {
+              "text": "Где искать метки?",
+              "goto": "w1_pending",
+              "condition": {
+                "all": [
+                  {
+                    "flag": "story.w1.registry.accepted"
+                  },
+                  {
+                    "not": {
+                      "all": [
+                        {
+                          "flag": "story.w1.registry.house_a"
+                        },
+                        {
+                          "flag": "story.w1.registry.house_b"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "flag": "story.w1.registry.done"
+                    }
+                  }
+                ]
+              },
+              "_w1": true
+            },
+            {
               "text": "До свидания.",
               "goto": "o_bye"
             }
@@ -2083,6 +2157,304 @@
         {
           "op": "goto",
           "label": "o_menu"
+        },
+        {
+          "op": "label",
+          "name": "w1_offer",
+          "_w1": true
+        },
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "right",
+          "emotion": "thoughtful",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Вы уже обходили площадь. Теперь у меня просьба чуть страннее.",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "У двух пустующих домов ещё остались старые номерные метки. Я сверяю опись перед заселением. Посмотрите на обе с улицы. Внутрь заходить не нужно.",
+          "_w1": true
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Посмотрю и расскажу, что там.",
+              "goto": "w1o_accept",
+              "effects": [
+                {
+                  "set": "story.w1.registry.accepted",
+                  "value": true
+                },
+                {
+                  "memory": {
+                    "owner": "npc.village_head",
+                    "type": "player_promise",
+                    "summary": "Фермер согласился сверить старые отметки у двух пустующих домов.",
+                    "importance": 0.45,
+                    "valence": 0.35,
+                    "tags": [
+                      "promise",
+                      "town"
+                    ],
+                    "event": "dialogue.w1.registry_offer",
+                    "scope": "private",
+                    "source": "participant"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Сейчас другие дела. Вернусь к этому позже.",
+              "goto": "w1o_later"
+            }
+          ],
+          "_w1": true
+        },
+        {
+          "op": "label",
+          "name": "w1o_accept",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Хорошо. Не торопитесь. Запоминайте только то, что увидите сами.",
+          "_w1": true
+        },
+        {
+          "op": "end",
+          "_w1": true
+        },
+        {
+          "op": "label",
+          "name": "w1o_later",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Конечно. Когда освободитесь, подходите к доске.",
+          "_w1": true
+        },
+        {
+          "op": "end",
+          "_w1": true
+        },
+        {
+          "op": "label",
+          "name": "w1_return",
+          "_w1": true
+        },
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "right",
+          "emotion": "neutral",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Итак, какие номера?",
+          "_w1": true
+        },
+        {
+          "op": "narrate",
+          "text": "Ты сообщаешь, что на обеих метках указан один и тот же номер.",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Двенадцать… На обоих?",
+          "_w1": true
+        },
+        {
+          "op": "narrate",
+          "text": "Ольден перестаёт листать книгу. Несколько секунд он просто смотрит на строку.",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Я думал, неверной была карта. Но если метки сохранились, значит, не всё так просто.",
+          "emotion": "thoughtful",
+          "_w1": true
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Можно посмотреть старую опись?",
+              "goto": "w1r_curious",
+              "effects": [
+                {
+                  "set": "story.w1.registry.attitude",
+                  "value": "curious"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.village_head",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": 1
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Не будем делать выводов, пока ничего не знаем.",
+              "goto": "w1r_careful",
+              "effects": [
+                {
+                  "set": "story.w1.registry.attitude",
+                  "value": "careful"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.village_head",
+                    "to": "player",
+                    "stat": "trust",
+                    "delta": 2
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Похоже, у Эвервуда две двенадцатых истории.",
+              "goto": "w1r_joke",
+              "effects": [
+                {
+                  "set": "story.w1.registry.attitude",
+                  "value": "joke"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.village_head",
+                    "to": "player",
+                    "stat": "affection",
+                    "delta": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "_w1": true
+        },
+        {
+          "op": "label",
+          "name": "w1r_curious",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Когда сверю документы — покажу то, что можно показать. Пока там больше вопросов, чем ответов.",
+          "_w1": true
+        },
+        {
+          "op": "goto",
+          "label": "w1r_finish",
+          "_w1": true
+        },
+        {
+          "op": "label",
+          "name": "w1r_careful",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "На редкость верное замечание. Так и поступим.",
+          "_w1": true
+        },
+        {
+          "op": "goto",
+          "label": "w1r_finish",
+          "_w1": true
+        },
+        {
+          "op": "label",
+          "name": "w1r_joke",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "У города достаточно одной истории. Но шутка, пожалуй, удачная.",
+          "emotion": "happy",
+          "_w1": true
+        },
+        {
+          "op": "goto",
+          "label": "w1r_finish",
+          "_w1": true
+        },
+        {
+          "op": "label",
+          "name": "w1r_finish",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Спасибо. Прежде чем приглашать новых хозяев, мне нужно разобраться с прошлым этих домов.",
+          "_w1": true
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w1.registry.done",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "promise_kept",
+                "summary": "Фермер проверил обе метки и сообщил о совпадающем номере 12.",
+                "importance": 0.45,
+                "valence": 0.6,
+                "tags": [
+                  "promise",
+                  "town",
+                  "registry"
+                ],
+                "event": "dialogue.w1.registry_return",
+                "scope": "private",
+                "source": "participant"
+              }
+            }
+          ],
+          "_w1": true
+        },
+        {
+          "op": "end",
+          "_w1": true
+        },
+        {
+          "op": "label",
+          "name": "w1_pending",
+          "_w1": true
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Метки у пустующих домов — под табличками у дверей. Осмотрите обе, потом расскажете.",
+          "_w1": true
+        },
+        {
+          "op": "goto",
+          "label": "o_menu",
+          "_w1": true
         }
       ]
     },

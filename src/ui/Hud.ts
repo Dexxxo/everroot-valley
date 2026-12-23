@@ -4,6 +4,7 @@ import { t } from '../core/i18n';
 import type { LightingPhase } from '../data/types';
 import type { StatId } from '../systems/CharacterStats';
 import { evaluateQuest } from '../systems/QuestSystem';
+import { GOAL_ORDER, currentGoal } from '../systems/CurrentGoal';
 import { itemIcon } from './ItemGrid';
 import { h } from './dom';
 
@@ -210,21 +211,23 @@ export class Hud {
     }
     this.questEl.hidden = false;
     this.questEl.classList.toggle('collapsed', this.questCollapsed);
-    // P0: одна текущая цель. Свёрнутая панель — строка «Сейчас: …» из первого задания по
-    // порядку обучения; остальное — по раскрытию и в дневнике.
-    const ORDER = ['quest.first_field', 'quest.first_harvest', 'quest.first_sale', 'quest.settle_in'];
-    quests.sort((a, b) => {
-      const ia = ORDER.indexOf(a.id), ib = ORDER.indexOf(b.id);
-      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-    });
-    const firstOpen = (() => {
-      if (world.getFlag('supply.crate.pending')) return 'открой ящик с припасами у двери дома';
-      for (const q of quests) {
-        const o = evaluateQuest(q, (k) => world.getFlag(k), sys.check).objectives.find((x) => !x.done);
-        if (o) return `${o.text}${o.count ? ` (${o.count[0]}/${o.count[1]})` : ''}`;
-      }
-      return quests[0].title;
-    })();
+    // 0.7.1: одна текущая цель — из тех же заданий и флагов (src/systems/CurrentGoal.ts).
+    const session = this.game.session!;
+    const cells = sys.farming.cellsOn('map.farm').filter((c) => c.cell.crop);
+    const evalQ = (q: (typeof quests)[number]) => evaluateQuest(q, (k) => world.getFlag(k), sys.check).objectives.find((x) => !x.done);
+    const firstOpen =
+      currentGoal({
+        flag: (k) => world.getFlag(k),
+        active: quests,
+        openObjective: (q) => evalQ(q),
+        firstDay: session.calendar.totalDays === (this.game.content.index.newGame.calendar.day ?? 1) && session.calendar.year === 1 && session.calendar.season === this.game.content.index.newGame.calendar.season,
+        minute: session.clock.displayMinute,
+        unwateredCrops: cells.filter((c) => !c.cell.watered && !sys.farming.isRipe(c.cell.crop!)).length,
+        ripeCrops: cells.filter((c) => sys.farming.isRipe(c.cell.crop!)).length,
+        shippingPending: sys.shipping.lines().length,
+      }) ?? quests[0].title;
+    const rank = (id: string) => (GOAL_ORDER.includes(id) ? GOAL_ORDER.indexOf(id) : 99);
+    quests.sort((a, b) => rank(a.id) - rank(b.id));
     const toggle = h('button', {
       class: 'hud-quests-toggle',
       type: 'button',

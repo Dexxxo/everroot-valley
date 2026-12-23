@@ -45,6 +45,11 @@ export interface LightGroupsConfig {
   groups: LightGroupDef[];
   /** Свет у объектов по типу (уличные фонари и т. п.). */
   entityLights?: Record<string, { rule?: LightRule; sources: LightSourceDef[] }>;
+  /**
+   * Фасады с честным светом (docs/THOMAS_LIGHTING_ART.md): вместо нарисованного горящим атласа —
+   * погашенная база `unlit`, поверх неё патчи стёкол, которые включает группа света.
+   */
+  facades?: Record<string, { unlit: string; patches: { group: string; asset: string }[] }>;
 }
 
 export interface LightWorld {

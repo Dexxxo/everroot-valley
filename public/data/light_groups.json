@@ -285,5 +285,24 @@
         }
       ]
     }
+  },
+  "facades": {
+    "entity.house_thomas": {
+      "unlit": "building.house_thomas.unlit",
+      "patches": [
+        {
+          "group": "thomas.home",
+          "asset": "building.house_thomas.home_lit"
+        }
+      ]
+    },
+    "entity.house_village_a": {
+      "unlit": "building.house_village_a.unlit",
+      "patches": []
+    },
+    "entity.house_village_b": {
+      "unlit": "building.house_village_b.unlit",
+      "patches": []
+    }
   }
 }

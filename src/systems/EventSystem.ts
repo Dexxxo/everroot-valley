@@ -108,7 +108,20 @@ export interface EncounterData {
   to: string;
   availableWhen: unknown;
   script: string;
+  /**
+   * 0.7.1: жители, без которых встреча не начинается. Житель должен реально стоять на этой
+   * карте в одном из узлов (без телепорта), а при `near` — не дальше этого числа пикселей от
+   * героя, чтобы тот видел сцену.
+   */
+  present?: { npc: string; nodes?: string[]; near?: number }[];
+  /** В эту погоду встреча ждёт другого дня. */
+  noWeather?: string[];
+  /** Авторская сюжетная сцена: не больше одной такой (вместе с главами арок) за игровой день. */
+  story?: boolean;
 }
+
+/** Проверка присутствия жителя для встречи (даёт сцена: расписание, карта, позиция героя). */
+export type PresenceCheck = (req: { npc: string; nodes?: string[]; near?: number }) => boolean;
 
 export interface EventsConfig {
   version: number;
@@ -132,6 +145,8 @@ export interface EventsState {
   rewarded: string[];
   encounters: string[];
   lastTick: number;
+  /** День последней авторской сцены (глава арки или story-встреча): одна за день. */
+  storyDay?: number;
 }
 
 export interface EventDeps {
@@ -327,7 +342,17 @@ export class EventSystem implements ScriptExtension {
   }
 
   /** Сцена праздника или уникальная встреча, которая ждёт игрока здесь и сейчас. */
-  pendingScene(mapId: string, minute: number): { id: string; title: string; script: string } | undefined {
+  /** Сегодня авторская сцена уже была. */
+  storySeenToday(): boolean {
+    return this.state.storyDay === this.deps.calendar().totalDays;
+  }
+
+  /** Отметить, что сегодня уже была авторская сцена (глава арки или story-встреча). */
+  markStoryDay(): void {
+    this.state.storyDay = this.deps.calendar().totalDays;
+  }
+
+  pendingScene(mapId: string, minute: number, present?: PresenceCheck, weather?: string): { id: string; title: string; script: string; story?: boolean } | undefined {
     const f = this.today();
     if (f)
       for (const s of f.scenes ?? []) {
@@ -340,8 +365,11 @@ export class EventSystem implements ScriptExtension {
     for (const e of this.config.encounters) {
       if (this.state.encounters.includes(e.id) || e.map !== mapId) continue;
       if (minute < hhmm(e.from) || minute >= hhmm(e.to)) continue;
+      if (e.story && this.storySeenToday()) continue;
+      if (e.noWeather && weather && e.noWeather.includes(weather)) continue;
       if (!evaluateCondition(e.availableWhen as never, this.deps.scriptContext())) continue;
-      return { id: `enc:${e.id}`, title: e.title, script: e.script };
+      if (e.present?.length && !(present && e.present.every((p) => present(p)))) continue;
+      return { id: `enc:${e.id}`, title: e.title, script: e.script, story: e.story };
     }
     return undefined;
   }

@@ -8002,6 +8002,102 @@
       "seasonal": true,
       "priority": "P1",
       "stage": 7
+    },
+    {
+      "id": "building.house_thomas.unlit",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/house_thomas_unlit.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Дом Томаса с погашенными стёклами и фонарями, 4 сезона (база для живого света). docs/THOMAS_LIGHTING_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true,
+      "placeholder": {
+        "color": "#a0603a"
+      }
+    },
+    {
+      "id": "building.house_thomas.home_lit",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/house_thomas_home_lit.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Патч группы thomas.home: стёкла и фонари, прозрачный холст по кадру, 4 сезона. docs/THOMAS_LIGHTING_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true,
+      "placeholder": {
+        "color": "#a0603a"
+      }
+    },
+    {
+      "id": "building.house_village_a.unlit",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/house_village_a_unlit.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Пустующий дом A, тёмные окна, 4 сезона. docs/THOMAS_LIGHTING_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true,
+      "placeholder": {
+        "color": "#a0603a"
+      }
+    },
+    {
+      "id": "building.house_village_b.unlit",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/house_village_b_unlit.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Пустующий дом B, тёмные окна, 4 сезона. docs/THOMAS_LIGHTING_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true,
+      "placeholder": {
+        "color": "#a0603a"
+      }
     }
   ]
 }

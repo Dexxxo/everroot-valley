@@ -1178,6 +1178,134 @@
         "flag": "festival.spring_harvest.top3"
       },
       "script": "dialogue.encounter.thomas_ribbon"
+    },
+    {
+      "id": "enc.w1.first_sale",
+      "title": "Первая выручка",
+      "map": "map.shop",
+      "from": "09:00",
+      "to": "18:00",
+      "story": true,
+      "availableWhen": {
+        "all": [
+          {
+            "flag": "economy.sold_any"
+          },
+          {
+            "flag": "npc.thomas.met"
+          },
+          {
+            "flag": "npc.thomas.saw_harvest"
+          },
+          {
+            "not": {
+              "flag": "story.w1.sale.seen"
+            }
+          }
+        ]
+      },
+      "present": [
+        {
+          "npc": "npc.thomas",
+          "nodes": [
+            "counter"
+          ],
+          "near": 160
+        }
+      ],
+      "script": "dialogue.w1.first_sale"
+    },
+    {
+      "id": "enc.w1.selin_bench",
+      "title": "Старая скамейка",
+      "map": "map.settlement",
+      "from": "13:00",
+      "to": "18:00",
+      "story": true,
+      "availableWhen": {
+        "all": [
+          {
+            "minDay": 4
+          },
+          {
+            "flag": "olden.walk.done"
+          },
+          {
+            "flag": "npc.selin.met"
+          },
+          {
+            "chapter": "fs.ch1"
+          },
+          {
+            "not": {
+              "flag": "story.w1.bench.seen"
+            }
+          }
+        ]
+      },
+      "present": [
+        {
+          "npc": "npc.selin",
+          "nodes": [
+            "bench"
+          ],
+          "near": 120
+        }
+      ],
+      "noWeather": [
+        "rain",
+        "storm",
+        "snow"
+      ],
+      "script": "dialogue.w1.selin_bench"
+    },
+    {
+      "id": "enc.w1.plaza_evening",
+      "title": "Вечер на площади",
+      "map": "map.settlement",
+      "from": "18:05",
+      "to": "18:45",
+      "story": true,
+      "availableWhen": {
+        "all": [
+          {
+            "minDay": 4
+          },
+          {
+            "flag": "npc.thomas.met"
+          },
+          {
+            "flag": "npc.faris.met"
+          },
+          {
+            "not": {
+              "flag": "story.w1.evening.seen"
+            }
+          }
+        ]
+      },
+      "present": [
+        {
+          "npc": "npc.thomas",
+          "nodes": [
+            "plaza"
+          ],
+          "near": 170
+        },
+        {
+          "npc": "npc.faris",
+          "nodes": [
+            "square"
+          ],
+          "near": 170
+        }
+      ],
+      "noWeather": [
+        "rain",
+        "storm",
+        "snow"
+      ],
+      "script": "dialogue.w1.plaza_evening"
     }
   ]
 }

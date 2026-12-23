@@ -306,8 +306,8 @@ export class FarmActionController {
         h.soilChanged(c);
       }
     }
-    h.refreshHud();
     sys.updateQuests();
+    h.refreshHud();
   }
 
   /** Сбор урожая: вызывается взаимодействием с созревшим растением. */
@@ -343,8 +343,8 @@ export class FarmActionController {
           h.popItem(r.itemId, quality);
           h.sfx('sfx.harvest');
           h.soilChanged(cell);
-          h.refreshHud();
           sys.updateQuests();
+          h.refreshHud();
         },
       });
     } finally {

@@ -1,7 +1,7 @@
 {
   "name": "everroot-valley",
   "private": true,
-  "version": "0.7.0-alpha.10",
+  "version": "0.7.1",
   "type": "module",
   "description": "Everroot Valley — фермерская RPG с социальной симуляцией и сюжетными сценами",
   "scripts": {

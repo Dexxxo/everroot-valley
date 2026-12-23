@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 323 из 329.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
+**Готово файлов: 327 из 333.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -218,6 +218,10 @@
 | `building.townhall.seasonal` | everwood_townhall.png | `public/assets/buildings/seasonal/everwood_townhall.png` | 576×144 | PNG (nearest) | да | 4 | 144×144 | низ по центру (72, 144) | — | Ратуша и архив Ольдена, 4 сезона. Дверь по центру. Сезоны по горизонтали: весна, лето, осень, зима. | P1 | 7 | готово |
 | `building.house_village_a.seasonal` | house_village_a.png | `public/assets/buildings/seasonal/house_village_a.png` | 448×112 | PNG (nearest) | да | 4 | 112×112 | низ по центру (56, 112) | — | Пустующий дом A, 4 сезона. docs/EVERWOOD_VACANT_HOUSES_ART.md | P1 | 7 | готово |
 | `building.house_village_b.seasonal` | house_village_b.png | `public/assets/buildings/seasonal/house_village_b.png` | 448×112 | PNG (nearest) | да | 4 | 112×112 | низ по центру (56, 112) | — | Пустующий дом B, 4 сезона. | P1 | 7 | готово |
+| `building.house_thomas.unlit` | house_thomas_unlit.png | `public/assets/buildings/lighting/house_thomas_unlit.png` | 448×112 | PNG (nearest) | да | 4 | 112×112 | низ по центру (56, 112) | — | Дом Томаса с погашенными стёклами и фонарями, 4 сезона (база для живого света). docs/THOMAS_LIGHTING_ART.md | P1 | 7 | готово |
+| `building.house_thomas.home_lit` | house_thomas_home_lit.png | `public/assets/buildings/lighting/house_thomas_home_lit.png` | 448×112 | PNG (nearest) | да | 4 | 112×112 | низ по центру (56, 112) | — | Патч группы thomas.home: стёкла и фонари, прозрачный холст по кадру, 4 сезона. docs/THOMAS_LIGHTING_ART.md | P1 | 7 | готово |
+| `building.house_village_a.unlit` | house_village_a_unlit.png | `public/assets/buildings/lighting/house_village_a_unlit.png` | 448×112 | PNG (nearest) | да | 4 | 112×112 | низ по центру (56, 112) | — | Пустующий дом A, тёмные окна, 4 сезона. docs/THOMAS_LIGHTING_ART.md | P1 | 7 | готово |
+| `building.house_village_b.unlit` | house_village_b_unlit.png | `public/assets/buildings/lighting/house_village_b_unlit.png` | 448×112 | PNG (nearest) | да | 4 | 112×112 | низ по центру (56, 112) | — | Пустующий дом B, тёмные окна, 4 сезона. docs/THOMAS_LIGHTING_ART.md | P1 | 7 | готово |
 
 ## Растительность и природные объекты
 

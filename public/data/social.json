@@ -3117,7 +3117,16 @@
           "trigger": {
             "map": "map.settlement",
             "from": "09:30",
-            "to": "16:00"
+            "to": "16:00",
+            "present": [
+              {
+                "npc": "npc.selin",
+                "nodes": [
+                  "easel",
+                  "bench"
+                ]
+              }
+            ]
           },
           "script": "dialogue.fs.ch1",
           "summary": [

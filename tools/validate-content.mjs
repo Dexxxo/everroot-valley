@@ -224,6 +224,14 @@ if (index.stage7?.lightGroups) {
     for (const n of [...(g.rule.npcs ?? []), ...(g.rule.npc ? [g.rule.npc] : [])]) if (!npcIds.has(n)) err(`свет ${g.id}: житель ${n} не найден`);
     for (const src of g.sources) if (src.asset) needAsset(src.asset, `свет ${g.id}`);
   }
+  for (const [ent, f] of Object.entries(lg.facades ?? {})) {
+    if (!entityIds.has(ent)) err(`фасад: объект ${ent} не найден`);
+    needAsset(f.unlit, `фасад ${ent}`);
+    for (const p of f.patches) {
+      needAsset(p.asset, `фасад ${ent}`);
+      if (!lg.groups.some((g) => g.id === p.group)) err(`фасад ${ent}: нет группы света ${p.group}`);
+    }
+  }
   for (const [ent, d] of Object.entries(lg.entityLights ?? {})) {
     if (!entityIds.has(ent)) err(`свет: объект ${ent} не найден`);
     for (const src of d.sources) if (src.asset) needAsset(src.asset, `свет ${ent}`);
