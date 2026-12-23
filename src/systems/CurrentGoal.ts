@@ -58,10 +58,11 @@ export function currentGoal<Q extends QuestLike>(w: GoalWorld<Q>): string | null
     // Урожай уже в ящике продажи — не просить «продать» ещё раз, выручка придёт утром.
     if (q.id === 'quest.first_sale' && (w.shippingPending ?? 0) > 0) continue;
     const o = w.openObjective(q);
-    if (o) return fmt(o);
+    // Обустройство дома — не срочное дело: подсказка мягкая.
+    if (o) return q.id === 'quest.settle_in' ? `по желанию: ${fmt(o).toLowerCase()}` : fmt(o);
   }
   if (byId.has('quest.first_harvest') && !w.flag('farm.harvested_any')) return 'посевы политы — загляни в Эвервуд или займись фермой';
-  return sorted[0]?.title ?? null;
+  return sorted[0] ? sorted[0].title : 'свободный день: ферма, лес или город — как захочется';
 }
 
 const rank = (id: string) => {

@@ -83,6 +83,16 @@ describe('Первый день', () => {
     expect(goal(s, { firstDay: false, ripeCrops: 2 })).toMatch(/собери/);
   });
 
+  it('обустройство дома — мягкая подсказка «по желанию», когда срочного нет', () => {
+    const s = GameSession.newGame(content, profile);
+    takeSupplyCrate(s, content.index.newGame.supplyCrate!.items);
+    s.world.setFlag('house.entered', true);
+    for (const [k, v] of [['farm.tilled', 3], ['farm.planted', 3], ['farm.watered', 3], ['farm.harvested', 1], ['farm.harvested_any', true], ['economy.sold_any', true]] as const) s.world.setFlag(k, v);
+    s.systems.updateQuests();
+    s.systems.updateQuests();
+    expect(goal(s, { firstDay: false })).toMatch(/^по желанию: /);
+  });
+
   it('старое сохранение с 6/5/5 — задание засчитано, ничего не потеряно', () => {
     const s = GameSession.newGame(content, profile);
     s.world.setFlag('farm.tilled', 6);

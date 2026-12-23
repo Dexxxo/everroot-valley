@@ -2327,6 +2327,11 @@ export class WorldScene implements Scene {
     this.camera.follow(p.x, p.y - 12, frameDt);
     this.worldLayer.x = -this.camera.renderX * this.scale;
     this.worldLayer.y = -this.camera.renderY * this.scale;
+    // В строительстве панель снизу закрывает часть экрана — комнату поднимаем над ней.
+    if (this.modal === 'build') {
+      const bar = document.querySelector('.build-bar') as HTMLElement | null;
+      if (bar) this.worldLayer.y -= Math.round((bar.getBoundingClientRect().height / 2) * this.game.dpr);
+    }
 
     // Освещение по времени суток (интерьер днём немного темнее улицы).
     const c = this.lighting.colorAt(s.clock.exactMinute);

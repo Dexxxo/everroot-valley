@@ -105,6 +105,14 @@ export class NpcController {
         this.remove(def.id);
       } else if (actor) {
         actor.character.motor.collisions = collisions;
+        // Новый день или загрузка переставили жителя в расписании — фигура встаёт туда же,
+        // а не продолжает путь из вчерашней точки.
+        const m = actor.character.motor;
+        if (Math.hypot(m.x - s.x, m.y - s.y) > 48) {
+          m.teleport(s.x, s.y, s.facing);
+          actor.follower = null;
+          actor.stepNode = null;
+        }
       }
     }
   }
@@ -160,6 +168,9 @@ export class NpcController {
     this.time += dt;
     for (const a of [...this.actors.values()]) {
       const c = a.character;
+      // Житель уже не на этой карте (новый день, дверь) — его фигура не пишет позицию в расписание.
+      const own = this.scheduler.state(a.id);
+      if (!own || own.map !== mapId || own.hidden) continue;
       const step = this.scheduler.nextStep(a.id);
       c.intent = { x: 0, y: 0 };
       if (!a.talking && step && step.kind === 'walk' && step.target.map === mapId) {
