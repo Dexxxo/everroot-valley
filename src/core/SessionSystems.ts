@@ -481,7 +481,8 @@ export class SessionSystems {
     this.social.planTown();
     // Задания, открытия, почта.
     this.evaluateUnlocks();
-    this.settlement?.morning(this.session.calendar.totalDays);
+    const routeChanges = this.settlement?.morning(this.session.calendar.totalDays) ?? [];
+    events.push(...(this.settlement?.openedNotes(routeChanges) ?? []));
     const letters = [...this.deliverTools(), ...this.deliverMail()];
     this.updateQuests();
     return { endedDay: ended, sales, growth, seasonChanged, withered, weather, rained, letters, social, events };

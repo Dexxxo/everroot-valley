@@ -1299,6 +1299,30 @@
         "w": 32,
         "h": 7
       }
+    },
+    {
+      "id": "entity.route_gate_south_forest",
+      "name": "Калитка южной тропы",
+      "sprite": "decor.route_gate_forest",
+      "collider": {
+        "x": -16,
+        "y": -8,
+        "w": 32,
+        "h": 6
+      },
+      "tags": [
+        "decor",
+        "route"
+      ],
+      "interaction": {
+        "prompt": "Осмотреть",
+        "range": 22,
+        "offset": [
+          0,
+          -14
+        ],
+        "script": "dialogue.route.south_forest"
+      }
     }
   ]
 }

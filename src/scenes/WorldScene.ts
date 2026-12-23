@@ -346,6 +346,9 @@ export class WorldScene implements Scene {
     this.entityViews.clear();
     for (const o of objects) {
       if (this.session.world.getEntityOverride(String(o.id))?.removed) continue;
+      // Открытый путь: преграды больше нет.
+      const route = this.sys.settlement?.routeForBarrier(String(o.id));
+      if (route && this.sys.settlement!.routeOpen(route.id)) continue;
       const e = this.entities.spawn({ id: o.id, defId: o.entity, mapId, x: o.x, y: o.y });
       const box = worldCollider(e);
       if (box) this.collisions.addStatic(e.id, box);

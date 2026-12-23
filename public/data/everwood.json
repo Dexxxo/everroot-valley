@@ -1,16 +1,87 @@
 {
   "version": 1,
   "plots": [
-    { "id": "plot.thomas", "entity": "settlement:house_thomas", "map": "map.settlement", "stage": "OCCUPIED", "household": ["npc.thomas"] },
-    { "id": "plot.arden", "entity": "settlement:jeweler", "map": "map.settlement", "stage": "OCCUPIED", "household": ["npc.faris", "npc.selin"] },
-    { "id": "plot.townhall", "entity": "settlement:townhall", "map": "map.settlement", "stage": "OCCUPIED", "household": ["npc.village_head"], "note": "Жилое крыло ратуши — адрес Ольдена; интерьер появится вместе с графикой." },
-    { "id": "plot.house_a", "entity": "settlement:house_a", "map": "map.settlement", "stage": "VACANT_HERITAGE", "note": "Старый дом A; в ветке «студия» Селин работает здесь, но не живёт." },
-    { "id": "plot.house_b", "entity": "settlement:house_b", "map": "map.settlement", "stage": "VACANT_HERITAGE" }
+    {
+      "id": "plot.thomas",
+      "entity": "settlement:house_thomas",
+      "map": "map.settlement",
+      "stage": "OCCUPIED",
+      "household": [
+        "npc.thomas"
+      ]
+    },
+    {
+      "id": "plot.arden",
+      "entity": "settlement:jeweler",
+      "map": "map.settlement",
+      "stage": "OCCUPIED",
+      "household": [
+        "npc.faris",
+        "npc.selin"
+      ]
+    },
+    {
+      "id": "plot.townhall",
+      "entity": "settlement:townhall",
+      "map": "map.settlement",
+      "stage": "OCCUPIED",
+      "household": [
+        "npc.village_head"
+      ],
+      "note": "Жилое крыло ратуши — адрес Ольдена; интерьер появится вместе с графикой."
+    },
+    {
+      "id": "plot.house_a",
+      "entity": "settlement:house_a",
+      "map": "map.settlement",
+      "stage": "VACANT_HERITAGE",
+      "note": "Старый дом A; в ветке «студия» Селин работает здесь, но не живёт."
+    },
+    {
+      "id": "plot.house_b",
+      "entity": "settlement:house_b",
+      "map": "map.settlement",
+      "stage": "VACANT_HERITAGE"
+    }
   ],
   "routes": [
-    { "id": "route.east_road", "map": "map.settlement", "barrier": "settlement:route_east_sign", "state": "CLOSED_REPAIR", "reason": "Ремонт дороги и разметка новых участков." },
-    { "id": "route.south_bridge", "map": "map.settlement", "barrier": "settlement:route_south", "state": "CLOSED_REPAIR", "reason": "Опоры старого моста подмыло." },
-    { "id": "route.north_trail", "map": "map.settlement", "barrier": "settlement:route_north", "state": "CLOSED_SURVEY", "reason": "Лесная тропа не расчищена." }
+    {
+      "id": "route.east_road",
+      "map": "map.settlement",
+      "barrier": "settlement:route_east_sign",
+      "state": "CLOSED_REPAIR",
+      "reason": "Ремонт дороги и разметка новых участков."
+    },
+    {
+      "id": "route.south_bridge",
+      "map": "map.settlement",
+      "barrier": "settlement:route_south",
+      "state": "CLOSED_REPAIR",
+      "reason": "Опоры старого моста подмыло."
+    },
+    {
+      "id": "route.north_trail",
+      "map": "map.settlement",
+      "barrier": "settlement:route_north",
+      "state": "CLOSED_SURVEY",
+      "reason": "Лесная тропа не расчищена."
+    },
+    {
+      "id": "route.south_forest",
+      "map": "map.farm",
+      "barrier": "farm:route_south_forest",
+      "state": "CLOSED_SURVEY",
+      "reason": "Тропа в южный лес заросла.",
+      "opensWhen": {
+        "flag": "quest.done.quest.first_field"
+      },
+      "destination": {
+        "map": "map.south_forest",
+        "spawn": "spawn.from_farm",
+        "returnSpawn": "spawn.from_south_forest"
+      },
+      "openedText": "Тропа в южный лес расчищена — калитка у южной опушки фермы открыта"
+    }
   ],
   "arrivals": []
 }

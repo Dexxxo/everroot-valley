@@ -253,7 +253,17 @@ if (index.stage7?.everwood) {
     if (p.stage === 'OCCUPIED' && !(p.household ?? []).length) err(`${p.id}: заселённый участок без жителей`);
   }
   for (const r of ew.routes) {
-    if (!names.has(r.barrier)) err(`${r.id}: на карте нет преграды ${r.barrier}`);
+    const mapFile = index.maps[r.map];
+    const routeNames = mapFile ? new Set(JSON.parse(readFileSync(resolve(root, 'public/data', mapFile), 'utf8')).layers.filter((l) => l.type === 'objectgroup').flatMap((l) => l.objects.map((o) => o.name))) : new Set();
+    if (!routeNames.has(r.barrier)) err(`${r.id}: на карте ${r.map} нет преграды ${r.barrier}`);
+    if (r.destination) {
+      const destFile = index.maps[r.destination.map];
+      if (destFile) {
+        const dz = new Set(JSON.parse(readFileSync(resolve(root, 'public/data', destFile), 'utf8')).layers.filter((l) => l.type === 'objectgroup').flatMap((l) => l.objects.map((o) => o.name)));
+        if (!dz.has(r.destination.spawn)) err(`${r.id}: на карте назначения нет ${r.destination.spawn}`);
+        if (!routeNames.has(r.destination.returnSpawn)) err(`${r.id}: нет обратной точки ${r.destination.returnSpawn}`);
+      }
+    }
     if ((r.state === 'OPEN' || r.state === 'READY_TO_OPEN') && (!r.destination || !index.maps[r.destination.map])) err(`${r.id}: открыть можно только при готовой карте назначения`);
   }
   for (const a of ew.arrivals) {

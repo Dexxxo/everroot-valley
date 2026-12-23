@@ -39,6 +39,10 @@ export interface RouteDefinition {
   /** Куда ведёт путь, когда откроется (карта должна существовать). */
   destination?: { map: string; spawn: string; returnSpawn: string };
   reason: string;
+  /** Когда путь сам расчистят (утром): флаг и/или день. Без этого путь ждёт сюжета. */
+  opensWhen?: { flag?: string; minDay?: number };
+  /** Сообщение утром, когда путь открылся. */
+  openedText?: string;
 }
 
 /** Пакет прибытия: всё, что нужно, чтобы житель мог переехать. Без него переезда нет. */
@@ -113,7 +117,10 @@ export class SettlementSystem {
 
   private syncFlags(s = this.state()): void {
     for (const [id, p] of Object.entries(s.plots)) this.world.setFlag(`everwood.plot.${id}`, p.stage);
-    for (const [id, r] of Object.entries(s.routes)) this.world.setFlag(`everwood.route.${id}`, r);
+    for (const [id, r] of Object.entries(s.routes)) {
+      this.world.setFlag(`everwood.route.${id}`, r);
+      this.world.setFlag(`everwood.route.${id}.open`, r === 'OPEN');
+    }
   }
 
   plotStage(id: string): PlotStage | undefined {
@@ -122,6 +129,16 @@ export class SettlementSystem {
 
   routeState(id: string): RouteState | undefined {
     return this.state().routes[id];
+  }
+
+  /** Путь, который перекрывает этот объект карты. */
+  routeForBarrier(objectId: string): RouteDefinition | undefined {
+    return this.config.routes.find((r) => r.barrier === objectId);
+  }
+
+  /** Сообщения о путях, открывшихся этим утром (по списку изменений morning()). */
+  openedNotes(changes: string[]): string[] {
+    return this.config.routes.filter((r) => r.openedText && changes.includes(`${r.id}:OPEN`)).map((r) => r.openedText!);
   }
 
   /** Проходим ли путь (иначе преграда стоит). */
@@ -160,6 +177,12 @@ export class SettlementSystem {
       }
     }
     for (const r of this.config.routes) {
+      const closed = s.routes[r.id] === 'CLOSED_SURVEY' || s.routes[r.id] === 'CLOSED_REPAIR';
+      const w = r.opensWhen;
+      if (closed && w && (!w.flag || this.deps.flag(w.flag)) && (!w.minDay || today >= w.minDay)) {
+        s.routes[r.id] = 'READY_TO_OPEN';
+        changes.push(`${r.id}:READY_TO_OPEN`);
+      }
       if (s.routes[r.id] === 'READY_TO_OPEN' && r.destination && this.deps.mapReady(r.destination.map, r.destination.spawn)) {
         s.routes[r.id] = 'OPEN';
         changes.push(`${r.id}:OPEN`);

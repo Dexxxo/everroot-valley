@@ -722,7 +722,8 @@
     "rewardItem": "item.wood",
     "fallDurationMs": 700,
     "maps": [
-      "map.farm"
+      "map.farm",
+      "map.south_forest"
     ],
     "log": {
       "length": 26,
@@ -783,7 +784,8 @@
     "resources": {
       "atlas": "veg.rock_weed_lifecycle",
       "maps": [
-        "map.farm"
+        "map.farm",
+        "map.south_forest"
       ],
       "chipFrame": 11,
       "pickupFrames": {

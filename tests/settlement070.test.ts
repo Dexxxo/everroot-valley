@@ -38,6 +38,22 @@ describe('Эвервуд: участки и пути', () => {
     expect(s.systems.settlement!.routeOpen('route.south_bridge')).toBe(false);
   });
 
+  it('южный лес: калитка закрыта, пока не сделаны первые грядки; утром после этого путь открыт', async () => {
+    const s = GameSession.newGame(content, profile);
+    const st = s.systems.settlement!;
+    expect(st.routeOpen('route.south_forest')).toBe(false);
+    await s.systems.endDay('sleep');
+    expect(st.routeOpen('route.south_forest')).toBe(false);
+    s.world.setFlag('quest.done.quest.first_field', true);
+    const r = await s.systems.endDay('sleep');
+    expect(st.routeOpen('route.south_forest')).toBe(true);
+    expect(s.world.getFlag('everwood.route.route.south_forest.open')).toBe(true);
+    expect(r.events.some((e) => /южный лес/.test(e))).toBe(true);
+    expect(st.routeForBarrier('farm:route_south_forest')?.id).toBe('route.south_forest');
+    const back = reload(s);
+    expect(back.systems.settlement!.routeOpen('route.south_forest')).toBe(true);
+  });
+
   it('с готовым пакетом: по одной стадии за утро, с интервалами, только одна стройка', () => {
     const cfg: EverwoodConfig = {
       version: 1,
