@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "_doc": "docs/EVERWOOD_LIGHT_AND_TIME.md — первый срез: группы света по зданиям; координаты — от якоря здания (низ, центр).",
+  "groups": [
+    {
+      "id": "thomas.home",
+      "map": "map.settlement",
+      "anchor": "settlement:house_thomas",
+      "rule": {
+        "kind": "home",
+        "npcs": [
+          "npc.thomas"
+        ],
+        "until": "22:30"
+      },
+      "sources": [
+        {
+          "x": -21,
+          "y": -28,
+          "radius": 11,
+          "level": 0.5
+        },
+        {
+          "x": 20,
+          "y": -28,
+          "radius": 11,
+          "level": 0.5
+        },
+        {
+          "x": 0,
+          "y": -51,
+          "radius": 9,
+          "level": 0.4
+        },
+        {
+          "x": -21,
+          "y": 9,
+          "radius": 24,
+          "level": 0.6
+        },
+        {
+          "x": 20,
+          "y": 9,
+          "radius": 24,
+          "level": 0.6
+        }
+      ]
+    },
+    {
+      "id": "shop.vitrine",
+      "map": "map.settlement",
+      "anchor": "settlement:shop",
+      "rule": {
+        "kind": "shop",
+        "open": "09:00",
+        "close": "18:00"
+      },
+      "sources": [
+        {
+          "x": -23,
+          "y": -31,
+          "radius": 15,
+          "level": 0.5
+        },
+        {
+          "x": -23,
+          "y": 9,
+          "radius": 28,
+          "level": 0.7
+        },
+        {
+          "x": 11,
+          "y": -33,
+          "radius": 9,
+          "level": 0.4
+        }
+      ]
+    },
+    {
+      "id": "arden.vitrine",
+      "map": "map.settlement",
+      "anchor": "settlement:jeweler",
+      "rule": {
+        "kind": "shop",
+        "open": "08:00",
+        "close": "19:30",
+        "event": "exhibition.selin_summer"
+      },
+      "sources": [
+        {
+          "x": 9,
+          "y": -34,
+          "radius": 17,
+          "level": 0.5
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "radius": 30,
+          "level": 0.75
+        }
+      ]
+    },
+    {
+      "id": "arden.workshop",
+      "map": "map.settlement",
+      "anchor": "settlement:jeweler",
+      "rule": {
+        "kind": "work",
+        "npc": "npc.faris",
+        "nodes": [
+          "workshop"
+        ]
+      },
+      "sources": [
+        {
+          "x": 44,
+          "y": -39,
+          "radius": 10,
+          "level": 0.45
+        },
+        {
+          "x": 44,
+          "y": 9,
+          "radius": 20,
+          "level": 0.55
+        }
+      ]
+    },
+    {
+      "id": "arden.upper",
+      "map": "map.settlement",
+      "anchor": "settlement:jeweler",
+      "rule": {
+        "kind": "home",
+        "npcs": [
+          "npc.faris",
+          "npc.selin"
+        ],
+        "nodes": [
+          "home",
+          "studio_home"
+        ],
+        "until": "23:00"
+      },
+      "sources": [
+        {
+          "x": 7,
+          "y": -71,
+          "radius": 11,
+          "level": 0.45
+        },
+        {
+          "x": -35,
+          "y": -72,
+          "radius": 8,
+          "level": 0.35
+        },
+        {
+          "x": 43,
+          "y": -81,
+          "radius": 8,
+          "level": 0.35
+        }
+      ]
+    },
+    {
+      "id": "townhall.archive",
+      "map": "map.settlement",
+      "anchor": "settlement:townhall",
+      "rule": {
+        "kind": "work",
+        "npc": "npc.village_head",
+        "nodes": [
+          "office"
+        ]
+      },
+      "sources": [
+        {
+          "x": -37,
+          "y": -44,
+          "radius": 11,
+          "level": 0.45
+        },
+        {
+          "x": 37,
+          "y": -44,
+          "radius": 11,
+          "level": 0.45
+        },
+        {
+          "x": -37,
+          "y": 9,
+          "radius": 22,
+          "level": 0.5
+        },
+        {
+          "x": 37,
+          "y": 9,
+          "radius": 22,
+          "level": 0.5
+        }
+      ]
+    },
+    {
+      "id": "townhall.residence",
+      "map": "map.settlement",
+      "anchor": "settlement:townhall",
+      "rule": {
+        "kind": "home",
+        "npcs": [
+          "npc.village_head"
+        ],
+        "until": "22:00"
+      },
+      "sources": [
+        {
+          "x": -37,
+          "y": -44,
+          "radius": 11,
+          "level": 0.45
+        },
+        {
+          "x": -37,
+          "y": 9,
+          "radius": 22,
+          "level": 0.5
+        }
+      ]
+    },
+    {
+      "id": "townhall.porch",
+      "map": "map.settlement",
+      "anchor": "settlement:townhall",
+      "rule": {
+        "kind": "street"
+      },
+      "sources": [
+        {
+          "x": -21,
+          "y": -48,
+          "radius": 14,
+          "asset": "light.lantern",
+          "color": "#ffd58a",
+          "level": 0.6
+        },
+        {
+          "x": 21,
+          "y": -48,
+          "radius": 14,
+          "asset": "light.lantern",
+          "color": "#ffd58a",
+          "level": 0.6
+        },
+        {
+          "x": 0,
+          "y": 10,
+          "radius": 30,
+          "level": 0.55
+        }
+      ]
+    }
+  ],
+  "entityLights": {
+    "entity.garden_lantern": {
+      "rule": {
+        "kind": "street"
+      },
+      "sources": [
+        {
+          "x": 0,
+          "y": -38,
+          "radius": 16,
+          "asset": "light.lantern",
+          "color": "#ffd58a",
+          "level": 0.7
+        },
+        {
+          "x": 0,
+          "y": -2,
+          "radius": 34,
+          "asset": "light.lantern",
+          "color": "#ffc978",
+          "level": 0.55
+        }
+      ]
+    }
+  }
+}

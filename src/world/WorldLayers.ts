@@ -140,6 +140,8 @@ export interface LightSource {
   color: number;
   when: 'night' | 'day' | 'always';
   on: boolean;
+  /** Сила 0..1 (группы света города): множитель к обычной яркости. */
+  level?: number;
 }
 
 /**
@@ -169,7 +171,7 @@ export class LightLayer {
       sp.width = sp.height = s.radius * 2;
       sp.tint = s.color;
       const k = s.when === 'night' ? darkness : s.when === 'day' ? (1 - darkness) * 0.35 : Math.max(0.25, darkness);
-      sp.alpha = s.on ? Math.min(0.85, k * 0.9) : 0;
+      sp.alpha = s.on ? Math.min(0.85, k * 0.9) * Math.min(1.2, s.level ?? 1) : 0;
     }
     for (const [id, sp] of this.sprites) {
       if (!seen.has(id)) {

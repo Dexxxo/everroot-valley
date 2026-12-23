@@ -121,6 +121,7 @@
   },
   "stage7": {
     "everwood": "everwood.json",
-    "hobbies": "hobbies.json"
+    "hobbies": "hobbies.json",
+    "lightGroups": "light_groups.json"
   }
 }

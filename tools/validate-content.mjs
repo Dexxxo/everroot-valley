@@ -207,6 +207,28 @@ for (const shop of economy.shops) {
   if (shop.keeper && !npcs.some((n) => n.id === shop.keeper)) err(`${shop.id}: нет NPC ${shop.keeper}`);
 }
 // 07.0: участки, пути и пакеты прибытия Эвервуда.
+if (index.stage7?.lightGroups) {
+  const lg = data(index.stage7.lightGroups);
+  const npcIds = new Set(data('npcs.json').npcs.map((n) => n.id));
+  const mapObjects = (mapId) => {
+    const rel = index.maps[mapId];
+    if (!rel) return null;
+    const m = JSON.parse(readFileSync(resolve(root, 'public/data', rel), 'utf8'));
+    return new Set(m.layers.filter((l) => l.type === 'objectgroup').flatMap((l) => l.objects.map((o) => o.name)));
+  };
+  for (const g of lg.groups) {
+    const objs = mapObjects(g.map);
+    if (!objs) err(`свет ${g.id}: нет карты ${g.map}`);
+    else if (!objs.has(g.anchor)) err(`свет ${g.id}: на карте нет якоря ${g.anchor}`);
+    if (!['street', 'home', 'shop', 'work'].includes(g.rule.kind)) err(`свет ${g.id}: неизвестное правило ${g.rule.kind}`);
+    for (const n of [...(g.rule.npcs ?? []), ...(g.rule.npc ? [g.rule.npc] : [])]) if (!npcIds.has(n)) err(`свет ${g.id}: житель ${n} не найден`);
+    for (const src of g.sources) if (src.asset) needAsset(src.asset, `свет ${g.id}`);
+  }
+  for (const [ent, d] of Object.entries(lg.entityLights ?? {})) {
+    if (!entityIds.has(ent)) err(`свет: объект ${ent} не найден`);
+    for (const src of d.sources) if (src.asset) needAsset(src.asset, `свет ${ent}`);
+  }
+}
 if (index.stage7?.hobbies) {
   const STATES = ['UNKNOWN', 'DISCOVERED', 'INVITED', 'TRIED', 'AVAILABLE'];
   const residents = new Set(data('social.json').residents.map((r) => r.id));

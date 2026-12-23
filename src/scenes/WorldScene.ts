@@ -37,6 +37,7 @@ import type { Pickup } from '../systems/WorldObjectLifecycle';
 import { FurnitureLayer, FxLayer, LightLayer, RoomRenderer, mapLightSources, registerSoftPlaceholders, type LightSource } from '../world/WorldLayers';
 import { CutsceneScene } from './CutsceneScene';
 import { SUPPLY_CRATE_ID, SUPPLY_PENDING, takeSupplyCrate } from '../core/Session';
+import { resolveLights } from '../systems/LightGroups';
 import { MusicDirector, pickAmbience, type MusicContext } from '../systems/MusicDirector';
 
 export interface WorldSceneOptions {
@@ -2169,8 +2170,25 @@ export class WorldScene implements Scene {
     }
   }
 
-  private lightSources(): LightSource[] {
+  private lightSources(darkness: number): LightSource[] {
     const list = mapLightSources(this.map.lights);
+    const lg = this.game.content.lightGroups;
+    if (lg) {
+      const ev = this.sys.events;
+      const f = ev.today();
+      const open = !!f && f.map === this.map.id && ev.isOpen(f.id);
+      const world = {
+        minute: this.session.clock.displayMinute,
+        darkness,
+        // Узел жителя (дома, в мастерской за стеной) — у каждого свои имена узлов.
+        npcNode: (id: string) => this.sys.npcs.state(id)?.node,
+        eventOpen: (id: string) => open && f!.id === id,
+        anyEvent: open,
+      };
+      const ents = this.entities.byMap(this.map.id).map((e) => ({ id: e.id, defId: e.def.id, x: e.x, y: e.y }));
+      for (const r of resolveLights(lg, this.map.id, (id) => this.entities.get(id), ents, world))
+        list.push({ id: r.id, x: r.x, y: r.y, asset: r.asset, radius: r.radius, color: r.color, when: 'night', on: r.level > 0, level: r.level });
+    }
     const b = this.sys.building;
     for (const p of b.onMap(this.map.id)) {
       const light = b.definition(p.furnitureId)?.function?.light;
@@ -2217,7 +2235,7 @@ export class WorldScene implements Scene {
     this.tinted.tint = rgbToNumber({ r: c.r * k, g: c.g * k, b: c.b * k });
     // Свет из окон и фонарей заметен только в сумерках и ночью.
     const darkness = Math.max(0, Math.min(1, (1 - (c.r + c.g + c.b) / (3 * 255)) * 2 - 0.5));
-    this.lights.sync(this.lightSources(), darkness);
+    this.lights.sync(this.lightSources(darkness), darkness);
 
     // Частичное скрытие крупных объектов, закрывающих героя.
     for (const [id, view] of this.entityViews) {
