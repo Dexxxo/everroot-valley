@@ -59,12 +59,32 @@ export class AudioManager {
     this.applyVolumes();
   }
 
-  async playMusic(id: string | null, fadeMs = 1000): Promise<void> {
-    if (this.currentMusic?.id === id) return;
+  /** Последний запрос музыки: защищает от гонки двух асинхронных playMusic. */
+  private musicToken = 0;
+  /** Вызывается, когда трек без петли доиграл до конца (для пауз между треками). */
+  onMusicEnded: ((id: string) => void) | null = null;
+  /** Музыку сейчас ведёт сцена (VN-диалог), а не фоновый выбор по месту. */
+  sceneMusic = false;
+
+  /** Сейчас играет (или затухает к) этот трек. */
+  get musicId(): string | null {
+    return this.currentMusic?.id ?? null;
+  }
+
+  /** Есть ли трек в audio.json. */
+  hasTrack(id: string): boolean {
+    return this.tracks.has(id);
+  }
+
+  /** Включить музыку. Возвращает false, если трека или файла нет — тогда можно взять запасной. */
+  async playMusic(id: string | null, fadeMs = 1000): Promise<boolean> {
+    if (id && this.currentMusic?.id === id) return true;
+    const token = ++this.musicToken;
     this.stopMusic(fadeMs);
-    if (!id || !this.ctx) return;
+    if (!id || !this.ctx) return false;
     const buffer = await this.buffer(id);
-    if (!buffer || !this.ctx) return;
+    if (token !== this.musicToken) return false;
+    if (!buffer || !this.ctx) return false;
     const source = this.ctx.createBufferSource();
     const gain = this.ctx.createGain();
     source.buffer = buffer;
@@ -75,7 +95,86 @@ export class AudioManager {
     gain.gain.setValueAtTime(0, now);
     gain.gain.linearRampToValueAtTime(target, now + fadeMs / 1000);
     source.start();
-    this.currentMusic = { id, source, gain };
+    const entry = { id, source, gain };
+    this.currentMusic = entry;
+    source.onended = () => {
+      if (this.currentMusic !== entry) return;
+      this.currentMusic = null;
+      this.onMusicEnded?.(id);
+    };
+    return true;
+  }
+
+  /** Первый трек из списка, у которого есть файл (например, «зима в городе» → «город днём»). */
+  async playMusicFirst(ids: string[], fadeMs = 1000): Promise<string | null> {
+    if (this.currentMusic && ids.includes(this.currentMusic.id)) return this.currentMusic.id;
+    for (const id of ids) {
+      if (!this.tracks.has(id)) continue;
+      const before = this.musicToken;
+      if (await this.playMusic(id, fadeMs)) return id;
+      if (this.musicToken !== before + 1) return null; // пока грузили, попросили другое
+    }
+    return null;
+  }
+
+  // ---------- Эмбиент: несколько бесконечных слоёв (птицы, ветер, вода) ----------
+
+  private ambience = new Map<string, { id: string; source: AudioBufferSourceNode; gain: GainNode; level: number }>();
+
+  /** Слой эмбиента: id трека или null — выключить. level 0..1 умножается на громкость трека. */
+  async setAmbience(slot: string, id: string | null, level = 1, fadeMs = 1500): Promise<void> {
+    const cur = this.ambience.get(slot);
+    if (cur && cur.id === id) {
+      this.ambienceLevel(slot, level, fadeMs);
+      return;
+    }
+    if (cur && this.ctx) {
+      const now = this.ctx.currentTime;
+      cur.gain.gain.cancelScheduledValues(now);
+      cur.gain.gain.setValueAtTime(cur.gain.gain.value, now);
+      cur.gain.gain.linearRampToValueAtTime(0, now + fadeMs / 1000);
+      cur.source.stop(now + fadeMs / 1000 + 0.05);
+      this.ambience.delete(slot);
+    }
+    if (!id || !this.ctx) return;
+    const marker = { id, source: null as unknown as AudioBufferSourceNode, gain: null as unknown as GainNode, level };
+    this.ambience.set(slot, marker);
+    const buffer = await this.buffer(id);
+    if (this.ambience.get(slot) !== marker || !buffer || !this.ctx) {
+      if (this.ambience.get(slot) === marker) this.ambience.delete(slot);
+      return;
+    }
+    const source = this.ctx.createBufferSource();
+    const gain = this.ctx.createGain();
+    source.buffer = buffer;
+    source.loop = true;
+    source.connect(gain).connect(this.sfx);
+    const now = this.ctx.currentTime;
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime((this.tracks.get(id)?.volume ?? 1) * marker.level, now + fadeMs / 1000);
+    // Случайная точка старта — при каждом входе на карту эмбиент звучит по-новому.
+    source.start(0, Math.random() * buffer.duration);
+    marker.source = source;
+    marker.gain = gain;
+  }
+
+  /** Плавно поменять громкость слоя (вода ближе/дальше). */
+  ambienceLevel(slot: string, level: number, fadeMs = 400): void {
+    const cur = this.ambience.get(slot);
+    if (!cur) return;
+    cur.level = level;
+    if (!this.ctx || !cur.gain) return;
+    const now = this.ctx.currentTime;
+    cur.gain.gain.cancelScheduledValues(now);
+    cur.gain.gain.setValueAtTime(cur.gain.gain.value, now);
+    cur.gain.gain.linearRampToValueAtTime((this.tracks.get(cur.id)?.volume ?? 1) * level, now + fadeMs / 1000);
+  }
+
+  /** Что сейчас в слоях (для отладки и тестов). */
+  ambienceState(): Record<string, { id: string; level: number; playing: boolean }> {
+    const out: Record<string, { id: string; level: number; playing: boolean }> = {};
+    for (const [k, v] of this.ambience) out[k] = { id: v.id, level: v.level, playing: !!v.source };
+    return out;
   }
 
   stopMusic(fadeMs = 800): void {

@@ -7,7 +7,7 @@
       "kind": "music",
       "loop": true,
       "volume": 0.8,
-      "purpose": "Тема главного меню: тёплая, акустическая."
+      "purpose": "Главное меню"
     },
     {
       "id": "music.intro",
@@ -15,31 +15,227 @@
       "kind": "music",
       "loop": true,
       "volume": 0.8,
-      "purpose": "Вступительная сцена: прибытие в долину."
+      "purpose": "Вступление: повозка, приезд"
     },
     {
       "id": "music.farm_spring_day",
       "path": "audio/music/farm_spring_day.ogg",
       "kind": "music",
-      "loop": true,
+      "loop": false,
       "volume": 0.6,
-      "purpose": "Ферма весной днём."
+      "purpose": "Ферма, весна, день"
+    },
+    {
+      "id": "music.farm_summer_day",
+      "kind": "music",
+      "path": "audio/music/farm_summer_day.ogg",
+      "loop": false,
+      "volume": 0.6,
+      "purpose": "Ферма, лето, день"
+    },
+    {
+      "id": "music.farm_autumn_day",
+      "kind": "music",
+      "path": "audio/music/farm_autumn_day.ogg",
+      "loop": false,
+      "volume": 0.6,
+      "purpose": "Ферма, осень, день"
+    },
+    {
+      "id": "music.farm_winter_day",
+      "kind": "music",
+      "path": "audio/music/farm_winter_day.ogg",
+      "loop": false,
+      "volume": 0.6,
+      "purpose": "Ферма, зима, день"
+    },
+    {
+      "id": "music.farm_evening",
+      "kind": "music",
+      "path": "audio/music/farm_evening.ogg",
+      "loop": false,
+      "volume": 0.55,
+      "purpose": "Ферма, вечер"
     },
     {
       "id": "music.farm_night",
       "path": "audio/music/farm_night.ogg",
       "kind": "music",
-      "loop": true,
+      "loop": false,
+      "volume": 0.4,
+      "purpose": "Ферма и дом ночью, очень тихо"
+    },
+    {
+      "id": "music.town_day",
+      "kind": "music",
+      "path": "audio/music/town_day.ogg",
+      "loop": false,
+      "volume": 0.6,
+      "purpose": "Город днём"
+    },
+    {
+      "id": "music.town_day_winter",
+      "kind": "music",
+      "path": "audio/music/town_day_winter.ogg",
+      "loop": false,
+      "volume": 0.6,
+      "purpose": "Город зимой днём"
+    },
+    {
+      "id": "music.town_evening",
+      "kind": "music",
+      "path": "audio/music/town_evening.ogg",
+      "loop": false,
+      "volume": 0.55,
+      "purpose": "Город вечером"
+    },
+    {
+      "id": "music.town_rain",
+      "kind": "music",
+      "path": "audio/music/town_rain.ogg",
+      "loop": false,
+      "volume": 0.55,
+      "purpose": "Дождь: город и ферма"
+    },
+    {
+      "id": "music.home",
+      "kind": "music",
+      "path": "audio/music/home.ogg",
+      "loop": false,
       "volume": 0.5,
-      "purpose": "Ферма ночью."
+      "purpose": "Дом героя"
+    },
+    {
+      "id": "music.shop_thomas",
+      "kind": "music",
+      "path": "audio/music/shop_thomas.ogg",
+      "loop": false,
+      "volume": 0.55,
+      "purpose": "Лавка Томаса"
+    },
+    {
+      "id": "music.arden_house",
+      "kind": "music",
+      "path": "audio/music/arden_house.ogg",
+      "loop": false,
+      "volume": 0.5,
+      "purpose": "Дом Арденов"
+    },
+    {
+      "id": "music.townhall",
+      "kind": "music",
+      "path": "audio/music/townhall.ogg",
+      "loop": false,
+      "volume": 0.55,
+      "purpose": "Ратуша"
+    },
+    {
+      "id": "music.everwood_forest",
+      "kind": "music",
+      "path": "audio/music/everwood_forest.ogg",
+      "loop": false,
+      "volume": 0.55,
+      "purpose": "Лес Эвервуд"
+    },
+    {
+      "id": "music.ancient_magic",
+      "kind": "music",
+      "path": "audio/music/ancient_magic.ogg",
+      "loop": true,
+      "volume": 0.6,
+      "purpose": "Древняя магия, Ольден (сцены)"
+    },
+    {
+      "id": "music.festival_spring_harvest",
+      "kind": "music",
+      "path": "audio/music/festival_spring_harvest.ogg",
+      "loop": true,
+      "volume": 0.65,
+      "purpose": "Весенний фестиваль урожая"
+    },
+    {
+      "id": "music.festival_summer_lanterns",
+      "kind": "music",
+      "path": "audio/music/festival_summer_lanterns.ogg",
+      "loop": true,
+      "volume": 0.6,
+      "purpose": "Летний фестиваль фонарей"
+    },
+    {
+      "id": "music.exhibition_selin",
+      "kind": "music",
+      "path": "audio/music/exhibition_selin.ogg",
+      "loop": true,
+      "volume": 0.55,
+      "purpose": "Выставка Селин"
+    },
+    {
+      "id": "music.scene_warm",
+      "kind": "music",
+      "path": "audio/music/scene_warm.ogg",
+      "loop": true,
+      "volume": 0.55,
+      "purpose": "Сцена: тепло, дружба"
+    },
+    {
+      "id": "music.scene_sad",
+      "kind": "music",
+      "path": "audio/music/scene_sad.ogg",
+      "loop": true,
+      "volume": 0.55,
+      "purpose": "Сцена: грусть"
+    },
+    {
+      "id": "music.scene_funny",
+      "kind": "music",
+      "path": "audio/music/scene_funny.ogg",
+      "loop": true,
+      "volume": 0.55,
+      "purpose": "Сцена: смешно"
+    },
+    {
+      "id": "music.scene_tense",
+      "kind": "music",
+      "path": "audio/music/scene_tense.ogg",
+      "loop": true,
+      "volume": 0.55,
+      "purpose": "Сцена: напряжение"
     },
     {
       "id": "ambience.farm_day",
-      "path": "audio/ambience/farm_day_birds.ogg",
+      "path": "audio/ambience/farm_day_birds.mp3",
       "kind": "ambience",
       "loop": true,
+      "volume": 0.55,
+      "purpose": "Улица днём: ветер, птицы, листва",
+      "source": "Собрано из Chequered Ink 400 Sounds Pack / 96 Extra SFX (CC0)"
+    },
+    {
+      "id": "ambience.night_wind",
+      "kind": "ambience",
+      "path": "audio/ambience/night_wind.mp3",
+      "loop": true,
+      "volume": 0.45,
+      "purpose": "Улица ночью: тихий ветер",
+      "source": "Собрано из Chequered Ink 400 Sounds Pack / 96 Extra SFX (CC0)"
+    },
+    {
+      "id": "ambience.grey_wind",
+      "kind": "ambience",
+      "path": "audio/ambience/grey_wind.mp3",
+      "loop": true,
       "volume": 0.5,
-      "purpose": "Птицы, ветер в листве."
+      "purpose": "Дождь и зима: ветер, вороны вдали",
+      "source": "Собрано из Chequered Ink 400 Sounds Pack / 96 Extra SFX (CC0)"
+    },
+    {
+      "id": "ambience.river",
+      "kind": "ambience",
+      "path": "audio/ambience/river_water.mp3",
+      "loop": true,
+      "volume": 0.6,
+      "purpose": "Вода рядом: громкость по расстоянию",
+      "source": "Собрано из Chequered Ink 400 Sounds Pack / 96 Extra SFX (CC0)"
     },
     {
       "id": "sfx.ui_click",

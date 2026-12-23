@@ -229,6 +229,8 @@ export class VNPresenter implements ScriptPresenter {
   }
 
   music(asset: string | null, fade: number): void {
+    // Сцена со своей музыкой держит её до конца диалога (фоновая не перебивает).
+    this.game.audio.sceneMusic = asset !== null;
     void this.game.audio.playMusic(asset, fade);
   }
 

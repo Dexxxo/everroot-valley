@@ -36,6 +36,7 @@ import { WorldObjectView } from '../world/WorldObjectView';
 import type { Pickup } from '../systems/WorldObjectLifecycle';
 import { FurnitureLayer, FxLayer, LightLayer, RoomRenderer, mapLightSources, registerSoftPlaceholders, type LightSource } from '../world/WorldLayers';
 import { CutsceneScene } from './CutsceneScene';
+import { MusicDirector, pickAmbience, type MusicContext } from '../systems/MusicDirector';
 
 export interface WorldSceneOptions {
   /** Сохранить игру сразу после входа (новая игра после вступления). */
@@ -125,6 +126,8 @@ export class WorldScene implements Scene {
   private waterTiles: Point[] = [];
   private treeTops: Point[] = [];
   private ambientTimer = 0;
+  private musicTimer = 0;
+  private music!: MusicDirector;
   private lastTouchLabel = '';
 
   private readonly onKey = (e: KeyboardEvent) => {
@@ -265,6 +268,9 @@ export class WorldScene implements Scene {
     this.game.app.canvas.removeEventListener('contextmenu', this.onContextMenu);
     this.session.clock.listener = {};
     this.sys.onNotify = () => {};
+    this.game.audio.onMusicEnded = null;
+    void this.game.audio.setAmbience('base', null);
+    void this.game.audio.setAmbience('water', null);
     this.sys.reservations.clear();
     this.closeModal?.();
     this.build?.exit();
@@ -359,7 +365,12 @@ export class WorldScene implements Scene {
     this.camera.smoothing = game.content.character.camera.smoothing;
     this.resize(game.deviceWidth, game.deviceHeight);
     this.updateMinimap();
-    void game.audio.playMusic(map.music ?? null);
+    if (!this.music) {
+      this.music = new MusicDirector(game.audio);
+      game.audio.sceneMusic = false;
+      game.audio.onMusicEnded = () => this.music.ended();
+    }
+    this.updateMusic(0, true);
   }
 
   // ---------- Этап 03: огород, жители, торговля ----------
@@ -902,6 +913,11 @@ export class WorldScene implements Scene {
     const input = this.game.input;
     this.time += dt;
     this.fx.update(dt);
+    this.musicTimer += dt;
+    if (this.musicTimer >= 1 && this.map) {
+      this.updateMusic(this.musicTimer);
+      this.musicTimer = 0;
+    }
     if (this.map && this.tileSeason && this.tileSeason !== s.calendar.season) void this.refreshSeasonTiles();
 
     if (this.modal === 'none') {
@@ -1692,6 +1708,10 @@ export class WorldScene implements Scene {
     } catch (err) {
       console.error(`[World] ошибка диалога ${scriptId}`, err);
     } finally {
+      if (this.game.audio.sceneMusic) {
+        this.game.audio.sceneMusic = false;
+        this.updateMusic(0, true);
+      }
       s.clock.resume('dialogue');
       this.player.state.finish();
       this.modal = prevModal === 'transition' ? 'transition' : 'none';
@@ -2055,6 +2075,43 @@ export class WorldScene implements Scene {
     const req = this.env.footstep(this.surfaceUnder(m.x, m.y - 2), m.x, m.y, this.time * 1000);
     if (req.sound) void this.game.audio.playSfx(req.sound);
     if (req.particle) this.fx.spawn(req.particle, m.x + (Math.random() - 0.5) * 6, m.y - 1, { life: 0.4, vy: -6, z: m.y - 0.5 });
+  }
+
+  /** Что звучит здесь и сейчас (ТЗ: docs/MUSIC_BRIEF.md). */
+  musicContext(): MusicContext {
+    const s = this.session;
+    const ev = this.sys.events;
+    const f = ev.today();
+    const festival = f && f.map === this.map.id && ev.isOpen(f.id) ? f.id : null;
+    return {
+      mapId: this.map.id,
+      season: s.calendar.season as MusicContext['season'],
+      minute: s.clock.displayMinute,
+      weather: this.sys.weather.forecast(s.calendar.totalDays, s.calendar.season),
+      festival,
+      indoor: !!this.map.indoor,
+    };
+  }
+
+  private updateMusic(dt: number, force = false): void {
+    const audio = this.game.audio;
+    const c = this.musicContext();
+    if (!audio.sceneMusic) {
+      if (this.map.music && force) void audio.playMusicFirst([this.map.music]);
+      else if (!this.map.music) this.music.update(dt, c, force);
+    }
+    const amb = pickAmbience(c);
+    void audio.setAmbience('base', amb.base);
+    // Вода: громче у реки, тише вдали (по ближайшей клетке воды).
+    let level = 0;
+    if (amb.water && this.waterTiles.length) {
+      const m = this.player.motor;
+      let d2 = Infinity;
+      for (const w of this.waterTiles) d2 = Math.min(d2, (w.x - m.x) ** 2 + (w.y - m.y) ** 2);
+      level = Math.max(0, 1 - Math.sqrt(d2) / 180);
+    }
+    if (level > 0.02) void audio.setAmbience('water', 'ambience.river', level, force ? 800 : 900);
+    else void audio.setAmbience('water', null, 0, 1200);
   }
 
   private updateAmbient(dt: number): void {
