@@ -40,16 +40,20 @@ function makeMap({ id, name, W, H, tileset, props = [], layers }) {
 const tileLayer = (name, data, W, H) => ({ name, type: 'tilelayer', x: 0, y: 0, width: W, height: H, opacity: 1, visible: true, data: data.map((t) => (t < 0 ? 0 : t + 1)) });
 const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: 1, visible: true, objects });
 
-// ---------------- Эвервуд ----------------
+// ---------------- Эвервуд (07.0: квартал 64×44) ----------------
+// Раскладка по мастер-плану EVERWOOD_TOWN_AND_STORY_PLAN.md: западный вход с фермы, главная
+// улица (ряды 20–23), четыре северных двора (Томас, лавка, Ардены, ратуша), площадь с фонтаном,
+// два пустующих двора на юге, набережная с закрытым мостом, закрытые восточная дорога и
+// северная лесная тропа. Все прежние ID объектов и зон сохранены; точки жителей и праздников
+// перенесены таблицей (docs/EVERWOOD_070_MIGRATION.md).
 {
-  const W = 48;
-  const H = 30;
-  const rnd = mulberry32(20261222);
+  const W = 64;
+  const H = 44;
   const ground = new Array(W * H).fill(FT.grass_a);
   const detail = new Array(W * H).fill(-1);
+  const paths = new Array(W * H).fill(-1);
   const set = (a, x, y, t) => x >= 0 && y >= 0 && x < W && y < H && (a[y * W + x] = t);
   const get = (a, x, y) => a[y * W + x];
-  // Этап 05.2: трава пятнами (плавный шум) — rnd() расходуется как раньше, объекты на местах.
   const hash2 = (x, y, salt) => {
     let h = (x * 374761393 + y * 668265263 + salt * 2246822519) | 0;
     h = Math.imul(h ^ (h >>> 13), 1274126177);
@@ -64,77 +68,175 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
     const top = a + (b - a) * sm(fx), bot = c + (d - c) * sm(fx);
     return top + (bot - top) * sm(fy);
   };
-  for (let i = 0; i < W * H; i++) {
-    const r = rnd();
-    const x = i % W, y = Math.floor(i / W);
-    const n = noise2(x, y, 6, 5) * 0.8 + (r - 0.5) * 0.15;
-    ground[i] = n < 0.5 ? FT.grass_a : n < 0.68 ? FT.grass_b : FT.grass_c;
-  }
-  // Лес по краям (проходы: запад к ферме).
+  // Трава пятнами.
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
-      const edge = y < 3 || y >= H - 2 || x >= W - 2 || (x < 2 && (y < 19 || y > 24));
-      if (edge) set(detail, x, y, y === 3 || y === H - 3 || x === W - 3 || x === 2 ? FT.forest_edge : FT.forest_dense);
+      const n = noise2(x, y, 6, 5) * 0.85 + (hash2(x, y, 9) - 0.5) * 0.15;
+      set(ground, x, y, n < 0.5 ? FT.grass_a : n < 0.68 ? FT.grass_b : FT.grass_c);
     }
-  // Дорога от фермы.
-  for (let x = 0; x < 16; x++) for (const y of [21, 22]) set(ground, x, y, FT.dirt_road);
-  for (let x = 0; x < 16; x++) for (const y of [20, 23]) set(ground, x, y, FT.path_edge_grass);
-  // Площадь из камня.
-  for (let y = 16; y <= 24; y++) for (let x = 16; x <= 38; x++) set(ground, x, y, hash2(x, y, 41) < 0.62 ? FT.stone_path_a : FT.stone_path_b);
-  // Дорожки к домам.
-  for (let y = 13; y <= 16; y++) for (const x of [9, 10]) set(ground, x, y, FT.stone_path_a);
-  for (let x = 10; x <= 16; x++) for (const y of [16]) set(ground, x, y, FT.stone_path_b);
-  for (let y = 24; y <= 27; y++) for (const x of [25, 26]) set(ground, x, y, FT.stone_path_a);
-  // Цветы и клевер.
-  for (let i = 0; i < 70; i++) {
-    const x = 3 + Math.floor(rnd() * (W - 6));
-    const y = 4 + Math.floor(rnd() * (H - 7));
-    if (get(detail, x, y) >= 0 || ![FT.grass_a, FT.grass_b, FT.grass_c].includes(get(ground, x, y))) continue;
-    // Прозрачные цветы — в слой декораций поверх травы (раньше заменяли траву: чёрные квадраты).
-    set(detail, x, y, [FT.flowers_yellow, FT.flowers_white, FT.flowers_pink, FT.flowers_blue, FT.clover][Math.floor(rnd() * 5)]);
+  // Река на юге: песок, мелководье, глубина. Камыши и кувшинки — накладкой поверх воды.
+  const RIVER = 40;
+  for (let x = 0; x < W; x++) {
+    set(ground, x, RIVER, FT.shore_sand);
+    set(ground, x, RIVER + 1, FT.water_shallow);
+    for (let y = RIVER + 2; y < H; y++) set(ground, x, y, FT.water_deep);
   }
+  // Лес по краям: север, запад, восток (проходы: запад — ферма, восток — дорога, север — тропа).
+  const NPATH = [30, 31];
+  for (let y = 0; y < RIVER; y++)
+    for (let x = 0; x < W; x++) {
+      const north = y < 3 && !NPATH.includes(x);
+      const west = x < 2 && (y < 19 || y > 24);
+      const east = x >= W - 2 && (y < 19 || y > 24);
+      if (north || west || east) set(detail, x, y, (y === 2 && north) || (x === 1 && west) || (x === W - 2 && east) ? FT.forest_edge : FT.forest_dense);
+    }
+  // Главная улица: камень по всей длине, грунтовая дорога за городом (запад — к ферме, восток — закрыта).
+  const pathCells = new Set();
+  const stone = (x, y) => pathCells.add(`${x},${y}`);
+  for (let x = 0; x < W; x++)
+    for (let y = 20; y <= 23; y++) {
+      if (x < 3 || x >= W - 3) set(ground, x, y, FT.dirt_road);
+      else stone(x, y);
+    }
+  // Площадь 21×13 с круглым газоном вокруг фонтана (не пустое каменное поле): цветы по
+  // кругу, дорожки к фонтану с четырёх сторон.
+  const ring = new Set();
+  for (let y = 24; y <= 36; y++)
+    for (let x = 22; x <= 42; x++) {
+      const dx = (x - 32.5) / 6.2, dy = (y - 30.5) / 4.2;
+      const inRing = dx * dx + dy * dy <= 1 && !(x === 32 || x === 33) && !(y === 30 || y === 31);
+      if (inRing) ring.add(`${x},${y}`);
+      else stone(x, y);
+    }
+  // Дорожки к дверям северных домов (крыльцо).
+  const porch = (cx, w = 2) => {
+    for (let y = 18; y <= 19; y++) for (let x = cx; x < cx + w; x++) stone(x, y);
+  };
+  porch(8); // Томас (дверь x=144)
+  porch(24); // лавка (дверь x=395)
+  porch(36); // Ардены (дверь x=589)
+  porch(53); // ратуша (дверь x=864)
+  // Северная лесная тропа (закрыта калиткой у опушки).
+  for (let y = 3; y <= 19; y++) for (const x of NPATH) set(ground, x, y, FT.dirt_road);
+  for (let y = 0; y < 3; y++) for (const x of NPATH) set(ground, x, y, FT.dirt_road);
+  // Двор A: от улицы вдоль западной стены дома к крыльцу.
+  for (let y = 24; y <= 34; y++) for (const x of [6, 7]) stone(x, y);
+  for (let x = 6; x <= 12; x++) for (const y of [34, 35]) stone(x, y);
+  // Двор B: от улицы вдоль восточной стены к крыльцу.
+  for (let y = 24; y <= 34; y++) for (const x of [57, 58]) stone(x, y);
+  for (let x = 52; x <= 58; x++) for (const y of [34, 35]) stone(x, y);
+  // К мосту: от площади до берега; мост — по воде до края карты.
+  for (let y = 37; y <= RIVER; y++) for (const x of [32, 33]) stone(x, y);
+  for (let y = RIVER + 1; y < H; y++) for (const x of [32, 33]) set(ground, x, y, FT.wooden_bridge);
+  // Каменные дорожки — автотайлы поверх травы (маска N=1, E=2, S=4, W=8).
+  for (const key of pathCells) {
+    const [x, y] = key.split(',').map(Number);
+    const m = (pathCells.has(`${x},${y - 1}`) ? 1 : 0) | (pathCells.has(`${x + 1},${y}`) ? 2 : 0) | (pathCells.has(`${x},${y + 1}`) ? 4 : 0) | (pathCells.has(`${x - 1},${y}`) ? 8 : 0);
+    set(paths, x, y, FT[`stone_path_edge_${m}`]);
+  }
+  // Восточная дорога закрыта: поперёк — забор из сезонного тайлсета (видимая граница = коллизия).
+  for (let y = 19; y <= 24; y++) set(detail, W - 3, y, y === 19 || y === 24 ? FT.fence_post : FT.fence_v);
+  // Камыши и кувшинки у берега, галька на песке.
+  for (let x = 1; x < W - 1; x++) {
+    if ([31, 32, 33, 34].includes(x)) continue;
+    const r = hash2(x, RIVER, 77);
+    if (r < 0.22) set(detail, x, RIVER + 1, FT.reeds);
+    else if (r < 0.32) set(detail, x, RIVER + 2, FT.lily_pads);
+    if (hash2(x, RIVER, 78) < 0.18) set(detail, x, RIVER, FT.pebbles);
+  }
+  // Газон площади: клевер и цветы гуще, чем на лугу, но не сплошь.
+  for (const key of ring) {
+    const [x, y] = key.split(',').map(Number);
+    const r = hash2(x, y, 55);
+    if (r < 0.75) set(detail, x, y, [FT.flowers_pink, FT.flowers_white, FT.flowers_yellow, FT.clover, FT.flowers_blue][Math.floor(hash2(x, y, 56) * 5)]);
+  }
+  // Цветы — только на свободной траве, прозрачные тайлы поверх непрозрачного грунта.
+  const busy = (x, y) => pathCells.has(`${x},${y}`) || get(detail, x, y) >= 0 || ![FT.grass_a, FT.grass_b, FT.grass_c].includes(get(ground, x, y));
+  for (let y = 3; y < RIVER; y++)
+    for (let x = 2; x < W - 2; x++) {
+      if (busy(x, y) || (y >= 18 && y <= 24)) continue;
+      const r = hash2(x, y, 31);
+      if (r < 0.045) set(detail, x, y, [FT.flowers_yellow, FT.flowers_white, FT.flowers_pink, FT.flowers_blue, FT.clover][Math.floor(hash2(x, y, 32) * 5)]);
+    }
 
   let oid = 1;
   const point = (name, entity, x, y) => ({ id: oid++, name, type: entity, x, y, width: 0, height: 0, point: true, rotation: 0, visible: true, properties: [prop('entity', entity)] });
   const zone = (name, type, x, y, w, h, props = {}) => ({ id: oid++, name, type, x, y, width: w, height: h, rotation: 0, visible: true, properties: Object.entries(props).map(([k, v]) => prop(k, v)) });
 
+  const STREET_N = 296; // нижний край северных домов (крыльцо над улицей)
   const objects = [
-    point('settlement:shop', 'entity.shop_seeds', 22 * TS, 16 * TS),
-    point('settlement:house_thomas', 'entity.house_thomas', 34 * TS, 15 * TS),
-    point('settlement:house_a', 'entity.house_village_a', 10 * TS, 13 * TS),
-    point('settlement:house_b', 'entity.house_village_b', 26 * TS, 28 * TS - 8),
-    point('settlement:sign_farm', 'entity.signpost_farm', 4 * TS, 19 * TS + 8),
-    // Этап 04.2: мастерская Фариса и мольберт Селин.
-    point('settlement:jeweler', 'entity.jeweler_workshop', 42 * TS, 16 * TS),
-    point('settlement:easel', 'entity.easel', 18 * TS + 8, 19 * TS + 12),
-    // Этап 05: садовый комплект ChatGPT на площади (фонтан, скамейки у мест обеда, фонари).
-    point('settlement:fountain', 'entity.garden_fountain', 20 * TS, 25 * TS),
-    point('settlement:bench_a', 'entity.garden_bench', 25 * TS, 21 * TS + 12),
-    point('settlement:lantern_w', 'entity.garden_lantern', 17 * TS, 18 * TS + 8),
-    point('settlement:lantern_e', 'entity.garden_lantern', 35 * TS, 18 * TS + 12),
+    // Северный ряд — прежние ID.
+    point('settlement:house_thomas', 'entity.house_thomas', 144, STREET_N),
+    point('settlement:shop', 'entity.shop_seeds', 384, STREET_N),
+    point('settlement:jeweler', 'entity.jeweler_workshop', 624, STREET_N),
+    point('settlement:townhall', 'entity.townhall', 864, STREET_N),
+    // Южные пустующие дома.
+    point('settlement:house_a', 'entity.house_village_a', 176, 528),
+    point('settlement:house_b', 'entity.house_village_b', 848, 528),
+    // Вход с фермы.
+    point('settlement:sign_farm', 'entity.signpost_farm', 56, 312),
+    point('settlement:wayfinder', 'entity.town_wayfinder', 344, 400),
+    // Площадь.
+    point('settlement:fountain', 'entity.garden_fountain', 520, 508),
+    point('settlement:easel', 'entity.easel', 424, 452),
+    point('settlement:bench_a', 'entity.garden_bench', 440, 548),
+    point('settlement:plaza_bed_w', 'entity.garden_flowerbed', 456, 462),
+    point('settlement:plaza_bed_e', 'entity.garden_flowerbed', 584, 462),
+    point('settlement:bench_b', 'entity.garden_bench', 600, 548),
+    point('settlement:lantern_w', 'entity.garden_lantern', 340, 598),
+    point('settlement:lantern_e', 'entity.garden_lantern', 700, 598),
+    point('settlement:lantern_n', 'entity.garden_lantern', 264, 318),
+    point('settlement:lantern_ne', 'entity.garden_lantern', 760, 318),
+    point('settlement:notice_board', 'entity.town_notice_board', 712, 404),
+    point('settlement:planter_a', 'entity.town_stone_planter', 336, 436),
+    point('settlement:planter_b', 'entity.town_stone_planter', 704, 436),
+    // Дворы: Томас — рассада и ящики; Ардены — столик Селин; ратуша — клумба.
+    point('settlement:thomas_bench', 'entity.yard_thomas_potting_bench', 232, 300),
+    point('settlement:seed_crates', 'entity.town_seed_crates', 296, 304),
+    point('settlement:selin_table', 'entity.yard_selin_artist_table', 728, 304),
+    point('settlement:civic_bed', 'entity.yard_civic_flowerbed', 944, 300),
+    point('settlement:arch', 'entity.town_stone_arch', 288, 470),
+    point('settlement:hedge_a1', 'entity.town_hedge_border', 248, 420),
+    point('settlement:hedge_a2', 'entity.town_hedge_border', 296, 420),
+    point('settlement:hedge_b1', 'entity.town_hedge_border', 760, 432),
+    point('settlement:fence_a', 'entity.yard_fence_panel', 248, 560),
+    point('settlement:fence_b', 'entity.yard_fence_panel', 776, 560),
+    point('settlement:flowerbed_a', 'entity.garden_flowerbed', 256, 610),
+    point('settlement:flowerbed_b', 'entity.garden_flowerbed', 768, 610),
+    // Закрытые пути: видимые преграды с осмотром.
+    point('settlement:route_north', 'entity.route_gate_forest', 496, 56),
+    point('settlement:route_south', 'entity.route_barrier_road', 528, 664),
+    point('settlement:route_east_sign', 'entity.route_sign_east', 936, 316),
+    point('settlement:route_south_sign', 'entity.route_sign_south', 568, 648),
+    point('settlement:river_bench', 'entity.garden_bench', 440, 636),
   ];
-  const trees = [[6, 6], [14, 5], [19, 6], [41, 6], [47, 9], [43, 19], [6, 27], [12, 26], [38, 27], [44, 25], [30, 5]];
-  trees.forEach(([x, y], i) => objects.push(point(`settlement:tree_${i}`, i % 3 === 0 ? 'entity.tree_pine' : i % 3 === 1 ? 'entity.tree_oak' : 'entity.tree_blossom', x * TS + 8, y * TS + 12)));
-  [[18, 12], [29, 12], [39, 22], [14, 25]].forEach(([x, y], i) => objects.push(point(`settlement:bush_${i}`, 'entity.bush', x * TS + 8, y * TS + 12)));
-  // Живое окружение: декоративные сезонные деревья и кусты (не рубятся, без сбора).
+  // Деревья группами: цветущие и яблони — во дворах, дубы — у ратуши и площади, хвоя — к лесной тропе.
+  const trees = [
+    ['settlement:tree_0', 'entity.tree_pine', 440, 140], ['settlement:tree_1', 'entity.tree_oak', 984, 120], ['settlement:tree_2', 'entity.tree_blossom', 56, 200],
+    ['settlement:tree_3', 'entity.tree_pine', 568, 120], ['settlement:tree_4', 'entity.tree_oak', 760, 236], ['settlement:tree_5', 'entity.tree_blossom', 96, 452],
+    ['settlement:tree_6', 'entity.tree_pine', 424, 76], ['settlement:tree_7', 'entity.tree_oak', 312, 632], ['settlement:tree_8', 'entity.tree_blossom', 280, 520],
+    ['settlement:tree_9', 'entity.tree_pine', 584, 72], ['settlement:tree_10', 'entity.tree_oak', 728, 632],
+  ];
+  for (const [id, ent, x, y] of trees) objects.push(point(id, ent, x, y));
+  [['settlement:bush_0', 200, 120], ['settlement:bush_1', 664, 156], ['settlement:bush_2', 888, 600], ['settlement:bush_3', 120, 600]].forEach(([id, x, y]) => objects.push(point(id, 'entity.bush', x, y)));
   [
-    ['settlement:decor_oak_broad', 'entity.tree_oak_broad', 24, 4],
-    ['settlement:decor_apple', 'entity.tree_apple', 10, 5],
-    ['settlement:decor_spruce', 'entity.tree_spruce', 36, 5],
-    ['settlement:decor_berry_a', 'entity.berry_shrub', 34, 8],
-    ['settlement:decor_berry_b', 'entity.berry_shrub', 13, 9],
-  ].forEach(([id, ent, x, y]) => objects.push(point(id, ent, x * TS + 8, y * TS + 12)));
+    ['settlement:decor_oak_broad', 'entity.tree_oak_broad', 960, 220],
+    ['settlement:decor_apple', 'entity.tree_apple', 72, 560],
+    ['settlement:decor_spruce', 'entity.tree_spruce', 536, 60],
+    ['settlement:decor_berry_a', 'entity.berry_shrub', 232, 200],
+    ['settlement:decor_berry_b', 'entity.berry_shrub', 928, 520],
+  ].forEach(([id, ent, x, y]) => objects.push(point(id, ent, x, y)));
 
   const zones = [
     zone('spawn.from_farm', 'spawn', 3 * TS, 21 * TS + 4, 16, 16, { facing: 'right' }),
-    zone('spawn.shop_door', 'spawn', 22 * TS + 3, 16 * TS + 8, 16, 12, { facing: 'down' }),
-    zone('spawn.arden_door', 'spawn', 42 * TS - 6, 16 * TS + 8, 16, 12, { facing: 'down' }),
+    zone('spawn.shop_door', 'spawn', 387, STREET_N + 6, 16, 12, { facing: 'down' }),
+    zone('spawn.arden_door', 'spawn', 581, STREET_N + 6, 16, 12, { facing: 'down' }),
     zone('exit.farm', 'exit', 0, 20 * TS, TS, 4 * TS, { target: 'map.farm', spawn: 'spawn.from_settlement', facing: 'left' }),
   ];
   const map = makeMap({
     id: 'map.settlement', name: 'Эвервуд', W, H, tileset: 'farm_tileset.tsj',
     props: [prop('music', 'music.farm_spring_day')],
-    layers: [tileLayer('Ground', ground, W, H), tileLayer('Decorations', detail, W, H), tileLayer('Overlays', new Array(W * H).fill(-1), W, H), group('Entities', objects), group('Zones', zones), group('Lighting', [])],
+    layers: [tileLayer('Ground', ground, W, H), tileLayer('Paths', paths, W, H), tileLayer('Decorations', detail, W, H), tileLayer('Overlays', new Array(W * H).fill(-1), W, H), group('Entities', objects), group('Zones', zones), group('Lighting', [])],
   });
   map.nextobjectid = oid;
   writeFileSync(resolve(root, 'public/data/maps/settlement.tmj'), JSON.stringify(map));

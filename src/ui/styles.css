@@ -2066,18 +2066,17 @@ body.touch .hud-slot { width: 46px; height: 46px; flex: 0 0 auto; scroll-snap-al
 body.touch .hud-slot img { width: 32px; height: 32px; }
 body.touch .touch-btn { font-size: 11px; line-height: 1.1; padding: 0 4px; letter-spacing: -0.2px; overflow-wrap: normal; word-break: keep-all; }
 
+/* Телефон — только горизонтально: в портрете игра просит повернуть устройство. */
+.rotate-hint { display: none; }
 @media (orientation: portrait) {
-  body.touch .hud-toolbar {
-    left: calc(8px + env(safe-area-inset-left, 0px));
-    right: calc(8px + env(safe-area-inset-right, 0px));
-    bottom: calc(196px + var(--safe-bottom));
-    background: rgba(51, 26, 20, 0.55);
-    box-shadow: none;
+  body.touch .rotate-hint {
+    display: flex; position: fixed; inset: 0; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: var(--wood-deep, #331a14); color: var(--cream, #f4e6c8); font-size: 20px; text-align: center; padding: 24px;
   }
-  body.touch .hud-prompt { bottom: calc(256px + var(--safe-bottom)); }
-  body.touch .hud-topleft { top: calc(128px + var(--safe-top)); }
-  body.touch .hud-quests.collapsed .hud-quests-toggle { max-width: calc(100vw - 90px); }
+  body.touch .rotate-hint .rotate-icon { font-size: 64px; display: inline-block; animation: rotate-hint 1.8s ease-in-out infinite; }
 }
+@keyframes rotate-hint { 0%, 20% { transform: rotate(0deg); } 50%, 80% { transform: rotate(90deg); } 100% { transform: rotate(0deg); } }
+
 @media (orientation: landscape) and (max-height: 520px) {
   body.touch .hud-toolbar { left: calc(150px + env(safe-area-inset-left, 0px)); right: calc(170px + env(safe-area-inset-right, 0px)); bottom: calc(4px + var(--safe-bottom)); background: rgba(51, 26, 20, 0.55); box-shadow: none; }
   body.touch .hud-slot { width: 44px; height: 44px; }

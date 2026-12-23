@@ -60,6 +60,8 @@ export class Game {
   private fpsFrames = 0;
   private fpsTime = 0;
 
+  private portraitQuery: MediaQueryList | null = null;
+
   constructor(private readonly mount: HTMLElement) {
     this.ui = h('div', { class: 'ui-root', id: 'ui' });
     this.fadeEl = h('div', { class: 'screen-fade' });
@@ -94,6 +96,11 @@ export class Game {
 
     this.stubBadge = new StubBadge(this.assets);
     this.mount.append(this.stubBadge.el);
+    // Телефон — только горизонтально: в портрете экран-подсказка, игровое время стоит.
+    this.mount.append(
+      h('div', { class: 'rotate-hint', role: 'alert' }, h('span', { class: 'rotate-icon', text: '📱' }), h('p', { text: 'Поверните телефон горизонтально' })),
+    );
+    this.portraitQuery = matchMedia('(orientation: portrait)');
 
     window.addEventListener('resize', () => this.resize());
     window.visualViewport?.addEventListener('resize', () => this.resize());
@@ -239,7 +246,9 @@ export class Game {
     }
 
     const scene = this.scene;
-    if (scene && !this.switching) {
+    const paused = document.body.classList.contains('touch') && !!this.portraitQuery?.matches;
+    if (paused) this.accumulator = 0;
+    if (scene && !this.switching && !paused) {
       this.accumulator += frameDt;
       let steps = 0;
       while (this.accumulator >= this.fixedStep && steps < this.maxSteps) {

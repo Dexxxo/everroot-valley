@@ -843,6 +843,12 @@ export class WorldScene implements Scene {
 
   private placePlayer(): void {
     const s = this.session;
+    // 07.0: город перестроен (64×44). Сохранение, сделанное в старом городе, один раз ставит
+    // героя у въезда с фермы, а не в случайной точке новой карты. Прогресс не трогаем.
+    if (this.map.id === 'map.settlement' && !s.world.getFlag('layout.settlement.v2')) {
+      if (!s.pendingSpawn && s.world.getFlag('area.visited.map.settlement')) s.pendingSpawn = 'spawn.from_farm';
+      s.world.setFlag('layout.settlement.v2', true);
+    }
     if (s.pendingSpawn) {
       const special = s.pendingSpawn === 'bed' ? this.bedWakePoint() : null;
       const zone = special ? null : findZone(this.map, s.pendingSpawn);

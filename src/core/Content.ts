@@ -49,6 +49,7 @@ export interface ContentIndex {
   stage3: Record<'farming' | 'economy' | 'weather' | 'npcs' | 'mail', string>;
   stage4: Record<'social', string>;
   stage5?: Record<'events', string>;
+  stage7?: Record<'everwood', string>;
 }
 
 export interface LetterDefinition {
@@ -96,6 +97,8 @@ export class ContentDatabase {
   npcs: NpcDefinitionData[] = [];
   letters: LetterDefinition[] = [];
   social!: SocialConfig;
+  /** 07.0: участки, пути и пакеты прибытия Эвервуда. */
+  everwood?: import('../systems/SettlementSystem').EverwoodConfig;
   events: EventsConfig = { version: 1, festivals: [], encounters: [] };
   menu!: MenuConfig;
   credits!: CreditsData;
@@ -172,6 +175,7 @@ export class ContentDatabase {
     this.letters = mail.letters;
     this.social = await this.json<SocialConfig>(index.stage4.social);
     if (index.stage5?.events) this.events = await this.json<EventsConfig>(index.stage5.events);
+    if (index.stage7?.everwood) this.everwood = await this.json<import('../systems/SettlementSystem').EverwoodConfig>(index.stage7.everwood);
     const bundles = await Promise.all(index.scripts.map((p) => this.json<ScriptBundle>(p)));
     for (const b of bundles) this.scripts.add(b.scripts);
   }

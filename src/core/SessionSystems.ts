@@ -14,6 +14,7 @@ import { SocialSystem, type Meeting, type Presence, type SocialState } from '../
 import { composeExtensions, EventSystem, type EventsState } from '../systems/EventSystem';
 import { FriendshipSystem, type FriendshipState } from '../systems/FriendshipSystem';
 import { ToolUpgradeSystem } from '../systems/ToolUpgradeSystem';
+import { SettlementSystem } from '../systems/SettlementSystem';
 import { WorldObjectLifecycle, type Reward } from '../systems/WorldObjectLifecycle';
 import type { ScriptExtension } from '../systems/CutsceneSystem';
 import { evaluateCondition } from '../systems/CutsceneSystem';
@@ -53,6 +54,8 @@ export class SessionSystems {
   readonly lifecycle: WorldObjectLifecycle | null;
   /** Улучшения инструментов: заказ и утренняя доставка. */
   readonly toolUpgrades: ToolUpgradeSystem;
+  /** 07.0: участки Эвервуда, поэтапное заселение, закрытые пути. */
+  readonly settlement: SettlementSystem | null;
   /** Расширение сценариев: события + социальная симуляция. */
   readonly extension: ScriptExtension;
   /** Почта: доставленные и прочитанные письма. */
@@ -78,6 +81,15 @@ export class SessionSystems {
     this.shipping = new ShippingBin(lookup, this.prices, content.economy.shippingSlots);
     this.shops = new ShopSystem(content.economy.shops, lookup);
     this.toolUpgrades = new ToolUpgradeSystem(content.economy.toolUpgrades, session.world);
+    this.settlement = content.everwood
+      ? new SettlementSystem(content.everwood, session.world, {
+          // Пакет готов, только если житель уже есть в данных и интерьер зарегистрирован;
+          // ассеты стадий проверяет tools/validate-content.mjs (сборка без них не проходит).
+          packageReady: (a) => content.npcs.some((n) => n.id === a.npc) && !!content.index.maps[a.interiorMap],
+          mapReady: (map) => !!content.index.maps[map],
+          flag: (k) => session.world.getFlag(k),
+        })
+      : null;
     this.shops.hasFlag = (f) => Boolean(session.world.getFlag(f));
     this.shops.season = () => session.calendar.season;
     this.weather = new WeatherSystem(content.weather);
@@ -462,6 +474,7 @@ export class SessionSystems {
     this.social.planTown();
     // Задания, открытия, почта.
     this.evaluateUnlocks();
+    this.settlement?.morning(this.session.calendar.totalDays);
     const letters = [...this.deliverTools(), ...this.deliverMail()];
     this.updateQuests();
     return { endedDay: ended, sales, growth, seasonChanged, withered, weather, rained, letters, social, events };

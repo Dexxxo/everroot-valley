@@ -726,7 +726,11 @@
     ],
     "log": {
       "length": 26,
-      "thickness": 7
+      "thickness": 7,
+      "visual": {
+        "horizontal": 30,
+        "vertical": 28
+      }
     },
     "stump": {
       "w": 12,
@@ -819,6 +823,6 @@
         }
       }
     },
-    "partScale": 0.5
+    "partScale": 1
   }
 }

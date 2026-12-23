@@ -7390,7 +7390,7 @@
     {
       "id": "veg.tree_lifecycle",
       "category": "vegetation",
-      "path": "assets/vegetation/seasons/tree_lifecycle.png",
+      "path": "assets/vegetation/seasons/tree_lifecycle_native.png",
       "width": 256,
       "height": 256,
       "format": "png",
@@ -7403,7 +7403,7 @@
         1
       ],
       "filter": "nearest",
-      "purpose": "Лесозаготовка: пни, лежащие стволы (гор./верт.), саженцы (на будущее), дрова, щепки; зимние пни и стволы. 4×4 кадра 64×64.",
+      "purpose": "Жизненный цикл дерева в родном масштабе деревьев: пень 12–14 px, ствол 30×10 / 10×28, дрова 11×8, зимние варианты; 4×4 кадра 64×64. docs/TREE_LIFECYCLE_NATIVE_ART.md",
       "priority": "P0",
       "stage": 1
     },
@@ -7546,6 +7546,378 @@
       "purpose": "Саженец сосны: отдельная иконка из собственного атласа растительности.",
       "priority": "P1",
       "stage": 6
+    },
+    {
+      "id": "building.shop.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/shop_seeds.png",
+      "width": 512,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Семенная лавка Томаса, 4 сезона. Дверь справа (+11 от якоря). Сезоны по горизонтали: весна, лето, осень, зима. docs/EVERWOOD_CORE_BUILDINGS_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
+    },
+    {
+      "id": "building.jeweler.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/arden_jewelry_studio.png",
+      "width": 640,
+      "height": 144,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 160,
+      "frameHeight": 144,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Лавка и студия Арденов, 4 сезона. Дверь слева (−35 от якоря). Сезоны по горизонтали: весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
+    },
+    {
+      "id": "building.townhall.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/everwood_townhall.png",
+      "width": 576,
+      "height": 144,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 144,
+      "frameHeight": 144,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ратуша и архив Ольдена, 4 сезона. Дверь по центру. Сезоны по горизонтали: весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
+    },
+    {
+      "id": "building.house_village_a.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/house_village_a.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Пустующий дом A, 4 сезона. docs/EVERWOOD_VACANT_HOUSES_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
+    },
+    {
+      "id": "building.house_village_b.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/house_village_b.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Пустующий дом B, 4 сезона.",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
+    },
+    {
+      "id": "decor.route_barrier_road",
+      "category": "decor",
+      "path": "assets/decor/route_barrier_road.png",
+      "width": 128,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Дорожный барьер поперёк прохода. Сезоны по горизонтали: весна, лето, осень, зима. docs/EVERWOOD_ROUTE_PROPS_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
+    },
+    {
+      "id": "decor.route_gate_forest",
+      "category": "decor",
+      "path": "assets/decor/route_gate_forest.png",
+      "width": 128,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Запертая калитка лесной тропы. Сезоны по горизонтали: весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
+    },
+    {
+      "id": "decor.town_sign_post",
+      "category": "decor",
+      "path": "assets/decor/town_sign_post.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Малый указатель без надписей. Сезоны по горизонтали: весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
+    },
+    {
+      "id": "decor.town_notice_board",
+      "category": "decor",
+      "path": "assets/decor/town_notice_board.png",
+      "width": 48,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Доска объявлений у площади. docs/EVERWOOD_CIVIC_CENTRE_ART.md",
+      "priority": "P1",
+      "stage": 7
+    },
+    {
+      "id": "decor.town_wayfinder",
+      "category": "decor",
+      "path": "assets/decor/town_wayfinder.png",
+      "width": 32,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Большой указатель Эвервуда. docs/EVERWOOD_CIVIC_CENTRE_ART.md",
+      "priority": "P1",
+      "stage": 7
+    },
+    {
+      "id": "decor.town_stone_arch",
+      "category": "decor",
+      "path": "assets/decor/town_stone_arch.png",
+      "width": 64,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Каменная садовая арка (декор вне прохода). docs/EVERWOOD_CIVIC_CENTRE_ART.md",
+      "priority": "P1",
+      "stage": 7
+    },
+    {
+      "id": "decor.town_seed_crates",
+      "category": "decor",
+      "path": "assets/decor/town_seed_crates.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ящики семян у лавки. docs/EVERWOOD_CIVIC_CENTRE_ART.md",
+      "priority": "P1",
+      "stage": 7
+    },
+    {
+      "id": "decor.town_stone_planter",
+      "category": "decor",
+      "path": "assets/decor/town_stone_planter.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Каменный вазон с цветами. docs/EVERWOOD_CIVIC_CENTRE_ART.md",
+      "priority": "P1",
+      "stage": 7
+    },
+    {
+      "id": "decor.town_hedge_border",
+      "category": "decor",
+      "path": "assets/decor/town_hedge_border.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Живая изгородь. docs/EVERWOOD_CIVIC_CENTRE_ART.md",
+      "priority": "P1",
+      "stage": 7
+    },
+    {
+      "id": "decor.yard_thomas_potting_bench",
+      "category": "decor",
+      "path": "assets/decor/yard_thomas_potting_bench.png",
+      "width": 192,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Рассадная этажерка Томаса. Сезоны по горизонтали: весна, лето, осень, зима. docs/EVERWOOD_YARD_PROPS_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
+    },
+    {
+      "id": "decor.yard_selin_artist_table",
+      "category": "decor",
+      "path": "assets/decor/yard_selin_artist_table.png",
+      "width": 192,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Рабочий столик Селин. Сезоны по горизонтали: весна, лето, осень, зима. docs/EVERWOOD_YARD_PROPS_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
+    },
+    {
+      "id": "decor.yard_civic_flowerbed",
+      "category": "decor",
+      "path": "assets/decor/yard_civic_flowerbed.png",
+      "width": 192,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Клумба ратуши с мотивом листа. Сезоны по горизонтали: весна, лето, осень, зима. docs/EVERWOOD_YARD_PROPS_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
+    },
+    {
+      "id": "decor.yard_fence_panel",
+      "category": "decor",
+      "path": "assets/decor/yard_fence_panel.png",
+      "width": 128,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Низкая декоративная секция ограды. Сезоны по горизонтали: весна, лето, осень, зима. docs/EVERWOOD_YARD_PROPS_ART.md",
+      "priority": "P1",
+      "stage": 7,
+      "seasonal": true
     }
   ]
 }

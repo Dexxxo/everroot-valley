@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 301 из 307.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
+**Готово файлов: 319 из 325.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -213,6 +213,11 @@
 | `building.house_village_b` | house_village_b.png | `public/assets/buildings/house_village_b.png` | 96×80 | PNG (nearest) | да | 1 | 96×80 | низ по центру (48, 80) | — | Будущая постройка Эвервуда: строительные леса, доски, мешки — дом ещё строится. | P2 | 3 | готово |
 | `building.jeweler` | arden_jewelry_studio.png | `public/assets/buildings/arden_jewelry_studio.png` | 112×112 | PNG (nearest) | да | 1 | 112×112 | низ по центру (56, 112) | — | Ювелирная лавка Фариса и студия Селин (дом Арденов) в Эвервуде: витрина с украшениями, вывеска с камнем, слева мастерская, справа студия с навесом и мольбертом. Дверь около x=58 нижнего края. | P0 | 4 | готово |
 | `building.arden_manor` | arden_manor.png | `public/assets/buildings/arden_manor.png` | 160×144 | PNG (nearest) | да | 1 | 160×144 | низ по центру (80, 144) | — | Особняк Арденов для будущего богатого квартала Эвервуда. Вход около x=90 нижнего края. Пока не размещён на карте (квартал — следующий этап). | P2 | 4 | готово |
+| `building.shop.seasonal` | shop_seeds.png | `public/assets/buildings/seasonal/shop_seeds.png` | 512×112 | PNG (nearest) | да | 4 | 128×112 | низ по центру (64, 112) | — | Семенная лавка Томаса, 4 сезона. Дверь справа (+11 от якоря). Сезоны по горизонтали: весна, лето, осень, зима. docs/EVERWOOD_CORE_BUILDINGS_ART.md | P1 | 7 | готово |
+| `building.jeweler.seasonal` | arden_jewelry_studio.png | `public/assets/buildings/seasonal/arden_jewelry_studio.png` | 640×144 | PNG (nearest) | да | 4 | 160×144 | низ по центру (80, 144) | — | Лавка и студия Арденов, 4 сезона. Дверь слева (−35 от якоря). Сезоны по горизонтали: весна, лето, осень, зима. | P1 | 7 | готово |
+| `building.townhall.seasonal` | everwood_townhall.png | `public/assets/buildings/seasonal/everwood_townhall.png` | 576×144 | PNG (nearest) | да | 4 | 144×144 | низ по центру (72, 144) | — | Ратуша и архив Ольдена, 4 сезона. Дверь по центру. Сезоны по горизонтали: весна, лето, осень, зима. | P1 | 7 | готово |
+| `building.house_village_a.seasonal` | house_village_a.png | `public/assets/buildings/seasonal/house_village_a.png` | 448×112 | PNG (nearest) | да | 4 | 112×112 | низ по центру (56, 112) | — | Пустующий дом A, 4 сезона. docs/EVERWOOD_VACANT_HOUSES_ART.md | P1 | 7 | готово |
+| `building.house_village_b.seasonal` | house_village_b.png | `public/assets/buildings/seasonal/house_village_b.png` | 448×112 | PNG (nearest) | да | 4 | 112×112 | низ по центру (56, 112) | — | Пустующий дом B, 4 сезона. | P1 | 7 | готово |
 
 ## Растительность и природные объекты
 
@@ -245,7 +250,7 @@
 | `crop.buckwheat` | buckwheat.png | `public/assets/crops/buckwheat.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Гречиха: тонкие разветвлённые стебли с бело-розовыми цветами и бурыми зёрнами; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
 | `crop.leek` | leek.png | `public/assets/crops/leek.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Порей: морозостойкая зелень с толстым белым стеблем; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
 | `crop.frostroot` | frostroot.png | `public/assets/crops/frostroot.png` | 96×16 | PNG (nearest) | да | 6 | 16×16 | низ по центру (8, 16) | — | Снежный корень: вымышленный бело-голубой корнеплод с сизыми листьями, без магии; кадры seed, sprout, young, grown, ripe, withered. | P1 | 3 | готово |
-| `veg.tree_lifecycle` | tree_lifecycle.png | `public/assets/vegetation/seasons/tree_lifecycle.png` | 256×256 | PNG (nearest) | да | 16 | 64×64 | низ по центру (32, 64) | — | Лесозаготовка: пни, лежащие стволы (гор./верт.), саженцы (на будущее), дрова, щепки; зимние пни и стволы. 4×4 кадра 64×64. | P0 | 1 | готово |
+| `veg.tree_lifecycle` | tree_lifecycle_native.png | `public/assets/vegetation/seasons/tree_lifecycle_native.png` | 256×256 | PNG (nearest) | да | 16 | 64×64 | низ по центру (32, 64) | — | Жизненный цикл дерева в родном масштабе деревьев: пень 12–14 px, ствол 30×10 / 10×28, дрова 11×8, зимние варианты; 4×4 кадра 64×64. docs/TREE_LIFECYCLE_NATIVE_ART.md | P0 | 1 | готово |
 | `veg.seasonal.oak_broad` | oak_broad.png | `public/assets/vegetation/seasons/oak_broad.png` | 256×64 | PNG (nearest) | да | 4 | 64×64 | низ по центру (32, 64) | — | Раскидистый дуб (декор), 4 сезона. | P0 | 1 | готово |
 | `veg.seasonal.orchard_apple` | orchard_apple.png | `public/assets/vegetation/seasons/orchard_apple.png` | 224×64 | PNG (nearest) | да | 4 | 56×64 | низ по центру (28, 64) | — | Яблоня (декор, без сбора), 4 сезона. | P0 | 1 | готово |
 | `veg.seasonal.spruce_full` | spruce_full.png | `public/assets/vegetation/seasons/spruce_full.png` | 192×64 | PNG (nearest) | да | 4 | 48×64 | низ по центру (24, 64) | — | Густая ель (декор), 4 сезона. | P0 | 1 | готово |

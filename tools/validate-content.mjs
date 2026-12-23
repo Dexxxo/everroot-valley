@@ -195,6 +195,30 @@ for (const shop of economy.shops) {
   }
   if (shop.keeper && !npcs.some((n) => n.id === shop.keeper)) err(`${shop.id}: нет NPC ${shop.keeper}`);
 }
+// 07.0: участки, пути и пакеты прибытия Эвервуда.
+if (index.stage7?.everwood) {
+  const ew = data(index.stage7.everwood);
+  const setMap = JSON.parse(readFileSync(resolve(root, 'public/data', index.maps['map.settlement']), 'utf8'));
+  const names = new Set(setMap.layers.filter((l) => l.type === 'objectgroup').flatMap((l) => l.objects.map((o) => o.name)));
+  const STAGES = ['RESERVED', 'VACANT_HERITAGE', 'ANNOUNCED', 'SURVEYED', 'UNDER_CONSTRUCTION', 'READY', 'OCCUPIED'];
+  for (const p of ew.plots) {
+    if (!STAGES.includes(p.stage)) err(`${p.id}: неизвестная стадия ${p.stage}`);
+    if (p.entity && !names.has(p.entity)) err(`${p.id}: на карте нет ${p.entity}`);
+    for (const n of p.household ?? []) if (!npcs.some((x) => x.id === n)) err(`${p.id}: нет жителя ${n}`);
+    if (p.stage === 'OCCUPIED' && !(p.household ?? []).length) err(`${p.id}: заселённый участок без жителей`);
+  }
+  for (const r of ew.routes) {
+    if (!names.has(r.barrier)) err(`${r.id}: на карте нет преграды ${r.barrier}`);
+    if ((r.state === 'OPEN' || r.state === 'READY_TO_OPEN') && (!r.destination || !index.maps[r.destination.map])) err(`${r.id}: открыть можно только при готовой карте назначения`);
+  }
+  for (const a of ew.arrivals) {
+    if (!npcs.some((x) => x.id === a.npc)) err(`${a.id}: нет жителя ${a.npc} — переезд без готового пакета запрещён`);
+    if (!ew.plots.some((p) => p.id === a.plot)) err(`${a.id}: нет участка ${a.plot}`);
+    if (!index.maps[a.interiorMap]) err(`${a.id}: нет интерьера ${a.interiorMap}`);
+    for (const st of ['ANNOUNCED', 'SURVEYED', 'UNDER_CONSTRUCTION', 'READY', 'OCCUPIED']) if (!a.stageAssets?.[st]) err(`${a.id}: нет вида участка для стадии ${st}`);
+    for (const id of Object.values(a.stageAssets ?? {})) needAsset(id, a.id);
+  }
+}
 // Этап 06.8: улучшения инструментов.
 const upIds = new Set();
 for (const u of economy.toolUpgrades ?? []) {

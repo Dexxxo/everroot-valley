@@ -43,7 +43,8 @@ export interface WorldObjectsConfig {
   maps: string[];
   species: Record<string, SpeciesConfig>;
   /** Размер ствола на земле (px): длина вдоль падения и толщина. */
-  log: { length: number; thickness: number };
+  /** visual — видимая длина рисунка ствола (по горизонтали и стоя), px на экране. */
+  log: { length: number; thickness: number; visual?: { horizontal: number; vertical: number } };
   stump: { w: number; h: number };
   /**
    * Масштаб рисунков пня, ствола и дров из атласа жизненного цикла. Атлас нарисован крупнее
@@ -277,8 +278,8 @@ export class WorldObjectLifecycle {
     // Рисунок ствола в атласе: 60 px вдоль, 53 px стоя; на экране — с масштабом partScale.
     const { length: L, thickness: T } = this.config.log;
     const k = this.config.partScale ?? 1;
-    const V = 60 * k;
-    const VV = 53 * k;
+    const V = this.config.log.visual?.horizontal ?? 60 * k;
+    const VV = this.config.log.visual?.vertical ?? 53 * k;
     switch (dir) {
       case 'right': {
         const cx = Math.round(x + 2 + V / 2);

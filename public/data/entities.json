@@ -225,12 +225,12 @@
     {
       "id": "entity.shop_seeds",
       "name": "Семенная лавка",
-      "sprite": "building.shop",
+      "sprite": "building.shop.seasonal",
       "collider": {
-        "x": -46,
-        "y": -44,
-        "w": 92,
-        "h": 42
+        "x": -52,
+        "y": -38,
+        "w": 88,
+        "h": 36
       },
       "interaction": {
         "prompt": "Войти в лавку",
@@ -280,12 +280,12 @@
     {
       "id": "entity.house_village_a",
       "name": "Пустующий дом",
-      "sprite": "building.house_village_a",
+      "sprite": "building.house_village_a.seasonal",
       "collider": {
         "x": -40,
-        "y": -46,
-        "w": 80,
-        "h": 44
+        "y": -36,
+        "w": 84,
+        "h": 34
       },
       "interaction": {
         "prompt": "Осмотреть",
@@ -304,7 +304,7 @@
     {
       "id": "entity.house_village_b",
       "name": "Стройка",
-      "sprite": "building.house_village_b",
+      "sprite": "building.house_village_b.seasonal",
       "collider": {
         "x": -46,
         "y": -36,
@@ -314,7 +314,11 @@
       "interaction": {
         "prompt": "Осмотреть",
         "range": 20,
-        "script": "dialogue.settlement.construction"
+        "script": "dialogue.settlement.empty_house_b",
+        "offset": [
+          0,
+          4
+        ]
       },
       "tags": [
         "building",
@@ -384,18 +388,18 @@
     {
       "id": "entity.jeweler_workshop",
       "name": "Лавка и студия Арденов",
-      "sprite": "building.jeweler",
+      "sprite": "building.jeweler.seasonal",
       "collider": {
-        "x": -54,
-        "y": -40,
-        "w": 108,
-        "h": 38
+        "x": -62,
+        "y": -44,
+        "w": 124,
+        "h": 41
       },
       "interaction": {
         "prompt": "Войти в лавку Арденов",
         "range": 20,
         "offset": [
-          2,
+          -35,
           4
         ],
         "transition": {
@@ -955,6 +959,272 @@
         "bush",
         "decor"
       ]
+    },
+    {
+      "id": "entity.townhall",
+      "name": "Ратуша Эвервуда",
+      "sprite": "building.townhall.seasonal",
+      "collider": {
+        "x": -56,
+        "y": -44,
+        "w": 112,
+        "h": 41
+      },
+      "tags": [
+        "building"
+      ],
+      "interaction": {
+        "prompt": "Постучать",
+        "range": 20,
+        "offset": [
+          0,
+          4
+        ],
+        "script": "dialogue.townhall.door"
+      }
+    },
+    {
+      "id": "entity.town_notice_board",
+      "name": "Доска объявлений",
+      "sprite": "decor.town_notice_board",
+      "collider": {
+        "x": -19,
+        "y": -8,
+        "w": 38,
+        "h": 7
+      },
+      "tags": [
+        "decor"
+      ],
+      "interaction": {
+        "prompt": "Прочитать",
+        "range": 20,
+        "offset": [
+          0,
+          4
+        ],
+        "script": "dialogue.settlement.notice_board"
+      }
+    },
+    {
+      "id": "entity.town_wayfinder",
+      "name": "Указатель",
+      "sprite": "decor.town_wayfinder",
+      "collider": {
+        "x": -4,
+        "y": -5,
+        "w": 8,
+        "h": 4
+      },
+      "tags": [
+        "decor",
+        "sign"
+      ],
+      "interaction": {
+        "prompt": "Прочитать",
+        "range": 18,
+        "script": "dialogue.settlement.wayfinder"
+      }
+    },
+    {
+      "id": "entity.town_stone_arch",
+      "name": "Каменная арка",
+      "sprite": "decor.town_stone_arch",
+      "collider": {
+        "x": -28,
+        "y": -12,
+        "w": 56,
+        "h": 11
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.town_seed_crates",
+      "name": "Ящики с семенами",
+      "sprite": "decor.town_seed_crates",
+      "collider": {
+        "x": -20,
+        "y": -9,
+        "w": 40,
+        "h": 8
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.town_stone_planter",
+      "name": "Каменный вазон",
+      "sprite": "decor.town_stone_planter",
+      "collider": {
+        "x": -11,
+        "y": -10,
+        "w": 22,
+        "h": 9
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.town_hedge_border",
+      "name": "Живая изгородь",
+      "sprite": "decor.town_hedge_border",
+      "collider": {
+        "x": -21,
+        "y": -10,
+        "w": 42,
+        "h": 9
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.yard_thomas_potting_bench",
+      "name": "Рассадная этажерка",
+      "sprite": "decor.yard_thomas_potting_bench",
+      "collider": {
+        "x": -20,
+        "y": -10,
+        "w": 40,
+        "h": 8
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.yard_selin_artist_table",
+      "name": "Столик художницы",
+      "sprite": "decor.yard_selin_artist_table",
+      "collider": {
+        "x": -20,
+        "y": -8,
+        "w": 40,
+        "h": 6
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.yard_civic_flowerbed",
+      "name": "Клумба у ратуши",
+      "sprite": "decor.yard_civic_flowerbed",
+      "collider": {
+        "x": -22,
+        "y": -12,
+        "w": 44,
+        "h": 10
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.yard_fence_panel",
+      "name": "Низкая ограда",
+      "sprite": "decor.yard_fence_panel",
+      "collider": {
+        "x": -15,
+        "y": -5,
+        "w": 30,
+        "h": 4
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.route_gate_forest",
+      "name": "Калитка лесной тропы",
+      "sprite": "decor.route_gate_forest",
+      "collider": {
+        "x": -16,
+        "y": -8,
+        "w": 32,
+        "h": 6
+      },
+      "tags": [
+        "decor",
+        "route"
+      ],
+      "interaction": {
+        "prompt": "Осмотреть",
+        "range": 22,
+        "offset": [
+          0,
+          6
+        ],
+        "script": "dialogue.route.north"
+      }
+    },
+    {
+      "id": "entity.route_barrier_road",
+      "name": "Ограждение моста",
+      "sprite": "decor.route_barrier_road",
+      "collider": {
+        "x": -16,
+        "y": -8,
+        "w": 32,
+        "h": 6
+      },
+      "tags": [
+        "decor",
+        "route"
+      ],
+      "interaction": {
+        "prompt": "Осмотреть",
+        "range": 22,
+        "offset": [
+          0,
+          -14
+        ],
+        "script": "dialogue.route.south"
+      }
+    },
+    {
+      "id": "entity.route_sign_east",
+      "name": "Табличка у восточной дороги",
+      "sprite": "decor.town_sign_post",
+      "collider": {
+        "x": -3,
+        "y": -4,
+        "w": 6,
+        "h": 3
+      },
+      "tags": [
+        "decor",
+        "route"
+      ],
+      "interaction": {
+        "prompt": "Прочитать",
+        "range": 20,
+        "script": "dialogue.route.east"
+      }
+    },
+    {
+      "id": "entity.route_sign_south",
+      "name": "Табличка у моста",
+      "sprite": "decor.town_sign_post",
+      "collider": {
+        "x": -3,
+        "y": -4,
+        "w": 6,
+        "h": 3
+      },
+      "tags": [
+        "decor",
+        "route"
+      ],
+      "interaction": {
+        "prompt": "Прочитать",
+        "range": 20,
+        "script": "dialogue.route.south"
+      }
     }
   ]
 }

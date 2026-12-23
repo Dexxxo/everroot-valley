@@ -111,5 +111,8 @@
   },
   "stage5": {
     "events": "events.json"
+  },
+  "stage7": {
+    "everwood": "everwood.json"
   }
 }

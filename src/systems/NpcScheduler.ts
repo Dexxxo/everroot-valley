@@ -282,7 +282,23 @@ export class NpcScheduler {
 
   deserialize(list: NpcState[]): void {
     this.reset();
-    for (const s of list ?? []) if (this.defs.has(s.id) && this.defs.get(s.id)!.nodes[s.node]) this.states.set(s.id, { ...s, route: [...(s.route ?? [])] });
+    for (const s of list ?? []) {
+      const def = this.defs.get(s.id);
+      if (!def || !def.nodes[s.node]) continue;
+      const st: NpcState = { ...s, route: [...(s.route ?? [])] };
+      // 07.0: карта города перестроена. Житель, сохранённый в старой точке (дальше 48 px от любой
+      // своей точки на этой карте), встаёт в свою текущую точку; время, цели и отношения не трогаем.
+      const near = Object.values(def.nodes).some((n) => n.map === st.map && Math.hypot(n.x - st.x, n.y - st.y) <= 48);
+      if (!near) {
+        const n = def.nodes[st.node];
+        st.map = n.map;
+        st.x = n.x;
+        st.y = n.y;
+        st.hidden = !!n.hidden;
+        st.route = [];
+      }
+      this.states.set(s.id, st);
+    }
   }
 
   reset(): void {
