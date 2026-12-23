@@ -235,7 +235,6 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
   ];
   const map = makeMap({
     id: 'map.settlement', name: 'Эвервуд', W, H, tileset: 'farm_tileset.tsj',
-    props: [prop('music', 'music.farm_spring_day')],
     layers: [tileLayer('Ground', ground, W, H), tileLayer('Paths', paths, W, H), tileLayer('Decorations', detail, W, H), tileLayer('Overlays', new Array(W * H).fill(-1), W, H), group('Entities', objects), group('Zones', zones), group('Lighting', [])],
   });
   map.nextobjectid = oid;

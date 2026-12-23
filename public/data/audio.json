@@ -3,15 +3,16 @@
   "tracks": [
     {
       "id": "music.menu",
-      "path": "audio/music/menu_theme.ogg",
+      "path": "audio/music/menu_theme.mp3",
       "kind": "music",
       "loop": true,
       "volume": 0.8,
-      "purpose": "Главное меню"
+      "purpose": "Главное меню",
+      "source": "Suno (v6-mini), «Homecoming Harvest», 2026-12-23. Лицензия для коммерческой игры: проверить тариф (бесплатный план Suno — только некоммерческое использование)"
     },
     {
       "id": "music.intro",
-      "path": "audio/music/intro_arrival.ogg",
+      "path": "audio/music/intro_arrival.mp3",
       "kind": "music",
       "loop": true,
       "volume": 0.8,
@@ -19,47 +20,52 @@
     },
     {
       "id": "music.farm_spring_day",
-      "path": "audio/music/farm_spring_day.ogg",
+      "path": "audio/music/farm_spring_day.mp3",
       "kind": "music",
       "loop": false,
       "volume": 0.6,
-      "purpose": "Ферма, весна, день"
+      "purpose": "Ферма, весна, день",
+      "source": "Suno (v6-mini), «Dew on the Hay», 2026-12-23. Лицензия для коммерческой игры: проверить тариф (бесплатный план Suno — только некоммерческое использование)"
     },
     {
       "id": "music.farm_summer_day",
       "kind": "music",
-      "path": "audio/music/farm_summer_day.ogg",
+      "path": "audio/music/farm_summer_day.mp3",
       "loop": false,
       "volume": 0.6,
-      "purpose": "Ферма, лето, день"
+      "purpose": "Ферма, лето, день",
+      "source": "Suno (v6-mini), «Lazy Afternoon on the Farm», 2026-12-23. Лицензия для коммерческой игры: проверить тариф (бесплатный план Suno — только некоммерческое использование)"
     },
     {
       "id": "music.farm_autumn_day",
       "kind": "music",
-      "path": "audio/music/farm_autumn_day.ogg",
+      "path": "audio/music/farm_autumn_day.mp3",
       "loop": false,
       "volume": 0.6,
-      "purpose": "Ферма, осень, день"
+      "purpose": "Ферма, осень, день",
+      "source": "Suno (v6-mini), «Golden Harvest Light», 2026-12-23. Лицензия для коммерческой игры: проверить тариф (бесплатный план Suno — только некоммерческое использование)"
     },
     {
       "id": "music.farm_winter_day",
       "kind": "music",
-      "path": "audio/music/farm_winter_day.ogg",
+      "path": "audio/music/farm_winter_day.mp3",
       "loop": false,
       "volume": 0.6,
-      "purpose": "Ферма, зима, день"
+      "purpose": "Ферма, зима, день",
+      "source": "Suno (v6-mini), «Cozy Winter Morning», 2026-12-23. Лицензия для коммерческой игры: проверить тариф (бесплатный план Suno — только некоммерческое использование)"
     },
     {
       "id": "music.farm_evening",
       "kind": "music",
-      "path": "audio/music/farm_evening.ogg",
+      "path": "audio/music/farm_evening.mp3",
       "loop": false,
       "volume": 0.55,
-      "purpose": "Ферма, вечер"
+      "purpose": "Ферма, вечер",
+      "source": "Suno (v6-mini), «Golden Hour Rest», 2026-12-23. Лицензия для коммерческой игры: проверить тариф (бесплатный план Suno — только некоммерческое использование)"
     },
     {
       "id": "music.farm_night",
-      "path": "audio/music/farm_night.ogg",
+      "path": "audio/music/farm_night.mp3",
       "kind": "music",
       "loop": false,
       "volume": 0.4,
@@ -68,7 +74,7 @@
     {
       "id": "music.town_day",
       "kind": "music",
-      "path": "audio/music/town_day.ogg",
+      "path": "audio/music/town_day.mp3",
       "loop": false,
       "volume": 0.6,
       "purpose": "Город днём"
@@ -76,7 +82,7 @@
     {
       "id": "music.town_day_winter",
       "kind": "music",
-      "path": "audio/music/town_day_winter.ogg",
+      "path": "audio/music/town_day_winter.mp3",
       "loop": false,
       "volume": 0.6,
       "purpose": "Город зимой днём"
@@ -84,7 +90,7 @@
     {
       "id": "music.town_evening",
       "kind": "music",
-      "path": "audio/music/town_evening.ogg",
+      "path": "audio/music/town_evening.mp3",
       "loop": false,
       "volume": 0.55,
       "purpose": "Город вечером"
@@ -92,7 +98,7 @@
     {
       "id": "music.town_rain",
       "kind": "music",
-      "path": "audio/music/town_rain.ogg",
+      "path": "audio/music/town_rain.mp3",
       "loop": false,
       "volume": 0.55,
       "purpose": "Дождь: город и ферма"
@@ -100,7 +106,7 @@
     {
       "id": "music.home",
       "kind": "music",
-      "path": "audio/music/home.ogg",
+      "path": "audio/music/home.mp3",
       "loop": false,
       "volume": 0.5,
       "purpose": "Дом героя"
@@ -108,7 +114,7 @@
     {
       "id": "music.shop_thomas",
       "kind": "music",
-      "path": "audio/music/shop_thomas.ogg",
+      "path": "audio/music/shop_thomas.mp3",
       "loop": false,
       "volume": 0.55,
       "purpose": "Лавка Томаса"
@@ -116,7 +122,7 @@
     {
       "id": "music.arden_house",
       "kind": "music",
-      "path": "audio/music/arden_house.ogg",
+      "path": "audio/music/arden_house.mp3",
       "loop": false,
       "volume": 0.5,
       "purpose": "Дом Арденов"
@@ -124,7 +130,7 @@
     {
       "id": "music.townhall",
       "kind": "music",
-      "path": "audio/music/townhall.ogg",
+      "path": "audio/music/townhall.mp3",
       "loop": false,
       "volume": 0.55,
       "purpose": "Ратуша"
@@ -132,7 +138,7 @@
     {
       "id": "music.everwood_forest",
       "kind": "music",
-      "path": "audio/music/everwood_forest.ogg",
+      "path": "audio/music/everwood_forest.mp3",
       "loop": false,
       "volume": 0.55,
       "purpose": "Лес Эвервуд"
@@ -140,7 +146,7 @@
     {
       "id": "music.ancient_magic",
       "kind": "music",
-      "path": "audio/music/ancient_magic.ogg",
+      "path": "audio/music/ancient_magic.mp3",
       "loop": true,
       "volume": 0.6,
       "purpose": "Древняя магия, Ольден (сцены)"
@@ -148,7 +154,7 @@
     {
       "id": "music.festival_spring_harvest",
       "kind": "music",
-      "path": "audio/music/festival_spring_harvest.ogg",
+      "path": "audio/music/festival_spring_harvest.mp3",
       "loop": true,
       "volume": 0.65,
       "purpose": "Весенний фестиваль урожая"
@@ -156,7 +162,7 @@
     {
       "id": "music.festival_summer_lanterns",
       "kind": "music",
-      "path": "audio/music/festival_summer_lanterns.ogg",
+      "path": "audio/music/festival_summer_lanterns.mp3",
       "loop": true,
       "volume": 0.6,
       "purpose": "Летний фестиваль фонарей"
@@ -164,7 +170,7 @@
     {
       "id": "music.exhibition_selin",
       "kind": "music",
-      "path": "audio/music/exhibition_selin.ogg",
+      "path": "audio/music/exhibition_selin.mp3",
       "loop": true,
       "volume": 0.55,
       "purpose": "Выставка Селин"
@@ -172,7 +178,7 @@
     {
       "id": "music.scene_warm",
       "kind": "music",
-      "path": "audio/music/scene_warm.ogg",
+      "path": "audio/music/scene_warm.mp3",
       "loop": true,
       "volume": 0.55,
       "purpose": "Сцена: тепло, дружба"
@@ -180,7 +186,7 @@
     {
       "id": "music.scene_sad",
       "kind": "music",
-      "path": "audio/music/scene_sad.ogg",
+      "path": "audio/music/scene_sad.mp3",
       "loop": true,
       "volume": 0.55,
       "purpose": "Сцена: грусть"
@@ -188,7 +194,7 @@
     {
       "id": "music.scene_funny",
       "kind": "music",
-      "path": "audio/music/scene_funny.ogg",
+      "path": "audio/music/scene_funny.mp3",
       "loop": true,
       "volume": 0.55,
       "purpose": "Сцена: смешно"
@@ -196,7 +202,7 @@
     {
       "id": "music.scene_tense",
       "kind": "music",
-      "path": "audio/music/scene_tense.ogg",
+      "path": "audio/music/scene_tense.mp3",
       "loop": true,
       "volume": 0.55,
       "purpose": "Сцена: напряжение"

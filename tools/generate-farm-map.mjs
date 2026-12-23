@@ -334,7 +334,6 @@ const map = {
   properties: [
     { name: 'id', type: 'string', value: 'map.farm' },
     { name: 'name', type: 'string', value: 'Ферма' },
-    { name: 'music', type: 'string', value: 'music.farm_spring_day' },
     { name: 'generatedBy', type: 'string', value: 'tools/generate-farm-map.mjs' },
   ],
   tilesets: [{ firstgid: 1, source: '../tilesets/farm_tileset.tsj' }],

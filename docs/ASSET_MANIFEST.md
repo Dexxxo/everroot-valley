@@ -518,31 +518,31 @@
 
 | ID | Путь | Тип | Назначение |
 |---|---|---|---|
-| `music.menu` | `public/audio/music/menu_theme.ogg` | music | Главное меню |
-| `music.intro` | `public/audio/music/intro_arrival.ogg` | music | Вступление: повозка, приезд |
-| `music.farm_spring_day` | `public/audio/music/farm_spring_day.ogg` | music | Ферма, весна, день |
-| `music.farm_summer_day` | `public/audio/music/farm_summer_day.ogg` | music | Ферма, лето, день |
-| `music.farm_autumn_day` | `public/audio/music/farm_autumn_day.ogg` | music | Ферма, осень, день |
-| `music.farm_winter_day` | `public/audio/music/farm_winter_day.ogg` | music | Ферма, зима, день |
-| `music.farm_evening` | `public/audio/music/farm_evening.ogg` | music | Ферма, вечер |
-| `music.farm_night` | `public/audio/music/farm_night.ogg` | music | Ферма и дом ночью, очень тихо |
-| `music.town_day` | `public/audio/music/town_day.ogg` | music | Город днём |
-| `music.town_day_winter` | `public/audio/music/town_day_winter.ogg` | music | Город зимой днём |
-| `music.town_evening` | `public/audio/music/town_evening.ogg` | music | Город вечером |
-| `music.town_rain` | `public/audio/music/town_rain.ogg` | music | Дождь: город и ферма |
-| `music.home` | `public/audio/music/home.ogg` | music | Дом героя |
-| `music.shop_thomas` | `public/audio/music/shop_thomas.ogg` | music | Лавка Томаса |
-| `music.arden_house` | `public/audio/music/arden_house.ogg` | music | Дом Арденов |
-| `music.townhall` | `public/audio/music/townhall.ogg` | music | Ратуша |
-| `music.everwood_forest` | `public/audio/music/everwood_forest.ogg` | music | Лес Эвервуд |
-| `music.ancient_magic` | `public/audio/music/ancient_magic.ogg` | music | Древняя магия, Ольден (сцены) |
-| `music.festival_spring_harvest` | `public/audio/music/festival_spring_harvest.ogg` | music | Весенний фестиваль урожая |
-| `music.festival_summer_lanterns` | `public/audio/music/festival_summer_lanterns.ogg` | music | Летний фестиваль фонарей |
-| `music.exhibition_selin` | `public/audio/music/exhibition_selin.ogg` | music | Выставка Селин |
-| `music.scene_warm` | `public/audio/music/scene_warm.ogg` | music | Сцена: тепло, дружба |
-| `music.scene_sad` | `public/audio/music/scene_sad.ogg` | music | Сцена: грусть |
-| `music.scene_funny` | `public/audio/music/scene_funny.ogg` | music | Сцена: смешно |
-| `music.scene_tense` | `public/audio/music/scene_tense.ogg` | music | Сцена: напряжение |
+| `music.menu` | `public/audio/music/menu_theme.mp3` | music | Главное меню |
+| `music.intro` | `public/audio/music/intro_arrival.mp3` | music | Вступление: повозка, приезд |
+| `music.farm_spring_day` | `public/audio/music/farm_spring_day.mp3` | music | Ферма, весна, день |
+| `music.farm_summer_day` | `public/audio/music/farm_summer_day.mp3` | music | Ферма, лето, день |
+| `music.farm_autumn_day` | `public/audio/music/farm_autumn_day.mp3` | music | Ферма, осень, день |
+| `music.farm_winter_day` | `public/audio/music/farm_winter_day.mp3` | music | Ферма, зима, день |
+| `music.farm_evening` | `public/audio/music/farm_evening.mp3` | music | Ферма, вечер |
+| `music.farm_night` | `public/audio/music/farm_night.mp3` | music | Ферма и дом ночью, очень тихо |
+| `music.town_day` | `public/audio/music/town_day.mp3` | music | Город днём |
+| `music.town_day_winter` | `public/audio/music/town_day_winter.mp3` | music | Город зимой днём |
+| `music.town_evening` | `public/audio/music/town_evening.mp3` | music | Город вечером |
+| `music.town_rain` | `public/audio/music/town_rain.mp3` | music | Дождь: город и ферма |
+| `music.home` | `public/audio/music/home.mp3` | music | Дом героя |
+| `music.shop_thomas` | `public/audio/music/shop_thomas.mp3` | music | Лавка Томаса |
+| `music.arden_house` | `public/audio/music/arden_house.mp3` | music | Дом Арденов |
+| `music.townhall` | `public/audio/music/townhall.mp3` | music | Ратуша |
+| `music.everwood_forest` | `public/audio/music/everwood_forest.mp3` | music | Лес Эвервуд |
+| `music.ancient_magic` | `public/audio/music/ancient_magic.mp3` | music | Древняя магия, Ольден (сцены) |
+| `music.festival_spring_harvest` | `public/audio/music/festival_spring_harvest.mp3` | music | Весенний фестиваль урожая |
+| `music.festival_summer_lanterns` | `public/audio/music/festival_summer_lanterns.mp3` | music | Летний фестиваль фонарей |
+| `music.exhibition_selin` | `public/audio/music/exhibition_selin.mp3` | music | Выставка Селин |
+| `music.scene_warm` | `public/audio/music/scene_warm.mp3` | music | Сцена: тепло, дружба |
+| `music.scene_sad` | `public/audio/music/scene_sad.mp3` | music | Сцена: грусть |
+| `music.scene_funny` | `public/audio/music/scene_funny.mp3` | music | Сцена: смешно |
+| `music.scene_tense` | `public/audio/music/scene_tense.mp3` | music | Сцена: напряжение |
 | `ambience.farm_day` | `public/audio/ambience/farm_day_birds.mp3` | ambience | Улица днём: ветер, птицы, листва |
 | `ambience.night_wind` | `public/audio/ambience/night_wind.mp3` | ambience | Улица ночью: тихий ветер |
 | `ambience.grey_wind` | `public/audio/ambience/grey_wind.mp3` | ambience | Дождь и зима: ветер, вороны вдали |

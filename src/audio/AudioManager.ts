@@ -50,6 +50,9 @@ export class AudioManager {
       this.music.connect(this.ctx.destination);
       this.sfx.connect(this.ctx.destination);
       this.applyVolumes();
+      const wanted = this.wantedMusic;
+      this.wantedMusic = null;
+      if (wanted) void this.playMusic(wanted.id, wanted.fadeMs);
     }
     if (this.ctx.state === 'suspended') void this.ctx.resume();
   }
@@ -63,6 +66,7 @@ export class AudioManager {
   private musicToken = 0;
   /** Вызывается, когда трек без петли доиграл до конца (для пауз между треками). */
   onMusicEnded: ((id: string) => void) | null = null;
+  private wantedMusic: { id: string; fadeMs: number } | null = null;
   /** Музыку сейчас ведёт сцена (VN-диалог), а не фоновый выбор по месту. */
   sceneMusic = false;
 
@@ -81,6 +85,8 @@ export class AudioManager {
     if (id && this.currentMusic?.id === id) return true;
     const token = ++this.musicToken;
     this.stopMusic(fadeMs);
+    // До первого жеста звук запрещён: запомнить, что просили, и включить после unlock().
+    this.wantedMusic = this.ctx ? null : id ? { id, fadeMs } : null;
     if (!id || !this.ctx) return false;
     const buffer = await this.buffer(id);
     if (token !== this.musicToken) return false;
