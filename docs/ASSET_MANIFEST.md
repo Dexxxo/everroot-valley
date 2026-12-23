@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 319 из 325.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
+**Готово файлов: 323 из 329.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -256,6 +256,10 @@
 | `veg.seasonal.spruce_full` | spruce_full.png | `public/assets/vegetation/seasons/spruce_full.png` | 192×64 | PNG (nearest) | да | 4 | 48×64 | низ по центру (24, 64) | — | Густая ель (декор), 4 сезона. | P0 | 1 | готово |
 | `veg.seasonal.berry_shrub` | berry_shrub.png | `public/assets/vegetation/seasons/berry_shrub.png` | 192×32 | PNG (nearest) | да | 4 | 48×32 | низ по центру (24, 32) | — | Ягодный куст (декор, без сбора), 4 сезона. | P0 | 1 | готово |
 | `veg.rock_weed_lifecycle` | rock_weed_lifecycle.png | `public/assets/vegetation/lifecycle/rock_weed_lifecycle.png` | 128×128 | PNG (nearest) | да | 16 | 32×32 | низ по центру (16, 32) | — | Добыча: малый и большой камень (целый, трещина, глубокая трещина, осыпь), камень/кварц/волокно на земле, осколки, стерня сорняков по сезонам. 4×4 кадра 32×32. | P0 | 1 | готово |
+| `veg.seasonal.forest_fern` | forest_fern.png | `public/assets/vegetation/seasons/forest_fern.png` | 128×32 | PNG (nearest) | да | 4 | 32×32 | низ по центру (16, 32) | — | Папоротник у кромки леса, 4 сезона. docs/FOREST_UNDERSTORY_ART.md | P1 | 7 | готово |
+| `veg.seasonal.forest_moss` | forest_moss.png | `public/assets/vegetation/seasons/forest_moss.png` | 128×16 | PNG (nearest) | да | 4 | 32×16 | низ по центру (16, 16) | — | Плоский мох у камней и в тени, 4 сезона. docs/FOREST_UNDERSTORY_ART.md | P1 | 7 | готово |
+| `veg.seasonal.forest_ledge` | forest_ledge.png | `public/assets/vegetation/seasons/forest_ledge.png` | 192×32 | PNG (nearest) | да | 4 | 48×32 | низ по центру (24, 32) | — | Каменный уступ у кромки (не добывается), 4 сезона. docs/FOREST_UNDERSTORY_ART.md | P1 | 7 | готово |
+| `veg.seasonal.forest_roots` | forest_roots.png | `public/assets/vegetation/seasons/forest_roots.png` | 128×16 | PNG (nearest) | да | 4 | 32×16 | низ по центру (16, 16) | — | Корни у взрослых деревьев, 4 сезона. docs/FOREST_UNDERSTORY_ART.md | P1 | 7 | готово |
 
 ## Инструменты
 

@@ -7918,6 +7918,90 @@
       "priority": "P1",
       "stage": 7,
       "seasonal": true
+    },
+    {
+      "id": "veg.seasonal.forest_fern",
+      "path": "assets/vegetation/seasons/forest_fern.png",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "purpose": "Папоротник у кромки леса, 4 сезона. docs/FOREST_UNDERSTORY_ART.md",
+      "category": "vegetation",
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "seasonal": true,
+      "priority": "P1",
+      "stage": 7
+    },
+    {
+      "id": "veg.seasonal.forest_moss",
+      "path": "assets/vegetation/seasons/forest_moss.png",
+      "width": 128,
+      "height": 16,
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "purpose": "Плоский мох у камней и в тени, 4 сезона. docs/FOREST_UNDERSTORY_ART.md",
+      "category": "vegetation",
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "seasonal": true,
+      "priority": "P1",
+      "stage": 7
+    },
+    {
+      "id": "veg.seasonal.forest_ledge",
+      "path": "assets/vegetation/seasons/forest_ledge.png",
+      "width": 192,
+      "height": 32,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "purpose": "Каменный уступ у кромки (не добывается), 4 сезона. docs/FOREST_UNDERSTORY_ART.md",
+      "category": "vegetation",
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "seasonal": true,
+      "priority": "P1",
+      "stage": 7
+    },
+    {
+      "id": "veg.seasonal.forest_roots",
+      "path": "assets/vegetation/seasons/forest_roots.png",
+      "width": 128,
+      "height": 16,
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "purpose": "Корни у взрослых деревьев, 4 сезона. docs/FOREST_UNDERSTORY_ART.md",
+      "category": "vegetation",
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "seasonal": true,
+      "priority": "P1",
+      "stage": 7
     }
   ]
 }

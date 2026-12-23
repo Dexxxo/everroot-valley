@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { placeUnderstory, PLANS } from './place-understory.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const tsj = (f) => JSON.parse(readFileSync(resolve(root, 'public/data/tilesets', f), 'utf8'));
@@ -238,6 +239,7 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
     layers: [tileLayer('Ground', ground, W, H), tileLayer('Paths', paths, W, H), tileLayer('Decorations', detail, W, H), tileLayer('Overlays', new Array(W * H).fill(-1), W, H), group('Entities', objects), group('Zones', zones), group('Lighting', [])],
   });
   map.nextobjectid = oid;
+  placeUnderstory(map, PLANS['settlement.tmj']);
   writeFileSync(resolve(root, 'public/data/maps/settlement.tmj'), JSON.stringify(map));
   console.log(`settlement.tmj: ${W}×${H}, объектов ${objects.length}`);
 }

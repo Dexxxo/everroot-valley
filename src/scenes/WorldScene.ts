@@ -128,6 +128,8 @@ export class WorldScene implements Scene {
   private treeTops: Point[] = [];
   private ambientTimer = 0;
   private musicTimer = 0;
+  /** Клетки под подлеском (папоротник, мох, корни): не вскапываются. */
+  private groundCover = new Set<string>();
   private music!: MusicDirector;
   private lastTouchLabel = '';
 
@@ -348,6 +350,8 @@ export class WorldScene implements Scene {
       if (box) this.collisions.addStatic(e.id, box);
       this.entityViews.set(e.id, this.createEntityView(e));
     }
+    this.groundCover.clear();
+    for (const e of this.entities.byMap(mapId)) if (e.def.tags?.includes('understory')) this.groundCover.add(`${Math.floor(e.x / 16)},${Math.floor((e.y - 1) / 16)}`);
     this.forest?.rebuild(mapId, this.entities.byMap(mapId));
     this.furniture.rebuild(mapId, this.collisions);
     this.regrowFarmWeeds();
@@ -402,6 +406,7 @@ export class WorldScene implements Scene {
       mapId: () => this.map.id,
       terrain: {
         tillable: (_m: string, x: number, y: number) => {
+          if (this.groundCover.has(`${x},${y}`)) return false;
           const names = this.tileNames(x, y);
           return names.length > 0 && names.every((n) => tillable.has(n));
         },

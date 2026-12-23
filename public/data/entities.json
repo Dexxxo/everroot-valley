@@ -1248,6 +1248,48 @@
       "tags": [
         "supply"
       ]
+    },
+    {
+      "id": "entity.understory_fern",
+      "name": "Папоротник",
+      "sprite": "veg.seasonal.forest_fern",
+      "tags": [
+        "decor",
+        "understory"
+      ]
+    },
+    {
+      "id": "entity.understory_moss",
+      "name": "Мох",
+      "sprite": "veg.seasonal.forest_moss",
+      "tags": [
+        "decor",
+        "understory"
+      ]
+    },
+    {
+      "id": "entity.understory_roots",
+      "name": "Корни",
+      "sprite": "veg.seasonal.forest_roots",
+      "tags": [
+        "decor",
+        "understory"
+      ]
+    },
+    {
+      "id": "entity.understory_ledge",
+      "name": "Каменный уступ",
+      "sprite": "veg.seasonal.forest_ledge",
+      "tags": [
+        "decor",
+        "understory"
+      ],
+      "collider": {
+        "x": -16,
+        "y": -8,
+        "w": 32,
+        "h": 7
+      }
     }
   ]
 }
