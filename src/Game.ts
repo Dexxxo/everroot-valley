@@ -105,6 +105,17 @@ export class Game {
     window.addEventListener('resize', () => this.resize());
     window.visualViewport?.addEventListener('resize', () => this.resize());
     document.addEventListener('visibilitychange', () => this.onVisibility());
+    // Телефон: первое касание разворачивает игру во весь экран и фиксирует горизонталь
+    // (браузеры разрешают это только по жесту). Если браузер не умеет — играем как есть.
+    const goFull = () => {
+      if (!document.body.classList.contains('touch') || document.fullscreenElement) return;
+      const el = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void };
+      const req = el.requestFullscreen?.({ navigationUI: 'hide' }) ?? (el.webkitRequestFullscreen?.(), undefined);
+      void Promise.resolve(req)
+        .then(() => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> })?.lock?.('landscape'))
+        .catch(() => {});
+    };
+    window.addEventListener('click', goFull, { once: true, capture: true });
     // Звук разрешается только после жеста пользователя.
     const unlock = () => this.audio.unlock();
     window.addEventListener('pointerdown', unlock, { passive: true });

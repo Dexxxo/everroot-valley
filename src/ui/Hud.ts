@@ -99,6 +99,16 @@ export class Hud {
       h('span', { text: '☰' }),
     );
     const buttons = h('div', { class: 'hud-buttons' });
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (buttons.classList.contains('open') && !buttons.contains(e.target as Node)) {
+          buttons.classList.remove('open');
+          more.setAttribute('aria-expanded', 'false');
+        }
+      },
+      true,
+    );
 
     this.minimap = h('canvas', { class: 'hud-minimap-canvas', width: 160, height: 120 }) as HTMLCanvasElement;
     this.minimapDot = h('div', { class: 'hud-minimap-dot' });

@@ -2083,3 +2083,79 @@ body.touch .touch-btn { font-size: 11px; line-height: 1.1; padding: 0 4px; lette
   body.touch .hud-prompt { bottom: calc(62px + var(--safe-bottom)); }
   body.touch .touch-btn { font-size: 10px; }
 }
+
+
+/* ---------- Телефон: защита от принудительного тёмного режима браузера ----------
+   Chrome/Samsung «затемнять сайты» перекрашивают пергамент в чёрный и инвертируют иконки.
+   Страница объявляет поддержку светлой и тёмной схем — браузер не трогает цвета, а все цвета
+   интерфейса заданы явно и одинаковы в обеих схемах. */
+:root { color-scheme: light dark; }
+input, select, textarea { color: var(--wood-deep, #331a14); background: var(--cream-light, #fbf1dc); }
+
+/* ---------- Телефон: низкий экран (строка браузера, альбом 360 px и меньше) ---------- */
+@media (max-height: 430px) {
+  body.touch .hud-stats { top: calc(6px + var(--safe-top)); left: calc(6px + env(safe-area-inset-left, 0px)); gap: 4px; }
+  body.touch .hud-portrait { width: 40px; height: 40px; }
+  body.touch .hud-bars { padding: 3px 6px; gap: 2px; }
+  body.touch .hud-bar .track { width: 82px; height: 12px; }
+  body.touch .hud-bar .value { font-size: 9px; }
+  body.touch .hud-bar .icon { width: 12px; height: 12px; }
+  body.touch .hud-topleft { top: calc(52px + var(--safe-top)); left: calc(6px + env(safe-area-inset-left, 0px)); }
+  body.touch .hud-quests.collapsed .hud-quests-toggle { font-size: 11px; padding: 2px 8px 3px; max-width: 42vw; }
+  body.touch .hud-topright { top: calc(6px + var(--safe-top)); right: calc(6px + env(safe-area-inset-right, 0px)); gap: 4px; }
+  body.touch .hud-clock { padding: 3px 6px; gap: 2px 4px; }
+  body.touch .hud-sun { width: 26px; height: 26px; }
+  body.touch .hud-sun i { width: 12px; height: 12px; }
+  body.touch .hud-box { font-size: 11px; padding: 0 6px; line-height: 1.35; }
+  body.touch .hud-buttons .hud-btn-more { width: 38px; height: 34px; font-size: 18px; }
+  .joystick { width: 104px; height: 104px; left: calc(10px + env(safe-area-inset-left, 0px)); bottom: calc(10px + var(--safe-bottom)); }
+  .joystick .knob { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  .touch-buttons { right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(10px + var(--safe-bottom)); gap: 8px; }
+  .touch-btn { width: 54px; height: 54px; }
+  .touch-btn.big { width: 64px; height: 64px; }
+  body.touch .touch-btn { font-size: 9px; }
+  body.touch .hud-toolbar { left: calc(124px + env(safe-area-inset-left, 0px)); right: calc(150px + env(safe-area-inset-right, 0px)); bottom: calc(6px + var(--safe-bottom)); padding: 4px; gap: 3px; }
+  body.touch .hud-slot { width: 40px; height: 40px; }
+  body.touch .hud-slot img { width: 28px; height: 28px; }
+  body.touch .hud-prompt { bottom: calc(54px + var(--safe-bottom)); font-size: 12px; }
+  .toast { font-size: 13px; padding: 6px 14px; top: calc(6px + var(--safe-top)); max-width: 60vw; }
+
+  /* Главное меню целиком на экране: на низком экране логотип слева, кнопки справа. */
+  .menu-screen { padding: 8px 4vw; }
+  .menu-left { grid-template-columns: auto auto; align-items: center; column-gap: 4vw; }
+  .title-block { margin-bottom: 0; }
+  .title-logo img { max-width: min(320px, 40vw); max-height: 48vh; }
+  .title-sub { margin-top: 6px; padding: 3px 14px; font-size: 13px; }
+  .menu-buttons { gap: 6px; width: min(260px, 40vw); }
+  .menu-buttons .btn { font-size: 15px; min-height: 36px; padding: 3px 12px; }
+  .save-hint { font-size: 11px; min-height: 0; }
+}
+
+/* Меню «☰» на телефоне — отдельный лист поверх всего, закрывается касанием снаружи. */
+body.touch .hud-buttons.open {
+  position: fixed; z-index: 80; top: 50%; right: calc(10px + env(safe-area-inset-right, 0px)); translate: 0 -50%;
+  padding: 8px; border-radius: 12px; background: rgba(51, 26, 20, 0.92);
+  box-shadow: 0 0 0 2px var(--bronze, #b07a3c), 0 8px 24px rgba(0, 0, 0, 0.55);
+  max-height: calc(100vh - 16px); overflow-y: auto;
+}
+body.touch .hud-buttons.open .hud-btn { min-width: 150px; height: 40px; font-size: 15px; }
+@media (max-height: 430px) { body.touch .hud-buttons.open .hud-btn { height: 34px; font-size: 13px; } }
+
+/* Панели на низком экране: рамка тоньше, заголовки меньше — кнопки внизу видны без прокрутки. */
+@media (max-height: 430px) {
+  .modal-layer { padding: 6px; }
+  .modal { max-height: calc(100vh - 12px); }
+  .panel { padding: 8px 12px; }
+  .has--art-panel .panel { border-width: 14px; border-image-width: 14px; }
+  .panel h2 { font-size: 18px; margin-bottom: 4px; }
+  .panel h3 { font-size: 15px; margin-bottom: 4px; }
+  .panel.ornate::before, .panel.ornate::after { display: none; }
+  .modal .actions { margin-top: 6px; gap: 8px; }
+  .modal .actions .btn { min-height: 34px; padding: 4px 14px; font-size: 15px; }
+  .inv-caption { margin: 4px 0 3px; font-size: 12px; }
+  .inv-grid { gap: 3px; grid-template-columns: repeat(12, 34px); }
+  .inv-grid .hud-slot { width: 34px; height: 34px; }
+  .inv-grid .hud-slot img { width: 26px; height: 26px; }
+  .modal .actions { position: sticky; bottom: -8px; padding: 4px 0; background: linear-gradient(180deg, transparent, var(--parch, #ecd3ab) 35%); }
+  .panel .hint, .panel p { font-size: 12px; margin: 3px 0; line-height: 1.3; }
+}
