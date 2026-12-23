@@ -1,0 +1,769 @@
+{
+  "version": 1,
+  "scripts": [
+    {
+      "id": "dialogue.w1.first_sale",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Ну что, первая выручка? Не спешите покупать половину лавки. Землю и деньги лучше считать по-разному."
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Когда мы начинали, на этих весах за день взвешивали всего один мешок семян. А вечером всё равно казалось, что дело пошло.",
+          "emotion": "happy"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Оставлю часть денег на следующий посев.",
+              "goto": "plan",
+              "effects": [
+                {
+                  "set": "story.w1.sale.attitude",
+                  "value": "plan"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.thomas",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": 2
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Хочу постепенно привести дом в порядок.",
+              "goto": "home",
+              "effects": [
+                {
+                  "set": "story.w1.sale.attitude",
+                  "value": "home"
+                }
+              ]
+            },
+            {
+              "text": "Пока просто радуюсь первому результату.",
+              "goto": "joy",
+              "effects": [
+                {
+                  "set": "story.w1.sale.attitude",
+                  "value": "joy"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.thomas",
+                    "to": "player",
+                    "stat": "affection",
+                    "delta": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "plan"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Разумно. Считайте воду и время, а уже потом грядки."
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "home"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Понятное желание. Хороший дом прежде всего должен быть вашим."
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "joy"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "И правильно. Даже мелочь стоит замечать. Только завтра снова поливайте.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "finish"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w1.sale.seen",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.thomas",
+                "type": "story_w1_first_sale",
+                "summary": "Фермер рассказал о первой выручке и о своих планах.",
+                "importance": 0.45,
+                "valence": 0.4,
+                "tags": [
+                  "story",
+                  "first_week"
+                ],
+                "event": "dialogue.w1.first_sale",
+                "scope": "private",
+                "source": "participant"
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w1.selin_bench",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.selin",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "narrate",
+          "text": "Селин рассматривает скамейку и помечает что-то в своём блокноте."
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Ольден говорит, её надо подкрасить. Только я боюсь, что после ремонта она станет такой аккуратной, будто на ней никто никогда не сидел."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Можно сохранить старый узор, даже если обновить краску.",
+              "goto": "keep",
+              "effects": [
+                {
+                  "set": "story.w1.bench.view",
+                  "value": "keep"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": 2
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Пусть станет ярче. Город ведь начинает новую жизнь.",
+              "goto": "bright",
+              "effects": [
+                {
+                  "set": "story.w1.bench.view",
+                  "value": "bright"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.selin",
+                    "to": "player",
+                    "stat": "affection",
+                    "delta": 1
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Ты художница, тебе виднее.",
+              "goto": "listen",
+              "effects": [
+                {
+                  "set": "story.w1.bench.view",
+                  "value": "listen"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "keep"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Точно! Мы ведь не обязаны стирать всё прошлое, чтобы начать заново.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "bright"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Зелёная? Синяя? Ох, если меня не остановить, я и фонтан распишу.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "listen"
+        },
+        {
+          "op": "say",
+          "character": "npc.selin",
+          "text": "Тогда будет маленький набросок, не решение. Сначала покажу Ольдену.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "finish"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w1.bench.seen",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.selin",
+                "type": "story_w1_bench",
+                "summary": "Фермер выслушал идею Селин о том, как обновить старую скамейку.",
+                "importance": 0.45,
+                "valence": 0.4,
+                "tags": [
+                  "story",
+                  "first_week"
+                ],
+                "event": "dialogue.w1.selin_bench",
+                "scope": "private",
+                "source": "participant"
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w1.plaza_evening",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "left",
+          "emotion": "neutral"
+        },
+        {
+          "op": "show",
+          "character": "npc.faris",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Почти каждый день слышу, как у тебя в мастерской что-то стучит. Заказы пошли?"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Нет. Учусь делать вещи, которые люди ещё не знают, что хотят купить."
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Я продаю семена. Они хотя бы знают, чем хотят стать."
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "И всё же половина твоих покупателей не знает, что с ними делать.",
+          "emotion": "happy"
+        },
+        {
+          "op": "narrate",
+          "text": "Томас качает головой, но явно не сердится."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "И что сложнее: вырастить хорошую репу или сделать хорошее кольцо?",
+              "goto": "craft",
+              "effects": [
+                {
+                  "set": "story.w1.evening.view",
+                  "value": "craft"
+                }
+              ]
+            },
+            {
+              "text": "Зато вы оба умеете делать полезные вещи.",
+              "goto": "kind",
+              "effects": [
+                {
+                  "set": "story.w1.evening.view",
+                  "value": "kind"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.thomas",
+                    "to": "player",
+                    "stat": "affection",
+                    "delta": 1
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.faris",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": 1
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Послушаю лучше ваши споры.",
+              "goto": "listen",
+              "effects": [
+                {
+                  "set": "story.w1.evening.view",
+                  "value": "listen"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "craft"
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Кольцо можно переплавить. А репу обратно в семечко — уже нет."
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Вот видите. Наконец-то он признал, что у меня работа сложнее.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "kind"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Это верно."
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "Пожалуй. Просто способы у нас разные."
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "listen"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Ладно, Фарис. Завтра снова будешь продавать мне свои великие идеи."
+        },
+        {
+          "op": "say",
+          "character": "npc.faris",
+          "text": "А ты — мешок семян. Договорились.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "finish"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w1.evening.seen",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w1.registry_offer",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "right",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Вы уже обходили площадь. Теперь у меня просьба чуть страннее."
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "У двух пустующих домов ещё остались старые номерные метки. Я сверяю опись перед заселением. Посмотрите на обе с улицы. Внутрь заходить не нужно."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Посмотрю и расскажу, что там.",
+              "goto": "accept",
+              "effects": [
+                {
+                  "set": "story.w1.registry.accepted",
+                  "value": true
+                },
+                {
+                  "memory": {
+                    "owner": "npc.village_head",
+                    "type": "player_promise",
+                    "summary": "Фермер согласился сверить старые отметки у двух пустующих домов.",
+                    "importance": 0.45,
+                    "valence": 0.35,
+                    "tags": [
+                      "promise",
+                      "town"
+                    ],
+                    "event": "dialogue.w1.registry_offer",
+                    "scope": "private",
+                    "source": "participant"
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Сейчас другие дела. Вернусь к этому позже.",
+              "goto": "later"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "accept"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Хорошо. Не торопитесь. Запоминайте только то, что увидите сами."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "later"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Конечно. Когда освободитесь, подходите к доске."
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w1.registry_house_a",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "Под табличкой пустующего дома сохранилась маленькая металлическая метка. На ней выбито: 12."
+        },
+        {
+          "op": "narrate",
+          "text": "Метка потемнела от времени. Запоминаешь номер, не трогая дверь."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w1.registry.house_a",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w1.registry_house_b",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "narrate",
+          "text": "У второго пустующего дома находится такая же металлическая метка."
+        },
+        {
+          "op": "narrate",
+          "text": "Странно: на ней тоже выбито 12. Вокруг одного винта видны старые царапины."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w1.registry.house_b",
+              "value": true
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    },
+    {
+      "id": "dialogue.w1.registry_return",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.village_head",
+          "slot": "right",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Итак, какие номера?"
+        },
+        {
+          "op": "narrate",
+          "text": "Ты сообщаешь, что на обеих метках указан один и тот же номер."
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Двенадцать… На обоих?"
+        },
+        {
+          "op": "narrate",
+          "text": "Ольден перестаёт листать книгу. Несколько секунд он просто смотрит на строку."
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Я думал, неверной была карта. Но если метки сохранились, значит, не всё так просто.",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Можно посмотреть старую опись?",
+              "goto": "curious",
+              "effects": [
+                {
+                  "set": "story.w1.registry.attitude",
+                  "value": "curious"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.village_head",
+                    "to": "player",
+                    "stat": "respect",
+                    "delta": 1
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Не будем делать выводов, пока ничего не знаем.",
+              "goto": "careful",
+              "effects": [
+                {
+                  "set": "story.w1.registry.attitude",
+                  "value": "careful"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.village_head",
+                    "to": "player",
+                    "stat": "trust",
+                    "delta": 2
+                  }
+                }
+              ]
+            },
+            {
+              "text": "Похоже, у Эвервуда две двенадцатых истории.",
+              "goto": "joke",
+              "effects": [
+                {
+                  "set": "story.w1.registry.attitude",
+                  "value": "joke"
+                },
+                {
+                  "relationship": {
+                    "from": "npc.village_head",
+                    "to": "player",
+                    "stat": "affection",
+                    "delta": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "curious"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Когда сверю документы — покажу то, что можно показать. Пока там больше вопросов, чем ответов."
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "careful"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "На редкость верное замечание. Так и поступим."
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "joke"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "У города достаточно одной истории. Но шутка, пожалуй, удачная.",
+          "emotion": "happy"
+        },
+        {
+          "op": "goto",
+          "label": "finish"
+        },
+        {
+          "op": "label",
+          "name": "finish"
+        },
+        {
+          "op": "say",
+          "character": "npc.village_head",
+          "text": "Спасибо. Прежде чем приглашать новых хозяев, мне нужно разобраться с прошлым этих домов."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "set": "story.w1.registry.done",
+              "value": true
+            },
+            {
+              "memory": {
+                "owner": "npc.village_head",
+                "type": "promise_kept",
+                "summary": "Фермер проверил обе метки и сообщил о совпадающем номере 12.",
+                "importance": 0.45,
+                "valence": 0.6,
+                "tags": [
+                  "promise",
+                  "town",
+                  "registry"
+                ],
+                "event": "dialogue.w1.registry_return",
+                "scope": "private",
+                "source": "participant"
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        }
+      ]
+    }
+  ]
+}

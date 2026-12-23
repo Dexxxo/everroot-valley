@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "quests": [
+    {
+      "id": "quest.story.w1.registry",
+      "title": "Две одинаковые метки",
+      "description": "Ольден сверяет старую опись перед заселением. Осмотрите двери двух пустующих домов с улицы и расскажите ему, какие номера сохранились.",
+      "giver": "npc.village_head",
+      "availableWhen": {
+        "flag": "story.w1.registry.accepted"
+      },
+      "objectives": [
+        {
+          "id": "a",
+          "text": "Осмотреть метку первого пустующего дома",
+          "condition": {
+            "flag": "story.w1.registry.house_a"
+          }
+        },
+        {
+          "id": "b",
+          "text": "Осмотреть метку второго пустующего дома",
+          "condition": {
+            "flag": "story.w1.registry.house_b"
+          }
+        },
+        {
+          "id": "report",
+          "text": "Рассказать Ольдену",
+          "condition": {
+            "flag": "story.w1.registry.done"
+          }
+        }
+      ]
+    }
+  ]
+}
