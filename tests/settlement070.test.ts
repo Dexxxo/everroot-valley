@@ -48,7 +48,7 @@ describe('Эвервуд: участки и пути', () => {
     const r = await s.systems.endDay('sleep');
     expect(st.routeOpen('route.south_forest')).toBe(true);
     expect(s.world.getFlag('everwood.route.route.south_forest.open')).toBe(true);
-    expect(r.events.some((e) => /южный лес/.test(e))).toBe(true);
+    expect(r!.events.some((e) => /южный лес/.test(e))).toBe(true);
     expect(st.routeForBarrier('farm:route_south_forest')?.id).toBe('route.south_forest');
     const back = reload(s);
     expect(back.systems.settlement!.routeOpen('route.south_forest')).toBe(true);
