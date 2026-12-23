@@ -26,34 +26,6 @@
     },
     "inventory": [
       [
-        "item.tool.axe",
-        1
-      ],
-      [
-        "item.tool.pickaxe",
-        1
-      ],
-      [
-        "item.tool.scythe",
-        1
-      ],
-      [
-        "item.tool.watering_can",
-        1
-      ],
-      [
-        "item.tool.hoe",
-        1
-      ],
-      [
-        "item.seeds_turnip",
-        10
-      ],
-      [
-        "item.food_berry_tea",
-        3
-      ],
-      [
         "item.furniture.chair_wood",
         2
       ],
@@ -86,7 +58,42 @@
       "quest.settle_in",
       "quest.first_field"
     ],
-    "inventorySize": 36
+    "inventorySize": 36,
+    "supplyCrate": {
+      "map": "map.farm",
+      "x": 228,
+      "y": 204,
+      "items": [
+        [
+          "item.tool.hoe",
+          1
+        ],
+        [
+          "item.tool.watering_can",
+          1
+        ],
+        [
+          "item.seeds_turnip",
+          10
+        ],
+        [
+          "item.tool.axe",
+          1
+        ],
+        [
+          "item.tool.pickaxe",
+          1
+        ],
+        [
+          "item.tool.scythe",
+          1
+        ],
+        [
+          "item.food_berry_tea",
+          3
+        ]
+      ]
+    }
   },
   "scripts_daily": {
     "exhausted": "dialogue.day.exhausted"

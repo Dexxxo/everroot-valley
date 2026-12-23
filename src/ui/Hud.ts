@@ -218,6 +218,7 @@ export class Hud {
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
     });
     const firstOpen = (() => {
+      if (world.getFlag('supply.crate.pending')) return 'открой ящик с припасами у двери дома';
       for (const q of quests) {
         const o = evaluateQuest(q, (k) => world.getFlag(k), sys.check).objectives.find((x) => !x.done);
         if (o) return `${o.text}${o.count ? ` (${o.count[0]}/${o.count[1]})` : ''}`;

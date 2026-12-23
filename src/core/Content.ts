@@ -43,6 +43,8 @@ export interface ContentIndex {
     /** Вместимость сумки новой игры (старые сохранения сохраняют свою). */
     inventorySize?: number;
     quests?: string[];
+    /** P0: ящик припасов у двери — стартовые инструменты и семена лежат в нём, а не в сумке. */
+    supplyCrate?: { map: string; x: number; y: number; items: [string, number][] };
   };
   scripts_daily: { exhausted: string };
   stage2: Record<'furniture' | 'effects' | 'skills' | 'spells' | 'unlocks' | 'quests', string>;

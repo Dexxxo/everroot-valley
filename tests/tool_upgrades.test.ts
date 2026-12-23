@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ContentDatabase } from '../src/core/Content';
-import { GameSession } from '../src/core/Session';
+import { GameSession, takeSupplyCrate } from '../src/core/Session';
 import { ROOT } from './helpers';
 
 let content: ContentDatabase;
@@ -21,7 +21,12 @@ beforeAll(async () => {
   await content.load();
 });
 
-const game = () => GameSession.newGame(content, profile);
+const game = () => {
+  const s = GameSession.newGame(content, profile);
+  takeSupplyCrate(s, content.index.newGame.supplyCrate!.items);
+  takeSupplyCrate(s, content.index.newGame.supplyCrate!.items);
+  return s;
+};
 const reload = (s: GameSession) => GameSession.fromSave(content, JSON.parse(JSON.stringify({ ...s.toSave('t'), version: 3, savedAt: 0 })));
 const ctx = (s: GameSession, over: Partial<{ shopOpen: boolean; keeperPresent: boolean }> = {}) => ({
   gold: s.gold,

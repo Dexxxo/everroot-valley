@@ -36,6 +36,7 @@ import { WorldObjectView } from '../world/WorldObjectView';
 import type { Pickup } from '../systems/WorldObjectLifecycle';
 import { FurnitureLayer, FxLayer, LightLayer, RoomRenderer, mapLightSources, registerSoftPlaceholders, type LightSource } from '../world/WorldLayers';
 import { CutsceneScene } from './CutsceneScene';
+import { SUPPLY_CRATE_ID, SUPPLY_PENDING, takeSupplyCrate } from '../core/Session';
 import { MusicDirector, pickAmbience, type MusicContext } from '../systems/MusicDirector';
 
 export interface WorldSceneOptions {
@@ -292,7 +293,9 @@ export class WorldScene implements Scene {
     const spriteIds = new Set<string>([map.tileset.assetId]);
     if (map.tileset.assetId === 'tiles.farm' && !map.indoor) spriteIds.add(`tiles.farm.${this.session.calendar.season}`);
     // Праздник (этап 05): декор появляется на карте на весь день события.
-    const objects = [...map.objects, ...this.sys.events.decorationsFor(mapId), ...(this.sys.lifecycle?.plantedTrees(mapId) ?? [])];
+    const crate = game.content.index.newGame.supplyCrate;
+    const supply = crate && crate.map === mapId && this.session.world.getFlag(SUPPLY_PENDING) ? [{ id: SUPPLY_CRATE_ID, entity: 'entity.supply_crate', x: crate.x, y: crate.y }] : [];
+    const objects = [...map.objects, ...supply, ...this.sys.events.decorationsFor(mapId), ...(this.sys.lifecycle?.plantedTrees(mapId) ?? [])];
     for (const o of objects) spriteIds.add(this.entities.getDefinition(o.entity).sprite);
     for (const l of map.lights) spriteIds.add(l.asset);
     await game.assets.load([...spriteIds]);
@@ -1241,6 +1244,11 @@ export class WorldScene implements Scene {
       await this.contestInteract(String(def.args?.festival ?? ''));
       return;
     }
+    if (def.action === 'open_supply') {
+      await this.player.playAction({ clip: 'interact' });
+      this.openSupplyCrate();
+      return;
+    }
     if (def.action === 'read_mail') {
       await this.player.playAction({ clip: 'interact' });
       if (await this.readMail()) return;
@@ -2075,6 +2083,29 @@ export class WorldScene implements Scene {
     const req = this.env.footstep(this.surfaceUnder(m.x, m.y - 2), m.x, m.y, this.time * 1000);
     if (req.sound) void this.game.audio.playSfx(req.sound);
     if (req.particle) this.fx.spawn(req.particle, m.x + (Math.random() - 0.5) * 6, m.y - 1, { life: 0.4, vy: -6, z: m.y - 0.5 });
+  }
+
+  /** Ящик припасов у двери: всё в сумку одной транзакцией, ящик исчезает. */
+  openSupplyCrate(): boolean {
+    const crate = this.game.content.index.newGame.supplyCrate;
+    if (!crate) return false;
+    const got = takeSupplyCrate(this.session, crate.items);
+    if (!got) {
+      if (this.session.world.getFlag(SUPPLY_PENDING)) this.game.toast('Сумка полна — освободи место для припасов');
+      return false;
+    }
+    void this.game.audio.playSfx('sfx.chest_open');
+    this.collisions.removeStatic(SUPPLY_CRATE_ID);
+    this.entityViews.get(SUPPLY_CRATE_ID)?.destroy();
+    this.entityViews.delete(SUPPLY_CRATE_ID);
+    this.entities.remove(SUPPLY_CRATE_ID);
+    this.nav.invalidate();
+    const names = got.map(([id, q]) => `${this.game.content.item(id)?.name ?? id}${q > 1 ? ` ×${q}` : ''}`);
+    this.game.toast(`Взято из ящика: ${names.join(', ')}`, 4500);
+    this.hud.renderToolbar();
+    this.sys.updateQuests();
+    this.hud.refreshQuests();
+    return true;
   }
 
   /** Что звучит здесь и сейчас (ТЗ: docs/MUSIC_BRIEF.md). */

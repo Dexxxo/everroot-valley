@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ContentDatabase } from '../src/core/Content';
-import { GameSession } from '../src/core/Session';
+import { GameSession, takeSupplyCrate } from '../src/core/Session';
 import { FarmingSystem, hashRoll, soilMask, type FarmingConfig, type TerrainProbe } from '../src/systems/FarmingSystem';
 import { InventorySystem, moveSlot, splitSlot, transferSlot } from '../src/systems/InventorySystem';
 import { PriceList, ShippingBin, ShopSystem, type EconomyConfig } from '../src/systems/EconomySystem';
@@ -399,6 +399,7 @@ describe('Сессия: завершение дня, задания, сохра�
 
   it('новая игра: 500 монет, 5 инструментов, 10 семян репы, мана скрыта, магии нет', () => {
     const s = GameSession.newGame(content, profile);
+    takeSupplyCrate(s, content.index.newGame.supplyCrate!.items);
     expect(s.gold).toBe(500);
     expect(['hoe', 'watering_can', 'axe', 'pickaxe', 'scythe'].every((t) => s.inventory.count(`item.tool.${t}`) === 1)).toBe(true);
     expect(s.inventory.count('item.seeds_turnip')).toBe(10);
@@ -408,6 +409,7 @@ describe('Сессия: завершение дня, задания, сохра�
 
   it('завершение дня: продажа, рост, календарь, погода; повторный вызов ничего не дублирует', async () => {
     const s = GameSession.newGame(content, profile);
+    takeSupplyCrate(s, content.index.newGame.supplyCrate!.items);
     const sys = s.systems;
     sys.farming.till(M, 30, 25, open);
     sys.farming.plant(M, 30, 25, 'item.seeds_turnip', 'spring', 1);
@@ -432,6 +434,7 @@ describe('Сессия: завершение дня, задания, сохра�
 
   it('письмо дня 2 и задание посетить лавку появляются по календарю', async () => {
     const s = GameSession.newGame(content, profile);
+    takeSupplyCrate(s, content.index.newGame.supplyCrate!.items);
     await s.systems.endDay('sleep');
     expect(s.systems.unreadMail().map((l) => l.id)).toContain('letter.settlement_welcome');
     expect(s.systems.quests.active).toContain('quest.visit_shop');
@@ -439,6 +442,7 @@ describe('Сессия: завершение дня, задания, сохра�
 
   it('задание выдаёт награду один раз и открывает следующее', () => {
     const s = GameSession.newGame(content, profile);
+    takeSupplyCrate(s, content.index.newGame.supplyCrate!.items);
     const sys = s.systems;
     sys.bump('farm.tilled', 6);
     sys.bump('farm.planted', 5);
@@ -453,6 +457,7 @@ describe('Сессия: завершение дня, задания, сохра�
 
   it('сохранение и загрузка: грядки, лейка, ящик, качество, задания, погода, NPC', () => {
     const s = GameSession.newGame(content, profile);
+    takeSupplyCrate(s, content.index.newGame.supplyCrate!.items);
     const sys = s.systems;
     sys.farming.till(M, 30, 25, open);
     sys.farming.plant(M, 30, 25, 'item.seeds_turnip', 'spring', 1);
@@ -476,6 +481,7 @@ describe('Сессия: завершение дня, задания, сохра�
 
   it('миграция 2 → 3: качество «обычное», стартовые предметы не выдаются повторно', () => {
     const s = GameSession.newGame(content, profile);
+    takeSupplyCrate(s, content.index.newGame.supplyCrate!.items);
     const v2 = JSON.parse(JSON.stringify({ ...s.toSave('auto'), version: 2, savedAt: 1 }));
     v2.inventory.slots = [{ itemId: 'item.wood', quantity: 7 }, null, null];
     v2.inventory.size = 36;

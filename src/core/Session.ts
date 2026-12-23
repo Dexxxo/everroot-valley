@@ -24,6 +24,41 @@ export interface SaveHook {
   reset(): void;
 }
 
+/** Флаг: ящик припасов новой игры ещё стоит у двери (старые сохранения его не получают). */
+export const SUPPLY_PENDING = 'supply.crate.pending';
+/** Объект ящика на карте. */
+export const SUPPLY_CRATE_ID = 'farm:supply_crate';
+
+/**
+ * Забрать ящик припасов одной транзакцией: всё или ничего (если сумка полна, ничего не
+ * меняется). Возвращает выданное или null.
+ */
+export function takeSupplyCrate(s: GameSession, items: [string, number][]): [string, number][] | null {
+  if (!s.world.getFlag(SUPPLY_PENDING)) return null;
+  const backup = s.inventory.serialize();
+  // Припасы — первыми на панели (мотыга, лейка, семена под рукой), остальное сдвигается
+  // за ними в прежнем порядке.
+  const kept = s.inventory.slots.filter((x) => x !== null).map((x) => ({ ...x! }));
+  s.inventory.slots = new Array(s.inventory.slots.length).fill(null);
+  for (const [id, qty] of items) {
+    if (s.inventory.add(id, qty) > 0) {
+      s.inventory.deserialize(backup);
+      return null;
+    }
+  }
+  const free = s.inventory.slots.findIndex((x) => x === null);
+  if (free < 0 || s.inventory.slots.length - free < kept.length) {
+    s.inventory.deserialize(backup);
+    return null;
+  }
+  kept.forEach((x, i) => (s.inventory.slots[free + i] = x));
+  s.inventory.select(0);
+  s.world.setFlag(SUPPLY_PENDING, false);
+  s.world.setFlag('supply.crate.taken', true);
+  s.world.updateEntity(SUPPLY_CRATE_ID, { removed: true });
+  return items;
+}
+
 export class GameSession {
   profile: PlayerProfile;
   readonly clock: GameClock;
@@ -67,6 +102,7 @@ export class GameSession {
     for (const [id, qty] of ng.inventory ?? []) {
       if (s.inventory.add(id, qty) > 0) throw new Error(`Стартовый набор не помещается в сумку: ${id}`);
     }
+    if (ng.supplyCrate) s.world.setFlag(SUPPLY_PENDING, true);
     s.systems = new SessionSystems(s, content);
     return s;
   }

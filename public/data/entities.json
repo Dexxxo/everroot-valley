@@ -1225,6 +1225,29 @@
         "range": 20,
         "script": "dialogue.route.south"
       }
+    },
+    {
+      "id": "entity.supply_crate",
+      "name": "Ящик с припасами",
+      "sprite": "decor.town_seed_crates",
+      "collider": {
+        "x": -20,
+        "y": -9,
+        "w": 40,
+        "h": 8
+      },
+      "interaction": {
+        "prompt": "Открыть ящик",
+        "range": 24,
+        "action": "open_supply",
+        "offset": [
+          0,
+          4
+        ]
+      },
+      "tags": [
+        "supply"
+      ]
     }
   ]
 }
