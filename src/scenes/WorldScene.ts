@@ -297,7 +297,7 @@ export class WorldScene implements Scene {
     // Праздник (этап 05): декор появляется на карте на весь день события.
     const crate = game.content.index.newGame.supplyCrate;
     const supply = crate && crate.map === mapId && this.session.world.getFlag(SUPPLY_PENDING) ? [{ id: SUPPLY_CRATE_ID, entity: 'entity.supply_crate', x: crate.x, y: crate.y }] : [];
-    const objects = [...map.objects, ...supply, ...this.sys.events.decorationsFor(mapId), ...(this.sys.lifecycle?.plantedTrees(mapId) ?? [])];
+    const objects = [...map.objects, ...supply, ...this.sys.events.decorationsFor(mapId, (id) => map.objects.find((o) => o.id === id)), ...(this.sys.lifecycle?.plantedTrees(mapId) ?? [])];
     for (const o of objects) spriteIds.add(this.entities.getDefinition(o.entity).sprite);
     for (const l of map.lights) spriteIds.add(l.asset);
     await game.assets.load([...spriteIds]);

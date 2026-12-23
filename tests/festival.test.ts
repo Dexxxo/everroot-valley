@@ -92,6 +92,26 @@ describe('Ярмарка весеннего урожая', () => {
     return s;
   }
 
+  it('подготовка (07.0 C3): за 2 дня висят флажки и баннеры, ларьков ещё нет; украшение лавки привязано к зданию', async () => {
+    const s = GameSession.newGame(content, profile);
+    s.world.setFlag('farm.harvested_any', true);
+    s.world.setFlag('npc.thomas.met', true);
+    await sleepUntil(s, 'spring', 22);
+    const ev = s.systems.events;
+    expect(ev.isToday(FS)).toBe(false);
+    expect(ev.preparing('map.settlement')?.id).toBe(FS);
+    const shop = { x: 384, y: 296 };
+    const deco = ev.decorationsFor('map.settlement', (id) => (id === 'settlement:shop' ? shop : undefined));
+    const ents = deco.map((d) => d.entity);
+    expect(ents).toEqual(expect.arrayContaining(['entity.festival_bunting', 'entity.festival_banner']));
+    expect(ents).not.toContain('entity.festival_contest_table');
+    expect(deco.find((d) => d.x === shop.x + 8 && d.y === shop.y + 30)).toBeTruthy();
+    // без якоря привязанный объект не появляется, а id стабильны (нет дублей)
+    const noAnchor = ev.decorationsFor('map.settlement');
+    expect(noAnchor.length).toBe(deco.length - 1);
+    expect(new Set(deco.map((d) => d.id)).size).toBe(deco.length);
+  });
+
   it('площадь украшена, жители живут по праздничному расписанию', async () => {
     const s = await fairDay();
     const ev = s.systems.events;

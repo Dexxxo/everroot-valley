@@ -400,7 +400,13 @@ for (const r of social.residents) {
     if (!mapIds.has(f.map)) err(`${f.id}: неизвестная карта ${f.map}`);
     if (!['spring', 'summer', 'autumn', 'winter'].includes(f.date.season) || f.date.day < 1 || f.date.day > 28) err(`${f.id}: неверная дата`);
     if (f.invitation?.letter && !letterIds.has(f.invitation.letter)) err(`${f.id}: письмо ${f.invitation.letter} не найдено`);
-    for (const d of f.decorations ?? []) if (!entityIds.has(d.entity)) err(`${f.id}: декор ${d.entity} не найден`);
+    for (const d of f.decorations ?? []) {
+      if (!entityIds.has(d.entity)) err(`${f.id}: декор ${d.entity} не найден`);
+      if (d.anchor === undefined && (typeof d.x !== 'number' || typeof d.y !== 'number')) err(`${f.id}: у декора ${d.entity} нет ни x/y, ни anchor`);
+      if (d.phase && !['day', 'prep'].includes(d.phase)) err(`${f.id}: неизвестная фаза декора ${d.phase}`);
+      if (d.phase === 'prep' && !(f.prepDays > 0)) err(`${f.id}: декор подготовки без prepDays`);
+      if (f.prepDays > (f.invitation?.daysBefore ?? 0)) err(`${f.id}: prepDays больше срока приглашения — событие ещё не назначено`);
+    }
     for (const sc of f.scenes ?? []) if (!scriptIds.has(sc.script)) err(`${f.id}: сценарий ${sc.script} не найден`);
     if (f.contest) {
       if (!scriptIds.has(f.contest.script)) err(`${f.id}: сценарий конкурса ${f.contest.script} не найден`);

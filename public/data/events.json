@@ -26,12 +26,14 @@
         {
           "entity": "entity.festival_banner",
           "x": 372,
-          "y": 470
+          "y": 470,
+          "phase": "prep"
         },
         {
           "entity": "entity.festival_banner",
           "x": 372,
-          "y": 540
+          "y": 540,
+          "phase": "prep"
         },
         {
           "entity": "entity.festival_flower_arch",
@@ -41,7 +43,8 @@
         {
           "entity": "entity.festival_bunting",
           "x": 468,
-          "y": 404
+          "y": 404,
+          "phase": "prep"
         },
         {
           "entity": "entity.festival_registration",
@@ -82,6 +85,15 @@
           "entity": "entity.festival_produce",
           "x": 432,
           "y": 574
+        },
+        {
+          "entity": "entity.festival_bunting",
+          "anchor": "settlement:shop",
+          "offset": [
+            8,
+            30
+          ],
+          "phase": "prep"
         }
       ],
       "npcs": {
@@ -728,7 +740,8 @@
             "importance": 1
           }
         }
-      ]
+      ],
+      "prepDays": 3
     },
     {
       "id": "exhibition.selin_summer",
@@ -895,7 +908,8 @@
         {
           "entity": "entity.festival_bunting",
           "x": 468,
-          "y": 404
+          "y": 404,
+          "phase": "prep"
         },
         {
           "entity": "entity.festival_lantern_stall",
@@ -905,22 +919,34 @@
         {
           "entity": "entity.garden_lantern",
           "x": 470,
-          "y": 596
+          "y": 596,
+          "phase": "prep"
         },
         {
           "entity": "entity.garden_lantern",
           "x": 648,
-          "y": 596
+          "y": 596,
+          "phase": "prep"
         },
         {
           "entity": "entity.garden_lantern",
           "x": 690,
-          "y": 456
+          "y": 456,
+          "phase": "prep"
         },
         {
           "entity": "entity.festival_banner",
           "x": 372,
           "y": 470
+        },
+        {
+          "entity": "entity.festival_bunting",
+          "anchor": "settlement:townhall",
+          "offset": [
+            8,
+            34
+          ],
+          "phase": "prep"
         }
       ],
       "npcs": {
@@ -1099,7 +1125,8 @@
             "importance": 1
           }
         }
-      ]
+      ],
+      "prepDays": 2
     }
   ],
   "encounters": [

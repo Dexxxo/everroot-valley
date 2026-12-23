@@ -61,6 +61,23 @@ export interface ContestData {
   rewards: Record<string, unknown[]>;
 }
 
+/**
+ * Праздничный декор (07.0 C3). Поверх сезонного кадра: коллизии и двери зданий не меняются.
+ * - x/y — отдельный объект на зарезервированном месте; anchor + offset — привязка к зданию
+ *   (id объекта карты), сдвигается вместе с ним.
+ * - phase: 'day' (по умолчанию) — только в день события; 'prep' — с начала подготовки
+ *   (prepDays) до конца дня события.
+ * Объекты не сохраняются: id стабилен (`fest:<id>:<i>`), поэтому дублей быть не может.
+ */
+export interface FestivalDecoration {
+  entity: string;
+  x?: number;
+  y?: number;
+  anchor?: string;
+  offset?: [number, number];
+  phase?: 'day' | 'prep';
+}
+
 export interface FestivalData {
   id: string;
   name: string;
@@ -72,7 +89,9 @@ export interface FestivalData {
   /** Порог развития для назначения на год (язык условий сценариев). */
   availableWhen?: unknown;
   invitation?: { daysBefore: number; letter?: string };
-  decorations?: { entity: string; x: number; y: number }[];
+  decorations?: FestivalDecoration[];
+  /** Дней подготовки до праздника: столько дней заранее видны украшения с phase 'prep'. */
+  prepDays?: number;
   /** Временные распорядки жителей: дополнительные узлы, связи и расписание на день события. */
   npcs?: Record<string, { when?: unknown; nodes?: Record<string, NpcNodeDef>; links?: [string, string, 'walk' | 'door'][]; schedule: NpcScheduleEntry[] }>;
   scenes?: FestivalScene[];
@@ -262,10 +281,40 @@ export class EventSystem implements ScriptExtension {
   // ---------- Карта и жители ----------
 
   /** Декор праздника для карты (весь день события). */
-  decorationsFor(mapId: string): { id: string; entity: string; x: number; y: number }[] {
-    const f = this.today();
-    if (!f || f.map !== mapId) return [];
-    return (f.decorations ?? []).map((d, i) => ({ id: `fest:${f.id}:${i}`, entity: d.entity, x: d.x, y: d.y }));
+  decorationsFor(mapId: string, anchors?: (id: string) => { x: number; y: number } | undefined): { id: string; entity: string; x: number; y: number }[] {
+    const c = this.deps.calendar();
+    const out: { id: string; entity: string; x: number; y: number }[] = [];
+    for (const f of this.config.festivals) {
+      if (f.map !== mapId || !this.isScheduled(f.id)) continue;
+      const left = this.dayOf(f, c.year) - c.totalDays;
+      const today = left === 0;
+      const prep = left > 0 && left <= (f.prepDays ?? 0);
+      if (!today && !prep) continue;
+      (f.decorations ?? []).forEach((d, i) => {
+        const phase = d.phase ?? 'day';
+        if (phase === 'day' && !today) return;
+        let x = d.x, y = d.y;
+        if (d.anchor) {
+          const a = anchors?.(d.anchor);
+          if (!a) return;
+          x = a.x + (d.offset?.[0] ?? 0);
+          y = a.y + (d.offset?.[1] ?? 0);
+        }
+        if (x === undefined || y === undefined) return;
+        out.push({ id: `fest:${f.id}:${i}`, entity: d.entity, x, y });
+      });
+    }
+    return out;
+  }
+
+  /** Идёт подготовка к празднику (украшения уже висят, сам день ещё не наступил). */
+  preparing(mapId: string): FestivalData | undefined {
+    const c = this.deps.calendar();
+    return this.config.festivals.find((f) => {
+      if (f.map !== mapId || !this.isScheduled(f.id)) return false;
+      const left = this.dayOf(f, c.year) - c.totalDays;
+      return left > 0 && left <= (f.prepDays ?? 0);
+    });
   }
 
   /** Праздничный распорядок жителя на сегодня (или undefined — обычный). */
