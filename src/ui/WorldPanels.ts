@@ -104,6 +104,18 @@ export function openJournal(game: Game, onClose: () => void, onCast: (spellId: s
               ),
         ],
         [
+          'Увлечения',
+          () => {
+            const list = sys.hobbies.known();
+            if (!list.length) return [h('p', { class: 'hint', text: 'Пока ничего. У жителей есть свои дела и увлечения — присмотритесь к ним.' })];
+            const LABEL: Record<string, string> = { DISCOVERED: 'узнали', INVITED: 'приглашены', TRIED: 'попробовали', AVAILABLE: 'открыто' };
+            return list.map((x) => {
+              const mentor = game.content.social.residents.find((r) => r.id === x.def.mentor)?.name ?? '';
+              return h('p', {}, h('strong', { text: x.def.name }), ` · ${mentor} · ${LABEL[x.state] ?? ''} — ${x.text}`);
+            });
+          },
+        ],
+        [
           'Эффекты',
           () => {
             const list = sys.effects.list;

@@ -14,6 +14,7 @@ import { SocialSystem, type Meeting, type Presence, type SocialState } from '../
 import { composeExtensions, EventSystem, type EventsState } from '../systems/EventSystem';
 import { FriendshipSystem, type FriendshipState } from '../systems/FriendshipSystem';
 import { ToolUpgradeSystem } from '../systems/ToolUpgradeSystem';
+import { HobbySystem } from '../systems/HobbySystem';
 import { SettlementSystem } from '../systems/SettlementSystem';
 import { WorldObjectLifecycle, type Reward } from '../systems/WorldObjectLifecycle';
 import type { ScriptExtension } from '../systems/CutsceneSystem';
@@ -56,6 +57,7 @@ export class SessionSystems {
   readonly toolUpgrades: ToolUpgradeSystem;
   /** 07.0: участки Эвервуда, поэтапное заселение, закрытые пути. */
   readonly settlement: SettlementSystem | null;
+  readonly hobbies: HobbySystem;
   /** Расширение сценариев: события + социальная симуляция. */
   readonly extension: ScriptExtension;
   /** Почта: доставленные и прочитанные письма. */
@@ -152,7 +154,12 @@ export class SessionSystems {
       flag: (k) => session.world.getFlag(k),
       setFlag: (k, v) => session.world.setFlag(k, v as never),
     });
-    this.extension = composeExtensions(this.events, this.social, this.friendship);
+    this.hobbies = new HobbySystem(content.hobbies ?? [], {
+      flag: (k) => session.world.getFlag(k),
+      setFlag: (k, v) => session.world.setFlag(k, v),
+      notify: (t) => this.onNotify(t),
+    });
+    this.extension = composeExtensions(this.events, this.social, this.friendship, this.hobbies);
     // Награды камней и сорняков — из данных инструментов (yield, bonusYield), один источник.
     const rewards = (defId: string): Reward[] => {
       const out: Reward[] = [];

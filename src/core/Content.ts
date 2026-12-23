@@ -51,7 +51,7 @@ export interface ContentIndex {
   stage3: Record<'farming' | 'economy' | 'weather' | 'npcs' | 'mail', string>;
   stage4: Record<'social', string>;
   stage5?: Record<'events', string>;
-  stage7?: Record<'everwood', string>;
+  stage7?: Partial<Record<'everwood' | 'hobbies', string>>;
 }
 
 export interface LetterDefinition {
@@ -101,6 +101,7 @@ export class ContentDatabase {
   social!: SocialConfig;
   /** 07.0: участки, пути и пакеты прибытия Эвервуда. */
   everwood?: import('../systems/SettlementSystem').EverwoodConfig;
+  hobbies: import('../systems/HobbySystem').HobbyDefinition[] = [];
   events: EventsConfig = { version: 1, festivals: [], encounters: [] };
   menu!: MenuConfig;
   credits!: CreditsData;
@@ -178,6 +179,7 @@ export class ContentDatabase {
     this.social = await this.json<SocialConfig>(index.stage4.social);
     if (index.stage5?.events) this.events = await this.json<EventsConfig>(index.stage5.events);
     if (index.stage7?.everwood) this.everwood = await this.json<import('../systems/SettlementSystem').EverwoodConfig>(index.stage7.everwood);
+    if (index.stage7?.hobbies) this.hobbies = (await this.json<{ hobbies: import('../systems/HobbySystem').HobbyDefinition[] }>(index.stage7.hobbies)).hobbies;
     const bundles = await Promise.all(index.scripts.map((p) => this.json<ScriptBundle>(p)));
     for (const b of bundles) this.scripts.add(b.scripts);
   }

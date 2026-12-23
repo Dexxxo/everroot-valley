@@ -120,6 +120,7 @@
     "events": "events.json"
   },
   "stage7": {
-    "everwood": "everwood.json"
+    "everwood": "everwood.json",
+    "hobbies": "hobbies.json"
   }
 }

@@ -207,6 +207,18 @@ for (const shop of economy.shops) {
   if (shop.keeper && !npcs.some((n) => n.id === shop.keeper)) err(`${shop.id}: нет NPC ${shop.keeper}`);
 }
 // 07.0: участки, пути и пакеты прибытия Эвервуда.
+if (index.stage7?.hobbies) {
+  const STATES = ['UNKNOWN', 'DISCOVERED', 'INVITED', 'TRIED', 'AVAILABLE'];
+  const residents = new Set(data('social.json').residents.map((r) => r.id));
+  const seenH = new Set();
+  for (const hb of data(index.stage7.hobbies).hobbies) {
+    if (seenH.has(hb.id)) err(`${hb.id}: повтор id увлечения`);
+    seenH.add(hb.id);
+    if (!residents.has(hb.mentor)) err(`${hb.id}: наставник ${hb.mentor} не найден в social.json`);
+    if (typeof hb.mechanicReady !== 'boolean') err(`${hb.id}: нужен mechanicReady true/false`);
+    for (const k of Object.keys(hb.journal ?? {})) if (!STATES.includes(k)) err(`${hb.id}: неизвестное состояние в дневнике ${k}`);
+  }
+}
 if (index.stage7?.everwood) {
   const ew = data(index.stage7.everwood);
   const setMap = JSON.parse(readFileSync(resolve(root, 'public/data', index.maps['map.settlement']), 'utf8'));

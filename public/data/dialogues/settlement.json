@@ -2236,6 +2236,274 @@
           "text": "Каменный дом со сланцевой крышей. Ставни закрыты, на крыльце сухие листья. Похоже, здесь давно никто не живёт — но крыша цела, и дом ждёт хозяина."
         }
       ]
+    },
+    {
+      "id": "dialogue.hobby.plants.crates",
+      "mode": "dialogue",
+      "steps": [
+        {
+          "op": "if",
+          "condition": {
+            "hobby": {
+              "id": "hobby.plants",
+              "atLeast": "AVAILABLE"
+            }
+          },
+          "goto": "available"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "hobby": {
+              "id": "hobby.plants",
+              "is": "TRIED"
+            }
+          },
+          "goto": "tried"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "hobby": {
+              "id": "hobby.plants",
+              "is": "INVITED"
+            }
+          },
+          "goto": "invited"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "flag": "npc.thomas.met"
+          },
+          "goto": "met",
+          "else": "stranger"
+        },
+        {
+          "op": "label",
+          "name": "stranger"
+        },
+        {
+          "op": "narrate",
+          "text": "Ящики с семенами, на каждом мешочке подписан сорт и дата. На некоторых пометки: «прижилось», «не взошло», «попробовать у реки»."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "met"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "hobby": {
+              "id": "hobby.plants",
+              "is": "DISCOVERED"
+            }
+          },
+          "goto": "offer"
+        },
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Это не на продажу, это мои опыты. Каждую весну беру пару новых сортов и смотрю, какие приживутся в нашей долине."
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Земля тут капризная: у реки одно, у леса другое. Книжки врут, грядка — никогда."
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "hobby": {
+                "id": "hobby.plants",
+                "to": "DISCOVERED"
+              }
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "offer"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "hobby": {
+              "id": "hobby.plants",
+              "ready": false
+            }
+          },
+          "goto": "lore"
+        },
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "У вас своя земля. Вырастите что-нибудь — что угодно — и расскажите мне, как пошло. Мне любые наблюдения пригодятся."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Договорились, вырасту и расскажу.",
+              "effects": [
+                {
+                  "hobby": {
+                    "id": "hobby.plants",
+                    "to": "INVITED"
+                  }
+                },
+                {
+                  "relationship": {
+                    "from": "npc.thomas",
+                    "to": "player",
+                    "stat": "trust",
+                    "delta": 1
+                  }
+                }
+              ],
+              "goto": "agreed"
+            },
+            {
+              "text": "Пока не до того.",
+              "goto": "later"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "agreed"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Вот и славно. Соберёте урожай — приходите к ящикам.",
+          "emotion": "happy"
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "later"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Понимаю. Ящики никуда не денутся, надумаете — скажете."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "lore"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Когда-нибудь расскажу подробнее. А пока — просто смотрите, что растёт."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "invited"
+        },
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Ну как, взошло что-нибудь? Соберёте первый урожай — приходите, расскажете."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "tried"
+        },
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "right",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Собрали? Рассказывайте. Где сажали, как поливали, что первым взошло…"
+        },
+        {
+          "op": "narrate",
+          "text": "Вы рассказываете про свои грядки. Томас слушает внимательно и что-то записывает карандашом на мешочке."
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Хорошая земля у вас на ферме. Я так и думал. Будете заходить с новостями — буду делиться своими.",
+          "emotion": "happy"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "hobby": {
+                "id": "hobby.plants",
+                "to": "AVAILABLE"
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.thomas",
+                "to": "player",
+                "stat": "respect",
+                "delta": 3
+              }
+            },
+            {
+              "relationship": {
+                "from": "npc.thomas",
+                "to": "player",
+                "stat": "affection",
+                "delta": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "available"
+        },
+        {
+          "op": "narrate",
+          "text": "На одном из мешочков теперь стоит пометка рукой Томаса: «ферма — проверено»."
+        }
+      ]
     }
   ]
 }

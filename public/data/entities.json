@@ -1052,7 +1052,16 @@
       },
       "tags": [
         "decor"
-      ]
+      ],
+      "interaction": {
+        "prompt": "Рассмотреть",
+        "range": 22,
+        "script": "dialogue.hobby.plants.crates",
+        "offset": [
+          0,
+          4
+        ]
+      }
     },
     {
       "id": "entity.town_stone_planter",

@@ -338,6 +338,8 @@ export class FarmActionController {
           sys.bump('farm.harvested', r.quantity);
           h.session.world.setFlag('farm.harvested_any', true);
           h.session.world.setFlag(`farm.harvested.${r.crop.id}`, true);
+          // 07.0 G: приглашённое увлечение «вырастить и рассказать» засчитывается сбором.
+          for (const id of sys.hobbies.onHarvest(r.crop.id)) h.toast(`${sys.hobbies.definition(id)?.name}: урожай собран — расскажите наставнику`);
           h.popItem(r.itemId, quality);
           h.sfx('sfx.harvest');
           h.soilChanged(cell);
