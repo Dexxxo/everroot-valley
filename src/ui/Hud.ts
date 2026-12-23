@@ -39,7 +39,7 @@ export class Hud {
     } catch {
       /* хранилище недоступно */
     }
-    return document.body.classList.contains('touch') || window.innerWidth < 900;
+    return true; // P0: по умолчанию одна строка текущей цели
   })();
 
   constructor(
@@ -68,7 +68,37 @@ export class Hud {
     );
 
     const btn = (b: HudButton, label: string, title: string) =>
-      h('button', { class: `hud-btn hud-btn-${b}`, type: 'button', title, 'aria-label': title, onclick: () => this.onButton(b) }, h('span', { text: label }));
+      h(
+        'button',
+        {
+          class: `hud-btn hud-btn-${b}`,
+          type: 'button',
+          title,
+          'aria-label': title,
+          onclick: () => {
+            buttons.classList.remove('open');
+            this.onButton(b);
+          },
+        },
+        h('span', { text: label }),
+      );
+    // Телефон (P0): одна кнопка «☰» открывает лист с остальными разделами; на ПК её не видно.
+    const more = h(
+      'button',
+      {
+        class: 'hud-btn hud-btn-more',
+        type: 'button',
+        title: 'Меню',
+        'aria-label': 'Открыть меню: сумка, дневник, карта, стройка, настройки',
+        'aria-expanded': 'false',
+        onclick: () => {
+          const open = buttons.classList.toggle('open');
+          more.setAttribute('aria-expanded', String(open));
+        },
+      },
+      h('span', { text: '☰' }),
+    );
+    const buttons = h('div', { class: 'hud-buttons' });
 
     this.minimap = h('canvas', { class: 'hud-minimap-canvas', width: 160, height: 120 }) as HTMLCanvasElement;
     this.minimapDot = h('div', { class: 'hud-minimap-dot' });
@@ -82,15 +112,15 @@ export class Hud {
         'div',
         { class: 'hud-topright' },
         h('div', { class: 'hud-clock', 'aria-live': 'off' }, this.sunEl, this.dateEl, this.timeEl, this.goldEl),
-        h(
-          'div',
-          { class: 'hud-buttons' },
+        (buttons.append(
+          more,
           btn('inventory', 'Сумка', 'Инвентарь (I)'),
           btn('journal', 'Дневник', 'Дневник: задания, навыки, эффекты (J)'),
           btn('map', 'Карта', 'Карта (M)'),
           btn('build', 'Стройка', 'Режим строительства (B)'),
           btn('menu', 'Меню', 'Меню и настройки (Esc)'),
         ),
+        buttons),
       ),
       statsBlock,
       this.toolbar,
@@ -170,10 +200,24 @@ export class Hud {
     }
     this.questEl.hidden = false;
     this.questEl.classList.toggle('collapsed', this.questCollapsed);
+    // P0: одна текущая цель. Свёрнутая панель — строка «Сейчас: …» из первого задания по
+    // порядку обучения; остальное — по раскрытию и в дневнике.
+    const ORDER = ['quest.first_field', 'quest.first_harvest', 'quest.first_sale', 'quest.settle_in'];
+    quests.sort((a, b) => {
+      const ia = ORDER.indexOf(a.id), ib = ORDER.indexOf(b.id);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    const firstOpen = (() => {
+      for (const q of quests) {
+        const o = evaluateQuest(q, (k) => world.getFlag(k), sys.check).objectives.find((x) => !x.done);
+        if (o) return `${o.text}${o.count ? ` (${o.count[0]}/${o.count[1]})` : ''}`;
+      }
+      return quests[0].title;
+    })();
     const toggle = h('button', {
       class: 'hud-quests-toggle',
       type: 'button',
-      text: this.questCollapsed ? `Задания · ${quests.length} ▸` : 'Задания ▾',
+      text: this.questCollapsed ? `Сейчас: ${firstOpen} ▸` : 'Задания ▾',
       title: this.questCollapsed ? 'Показать задания' : 'Свернуть задания',
       'aria-expanded': String(!this.questCollapsed),
       onclick: () => {

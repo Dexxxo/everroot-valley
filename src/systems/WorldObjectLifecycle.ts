@@ -45,6 +45,12 @@ export interface WorldObjectsConfig {
   /** Размер ствола на земле (px): длина вдоль падения и толщина. */
   log: { length: number; thickness: number };
   stump: { w: number; h: number };
+  /**
+   * Масштаб рисунков пня, ствола и дров из атласа жизненного цикла. Атлас нарисован крупнее
+   * самих деревьев (бревно 18–20 px при стволе 7–8 px), поэтому до перерисовки — 0.5:
+   * толщина бревна совпадает со стволом, пень — с основанием дерева.
+   */
+  partScale?: number;
   /** Камни и сорняки (добыча): тот же модуль, те же подбираемые предметы. */
   resources?: ResourcesConfig;
   planting?: {
@@ -172,6 +178,19 @@ export class WorldObjectLifecycle {
     return s ? structuredClone(s) : { hp: this.species(defId)?.hp ?? 1 };
   }
 
+  /**
+   * Ствол, лежащий с прежней геометрией (до исправления масштаба), переносится в нынешнюю:
+   * положение выводится из пня и направления падения. Один раз, состояние сохраняется.
+   */
+  fitLog(id: string, defId: string, x: number, y: number): void {
+    const st = this.state(id, defId);
+    if (!st.felled || !st.log || st.log.cleared || !st.dir) return;
+    const place = this.logPlacement(x, y, st.dir);
+    const b = st.log.box;
+    if (b.x === place.box.x && b.y === place.box.y && b.w === place.box.w && b.h === place.box.h && st.log.x === place.x && st.log.y === place.y) return;
+    this.save(id, { ...st, log: { ...st.log, ...place } });
+  }
+
   private save(id: string, s: TreeState): void {
     this.world.updateEntity(id, { data: { forestry: s } });
   }
@@ -255,24 +274,27 @@ export class WorldObjectLifecycle {
   /** Где ляжет ствол при падении в направлении dir (точка привязки и коробка). */
   logPlacement(x: number, y: number, dir: FallDir): { x: number; y: number; box: Box } {
     // Длина рисунка ствола 60 px, коллизия чуть короче (концы не цепляют героя).
+    // Рисунок ствола в атласе: 60 px вдоль, 53 px стоя; на экране — с масштабом partScale.
     const { length: L, thickness: T } = this.config.log;
-    const V = 60;
+    const k = this.config.partScale ?? 1;
+    const V = 60 * k;
+    const VV = 53 * k;
     switch (dir) {
       case 'right': {
-        const cx = x + 4 + V / 2;
+        const cx = Math.round(x + 2 + V / 2);
         return { x: cx, y: y + 1, box: { x: cx - L / 2, y: y + 1 - T, w: L, h: T } };
       }
       case 'left': {
-        const cx = x - 4 - V / 2;
+        const cx = Math.round(x - 2 - V / 2);
         return { x: cx, y: y + 1, box: { x: cx - L / 2, y: y + 1 - T, w: L, h: T } };
       }
       case 'down':
-        return { x, y: y + 2 + 53, box: { x: x - T / 2, y: y + 2 + (53 - L) / 2, w: T, h: L } };
+        return { x, y: Math.round(y + 2 + VV), box: { x: x - T / 2, y: y + 2 + (VV - L) / 2, w: T, h: L } };
       case 'up':
-        return { x, y: y - 14, box: { x: x - T / 2, y: y - 14 - 53 + (53 - L) / 2, w: T, h: L } };
+        return { x, y: Math.round(y - 7), box: { x: x - T / 2, y: y - 7 - VV + (VV - L) / 2, w: T, h: L } };
       default:
         // Нет места: ствол у самого пня (короткая коллизия под пнём).
-        return { x, y: y + 8, box: { x: x - 12, y: y - 1, w: 24, h: 8 } };
+        return { x, y: y + 5, box: { x: x - 8, y: y - 1, w: 16, h: 6 } };
     }
   }
 

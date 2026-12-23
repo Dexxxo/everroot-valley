@@ -125,7 +125,10 @@ export class WorldObjectView {
       if (!this.forestry.isChoppable(e.def.id, mapId)) continue;
       const st = this.forestry.state(e.id, e.def.id);
       this.trees.set(e.id, { entity: e });
-      if (st.felled) this.showFelled(e, st, false);
+      if (st.felled) {
+        this.forestry.fitLog(e.id, e.def.id, e.x, e.y);
+        this.showFelled(e, this.forestry.state(e.id, e.def.id), false);
+      }
     }
     for (const p of this.forestry.pickups(mapId)) this.showPickup(p);
     for (const st of this.forestry.stubble(mapId, this.host.today())) {
@@ -179,14 +182,17 @@ export class WorldObjectView {
     col.removeStatic(e.id);
     const winter = (st.season ?? this.host.season()) === 'winter';
     if (st.stump && !st.stump.cleared && !tv.stump) {
-      tv.stump = this.sprite(winter ? sp.frames.winterStump : sp.frames.stump, e.x, e.y + 2, e.y);
+      const k = this.forestry.config.partScale ?? 1;
+      tv.stump = this.sprite(winter ? sp.frames.winterStump : sp.frames.stump, e.x, e.y + Math.round(2 * k), e.y);
+      tv.stump.scale.set(k);
       col.addStatic(`${e.id}#stump`, this.forestry.stumpBox(e.x, e.y));
     }
     if (st.log && !st.log.cleared && !tv.log) {
       const vertical = st.dir === 'up' || st.dir === 'down';
       const fr = winter ? (vertical ? this.forestry.config.frames.winterVertical : this.forestry.config.frames.winterHorizontal) : vertical ? sp.frames.vertical : sp.frames.horizontal;
-      tv.log = this.sprite(fr, st.log.x, st.log.y + 2, st.log.y);
-      if (st.dir === 'left') tv.log.scale.x = -1;
+      const k = this.forestry.config.partScale ?? 1;
+      tv.log = this.sprite(fr, st.log.x, st.log.y + Math.round(2 * k), st.log.y);
+      tv.log.scale.set(st.dir === 'left' ? -k : k, k);
       col.addStatic(`${e.id}#log`, st.log.box);
     }
     if (invalidate) this.host.invalidateNav();
@@ -200,6 +206,7 @@ export class WorldObjectView {
     const s = sapling ? this.sprite(0, p.x, p.y + 2, p.y - 1, p.item) :
       fr !== undefined ? this.sprite(fr, p.x, p.y + 2, p.y - 1, res!.atlas) : this.sprite(this.forestry.config.frames.woodPickup, p.x, p.y + 2, p.y - 1);
     if (fr !== undefined) s.scale.set(0.75);
+    else if (!sapling) s.scale.set(this.forestry.config.partScale ?? 1); // дрова — того же масштаба, что бревно
     this.pickupViews.set(p.id, s);
     // Падение на землю — только вид: предмет уже лежит в состоянии мира.
     if (bounce) {

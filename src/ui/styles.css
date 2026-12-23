@@ -1182,7 +1182,6 @@ input[type='range'] {
   position: absolute;
   left: 50%;
   bottom: calc(10px + var(--safe-bottom));
-  translate: -50% 0;
   display: grid;
   grid-auto-flow: column;
   gap: 4px;
@@ -2033,3 +2032,55 @@ body.touch .item-transfer .inv-caption { font-size: 0.85rem; }
 .hud-quests.collapsed .hud-quests-toggle { margin: 0; font-size: 15px; padding: 4px 12px 5px; }
 .hud-quest-more { margin-top: 6px; font-size: 12px; opacity: 0.75; font-style: italic; }
 body.touch .hud-quests { max-width: 200px; max-height: 34vh; }
+
+/* Центрирование панели предметов — только на ПК (на телефоне её края задаются явно). */
+body:not(.touch) .hud-toolbar { translate: -50% 0; }
+
+/* ---------- 07.0 P0: мобильный HUD — отдельный режим, а не сжатый ПК ---------- */
+.hud-btn-more { display: none; }
+.hud-quests.collapsed .hud-quests-toggle { max-width: min(46vw, 420px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+
+body.touch .hud-buttons { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+body.touch .hud-buttons .hud-btn { display: none; width: auto; min-width: 116px; height: 44px; font-size: 15px; padding: 0 16px; }
+body.touch .hud-buttons .hud-btn-more { display: inline-flex; align-items: center; justify-content: center; min-width: 0; width: 48px; height: 44px; font-size: 22px; padding: 0; }
+body.touch .hud-buttons.open .hud-btn { display: inline-flex; align-items: center; justify-content: flex-start; }
+body.touch .hud-buttons.open .hud-btn-more { justify-content: center; }
+body.touch .hud-quests.collapsed .hud-quests-toggle { font-size: 13px; max-width: min(52vw, 320px); }
+
+/* Панель предметов: между джойстиком и кнопками (альбом) или отдельной строкой над ними (портрет). */
+body.touch .hud-toolbar {
+  left: calc(178px + env(safe-area-inset-left, 0px));
+  right: calc(196px + env(safe-area-inset-right, 0px));
+  width: auto;
+  max-width: none;
+  bottom: calc(8px + var(--safe-bottom));
+  justify-content: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-x;
+  scrollbar-width: none;
+}
+body.touch .hud-toolbar::-webkit-scrollbar { display: none; }
+body.touch .hud-slot { width: 46px; height: 46px; flex: 0 0 auto; scroll-snap-align: start; }
+body.touch .hud-slot img { width: 32px; height: 32px; }
+body.touch .touch-btn { font-size: 11px; line-height: 1.1; padding: 0 4px; letter-spacing: -0.2px; overflow-wrap: normal; word-break: keep-all; }
+
+@media (orientation: portrait) {
+  body.touch .hud-toolbar {
+    left: calc(8px + env(safe-area-inset-left, 0px));
+    right: calc(8px + env(safe-area-inset-right, 0px));
+    bottom: calc(196px + var(--safe-bottom));
+    background: rgba(51, 26, 20, 0.55);
+    box-shadow: none;
+  }
+  body.touch .hud-prompt { bottom: calc(256px + var(--safe-bottom)); }
+  body.touch .hud-topleft { top: calc(128px + var(--safe-top)); }
+  body.touch .hud-quests.collapsed .hud-quests-toggle { max-width: calc(100vw - 90px); }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  body.touch .hud-toolbar { left: calc(150px + env(safe-area-inset-left, 0px)); right: calc(170px + env(safe-area-inset-right, 0px)); bottom: calc(4px + var(--safe-bottom)); background: rgba(51, 26, 20, 0.55); box-shadow: none; }
+  body.touch .hud-slot { width: 44px; height: 44px; }
+  body.touch .hud-prompt { bottom: calc(62px + var(--safe-bottom)); }
+  body.touch .touch-btn { font-size: 10px; }
+}

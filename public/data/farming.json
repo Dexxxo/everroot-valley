@@ -725,19 +725,27 @@
       "map.farm"
     ],
     "log": {
-      "length": 44,
-      "thickness": 10
+      "length": 26,
+      "thickness": 7
     },
     "stump": {
-      "w": 16,
-      "h": 9
+      "w": 12,
+      "h": 7
     },
     "planting": {
       "spacing": 32,
       "weedRegrowDays": 7,
       "species": {
-        "entity.tree_oak": { "item": "item.sapling_oak", "days": 12, "frame": 3 },
-        "entity.tree_pine": { "item": "item.sapling_pine", "days": 10, "frame": 7 }
+        "entity.tree_oak": {
+          "item": "item.sapling_oak",
+          "days": 12,
+          "frame": 3
+        },
+        "entity.tree_pine": {
+          "item": "item.sapling_pine",
+          "days": 10,
+          "frame": 7
+        }
       }
     },
     "species": {
@@ -810,6 +818,7 @@
           "sfx": "sfx.tool_cut"
         }
       }
-    }
+    },
+    "partScale": 0.5
   }
 }
