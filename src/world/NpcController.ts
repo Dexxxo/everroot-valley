@@ -68,7 +68,12 @@ export class NpcController {
 
   /** Ассеты всех жителей для предзагрузки (базовые и дополнительные листы). */
   assetIds(): string[] {
-    return this.scheduler.all().flatMap((d) => [d.sprite, ...(d.sheets ?? [])]);
+    return this.scheduler.all().flatMap((d) => [
+      d.sprite,
+      ...(d.layers ?? []),
+      ...(d.sheets ?? []),
+      ...Object.values(d.layerSheets ?? {}).flat().filter((id): id is string => !!id),
+    ]);
   }
 
   get list(): { id: string; character: Character }[] {
@@ -93,7 +98,8 @@ export class NpcController {
       if (here && !actor) {
         const layout = npcLayout(this.assets, def);
         if (!layout) continue;
-        const view = new CharacterView(this.assets, [def.sprite]);
+        const view = new CharacterView(this.assets, [def.sprite, ...(def.layers ?? [])]);
+        if (def.layerSheets) view.setSheetLayers(def.layerSheets);
         const c = new Character(def.id, layout, collisions, { ...this.motor, walkSpeed: def.speed }, view);
         c.motor.teleport(s.x, s.y, s.facing);
         c.face(s.facing);

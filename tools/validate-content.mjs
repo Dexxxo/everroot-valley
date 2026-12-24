@@ -315,6 +315,19 @@ for (const n of npcs) {
       Object.keys(l.animations).forEach((c) => clips.add(c));
     }
   }
+  // Модульная фигура: слои и их рабочие варианты — в кадр базы.
+  const sameFrame = (id, what) => {
+    needAsset(id, n.id);
+    const l = layoutOf(id), base = layoutOf(n.sprite);
+    if (!l) err(`${n.id}: у ${what} ${id} нет раскладки`);
+    else if (base && (l.frameWidth !== base.frameWidth || l.frameHeight !== base.frameHeight || l.pivot.join() !== base.pivot.join())) err(`${n.id}: ${what} ${id} не совпадает с базой по кадру или точке ног`);
+  };
+  for (const id of n.layers ?? []) sameFrame(id, 'слой');
+  for (const [sh, list] of Object.entries(n.layerSheets ?? {})) {
+    if (!(n.sheets ?? []).includes(sh)) err(`${n.id}: layerSheets для листа ${sh}, которого нет в sheets`);
+    if (list.length !== (n.layers ?? []).length) err(`${n.id}: layerSheets.${sh} — по одному ассету (или null) на каждый слой`);
+    for (const id of list) if (id) sameFrame(id, 'слой рабочего листа');
+  }
   const festSchedules = (index.stage5 ? data(index.stage5.events).festivals : []).map((f) => f.npcs?.[n.id]?.schedule ?? []);
   const usedActivities = new Set([n.schedule, ...(n.variants ?? []).map((v) => v.schedule), ...festSchedules].flat().map((e) => e.activity).filter(Boolean));
   for (const [act, def] of Object.entries(n.activities ?? {})) {
