@@ -27,6 +27,7 @@ for x in range(W):
     yc=50+1.6*math.sin(x/7.0)
     for y in range(int(yc)-1,int(yc)+3):
         if 0<=y<H: water.add((x,y))
+blob(8,36,3.2,2.2,water,0.15)
 # creek from north to river
 line([(38,0),(35,5),(29,10),(24,14),(22,20),(23,28),(21,36),(18,43),(16,49)],2,water)
 # forest areas
@@ -117,6 +118,11 @@ obj('building.house_old',9*T,17*T)
 obj('decor.farm_well',16*T,22*T)
 # forge (placeholder) + dungeon
 box('кузня',19*T,18*T,88,64)
+box('вход вниз',13*T,16*T,40,32)
+box('теплица (разрушена)',8*T,11*T,96,56)
+box('участок у дороги',18*T+8,27*T,56,44)
+box('кладбище',67*T,10*T,112,64)
+box('склад Ренара (если староста)',62*T,46*T,96,48)
 # Thomas shop + house behind
 obj('building.shop.seasonal',36*T,19*T)
 obj('building.house_thomas.seasonal',38*T,13*T)
@@ -145,7 +151,7 @@ box('мельница',45*T,6*T,72,72)
 # trees & bushes
 trees=[('veg.tree_oak',12,12),('veg.tree_pine',13,8),('veg.tree_blossom',26,24),('veg.seasonal.oak_broad',52,17),('veg.tree_pine',47,12),
 ('veg.tree_oak',62,15),('veg.seasonal.spruce_full',70,18),('veg.tree_blossom',39,33),('veg.tree_oak',52,40),('veg.seasonal.orchard_apple',29,33),
-('veg.tree_pine',33,44),('veg.seasonal.oak_broad',60,46),('veg.tree_oak',70,44),('veg.tree_blossom',72,33),('veg.tree_pine',82,20),
+('veg.tree_pine',33,44),('veg.seasonal.oak_broad',54,44),('veg.tree_oak',70,44),('veg.tree_blossom',72,33),('veg.tree_pine',82,20),
 ('veg.seasonal.spruce_full',35,8),('veg.tree_oak',5,36),('veg.tree_pine',10,33),('veg.tree_oak',80,46),('veg.tree_blossom',24,40),('veg.tree_pine',57,9),('veg.tree_oak',28,4)]
 for a_,x,y in trees: obj(a_,x*T,y*T)
 for x,y in [(18,24),(38,21),(55,24),(64,29),(30,38),(50,45),(24,30)]: obj('veg.bush',x*T,y*T)
@@ -171,11 +177,11 @@ def tag(t,px,py):
     x,y=px*S,py*S; tw=d.textlength(t,font=F)
     d.rounded_rectangle((x-tw/2-7,y-13,x+tw/2+7,y+13),6,fill=(255,250,238,230),outline=(90,70,50,255))
     d.text((x-tw/2,y-11),t,fill=(50,40,30),font=F)
-for t,x,y in [('ферма героя',9*T,8*T),('поля',9*T,30*T),('кузня, вход вниз',19*T,13*T),('лавка Томаса',36*T,20*T+10),('дом Томаса',38*T,5*T),
+for t,x,y in [('ферма героя',3*T+8,15*T),('поля',9*T,30*T),('кузня',19*T,13*T),('лавка Томаса',36*T,20*T+10),('дом Томаса',38*T,5*T),
 ('ратуша',46*T,11*T),('Ардены (окно на мольберт)',59*T,11*T),('мольберт',53*T,27*T+4),('площадь',46*T,32*T),('кофейня',57*T,35*T+6),
 ('салон Тианы',63*T,39*T+6),('бар «Колокольчик»',68*T,27*T+6),('дилижанс',78*T,22*T),('двор Ренара',77*T,39*T+6),('дома 12',38*T,42*T),
 ('мельница',45*T,7*T+4),('Зимородкова речка',23*T,33*T),('река',62*T,53*T),('мост',47*T,47*T),('Южный лес',7*T,42*T),('Круг корней',8*T,48*T+6),('уступ',18*T,45*T+4),
-('→ Валемонт',80*T,30*T),('↓ побережье',47*T,55*T)]:
+('→ Валемонт',80*T,30*T),('пруд',8*T,40*T),('теплица',8*T,4*T),('вход вниз',13*T,12*T+4),('мастерская Селин (финал)',18*T,31*T),('кладбище',67*T,11*T+6),('склад (если Ренар — староста)',62*T,47*T+6),('↓ побережье',47*T,55*T)]:
     tag(t,x,y)
 big.convert('RGB').save('/home/claude/scratch/townmock/everwood_layout_mock.png')
 img.convert('RGB').save('/home/claude/scratch/townmock/everwood_layout_mock_clean.png')
