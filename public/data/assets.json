@@ -3950,6 +3950,30 @@
       }
     },
     {
+      "id": "ui.icon.markers",
+      "category": "ui",
+      "path": "assets/ui/icon_markers.png",
+      "width": 352,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 22,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Минималистичные значки над жителями и в меню, 16×16: advice, deal, anecdote, note, listen, waits, hurt, quest, new, inspect, gift, guest, path_earth, path_forest, path_craft, path_people, path_trade, magic_grow, magic_remember, magic_keep, magic_hear, bond.",
+      "priority": "P1",
+      "stage": 7,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#f2c14e"
+      }
+    },
+    {
       "id": "ui.build.cell",
       "category": "ui",
       "path": "assets/ui/build_cell.png",

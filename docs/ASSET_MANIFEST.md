@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 327 из 333.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
+**Готово файлов: 328 из 334.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -63,6 +63,7 @@
 | `ui.hud.logo_small` | hud_logo_small.png | `public/assets/ui/hud_logo_small.png` | 240×80 | PNG (linear) | да | 1 | 240×80 | левый верх (0, 0) | — | Малый логотип на игровом экране (слева вверху). | P1 | 2 | готово |
 | `ui.quest.check` | quest_check.png | `public/assets/ui/quest_check.png` | 32×16 | PNG (nearest) | да | 2 | 16×16 | левый верх (0, 0) | — | Отметка задания: пусто / выполнено (16×16). | P1 | 2 | готово |
 | `ui.icon.effects` | icon_effects.png | `public/assets/ui/icon_effects.png` | 144×16 | PNG (nearest) | да | 9 | 16×16 | левый верх (0, 0) | — | Иконки временных эффектов 16×16: скорость, удача, инструменты, экономия энергии, защита, здоровье, мана, магическая сила, качество. | P1 | 2 | готово |
+| `ui.icon.markers` | icon_markers.png | `public/assets/ui/icon_markers.png` | 352×16 | PNG (nearest) | да | 22 | 16×16 | низ по центру (8, 16) | — | Минималистичные значки над жителями и в меню, 16×16: advice, deal, anecdote, note, listen, waits, hurt, quest, new, inspect, gift, guest, path_earth, path_forest, path_craft, path_people, path_trade, magic_grow, magic_remember, magic_keep, magic_hear, bond. | P1 | 7 | готово |
 | `ui.build.cell` | build_cell.png | `public/assets/ui/build_cell.png` | 32×16 | PNG (nearest) | да | 2 | 16×16 | левый верх (0, 0) | — | Клетка строительной сетки 16×16: можно (зелёная), нельзя (красная). | P1 | 2 | готово |
 | `ui.build.toolbar_icons` | build_toolbar_icons.png | `public/assets/ui/build_toolbar_icons.png` | 192×32 | PNG (linear) | да | 6 | 32×32 | левый верх (0, 0) | — | Иконки режима строительства 32×32: разместить, переместить, повернуть, убрать, пол, обои. | P1 | 2 | готово |
 | `ui.quality` | quality_marks.png | `public/assets/ui/quality_marks.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Метка качества в углу иконки предмета: 4 кадра 8×8 — обычное (пусто/прозрачно), хорошее (серебряная звезда), отличное (золотая), исключительное (фиолетовая сияющая). | P1 | 3 | готово |
