@@ -967,6 +967,63 @@
       "tags": [
         "tree_sapling"
       ]
+    },
+    {
+      "id": "item.olden_lantern",
+      "name": "Фонарь Ольдена",
+      "description": "Старый ратушный фонарь с медной ручкой. Ольден поставил его на столб ваших ворот и ушёл в темноту без света. «Фонарей в ратуше два. Второй никто не берёт».",
+      "icon": "item.olden_lantern",
+      "category": "quest",
+      "maxStack": 1,
+      "basePrice": 0
+    },
+    {
+      "id": "item.food_sandra_pie",
+      "name": "Яблочный пирог Сандры",
+      "description": "Ещё тёплый, под клетчатым полотенцем. Семейный рецепт — меняться им Сандра не станет. Восстанавливает 40 энергии.",
+      "icon": "item.food_sandra_pie",
+      "category": "food",
+      "maxStack": 9,
+      "basePrice": 60,
+      "use": {
+        "type": "consume",
+        "clip": "interact",
+        "restore": {
+          "energy": 40
+        }
+      }
+    },
+    {
+      "id": "item.food_goat_milk",
+      "name": "Козье молоко",
+      "description": "От Тильдиной козы. Коза злая, молоко доброе. Восстанавливает 15 энергии.",
+      "icon": "item.food_goat_milk",
+      "category": "food",
+      "maxStack": 20,
+      "basePrice": 30,
+      "use": {
+        "type": "consume",
+        "clip": "interact",
+        "restore": {
+          "energy": 15
+        }
+      }
+    },
+    {
+      "id": "item.food_goat_cheese",
+      "name": "Козий сыр",
+      "description": "Плотный, солоноватый кусок, завёрнутый в бумагу. Восстанавливает 20 энергии.",
+      "icon": "item.food_goat_cheese",
+      "category": "food",
+      "maxStack": 20,
+      "basePrice": 45,
+      "use": {
+        "type": "consume",
+        "clip": "interact",
+        "restore": {
+          "energy": 20
+        }
+      }
     }
   ]
 }

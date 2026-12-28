@@ -69,9 +69,10 @@ export class VNPresenter implements ScriptPresenter {
       this.mode === 'cutscene' ? h('div', { class: 'vn-bg' }, ...this.bgLayers) : null,
       this.cast,
       h('div', { class: 'vn-cg' }, this.cgLayer),
+      // Затемнение — под текстом: письмо и мысли читаются на чёрном экране.
+      this.fadeEl,
       this.box,
       this.choicesEl,
-      this.fadeEl,
       skip,
       draft,
     );
@@ -155,10 +156,13 @@ export class VNPresenter implements ScriptPresenter {
 
   async say(speaker: string | null, text: string): Promise<void> {
     this.box.hidden = false;
-    this.box.classList.toggle('narration', speaker === null);
+    const style = speaker ? this.game.content.castMember(speaker)?.style : undefined;
+    // Мысль героя — в тёмной рамке рассказчика, но курсивом.
+    this.box.classList.toggle('narration', speaker === null || style === 'thought');
+    for (const s of ['thought', 'letter', 'note', 'voice'] as const) this.box.classList.toggle(`vn-${s}`, style === s);
     if (speaker) {
       const view = this.castView(speaker);
-      this.nameEl.hidden = false;
+      this.nameEl.hidden = style === 'thought';
       this.nameEl.textContent = view.name;
       for (const [id, s] of this.shown) s.el.classList.toggle('dim', id !== speaker);
     } else {

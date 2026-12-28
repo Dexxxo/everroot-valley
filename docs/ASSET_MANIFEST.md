@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 328 из 334.** Отсутствуют: P0 — 0, P1 — 0, P2 — 6, P3 — 0.
+**Готово файлов: 328 из 338.** Отсутствуют: P0 — 0, P1 — 4, P2 — 6, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -344,6 +344,10 @@
 | `item.frostroot` | item_frostroot.png | `public/assets/items/item_frostroot.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Снежный корень | P1 | 3 | готово |
 | `item.sapling_oak` | item_sapling_oak.png | `public/assets/items/item_sapling_oak.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Саженец дуба: отдельная иконка из собственного атласа растительности. | P1 | 6 | готово |
 | `item.sapling_pine` | item_sapling_pine.png | `public/assets/items/item_sapling_pine.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | Саженец сосны: отдельная иконка из собственного атласа растительности. | P1 | 6 | готово |
+| `item.olden_lantern` | item_olden_lantern.png | `public/assets/items/item_olden_lantern.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ: иконка предмета «Фонарь Ольдена» — латунный ратушный фонарь, пролог. Пока заглушка. | P1 | 7 | заглушка |
+| `item.food_sandra_pie` | item_food_sandra_pie.png | `public/assets/items/item_food_sandra_pie.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ: иконка «Яблочный пирог Сандры» — пирог с решёткой на клетчатом полотенце. Пока заглушка. | P1 | 7 | заглушка |
+| `item.food_goat_milk` | item_food_goat_milk.png | `public/assets/items/item_food_goat_milk.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ: иконка «Козье молоко» — стеклянная бутылка с пробкой. Пока заглушка. | P1 | 7 | заглушка |
+| `item.food_goat_cheese` | item_food_goat_cheese.png | `public/assets/items/item_food_goat_cheese.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ: иконка «Козий сыр» — кусок сыра в бумаге. Пока заглушка. | P1 | 7 | заглушка |
 
 ## Освещение и магические эффекты
 

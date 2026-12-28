@@ -80,6 +80,62 @@
           "thoughtful": "npc.irvin.portrait.default.thoughtful"
         }
       }
+    },
+    {
+      "id": "hero.thought",
+      "name": "Мысли",
+      "defaultOutfit": "default",
+      "portraits": {},
+      "style": "thought"
+    },
+    {
+      "id": "cutscene.letter",
+      "name": "Письмо из ратуши",
+      "defaultOutfit": "default",
+      "portraits": {},
+      "style": "letter"
+    },
+    {
+      "id": "cutscene.note_sandra",
+      "name": "Записка в корзине",
+      "defaultOutfit": "default",
+      "portraits": {},
+      "style": "note"
+    },
+    {
+      "id": "cutscene.driver",
+      "name": "Возница",
+      "defaultOutfit": "default",
+      "portraits": {},
+      "nameColor": "#6a4a2a"
+    },
+    {
+      "id": "voice.renar_yard",
+      "name": "Голос с торгового двора",
+      "defaultOutfit": "default",
+      "portraits": {},
+      "style": "voice"
+    },
+    {
+      "id": "voice.cafe",
+      "name": "Женщина в фартуке",
+      "defaultOutfit": "default",
+      "portraits": {},
+      "style": "voice"
+    },
+    {
+      "id": "voice.painter",
+      "name": "Художница у мольберта",
+      "defaultOutfit": "default",
+      "portraits": {},
+      "style": "voice"
+    },
+    {
+      "id": "voice.lute",
+      "name": "Парень с лютней",
+      "defaultOutfit": "default",
+      "portraits": {},
+      "style": "voice"
     }
   ]
 }

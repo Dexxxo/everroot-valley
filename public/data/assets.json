@@ -8122,6 +8122,98 @@
       "placeholder": {
         "color": "#a0603a"
       }
+    },
+    {
+      "id": "item.olden_lantern",
+      "category": "items",
+      "path": "assets/items/item_olden_lantern.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ: иконка предмета «Фонарь Ольдена» — латунный ратушный фонарь, пролог. Пока заглушка.",
+      "priority": "P1",
+      "stage": 7,
+      "placeholder": {
+        "color": "#d9a441"
+      }
+    },
+    {
+      "id": "item.food_sandra_pie",
+      "category": "items",
+      "path": "assets/items/item_food_sandra_pie.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ: иконка «Яблочный пирог Сандры» — пирог с решёткой на клетчатом полотенце. Пока заглушка.",
+      "priority": "P1",
+      "stage": 7,
+      "placeholder": {
+        "color": "#c8783a"
+      }
+    },
+    {
+      "id": "item.food_goat_milk",
+      "category": "items",
+      "path": "assets/items/item_food_goat_milk.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ: иконка «Козье молоко» — стеклянная бутылка с пробкой. Пока заглушка.",
+      "priority": "P1",
+      "stage": 7,
+      "placeholder": {
+        "color": "#efe8d8"
+      }
+    },
+    {
+      "id": "item.food_goat_cheese",
+      "category": "items",
+      "path": "assets/items/item_food_goat_cheese.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ: иконка «Козий сыр» — кусок сыра в бумаге. Пока заглушка.",
+      "priority": "P1",
+      "stage": 7,
+      "placeholder": {
+        "color": "#e6cf8a"
+      }
     }
   ]
 }

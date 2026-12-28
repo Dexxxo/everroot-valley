@@ -260,6 +260,11 @@ export class WorldScene implements Scene {
     this.placePlayer();
     this.camera.centerOn(this.player.motor.x, this.player.motor.y);
     this.sys.evaluateUnlocks();
+    // Новая игра: утренняя записка Ольдена уже в ящике (пролог обещал «оставлю записку»).
+    if (this.options.autosaveOnEnter) {
+      this.sys.deliverMail();
+      this.refreshMailbox();
+    }
     this.hud.update(this.lighting.phaseAt(s.clock.displayMinute));
     this.hud.refreshQuests();
 

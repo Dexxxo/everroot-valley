@@ -432,9 +432,12 @@ describe('Сессия: завершение дня, задания, сохра�
     expect(s.calendar.totalDays).toBe(3);
   });
 
-  it('письмо дня 2 и задание посетить лавку появляются по календарю', async () => {
+  it('записка Ольдена ждёт в ящике после пролога; задание посетить лавку — по календарю', async () => {
     const s = GameSession.newGame(content, profile);
     takeSupplyCrate(s, content.index.newGame.supplyCrate!.items);
+    expect(s.systems.deliverMail().map((l) => l.id)).not.toContain('letter.settlement_welcome');
+    s.world.setFlag('intro.completed', true);
+    expect(s.systems.deliverMail().map((l) => l.id)).toContain('letter.settlement_welcome');
     await s.systems.endDay('sleep');
     expect(s.systems.unreadMail().map((l) => l.id)).toContain('letter.settlement_welcome');
     expect(s.systems.quests.active).toContain('quest.visit_shop');

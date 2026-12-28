@@ -9,6 +9,21 @@ import { MainMenuScene } from './MainMenuScene';
 import { WorldScene } from './WorldScene';
 
 /** Очистка ввода: без управляющих символов и лишних пробелов, с ограничением длины. */
+/** {g:м|ж} по выбранному образу — для подсказок экрана создания. */
+export function genderize(text: string, hero: HeroVariantId): string {
+  return text.replace(/\{g:([^|}]*)\|([^}]*)\}/g, (_, m: string, f: string) => (hero === 'hero.female' ? f : m));
+}
+
+/** Флаги, по которым Ольден реагирует на название фермы в прологе. */
+export function farmNameFlags(farmName: string, isDefault: boolean): string[] {
+  if (isDefault) return ['farm.name_default'];
+  const low = farmName.toLowerCase();
+  if (low.includes('эльм') || low.includes('elma')) return ['farm.name_elma'];
+  if (low.includes('корен') || low.includes('корн') || low.includes('root')) return ['farm.name_root'];
+  if (farmName.length >= 16) return ['farm.name_long'];
+  return [];
+}
+
 export function sanitizeName(value: string, max: number): string {
   return value
     .replace(/[\u0000-\u001f\u007f<>{}]/g, '')
@@ -26,6 +41,7 @@ export class CharacterCreationScene implements Scene {
   private dom!: HTMLElement;
   private hero: HeroVariantId = 'hero.female';
   private timers: number[] = [];
+  private onHeroChange?: () => void;
 
   constructor(private readonly game: Game) {}
 
@@ -51,6 +67,7 @@ export class CharacterCreationScene implements Scene {
       c.addEventListener('click', () => {
         this.hero = c.dataset.hero as HeroVariantId;
         syncCards();
+        this.onHeroChange?.();
       }),
     );
     syncCards();
@@ -64,15 +81,27 @@ export class CharacterCreationScene implements Scene {
     );
     const nameErr = h('div', { class: 'error', 'aria-live': 'polite' });
     const farmErr = h('div', { class: 'error', 'aria-live': 'polite' });
+    const activityHint = h('div', { class: 'hint' });
+    const thought = h('p', { class: 'create-thought', 'aria-live': 'polite' });
+    const syncActivity = () => {
+      const a = content.activities.find((x) => x.id === activity.value);
+      activityHint.textContent = a ? genderize(a.description, this.hero) : '';
+      thought.textContent = a?.thought ? genderize(a.thought, this.hero) : '';
+    };
+    this.onHeroChange = syncActivity;
+    activity.addEventListener('change', syncActivity);
+    syncActivity();
 
     const submit = (e?: Event) => {
       e?.preventDefault();
       const n = sanitizeName(name.value, content.limits.nameMaxLength);
-      const f = sanitizeName(farm.value, content.limits.farmNameMaxLength);
+      const typed = sanitizeName(farm.value, content.limits.farmNameMaxLength);
       nameErr.textContent = n ? '' : t('create.error.name');
-      farmErr.textContent = f ? '' : t('create.error.farm');
-      if (!n || !f) return;
-      void this.start(n, f, activity.value);
+      farmErr.textContent = '';
+      if (!n) return;
+      // Пустое поле — «Западный участок» (Ольден в прологе это заметит).
+      const f = typed || t('create.farmDefault');
+      void this.start(n, f, activity.value, farmNameFlags(f, !typed));
     };
 
     return h(
@@ -86,10 +115,11 @@ export class CharacterCreationScene implements Scene {
         h(
           'div',
           { class: 'create-fields' },
-          h('div', { class: 'field' }, h('label', { for: 'hero-name', text: t('create.name') }), name, nameErr),
-          h('div', { class: 'field' }, h('label', { for: 'farm-name', text: t('create.farmName') }), farm, farmErr),
-          h('div', { class: 'field' }, h('label', { for: 'activity', text: t('create.activity') }), activity),
+          h('div', { class: 'field' }, h('label', { for: 'hero-name', text: t('create.name') }), name, h('div', { class: 'hint', text: t('create.nameHint') }), nameErr),
+          h('div', { class: 'field' }, h('label', { for: 'farm-name', text: t('create.farmName') }), farm, h('div', { class: 'hint', text: t('create.farmHint') }), farmErr),
+          h('div', { class: 'field' }, h('label', { for: 'activity', text: t('create.activity') }), activity, activityHint),
         ),
+        thought,
         h('p', { class: 'hint', text: t('create.note') }),
         h(
           'div',
@@ -136,7 +166,7 @@ export class CharacterCreationScene implements Scene {
     this.timers.push(window.setInterval(draw, 130));
   }
 
-  private async start(name: string, farmName: string, favoriteActivity: string): Promise<void> {
+  private async start(name: string, farmName: string, favoriteActivity: string, flags: string[] = []): Promise<void> {
     const hero = this.game.content.hero(this.hero);
     const session = GameSession.newGame(this.game.content, {
       name,
@@ -145,6 +175,7 @@ export class CharacterCreationScene implements Scene {
       hero: this.hero,
       outfit: hero.defaultOutfit,
     });
+    for (const f of flags) session.world.setFlag(f, true);
     this.game.session = session;
     const intro = this.game.content.index.newGame.introScript;
     await this.game.setScene(

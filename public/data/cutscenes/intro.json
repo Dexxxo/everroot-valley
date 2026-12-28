@@ -1,321 +1,2854 @@
 {
-  "version": 1,
-  "scripts": [
+ "version": 1,
+ "scripts": [
+  {
+   "id": "cutscene.intro",
+   "mode": "cutscene",
+   "title": "Земля ждёт",
+   "gallery": {
+    "thumbnail": "cutscene.intro.thumb",
+    "title": "Земля ждёт"
+   },
+   "steps": [
     {
-      "id": "cutscene.intro",
-      "mode": "cutscene",
-      "title": "Прибытие в долину",
-      "draft": true,
-      "gallery": {
-        "thumbnail": "cutscene.intro.thumb",
-        "title": "Прибытие в долину"
-      },
-      "steps": [
+     "op": "fade",
+     "to": "black",
+     "duration": 0
+    },
+    {
+     "op": "music",
+     "asset": "music.intro",
+     "fade": 2500
+    },
+    {
+     "op": "narrate",
+     "text": "Месяц назад умерла бабушка Эльма."
+    },
+    {
+     "op": "narrate",
+     "text": "Последние годы она жила с вами в городе. Тихая, в вязаной кофте, с привычкой ставить на подоконник стакан с водой — «чтобы солнцу было что пить»."
+    },
+    {
+     "op": "narrate",
+     "text": "Через две недели после похорон пришло письмо. Тонкий конверт, незнакомый почерк, ни одной лишней буквы."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.letter",
+     "text": "Долина Эвервуд. Ратуша. Книга поселения.\n\n{player.name}.\n\nСообщаю. Западный участок долины Эвервуд записан в книге поселения за Эльмой. Эльмы не стало. Участок по закону переходит к её семье. Семья — это вы. Так решила она сама, в бумаге, которую оставила у нотариуса."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.letter",
+     "text": "Участок не продан и не передан общине. Дом цел. Крыша держит. Колодец чистый. Земля заросла, но это поправимо.\n\nЕсли решите приехать — приезжайте до конца сезона. Дорога от Валемонта есть, но длинная. Возьмите тёплое. Если решите продать — напишите. Я найду покупателя. Это будет непросто, но я найду."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.letter",
+     "text": "Земля ждёт.\n\nОльден, староста поселения Эвервуд, хранитель книги.\n\nP.S. Ключ лежит там, где его оставили. Под камнем у крыльца. Камень серый, с белой полосой. Его не спутать."
+    },
+    {
+     "op": "narrate",
+     "text": "Мама сказала: «Продай. Что ты будешь делать с фермой? Ты даже кактус не {g:уберёг|уберегла}»."
+    },
+    {
+     "op": "narrate",
+     "text": "Ты не {g:продал|продала}. Ты не {g:мог|могла} бы объяснить почему. Наверное, из-за последней строки. «Земля ждёт». Тебя давно никто нигде не ждал."
+    },
+    {
+     "op": "if",
+     "condition": {
+      "not": {
+       "var": "player.favoriteActivity",
+       "equals": "socializing"
+      }
+     },
+     "goto": "cart"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Неправда. Ждали. Соседи, друзья. Но не так. Так — никто."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "letter.olden_inheritance.read",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "cart"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "letter.olden_inheritance.read",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "background",
+     "asset": "cutscene.intro.bg.road",
+     "transition": "cut"
+    },
+    {
+     "op": "sfx",
+     "asset": "sfx.cart"
+    },
+    {
+     "op": "fade",
+     "to": "clear",
+     "duration": 1600
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Проснул{g:ся|ась}? Хорошо. Через час будет перевал. С перевала видно долину. Я всегда бужу тех, кто в первый раз едет. Нечестно проспать такое."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Ты ведь в первый раз? По тебе видно. Городские всегда держат сумку на коленях, будто её отнимут. Тут никто не отнимет. Тут, наоборот, ещё сверху положат. Пирог, совет или работу. Обычно всё сразу."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "В первый раз. Я вообще никогда не {g:был|была} за городом дольше выходных.",
+       "effects": [
         {
-          "op": "fade",
-          "to": "black",
-          "duration": 0
-        },
-        {
-          "op": "music",
-          "asset": "music.intro",
-          "fade": 2500
-        },
-        {
-          "op": "background",
-          "asset": "cutscene.intro.bg.road",
-          "transition": "cut"
-        },
-        {
-          "op": "sfx",
-          "asset": "sfx.cart"
-        },
-        {
-          "op": "fade",
-          "to": "clear",
-          "duration": 1600
-        },
-        {
-          "op": "narrate",
-          "text": "Дорога петляла между холмами весь день. К вечеру лес расступился, и внизу показалась долина."
-        },
-        {
-          "op": "illustration",
-          "asset": "cutscene.intro.cg.arrival.{player.heroKey}",
-          "transition": "dissolve",
-          "duration": 1400
-        },
-        {
-          "op": "narrate",
-          "text": "Everroot Valley. Место, которое ты знал только по письму — и по старой фотографии на дне дорожной сумки."
-        },
-        {
-          "op": "narrate",
-          "text": "Крыши поселения, дым над трубами, цветущие сады. Где-то там — твоя земля."
-        },
-        {
-          "op": "hideIllustration",
-          "transition": "dissolve",
-          "duration": 1000
-        },
-        {
-          "op": "background",
-          "asset": "cutscene.intro.bg.farm_gate",
-          "transition": "fade",
-          "duration": 1200
-        },
-        {
-          "op": "show",
-          "character": "npc.village_head",
-          "slot": "right",
-          "emotion": "happy"
-        },
-        {
-          "op": "say",
-          "character": "npc.village_head",
-          "text": "А вот и вы! {player.name}, верно? Я Ольден, староста поселения. Это я писал вам."
-        },
-        {
-          "op": "say",
-          "character": "npc.village_head",
-          "emotion": "neutral",
-          "text": "Ферма стояла пустой одиннадцать лет. Земля здесь упрямая, но благодарная — если не сдаваться."
-        },
-        {
-          "op": "show",
-          "character": "player",
-          "slot": "left",
-          "emotion": "thoughtful"
-        },
-        {
-          "op": "choice",
-          "prompt": "Что ответить старосте?",
-          "options": [
-            {
-              "text": "Я давно {g:мечтал|мечтала} о своей земле.",
-              "effects": [
-                {
-                  "set": "intro.motivation",
-                  "value": "dream"
-                },
-                {
-                  "relationship": {
-                    "to": "npc.village_head",
-                    "stat": "affection",
-                    "delta": 5
-                  }
-                },
-                {
-                  "memory": {
-                    "owner": "npc.village_head",
-                    "type": "first_impression",
-                    "summary": "{player.name} {g:сказал|сказала}, что давно {g:мечтал|мечтала} о своей земле.",
-                    "importance": 0.6,
-                    "valence": 0.5,
-                    "tags": [
-                      "intro",
-                      "motivation"
-                    ]
-                  }
-                }
-              ]
-            },
-            {
-              "text": "Мне нужно было начать всё заново.",
-              "effects": [
-                {
-                  "set": "intro.motivation",
-                  "value": "fresh_start"
-                },
-                {
-                  "relationship": {
-                    "to": "npc.village_head",
-                    "stat": "trust",
-                    "delta": 5
-                  }
-                },
-                {
-                  "memory": {
-                    "owner": "npc.village_head",
-                    "type": "first_impression",
-                    "summary": "{player.name} {g:приехал|приехала}, чтобы начать жизнь заново.",
-                    "importance": 0.6,
-                    "valence": 0.3,
-                    "tags": [
-                      "intro",
-                      "motivation"
-                    ]
-                  }
-                }
-              ]
-            },
-            {
-              "text": "Говорят, в здешнем пруду отличный клёв?",
-              "condition": {
-                "var": "player.favoriteActivity",
-                "equals": "fishing"
-              },
-              "effects": [
-                {
-                  "set": "intro.motivation",
-                  "value": "fishing"
-                },
-                {
-                  "relationship": {
-                    "to": "npc.village_head",
-                    "stat": "affection",
-                    "delta": 3
-                  }
-                }
-              ]
-            },
-            {
-              "text": "Хочу познакомиться со всеми, кто здесь живёт.",
-              "condition": {
-                "var": "player.favoriteActivity",
-                "equals": "socializing"
-              },
-              "effects": [
-                {
-                  "set": "intro.motivation",
-                  "value": "community"
-                },
-                {
-                  "relationship": {
-                    "to": "npc.village_head",
-                    "stat": "respect",
-                    "delta": 4
-                  }
-                },
-                {
-                  "reputation": {
-                    "community": "evervud",
-                    "delta": 2
-                  }
-                }
-              ]
-            },
-            {
-              "text": "Посмотрим, что здесь можно построить своими руками.",
-              "condition": {
-                "var": "player.favoriteActivity",
-                "in": [
-                  "crafting",
-                  "farming"
-                ]
-              },
-              "effects": [
-                {
-                  "set": "intro.motivation",
-                  "value": "builder"
-                },
-                {
-                  "relationship": {
-                    "to": "npc.village_head",
-                    "stat": "respect",
-                    "delta": 5
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "op": "emotion",
-          "character": "player",
-          "emotion": "neutral"
-        },
-        {
-          "op": "if",
-          "condition": {
-            "flag": "intro.motivation",
-            "equals": "fishing"
-          },
-          "goto": "fishing"
-        },
-        {
-          "op": "say",
-          "character": "npc.village_head",
-          "emotion": "thoughtful",
-          "text": "Хорошая причина. Долина помнит тех, кто приходит с честными намерениями."
-        },
-        {
-          "op": "goto",
-          "label": "keys"
-        },
-        {
-          "op": "label",
-          "name": "fishing"
-        },
-        {
-          "op": "say",
-          "character": "npc.village_head",
-          "emotion": "surprised",
-          "text": "Пруд за домом? Лучше места на всю долину нет. Только не говорите об этом нашему рыбаку — обидится."
-        },
-        {
-          "op": "label",
-          "name": "keys"
-        },
-        {
-          "op": "say",
-          "character": "npc.village_head",
-          "emotion": "happy",
-          "text": "Ключ под камнем у крыльца. «{player.farmName}»… звучит. Так и запишу в книгу поселения."
-        },
-        {
-          "op": "effects",
-          "effects": [
-            {
-              "set": "farm.registered",
-              "value": true
-            }
-          ]
-        },
-        {
-          "op": "say",
-          "character": "npc.village_head",
-          "emotion": "neutral",
-          "text": "Почтовый ящик у дома, ящик для продажи — рядом. Как обживётесь, загляните в поселение: дорога на восток."
-        },
-        {
-          "op": "hide",
-          "character": "npc.village_head"
-        },
-        {
-          "op": "hide",
-          "character": "player"
-        },
-        {
-          "op": "narrate",
-          "text": "Первая ночь в старом доме прошла незаметно. Наутро долина встретила тебя птичьим гомоном."
-        },
-        {
-          "op": "unlockGallery"
-        },
-        {
-          "op": "effects",
-          "effects": [
-            {
-              "set": "intro.completed",
-              "value": true
-            }
-          ]
-        },
-        {
-          "op": "music",
-          "asset": null,
-          "fade": 1500
-        },
-        {
-          "op": "fade",
-          "to": "black",
-          "duration": 1200
-        },
-        {
-          "op": "end"
+         "set": "intro.driver_tone",
+         "value": "honest"
         }
+       ],
+       "goto": "cart_a1"
+      },
+      {
+       "text": "Сумку держу, потому что в ней всё моё имущество. Включая бабушкин половник.",
+       "effects": [
+        {
+         "set": "intro.driver_tone",
+         "value": "joke"
+        }
+       ],
+       "goto": "cart_a2"
+      },
+      {
+       "text": "Спасибо, что разбудили. Мне было бы жалко проспать.",
+       "effects": [
+        {
+         "set": "intro.driver_tone",
+         "value": "soft"
+        }
+       ],
+       "goto": "cart_a3"
+      },
+      {
+       "text": "Пусть только попробуют отнять.",
+       "effects": [
+        {
+         "set": "intro.driver_tone",
+         "value": "bold"
+        }
+       ],
+       "goto": "cart_a4"
+      }
+     ],
+     "prompt": "Что ответить?"
+    },
+    {
+     "op": "label",
+     "name": "cart_a1"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Ну, значит, будут длинные выходные. Лет на сорок. (смеётся сам)"
+    },
+    {
+     "op": "goto",
+     "label": "cart_b"
+    },
+    {
+     "op": "label",
+     "name": "cart_a2"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Половник — это правильно. Без половника в деревню не едут. Без половника тебя даже на порог не пустят."
+    },
+    {
+     "op": "goto",
+     "label": "cart_b"
+    },
+    {
+     "op": "label",
+     "name": "cart_a3"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Вот. Понимающий человек. А то вёз одного — проспал перевал, проспал долину, проснулся у ворот и спрашивает: «А где горы?» А горы сзади. Всегда сзади, если проспать."
+    },
+    {
+     "op": "goto",
+     "label": "cart_b"
+    },
+    {
+     "op": "label",
+     "name": "cart_a4"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Тогда в долине не пропадёшь. Там характер ценят. Там его, правда, ещё и проверяют. Каждый день."
+    },
+    {
+     "op": "label",
+     "name": "cart_b"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "А куда тебе, говоришь? На западный край? Там, где старая ферма? Знаю, проезжал. Дом с синей дверью. То есть дверь была синяя. Сейчас, наверное, серая."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Там одиннадцать лет никто не жил. Я думал, её разберут на доски. А её не разбирают. Староста у них упрямый. Сказал — участок записан, участок ждёт."
+    },
+    {
+     "op": "label",
+     "name": "cart_ask"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Вы знаете старосту?",
+       "effects": [
+        {
+         "set": "intro.asked.olden",
+         "value": true
+        }
+       ],
+       "goto": "ask_olden",
+       "condition": {
+        "not": {
+         "flag": "intro.asked.olden"
+        }
+       }
+      },
+      {
+       "text": "А какая там долина?",
+       "effects": [
+        {
+         "set": "intro.asked.valley",
+         "value": true
+        }
+       ],
+       "goto": "ask_valley",
+       "condition": {
+        "not": {
+         "flag": "intro.asked.valley"
+        }
+       }
+      },
+      {
+       "text": "Здесь, говорят, моя бабушка жила.",
+       "effects": [
+        {
+         "set": "intro.asked.elma",
+         "value": true
+        }
+       ],
+       "goto": "ask_elma",
+       "condition": {
+        "not": {
+         "flag": "intro.asked.elma"
+        }
+       }
+      },
+      {
+       "text": "Промолчать и смотреть на дорогу",
+       "goto": "ask_done"
+      }
+     ],
+     "prompt": "Спросить возницу"
+    },
+    {
+     "op": "label",
+     "name": "ask_olden"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Ольдена? Кто его не знает. Я ему почту вожу раз в неделю. Он расписывается за каждый конверт. Полным именем. Даже за газету."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Однажды я привёз ему посылку без адреса, так он два часа выяснял, чья она, нашёл хозяина и только потом подписал. Хороший человек. Скучный. Нет, не скучный. Точный. Это другое."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "topic.olden",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "goto",
+     "label": "cart_ask"
+    },
+    {
+     "op": "label",
+     "name": "ask_valley"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Красивая. Маленькая. Все про всех знают, но не все говорят. Кофе там хороший, у Сандры. Пироги тоже у Сандры."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Если Сандра тебя назовёт «солнцем» — значит, ты {g:свой|своя}. Если не назовёт — тоже {g:свой|своя}, просто она ещё не решила."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "topic.sandra",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "goto",
+     "label": "cart_ask"
+    },
+    {
+     "op": "label",
+     "name": "ask_elma"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Бабушка? Эльма, что ли? (трубка уходит в другой угол рта) Не знал её. Я тогда ещё не возил. Но про ферму рассказывали, что хозяйка была с руками. У неё всё росло, даже то, что не должно."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Хорошо, что ты едешь. Дом без хозяина стареет быстрее, чем хозяин без дома."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "topic.elma",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "goto",
+     "label": "cart_ask"
+    },
+    {
+     "op": "label",
+     "name": "ask_done"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "any": [
+       {
+        "flag": "intro.asked.olden"
+       },
+       {
+        "flag": "intro.asked.valley"
+       },
+       {
+        "flag": "intro.asked.elma"
+       }
       ]
+     },
+     "goto": "cart_renar"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Молчишь? Правильно. Перед долиной лучше помолчать. Потом не получится, там все разговорчивые."
+    },
+    {
+     "op": "label",
+     "name": "cart_renar"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Ещё скажу, раз уж везу. В долине есть торговый двор за станцией. Новый хозяин, Ренар. Он мне эти мешки и заказал. Хороший заказчик: платит сразу, считает при тебе, улыбается."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Улыбается немного больше, чем надо. Я не жалуюсь. Я просто сказал."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Торговый двор. Значит, в долине есть где продавать. Хорошо. Или нет. Посмотрим."
+    },
+    {
+     "op": "label",
+     "name": "bag"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Достать фотографию",
+       "effects": [
+        {
+         "set": "item.photo.seen",
+         "value": true
+        }
+       ],
+       "goto": "bag_photo",
+       "condition": {
+        "not": {
+         "flag": "item.photo.seen"
+        }
+       }
+      },
+      {
+       "text": "Посмотреть на часы деда",
+       "effects": [
+        {
+         "set": "item.watch.seen",
+         "value": true
+        }
+       ],
+       "goto": "bag_watch",
+       "condition": {
+        "not": {
+         "flag": "item.watch.seen"
+        }
+       }
+      },
+      {
+       "text": "Перечитать письмо",
+       "effects": [
+        {
+         "set": "item.letter.seen",
+         "value": true
+        }
+       ],
+       "goto": "bag_letter",
+       "condition": {
+        "not": {
+         "flag": "item.letter.seen"
+        }
+       }
+      },
+      {
+       "text": "Закрыть сумку",
+       "goto": "bag_done"
+      }
+     ],
+     "prompt": "Пока повозка поднимается к перевалу…"
+    },
+    {
+     "op": "label",
+     "name": "bag_photo"
+    },
+    {
+     "op": "narrate",
+     "text": "Старая фотография с загнутым углом. Крыльцо дома: деревянные ступени, кадка с цветами, синяя дверь. На краю снимка — женская рука в рукаве с вышивкой. Остальное обрезано."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Бабушка никогда не говорила, кто снимал. И чья это рука. Я {g:думал|думала}, её. Но у бабушки была другая вышивка — с рябиной. А тут колоски."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "{g:Нашёл|Нашла} её в бабушкиной Библии. Между страниц. Не на закладке — просто между. Будто прятала не от нас, а от себя."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "topic.photo",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "goto",
+     "label": "bag"
+    },
+    {
+     "op": "label",
+     "name": "bag_watch"
+    },
+    {
+     "op": "narrate",
+     "text": "Карманные часы деда Матиаса, серебряные, на цепочке. Дед был часовщиком. Тихий, добрый, с вечным увеличительным стеклом в глазу."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Задняя крышка не открывается. Дед говорил: «Там ничего интересного, только механизм». Я ни разу не {g:видел|видела}, чтобы он её открывал."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Идут. Дед заводил их каждое утро и говорил: «Ну что, ещё денёк». Теперь их завожу я. Пока получается."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "topic.watch",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "goto",
+     "label": "bag"
+    },
+    {
+     "op": "label",
+     "name": "bag_letter"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Сухое письмо. Как квитанция. «Сообщаю». «Участок переходит». А потом вдруг — «Земля ждёт». Будто писали два человека."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "И ещё: откуда староста знает, где лежит ключ? Ну да. Он, наверное, сам его туда и положил. Одиннадцать лет назад."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "topic.olden_letter",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "goto",
+     "label": "bag"
+    },
+    {
+     "op": "label",
+     "name": "bag_done"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "all": [
+       {
+        "flag": "item.photo.seen"
+       },
+       {
+        "flag": "item.watch.seen"
+       },
+       {
+        "flag": "item.letter.seen"
+       }
+      ]
+     },
+     "goto": "bag_all",
+     "else": "pass"
+    },
+    {
+     "op": "label",
+     "name": "bag_all"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Фотография без лица, часы без крышки, письмо без объяснений. Хорошее наследство. Загадочное."
+    },
+    {
+     "op": "label",
+     "name": "pass"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Вот. Смотри."
+    },
+    {
+     "op": "illustration",
+     "asset": "cutscene.intro.cg.arrival.{player.heroKey}",
+     "transition": "dissolve",
+     "duration": 1400
+    },
+    {
+     "op": "narrate",
+     "text": "Внизу была долина. Небольшая, круглая, как ладонь, в которую кто-то налил вечернего света."
+    },
+    {
+     "op": "narrate",
+     "text": "Крыши — разные, вразброс, как будто дома сами выбирали, где встать. Дым из труб шёл в одну сторону, на север, к мельнице. Ручей огибал город и блестел."
+    },
+    {
+     "op": "narrate",
+     "text": "На западном краю — тёмный квадрат, заросший, с серой крышей посередине. Где-то там — твоя земля."
+    },
+    {
+     "op": "if",
+     "condition": {
+      "var": "player.favoriteActivity",
+      "equals": "farming"
+     },
+     "goto": "pv_farm"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "var": "player.favoriteActivity",
+      "equals": "fishing"
+     },
+     "goto": "pv_fish"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "var": "player.favoriteActivity",
+      "equals": "crafting"
+     },
+     "goto": "pv_craft"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "var": "player.favoriteActivity",
+      "equals": "cooking"
+     },
+     "goto": "pv_cook"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "var": "player.favoriteActivity",
+      "equals": "exploring"
+     },
+     "goto": "pv_expl"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Сколько там людей? Двадцать? Тридцать? Я выучу всех."
+    },
+    {
+     "op": "goto",
+     "label": "pv_end"
+    },
+    {
+     "op": "label",
+     "name": "pv_farm"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Земля тёмная. Это хорошо или плохо? Надо будет спросить."
+    },
+    {
+     "op": "goto",
+     "label": "pv_end"
+    },
+    {
+     "op": "label",
+     "name": "pv_fish"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Ручей. И, кажется, пруд у дома. Блестит."
+    },
+    {
+     "op": "goto",
+     "label": "pv_end"
+    },
+    {
+     "op": "label",
+     "name": "pv_craft"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Крыша на ферме серая. Не провалилась. Уже неплохо."
+    },
+    {
+     "op": "goto",
+     "label": "pv_end"
+    },
+    {
+     "op": "label",
+     "name": "pv_cook"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Из одной трубы дым гуще. Там пекут. Я это чувствую отсюда."
+    },
+    {
+     "op": "goto",
+     "label": "pv_end"
+    },
+    {
+     "op": "label",
+     "name": "pv_expl"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Лес на юге. Мельница на севере. Какие-то камни в лесу — или мне кажется."
+    },
+    {
+     "op": "label",
+     "name": "pv_end"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Everroot. Вечный корень. Это старое имя. Сейчас говорят — Эвервуд. Одни говорят, что корень тот же. Другие — что корня давно нет. Я не знаю. Я вожу почту."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Поехали. Тебе ещё засветло к старосте."
+    },
+    {
+     "op": "hideIllustration",
+     "transition": "dissolve",
+     "duration": 1000
+    },
+    {
+     "op": "background",
+     "asset": "cutscene.intro.bg.road",
+     "transition": "fade",
+     "duration": 900
+    },
+    {
+     "op": "narrate",
+     "text": "Повозка въезжает в долину с востока, мимо торгового двора. Три собаки срываются с места и бегут следом с лаем: большая серая, рыжая и маленькая, которая хромает."
+    },
+    {
+     "op": "say",
+     "character": "voice.renar_yard",
+     "text": "Сорок мешков! Сорок! Я заказывал сорок два! Ладно, сорок! Дебет, домой! Кредит, домой! Удача… Удача, ну не беги ты так, у тебя лапа!"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Ренар. Мешки его. Он всё сам. Даже собак назвал сам. Догадаешься, как?"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Дебет и Кредит. Серьёзно. А третья — Удача. Это… наверное, это смешно. Или грустно. Хромает."
+    },
+    {
+     "op": "narrate",
+     "text": "Станция дилижанса: навес, пустая скамейка, расписание на доске. Одна строка закрашена."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Сюда дилижанс приходит раз в неделю, если не дождь. Закрашена — южная дорога, на побережье. Размыло её лет шесть назад. Никто не чинит."
+    },
+    {
+     "op": "narrate",
+     "text": "Площадь, фонтан, первые фонари. На крыльце кофейни женщина в фартуке, с полотенцем на плече, видит повозку и выходит на ступеньку."
+    },
+    {
+     "op": "say",
+     "character": "voice.cafe",
+     "text": "Солнце! Ты {g:новенький|новенькая}?! Ты на ферму?! Завтра придёшь — кофе за мой счёт! Первый! Второй уже нет!"
+    },
+    {
+     "op": "say",
+     "character": "voice.cafe",
+     "text": "{g:Худенький|Худенькая} {g:какой|какая}… Таня! Тань! Ты видела? {g:Новенький|Новенькая}!"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Сандра. Я ж говорил. Ты уже «солнце». Быстро. Обычно день надо прожить."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Мне кричали «солнце» через площадь. Я даже не {g:успел|успела} помахать."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "sandra.saw_arrival",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "В окне салона девушка с ножницами прижимается к стеклу — и сразу задёргивает занавеску."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Задёрнула занавеску, как будто я её {g:поймал|поймала}. А я просто {g:ехал|ехала}."
+    },
+    {
+     "op": "narrate",
+     "text": "У мольберта женщина в косынке, перепачканной краской, складывает кисти. Поднимает голову и долго смотрит на повозку, прищурившись. Наверху, в окне мастерской, мужчина отходит от стекла, когда она поворачивается."
+    },
+    {
+     "op": "say",
+     "character": "voice.painter",
+     "text": "Охра с сиренью. Новый человек едет — и сразу охра с сиренью. Надо запомнить."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Художница. А это её муж, в окне. Ювелир. Он всегда в окне, когда она на площади. Говорят, чтобы свет был. Ну, пусть свет."
+    },
+    {
+     "op": "narrate",
+     "text": "У ратуши молодая женщина с папкой у груди закрывает ставни — по одной, ровно. Видит повозку, коротко кивает и записывает что-то красным карандашом."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Помощница старосты. Виола. Она тебя только что записала. Не спрашивай куда. Куда-то записала."
+    },
+    {
+     "op": "narrate",
+     "text": "На ступеньке бара парень с лютней вскакивает, играет три громких аккорда и кланяется."
+    },
+    {
+     "op": "say",
+     "character": "voice.lute",
+     "text": "Прибытие! Новый житель долины! Аплодисменты! Никто не хлопает? Я сам себе! Добро пожаловать! Приходите вечером, у нас вторник! Хотя у нас всегда вторник!"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Лекс. Он так каждую повозку встречает. Даже мою. Даже с мешками."
+    },
+    {
+     "op": "narrate",
+     "text": "Повозка выезжает с площади на западную дорогу, мимо лавки семян с табличкой «Закрыто». На скамейке у края площади сидит мужчина в фартуке. Услышав колёса, он встаёт — быстро, сразу, как будто ждал. Смотрит. Садится обратно. Хлопает себя по нагрудному карману."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Это Томас. Лавка семян. Он каждый вечер так сидит. Встаёт на любые колёса. Я не знаю, кого он ждёт. Никто не говорит."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Он встал на колёса. А потом увидел, что это не те колёса."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "overheard.thomas_wheels",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "За городом дорога раздваивается. У развилки, у изгиба ручья, — кузня. Горн не горит. В дверях стоит высокий мужчина в кожаном фартуке и спокойно смотрит на повозку, как будто знал, что она приедет именно сейчас. Поднимает ладонь и держит её поднятой."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Кузнец. Дамиан. Странно. Я тут сто раз проезжал — ни разу не видел, чтобы он стоял в дверях. Ну, может, воздухом дышит."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Он поднял руку, как будто здоровался со мной. Именно со мной. Хотя откуда ему знать."
+    },
+    {
+     "op": "background",
+     "asset": "cutscene.intro.bg.farm_gate",
+     "transition": "fade",
+     "duration": 1200
+    },
+    {
+     "op": "narrate",
+     "text": "Ручей справа, заросшее поле слева. Впереди — ворота фермы. Под фонарём у столба стоит человек с книгой под мышкой."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Ну вот. Ворота. И староста. Рано пришёл. Ещё не стемнело, а он с фонарём. Наверное, давно стоит."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Он ждёт. У ворот. С фонарём. Как в письме: «земля ждёт». Только это не земля."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Всё. Довёз. Слушай. Я много кого возил в долины. Одни уезжали через месяц, другие оставались навсегда. Ты {g:держал|держала} сумку не так, как те, кто уезжают через месяц. Ты {g:держал|держала} её так, как будто в ней что-то, что надо довезти."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Там часы деда и одна фотография. Больше ничего важного.",
+       "goto": "bye1"
+      },
+      {
+       "text": "Там бабушкин половник. Я же {g:говорил|говорила}.",
+       "goto": "bye2"
+      },
+      {
+       "text": "Спасибо вам. Правда. За дорогу и за перевал.",
+       "goto": "bye3"
+      },
+      {
+       "text": "Я остаюсь. Можете запомнить.",
+       "goto": "bye4"
+      }
+     ],
+     "prompt": "Ответить вознице"
+    },
+    {
+     "op": "label",
+     "name": "bye1"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Вот. {g:Довёз|Довезла}. Остальное купишь. (трогает шляпу) Бывай."
+    },
+    {
+     "op": "goto",
+     "label": "bye_end"
+    },
+    {
+     "op": "label",
+     "name": "bye2"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Ну, с половником не пропадёшь. Бывай, {g:хозяин|хозяйка}."
+    },
+    {
+     "op": "goto",
+     "label": "bye_end"
+    },
+    {
+     "op": "label",
+     "name": "bye3"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Перевал — это не я. Перевал — это долина. Бывай."
+    },
+    {
+     "op": "goto",
+     "label": "bye_end"
+    },
+    {
+     "op": "label",
+     "name": "bye4"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.driver",
+     "text": "Запомню. Через год проеду — проверю. Если не {g:остался|осталась} — заберу половник. (смеётся) Бывай."
+    },
+    {
+     "op": "label",
+     "name": "bye_end"
+    },
+    {
+     "op": "narrate",
+     "text": "Повозка разворачивается и уезжает на восток. Человек у ворот не двигается, пока колёса не затихнут совсем."
+    },
+    {
+     "op": "show",
+     "character": "npc.village_head",
+     "slot": "right",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "{player.name}. Я Ольден. Староста. Это я писал."
+    },
+    {
+     "op": "narrate",
+     "text": "Он поднимает фонарь чуть выше, чем нужно, чтобы видеть лицо. Держит. Опускает."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Доехали. Хорошо. Дорога от Валемонта длинная. Я её не жалую. Я по ней ездил два раза. Оба раза в одну сторону."
+    },
+    {
+     "op": "show",
+     "character": "player",
+     "slot": "left",
+     "emotion": "neutral"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "{g:Доехал|Доехала}. {g:Устал|Устала}, если честно. И немного боюсь.",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "trust",
+          "delta": 4
+         }
+        },
+        {
+         "set": "intro.olden_tone",
+         "value": "honest"
+        }
+       ],
+       "goto": "o1a"
+      },
+      {
+       "text": "Вы давно тут стоите? Возница сказал, вы пришли с фонарём ещё засветло.",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "affection",
+          "delta": 3
+         }
+        },
+        {
+         "set": "intro.olden_tone",
+         "value": "joke"
+        }
+       ],
+       "goto": "o1b"
+      },
+      {
+       "text": "Спасибо, что встретили. Я не {g:думал|думала}, что меня кто-то будет ждать.",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "trust",
+          "delta": 2
+         }
+        },
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "affection",
+          "delta": 2
+         }
+        },
+        {
+         "set": "intro.olden_tone",
+         "value": "soft"
+        }
+       ],
+       "goto": "o1c"
+      },
+      {
+       "text": "Ну, вот {g:я|я}. Показывайте, что мне досталось.",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "respect",
+          "delta": 3
+         }
+        },
+        {
+         "set": "intro.olden_tone",
+         "value": "bold"
+        }
+       ],
+       "goto": "o1d"
+      }
+     ],
+     "prompt": "Ответить старосте"
+    },
+    {
+     "op": "label",
+     "name": "o1a"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Бояться — правильно. Земля заросла. Дом старый. Соседи разговорчивые. (пауза) Последнее страшнее всего. Принято.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "goto",
+     "label": "o1_end"
+    },
+    {
+     "op": "label",
+     "name": "o1b"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Фонарь — на обратную дорогу. Обратная дорога будет в темноте. Это расчёт. (пауза) Возница много говорит. Запишем как наблюдательность."
+    },
+    {
+     "op": "goto",
+     "label": "o1_end"
+    },
+    {
+     "op": "label",
+     "name": "o1c"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Встречать новосёлов — обязанность старосты. Пункт двенадцатый устава. (пауза) Его нет в уставе. Но пусть будет.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "goto",
+     "label": "o1_end"
+    },
+    {
+     "op": "label",
+     "name": "o1d"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Показываю. Ворота. Забор. За забором — работа. Много. (пауза) Темп одобряю. Тон — запишем как спорный."
+    },
+    {
+     "op": "label",
+     "name": "o1_end"
+    },
+    {
+     "op": "narrate",
+     "text": "Ты поднимаешь сумку с земли. Из бокового кармана выпадает фотография. Ольден наклоняется первым — быстрее, чем ожидаешь от человека его лет."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Обронили. Вот…",
+     "emotion": "neutral"
+    },
+    {
+     "op": "emotion",
+     "character": "npc.village_head",
+     "emotion": "sad"
+    },
+    {
+     "op": "narrate",
+     "text": "Он замолкает на полуслове. Фонарь в другой руке не двигается. Долгая пауза. Слышно ручей."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Хорошая фотография. Старая. Уберите. Отсыреет. Тут к ночи сыро, от ручья.",
+     "emotion": "neutral"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Это крыльцо этого дома? Синяя дверь.",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "trust",
+          "delta": 2
+         }
+        },
+        {
+         "set": "topic.photo",
+         "value": true
+        }
+       ],
+       "goto": "ph1"
+      },
+      {
+       "text": "Вы знаете, чья это рука? С краю, в рукаве.",
+       "effects": [
+        {
+         "set": "topic.photo_hand",
+         "value": true
+        }
+       ],
+       "goto": "ph2"
+      },
+      {
+       "text": "Её бабушка хранила. В Библии, между страниц.",
+       "effects": [
+        {
+         "set": "topic.photo",
+         "value": true
+        }
+       ],
+       "goto": "ph3"
+      },
+      {
+       "text": "Молча убрать фотографию",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "trust",
+          "delta": 2
+         }
+        }
+       ],
+       "goto": "ph4"
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "ph1"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Дверь была синяя. Краска облезла. В книге цвет дверей не записывают. (пауза) Синяя. Да."
+    },
+    {
+     "op": "goto",
+     "label": "ph_end"
+    },
+    {
+     "op": "label",
+     "name": "ph2"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Рукав с вышивкой. Колоски. В долине так вышивали. Многие. (пауза) В книге рукавов нет.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "goto",
+     "label": "ph_end"
+    },
+    {
+     "op": "label",
+     "name": "ph3"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Между страниц. Хм. (пауза) Правильное место. Там не мнётся.",
+     "emotion": "sad"
+    },
+    {
+     "op": "goto",
+     "label": "ph_end"
+    },
+    {
+     "op": "label",
+     "name": "ph4"
+    },
+    {
+     "op": "narrate",
+     "text": "Ольден коротко кивает. Ничего не говорит."
+    },
+    {
+     "op": "label",
+     "name": "ph_end"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Он смотрел на фотографию так, будто знает это крыльцо лучше, чем я. Ну да. Знает. Он же здесь живёт. Наверное, в этом всё дело."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Посмотреть, который час",
+       "goto": "watch"
+      },
+      {
+       "text": "Не сейчас",
+       "goto": "watch_end"
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "watch"
+    },
+    {
+     "op": "narrate",
+     "text": "Ты достаёшь часы деда. Ольден смотрит на часы, а не на время."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Хорошие часы. Ходят?"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Ходят. Дед заводил их каждое утро.",
+       "goto": "w1"
+      },
+      {
+       "text": "Ходят. Только крышка сзади не открывается.",
+       "effects": [
+        {
+         "set": "topic.watch_back",
+         "value": true
+        }
+       ],
+       "goto": "w2"
+      },
+      {
+       "text": "Без десяти семь. Вы спешите?",
+       "goto": "w3"
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "w1"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Ходят. Это главное. (пауза) Каждое утро — тоже хорошо. Порядок."
+    },
+    {
+     "op": "goto",
+     "label": "watch_end"
+    },
+    {
+     "op": "label",
+     "name": "w2"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Ходят — это главное. Крышка… (пауза) Не всё надо открывать.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "goto",
+     "label": "watch_end"
+    },
+    {
+     "op": "label",
+     "name": "w3"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Я не спешу. Я двадцать лет не спешу. (пауза) Ходят. Это главное."
+    },
+    {
+     "op": "label",
+     "name": "watch_end"
+    },
+    {
+     "op": "emotion",
+     "character": "npc.village_head",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Я задам один вопрос. Для книги. В книге есть графа: «Зачем приехал». Её заполняют все. Можно не отвечать, но графа останется пустой. Пустые графы — это непорядок."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Зачем вы приехали в Эвервуд, {player.name}?"
+    },
+    {
+     "op": "narrate",
+     "text": "Твой ответ — главный путь. Он решит, кто первым придёт к тебе в гости и с чего начнётся твоя история. Путь можно будет сменить позже."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Я давно {g:мечтал|мечтала} о своей земле. О земле, которую сам{g:|а} вскопаю и на которой что-то вырастет.",
+       "effects": [
+        {
+         "set": "intro.motivation",
+         "value": "dream"
+        },
+        {
+         "set": "path.main",
+         "value": "earth"
+        },
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "trust",
+          "delta": 4
+         }
+        },
+        {
+         "memory": {
+          "owner": "npc.village_head",
+          "type": "first_impression",
+          "summary": "{player.name} {g:приехал|приехала} ради своей земли. Сказал{g:|а} — вскопает сам{g:|а}.",
+          "importance": 0.6,
+          "valence": 0.4,
+          "tags": [
+           "intro",
+           "motivation",
+           "path.earth"
+          ]
+         }
+        }
+       ],
+       "goto": "p_earth"
+      },
+      {
+       "text": "Мне нужно было начать всё заново. Там, где меня никто не знает. Где можно идти медленно и не объяснять почему.",
+       "effects": [
+        {
+         "set": "intro.motivation",
+         "value": "fresh_start"
+        },
+        {
+         "set": "path.main",
+         "value": "forest"
+        },
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "trust",
+          "delta": 4
+         }
+        },
+        {
+         "memory": {
+          "owner": "npc.village_head",
+          "type": "first_impression",
+          "summary": "{player.name} {g:приехал|приехала}, чтобы начать заново. Ответ честный.",
+          "importance": 0.6,
+          "valence": 0.3,
+          "tags": [
+           "intro",
+           "motivation",
+           "path.forest"
+          ]
+         }
+        }
+       ],
+       "goto": "p_forest"
+      },
+      {
+       "text": "Посмотрим, что здесь можно построить своими руками. Дом старый — значит, будет что чинить.",
+       "effects": [
+        {
+         "set": "intro.motivation",
+         "value": "builder"
+        },
+        {
+         "set": "path.main",
+         "value": "craft"
+        },
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "respect",
+          "delta": 4
+         }
+        },
+        {
+         "memory": {
+          "owner": "npc.village_head",
+          "type": "first_impression",
+          "summary": "{player.name} — «руки». Так и записано.",
+          "importance": 0.6,
+          "valence": 0.4,
+          "tags": [
+           "intro",
+           "motivation",
+           "path.craft"
+          ]
+         }
+        }
+       ],
+       "goto": "p_craft"
+      },
+      {
+       "text": "Хочу познакомиться со всеми, кто здесь живёт. Мне кажется, место — это люди. Без них это просто земля.",
+       "effects": [
+        {
+         "set": "intro.motivation",
+         "value": "community"
+        },
+        {
+         "set": "path.main",
+         "value": "people"
+        },
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "respect",
+          "delta": 4
+         }
+        },
+        {
+         "reputation": {
+          "community": "evervud",
+          "delta": 2
+         }
+        },
+        {
+         "memory": {
+          "owner": "npc.village_head",
+          "type": "first_impression",
+          "summary": "{player.name} {g:приехал|приехала} «к людям». Второй раз за тридцать лет так отвечают.",
+          "importance": 0.8,
+          "valence": 0.6,
+          "tags": [
+           "intro",
+           "motivation",
+           "path.people"
+          ]
+         }
+        }
+       ],
+       "goto": "p_people"
+      }
+     ],
+     "prompt": "Зачем ты {g:приехал|приехала}?"
+    },
+    {
+     "op": "label",
+     "name": "p_earth"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Записываю. «Земля». Хороший ответ. Короткий был бы лучше, но хороший."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Земля здесь упрямая. Одиннадцать лет без хозяина — она забыла, что её можно копать. Придётся напомнить. Камни, корни, сорняк по пояс. Но если не сдаваться — отдаёт. Здесь всегда отдавала.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Семена — у Томаса. Лавка на въезде, первое здание по дороге в город. Он знает про землю всё. Говорит про неё мало. Это и есть знание."
+    },
+    {
+     "op": "goto",
+     "label": "p_end"
+    },
+    {
+     "op": "label",
+     "name": "p_forest"
+    },
+    {
+     "op": "narrate",
+     "text": "Ольден смотрит не на тебя, а на лес за полем."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Записываю. «Начать заново». Это не профессия. Но графа не требует профессии.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Лес на юге. Сразу за вашей фермой, через ручей. Его называют в описи одним словом: «лес». Никто не знает, сколько ему лет. Туда ходят думать. И за грибами. Иногда одновременно."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "В лесу часто бывает Селин. Художница. Она скажет, что вы держитесь, как будто долина может вас выгнать. Она всем это говорит. Ей обычно верят."
+    },
+    {
+     "op": "goto",
+     "label": "p_end"
+    },
+    {
+     "op": "label",
+     "name": "p_craft"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Записываю. «Руки». Хм. Я записал «руки». Исправлять не буду. Руки — тоже ответ."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Камня на вашей земле много. Больше, чем хотелось бы. Можно ругаться, можно строить. Строить полезнее. В долине есть ювелир — Фарис. Он вам скажет, что камни бывают необычные. Это правда. Только очень редко. Он скажет, что часто."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "И кузнец у развилки. Дамиан. Он делает инструмент. Хороший. Платить ему трудно — он не берёт денег. Это тоже трудность."
+    },
+    {
+     "op": "goto",
+     "label": "p_end"
+    },
+    {
+     "op": "label",
+     "name": "p_people"
+    },
+    {
+     "op": "narrate",
+     "text": "Ольден долго молчит. Перо задерживается над строкой."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Записываю. «Люди». Я староста тридцать лет. Так ответили второй раз.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "А кто первый?",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "trust",
+          "delta": 2
+         }
+        }
+       ],
+       "goto": "pp_who"
+      },
+      {
+       "text": "Промолчать",
+       "goto": "pp_after"
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "pp_who"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "В книге этого нет. (пауза) Это неправда. В книге это есть. Но я не скажу.",
+     "emotion": "sad"
+    },
+    {
+     "op": "label",
+     "name": "pp_after"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Тогда пункт первый ваш. Площадь, кофейня, ратуша, бар, салон, лавка, мастерская, кузня. Одиннадцать человек, считая меня, одна коза и три собаки. Собак — считать, хозяин настаивает. Козу — тоже, она настаивает сама.",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Я покажу. Не сегодня. Сегодня — дом."
+    },
+    {
+     "op": "label",
+     "name": "p_end"
+    },
+    {
+     "op": "emotion",
+     "character": "npc.village_head",
+     "emotion": "neutral"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "var": "player.favoriteActivity",
+      "equals": "fishing"
+     },
+     "goto": "fish_joke",
+     "else": "q_start"
+    },
+    {
+     "op": "label",
+     "name": "fish_joke"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пруд за домом. Лучший на всю долину. Только не говорите об этом нашему рыбаку. Обидится. (пауза) У нас нет рыбака. Но если появится — не говорите."
+    },
+    {
+     "op": "emotion",
+     "character": "npc.village_head",
+     "emotion": "happy"
+    },
+    {
+     "op": "narrate",
+     "text": "Уголок рта держится две секунды. Это его улыбка."
+    },
+    {
+     "op": "emotion",
+     "character": "npc.village_head",
+     "emotion": "neutral"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "intro.fish_joke_told",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "q_start"
+    },
+    {
+     "op": "label",
+     "name": "q_ask"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Вы знали мою бабушку?",
+       "effects": [
+        {
+         "set": "intro.q.elma",
+         "value": true
+        }
+       ],
+       "goto": "qa_elma",
+       "condition": {
+        "not": {
+         "flag": "intro.q.elma"
+        }
+       }
+      },
+      {
+       "text": "Почему вы написали «Земля ждёт»?",
+       "effects": [
+        {
+         "set": "intro.q.ink",
+         "value": true
+        }
+       ],
+       "goto": "qa_ink",
+       "condition": {
+        "not": {
+         "flag": "intro.q.ink"
+        }
+       }
+      },
+      {
+       "text": "Почему ферма столько лет пустовала?",
+       "effects": [
+        {
+         "set": "intro.q.empty",
+         "value": true
+        }
+       ],
+       "goto": "qa_empty",
+       "condition": {
+        "not": {
+         "flag": "intro.q.empty"
+        }
+       }
+      },
+      {
+       "text": "Кто здесь живёт? Я {g:видел|видела} много людей по дороге.",
+       "effects": [
+        {
+         "set": "intro.q.people",
+         "value": true
+        }
+       ],
+       "goto": "qa_people",
+       "condition": {
+        "not": {
+         "flag": "intro.q.people"
+        }
+       }
+      },
+      {
+       "text": "Что мне делать завтра?",
+       "effects": [
+        {
+         "set": "intro.q.tomorrow",
+         "value": true
+        }
+       ],
+       "goto": "qa_tomorrow",
+       "condition": {
+        "not": {
+         "flag": "intro.q.tomorrow"
+        }
+       }
+      },
+      {
+       "text": "Больше ничего",
+       "goto": "q_done"
+      }
+     ],
+     "prompt": "Спросить Ольдена"
+    },
+    {
+     "op": "label",
+     "name": "qa_elma"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "В книге она есть. Была. (пауза) Хорошая была хозяйка.",
+     "emotion": "sad"
+    },
+    {
+     "op": "narrate",
+     "text": "Больше ни слова. Он перелистывает книгу на чистую страницу, хотя писать там нечего."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "story.olden.a1",
+       "value": true
+      },
+      {
+       "set": "topic.elma",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "«Хорошая была хозяйка». Как будто про соседку. Или как будто нельзя сказать больше."
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "intro.q_round",
+      "equals": 1
+     },
+     "goto": "q_done"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "intro.q_round",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "op": "goto",
+     "label": "q_ask"
+    },
+    {
+     "op": "label",
+     "name": "qa_ink"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Так пишут. В архиве есть образцы писем наследникам. Двадцать три образца. (пауза) Этой строки в образцах нет."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Хм. Значит, сам написал. Бывает. Не исправлять же. Письмо ушло.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "relationship": {
+        "to": "npc.village_head",
+        "stat": "trust",
+        "delta": 2
+       }
+      },
+      {
+       "set": "topic.olden_letter",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "intro.q_round",
+      "equals": 1
+     },
+     "goto": "q_done"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "intro.q_round",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "op": "goto",
+     "label": "q_ask"
+    },
+    {
+     "op": "label",
+     "name": "qa_empty"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Одиннадцать лет. Бывает. Наследство — дело долгое. Пока бумаги, пока нотариус, пока семья решит. (пауза) Участок был записан. Записанный участок община не забирает. Таков порядок."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Я следил, чтобы порядок соблюдался. Это моя работа."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "topic.farm_empty",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "intro.q_round",
+      "equals": 1
+     },
+     "goto": "q_done"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "intro.q_round",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "op": "goto",
+     "label": "q_ask"
+    },
+    {
+     "op": "label",
+     "name": "qa_people"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Одиннадцать, считая меня. Кофейня — Сандра, она вам уже кричала, я слышал отсюда. Салон — Тиана, вас она видела, но вы её — нет. Мастерская — Фарис и Селин. Лавка — Томас."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Ратуша — я и Виола. Бар — Лекс. Кузня — Дамиан. Двор за станцией — Ренар, с собаками. И старая Тильда, с козой. Коза — тоже житель. По её мнению. Остальные — гости. Или ушли. Или в книге."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "relationship": {
+        "to": "npc.village_head",
+        "stat": "affection",
+        "delta": 2
+       }
+      },
+      {
+       "set": "topic.residents",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "intro.q_round",
+      "equals": 1
+     },
+     "goto": "q_done"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "intro.q_round",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "op": "goto",
+     "label": "q_ask"
+    },
+    {
+     "op": "label",
+     "name": "qa_tomorrow"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт первый: выспаться. Пункт второй: открыть ящик у двери, там инструмент и семена. Пункт третий: три грядки у сарая. Утром я на обходе. Загляну к воротам. Если не застану — оставлю записку в почтовом ящике."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт четвёртый… (пауза) я ещё не придумал. Придумаю к утру."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "intro.asked_tomorrow",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "intro.q_round",
+      "equals": 1
+     },
+     "goto": "q_done"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "intro.q_round",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "op": "goto",
+     "label": "q_ask"
+    },
+    {
+     "op": "label",
+     "name": "q_done"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "intro.q_round",
+      "equals": 1
+     },
+     "goto": "q_more",
+     "else": "book"
+    },
+    {
+     "op": "label",
+     "name": "q_more"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Остальное — завтра. Темнеет. В темноте отвечаю хуже. Пишу тоже."
+    },
+    {
+     "op": "label",
+     "name": "book"
+    },
+    {
+     "op": "narrate",
+     "text": "Ольден ставит фонарь на столб ворот, открывает книгу на весу и достаёт карандаш."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Название участка. Для книги."
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "farm.name_default"
+     },
+     "goto": "fn_default"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "«{player.farmName}». Звучит. Так и запишу."
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "farm.name_elma"
+     },
+     "goto": "fn_elma"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "farm.name_root"
+     },
+     "goto": "fn_root"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "farm.name_long"
+     },
+     "goto": "fn_long"
+    },
+    {
+     "op": "goto",
+     "label": "fn_end"
+    },
+    {
+     "op": "label",
+     "name": "fn_default"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Без названия. Западный участок. Так и было. (пауза) Хм. Пусть пока так. Название — не крыша. Можно потом."
+    },
+    {
+     "op": "goto",
+     "label": "fn_end"
+    },
+    {
+     "op": "label",
+     "name": "fn_elma"
+    },
+    {
+     "op": "emotion",
+     "character": "npc.village_head",
+     "emotion": "sad"
+    },
+    {
+     "op": "narrate",
+     "text": "Он долго смотрит на страницу."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Хм. (пишет) Записал."
+    },
+    {
+     "op": "emotion",
+     "character": "npc.village_head",
+     "emotion": "neutral"
+    },
+    {
+     "op": "goto",
+     "label": "fn_end"
+    },
+    {
+     "op": "label",
+     "name": "fn_root"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "«Корень». Старое слово для долины. Его давно не пишут. (пишет) Теперь пишут.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "goto",
+     "label": "fn_end"
+    },
+    {
+     "op": "label",
+     "name": "fn_long"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Длинное. Пишу мелко. (пишет) Влезло. Почти."
+    },
+    {
+     "op": "label",
+     "name": "fn_end"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Участок «{player.farmName}». Владелец — {player.name}. Дата — сегодняшняя. (закрывает книгу) Теперь вы в книге. Это важнее, чем ключ. Ключ можно потерять. Из книги вас уже не потеряют."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "farm.registered",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт первый. Ключ — под камнем у крыльца. Серый, с белой полосой. Я писал."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт второй. Почтовый ящик — у калитки. Если флажок поднят — есть почта. Если флажок сломан — это Лекс. Он проверяет, все ли получили приглашения."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт третий. Ящик для продажи — у дома. Что положите вечером, утром заберу. Деньги — в ящике. Я считаю честно. Можете не проверять. Проверять — тоже можно."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт четвёртый. Колодец чистый. Я проверял весной. И осенью. И… проверял."
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "intro.fish_joke_told"
+     },
+     "goto": "pt5_short"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт пятый. Пруд — за домом. Не говорите о нём нашему рыбаку. У нас нет рыбака. (пауза) Это шутка. Я шучу, когда уважаю. Не привыкайте."
+    },
+    {
+     "op": "goto",
+     "label": "pt6"
+    },
+    {
+     "op": "label",
+     "name": "pt5_short"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт пятый. Пруд — за домом. Про рыбака я уже сказал. Повторять шутку — портить шутку."
+    },
+    {
+     "op": "label",
+     "name": "pt6"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт шестой. Город — на восток. Лавка Томаса — первое здание. Если меня нет в ратуше — я на обходе. Если меня нет на обходе — я в архиве. Если меня нет в архиве — что-то случилось."
+    },
+    {
+     "op": "hide",
+     "character": "npc.village_head"
+    },
+    {
+     "op": "narrate",
+     "text": "Ольден поворачивается и идёт к дороге. Шагов через десять останавливается. Не оборачивается."
+    },
+    {
+     "op": "show",
+     "character": "npc.village_head",
+     "slot": "right",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Новосёл."
+    },
+    {
+     "op": "narrate",
+     "text": "Он возвращается и ставит фонарь на столб ворот, рядом с твоей рукой."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Возьмите. В доме нет света. Лампа есть, но масла нет. Масло — у Томаса. Завтра."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "А как вы дойдёте? Уже темно.",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "trust",
+          "delta": 2
+         }
+        }
+       ],
+       "goto": "l1"
+      },
+      {
+       "text": "Вы же сказали, фонарь — на обратную дорогу. Расчёт.",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "affection",
+          "delta": 3
+         }
+        }
+       ],
+       "goto": "l2"
+      },
+      {
+       "text": "Спасибо. Я верну завтра.",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "trust",
+          "delta": 2
+         }
+        },
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "affection",
+          "delta": 2
+         }
+        }
+       ],
+       "goto": "l3"
+      },
+      {
+       "text": "Мне не нужен свет. Я не боюсь темноты.",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "respect",
+          "delta": 2
+         }
+        }
+       ],
+       "goto": "l4"
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "l1"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Я эту дорогу хожу тридцать лет. Знаю каждую яму. Две ямы — я их записал. Одну ещё не записал, но знаю."
+    },
+    {
+     "op": "goto",
+     "label": "l_end"
+    },
+    {
+     "op": "label",
+     "name": "l2"
+    },
+    {
+     "op": "emotion",
+     "character": "npc.village_head",
+     "emotion": "happy"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Расчёт изменился. Записывать не будем."
+    },
+    {
+     "op": "goto",
+     "label": "l_end"
+    },
+    {
+     "op": "label",
+     "name": "l3"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Вернёте. Не завтра — тоже можно. Фонарей в ратуше два. Второй никто не берёт. (пауза) Пусть этот побудет здесь.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "goto",
+     "label": "l_end"
+    },
+    {
+     "op": "label",
+     "name": "l4"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Темноты не боятся. В темноте спотыкаются. Это разное. Возьмите. Спотыкаться можно и со светом."
+    },
+    {
+     "op": "label",
+     "name": "l_end"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "giveItem": {
+        "item": "item.olden_lantern",
+        "qty": 1
+       }
+      },
+      {
+       "set": "item.olden_lantern",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "emotion",
+     "character": "npc.village_head",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Доброй ночи, {player.name}."
+    },
+    {
+     "op": "hide",
+     "character": "npc.village_head"
+    },
+    {
+     "op": "hide",
+     "character": "player"
+    },
+    {
+     "op": "narrate",
+     "text": "Ольден уходит по дороге в темноту без фонаря. Шаги ровные. У развилки, у кузни, на секунду останавливается. Дальше не видно."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Он отдал мне фонарь и ушёл в темноту. Странный староста. Сухой, как его письмо. И как последняя строка в его письме — тоже."
+    },
+    {
+     "op": "fade",
+     "to": "black",
+     "duration": 900
+    },
+    {
+     "op": "narrate",
+     "text": "Камень с белой полосой и правда не спутать. Под ним — ключ, завёрнутый в промасленную тряпку, чтобы не ржавел."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Кто-то очень аккуратный положил его сюда."
+    },
+    {
+     "op": "sfx",
+     "asset": "sfx.door"
+    },
+    {
+     "op": "background",
+     "asset": "cutscene.morning.bg.bedroom",
+     "transition": "cut"
+    },
+    {
+     "op": "fade",
+     "to": "clear",
+     "duration": 900
+    },
+    {
+     "op": "narrate",
+     "text": "Дом был меньше, чем казался снаружи. Мебель стояла под простынями. Кто-то накрыл её — давно, но аккуратно, с подоткнутыми углами. Простыни сухие. Их меняли."
+    },
+    {
+     "op": "narrate",
+     "text": "За столом — два стула. У одного сиденье протёрто, у другого — как новое. На кровати лоскутное одеяло, на подушке — засушенная веточка лаванды. Лаванда ещё пахнет."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Кто меняет простыни в пустом доме?"
+    },
+    {
+     "op": "narrate",
+     "text": "На стене над столом — светлый прямоугольник на обоях и гвоздь. Здесь что-то висело. Небольшое. Размером… с фотографию."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Повесить фотографию на гвоздь",
+       "effects": [
+        {
+         "set": "hero.photo_on_wall",
+         "value": true
+        }
+       ],
+       "goto": "photo_hang"
+      },
+      {
+       "text": "Не сейчас",
+       "goto": "photo_keep"
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "photo_hang"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Висит ровно. Крыльцо на фото — за этой дверью. Странно смотреть на одно и то же с двух сторон."
+    },
+    {
+     "op": "goto",
+     "label": "basket"
+    },
+    {
+     "op": "label",
+     "name": "photo_keep"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Потом. Сначала надо понять, где я."
+    },
+    {
+     "op": "label",
+     "name": "basket"
+    },
+    {
+     "op": "sfx",
+     "asset": "sfx.door"
+    },
+    {
+     "op": "narrate",
+     "text": "Короткий стук в дверь, два раза. На крыльце никого. Только топот по дороге к городу и голос издалека: «Не провожай! Ешь, пока горячий!»"
+    },
+    {
+     "op": "narrate",
+     "text": "На ступеньке — корзина под полотенцем в клетку. Пирог, ещё тёплый. Бутылка молока, кусок сыра, свёрток соли, три свечи и записка."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.note_sandra",
+     "text": "Солнце!\nЭто тебе на первый вечер. В пустом доме ничего нет, я знаю, я сама когда-то въезжала в пустой. Пирог с яблоками. Молоко от Тильдиной козы — не бойся, коза злая, а молоко доброе. Соль — потому что в новый дом без соли нельзя, примета."
+    },
+    {
+     "op": "say",
+     "character": "cutscene.note_sandra",
+     "text": "Свечи — потому что Ольден наверняка отдал тебе свой фонарь, он всем отдаёт, а масла у тебя нет.\nКофе завтра у меня. Первый — бесплатно. Ты не {g:помахал|помахала} мне с повозки, я это запомнила, но я незлопамятная. Почти.\nДобро пожаловать домой.\nС. (кофейня на площади, синяя вывеска, не перепутаешь)"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "var": "player.favoriteActivity",
+      "equals": "cooking"
+     },
+     "goto": "basket_cook",
+     "else": "basket_end"
+    },
+    {
+     "op": "label",
+     "name": "basket_cook"
+    },
+    {
+     "op": "say",
+     "character": "cutscene.note_sandra",
+     "text": "P.S. Слышала, ты готовишь. Не слышала, но ты так {g:держал|держала} сумку, как держат кастрюлю. Приходи, поменяемся рецептами. Мой пирог — не поменяю, он семейный."
+    },
+    {
+     "op": "label",
+     "name": "basket_end"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Она прибежала в темноте через весь город, поставила корзину и убежала. Чтобы я не {g:успел|успела} сказать спасибо. Здесь все так делают? «Не благодарить», «не провожай»…"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "giveItem": {
+        "item": "item.food_sandra_pie",
+        "qty": 1
+       }
+      },
+      {
+       "giveItem": {
+        "item": "item.food_goat_milk",
+        "qty": 1
+       }
+      },
+      {
+       "giveItem": {
+        "item": "item.food_goat_cheese",
+        "qty": 1
+       }
+      },
+      {
+       "giveItem": {
+        "item": "item.decor.candle",
+        "qty": 3
+       }
+      },
+      {
+       "set": "sandra.basket_given",
+       "value": true
+      },
+      {
+       "set": "letter.sandra_basket.read",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Ты ложишься. В доме тихо. Тикают часы деда. Где-то далеко — лютня, потом и она стихает."
+    },
+    {
+     "op": "fade",
+     "to": "black",
+     "duration": 1400
+    },
+    {
+     "op": "wait",
+     "ms": 700
+    },
+    {
+     "op": "narrate",
+     "text": "Тихий звук, как вздох. В очаге, где была холодная зола, загорается огонь. Маленький, потом ровный."
+    },
+    {
+     "op": "fade",
+     "to": "white",
+     "duration": 700
+    },
+    {
+     "op": "fade",
+     "to": "clear",
+     "duration": 1600
+    },
+    {
+     "op": "narrate",
+     "text": "Комната становится тёплой и рыжей. Свет на потолке, на банках, на железной спинке кровати."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Огонь… Я {g:разжигал|разжигала}? Нет. Нечем было."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Угли, наверное. Остались с какого-нибудь времени. Тяга хорошая, раздуло. Тепло. Ладно."
+    },
+    {
+     "op": "narrate",
+     "text": "Ты {g:уснул|уснула} раньше, чем {g:успел|успела} удивиться."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "hearth.lit",
+       "value": true
+      },
+      {
+       "set": "hearth.lit_by_itself",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "fade",
+     "to": "black",
+     "duration": 1400
+    },
+    {
+     "op": "narrate",
+     "text": "Наутро долина встретила тебя птичьим гомоном. Огонь в очаге догорал — ровно, будто его кто-то вёл всю ночь."
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "path.main",
+      "equals": "earth"
+     },
+     "goto": "m_earth"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "path.main",
+      "equals": "forest"
+     },
+     "goto": "m_forest"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "path.main",
+      "equals": "craft"
+     },
+     "goto": "m_craft"
+    },
+    {
+     "op": "narrate",
+     "text": "А с дороги уже доносились голоса. Кто-то с кем-то спорил о погоде. Кто-то смеялся. Город просыпался раньше тебя."
+    },
+    {
+     "op": "goto",
+     "label": "m_end"
+    },
+    {
+     "op": "label",
+     "name": "m_earth"
+    },
+    {
+     "op": "narrate",
+     "text": "А за окном лежало поле. Твоё. Под сорняком, под камнями, но твоё."
+    },
+    {
+     "op": "goto",
+     "label": "m_end"
+    },
+    {
+     "op": "label",
+     "name": "m_forest"
+    },
+    {
+     "op": "narrate",
+     "text": "А за окном стоял лес. Тихий. Он, кажется, тоже только что проснулся."
+    },
+    {
+     "op": "goto",
+     "label": "m_end"
+    },
+    {
+     "op": "label",
+     "name": "m_craft"
+    },
+    {
+     "op": "narrate",
+     "text": "А на подоконнике лежал камень с прожилкой. Ты не помнишь, чтобы его {g:клал|клала}. Наверное, был там всегда."
+    },
+    {
+     "op": "label",
+     "name": "m_end"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "intro.asked_tomorrow"
+     },
+     "goto": "m_note",
+     "else": "m_after"
+    },
+    {
+     "op": "label",
+     "name": "m_note"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Рано. Ольден сказал, что утром заглянет. Или оставит записку. Он, наверное, оставляет записки ровно."
+    },
+    {
+     "op": "goto",
+     "label": "m_fin"
+    },
+    {
+     "op": "label",
+     "name": "m_after"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Флажок на почтовом ящике поднят. Кто-то уже был у ворот. Рано же."
+    },
+    {
+     "op": "label",
+     "name": "m_fin"
+    },
+    {
+     "op": "unlockGallery"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "intro.completed",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "music",
+     "asset": null,
+     "fade": 1500
+    },
+    {
+     "op": "fade",
+     "to": "black",
+     "duration": 1200
+    },
+    {
+     "op": "end"
     }
-  ]
+   ]
+  }
+ ]
 }

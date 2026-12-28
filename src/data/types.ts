@@ -152,6 +152,8 @@ export interface FavoriteActivity {
   id: string;
   label: string;
   description: string;
+  /** Мысль героя под полем выбора (может содержать {g:м|ж}). */
+  thought?: string;
 }
 
 // ---------- Карта и сущности ----------
@@ -356,6 +358,11 @@ export interface CastMember {
   portraits: Record<string, Partial<Record<Emotion, string>>>;
   defaultOutfit: string;
   nameColor?: string;
+  /**
+   * Подача реплики: thought — мысль героя (курсив, без таблички имени),
+   * letter / note — бумага (письмо, записка), voice — голос за кадром без портрета.
+   */
+  style?: 'thought' | 'letter' | 'note' | 'voice';
 }
 
 // ---------- Социальная модель ----------

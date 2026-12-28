@@ -34,7 +34,8 @@ function fakePresenter(pick: (texts: string[]) => number) {
   return { p, log };
 }
 
-function ctx(vars: Record<string, unknown>): ScriptContext {
+function ctx(vars: Record<string, unknown>): ScriptContext & { given: Record<string, number> } {
+  const given: Record<string, number> = {};
   return {
     world: new WorldState(),
     relationships: new RelationshipSystem(),
@@ -42,6 +43,17 @@ function ctx(vars: Record<string, unknown>): ScriptContext {
     reputation: new ReputationSystem(),
     vars,
     today: 1,
+    given,
+    // Как EventSystem: выдача предметов из сцены.
+    extension: {
+      condition: () => undefined,
+      effect: async (e) => {
+        const g = e.giveItem as { item: string; qty?: number } | undefined;
+        if (!g) return false;
+        given[g.item] = (given[g.item] ?? 0) + (g.qty ?? 1);
+        return true;
+      },
+    },
   };
 }
 
@@ -59,33 +71,64 @@ describe('Движок сюжетных сцен', () => {
     expect(interpolate('{g:пришёл|пришла} {unknown}', { player: { gender: 'm' } })).toBe('пришёл {unknown}');
   });
 
-  it('вступление: условный вариант для рыбака, последствия и ветка', async () => {
+  it('пролог: рыбак, путь «заново», фото и часы, книга, фонарь, корзина, очаг', async () => {
     const c = ctx(playerVars('fishing', 'f'));
-    const { p, log } = fakePresenter((texts) => texts.findIndex((t) => t.includes('клёв')));
+    const { p, log } = fakePresenter((texts) => {
+      const i = texts.findIndex((t) => t.startsWith('Мне нужно было начать всё заново'));
+      return i >= 0 ? i : 0;
+    });
     const result = await new ScriptRunner(library).run('cutscene.intro', p, c);
-    expect(c.world.getFlag('intro.motivation')).toBe('fishing');
+    expect(library.get('cutscene.intro')!.draft).toBeFalsy();
+    expect(c.world.getFlag('path.main')).toBe('forest');
+    expect(c.world.getFlag('intro.motivation')).toBe('fresh_start');
+    expect(c.world.getFlag('farm.registered')).toBe(true);
     expect(c.world.getFlag('intro.completed')).toBe(true);
+    expect(c.world.getFlag('hearth.lit_by_itself')).toBe(true);
+    expect(c.world.getFlag('sandra.saw_arrival')).toBe(true);
     expect(c.world.galleryEntries).toContain('cutscene.intro');
-    expect(c.relationships.get('npc.village_head', 'player').stats.affection).toBe(3);
-    expect(log.some((l) => l.includes('нашему рыбаку'))).toBe(true);
     expect(log).toContain('cg:cutscene.intro.cg.arrival.female');
-    expect(log.some((l) => l.includes('«Тихий Ручей»'))).toBe(true);
-    expect(Object.keys(result.choices)).toHaveLength(1);
+    expect(log.some((l) => l.includes('Обидится'))).toBe(true);
+    expect(log.some((l) => l.includes('Повторять шутку — портить шутку'))).toBe(true);
+    expect(log.some((l) => l.includes('«Тихий Ручей». Звучит'))).toBe(true);
+    // Голос героини: формы женского рода.
+    expect(log.some((l) => l.includes('Проснулась?'))).toBe(true);
+    expect(c.given).toMatchObject({ 'item.olden_lantern': 1, 'item.food_sandra_pie': 1, 'item.decor.candle': 3 });
+    // Все три вопроса вознице и все вещи в сумке — петли выбора заканчиваются.
+    expect(['intro.asked.olden', 'intro.asked.valley', 'intro.asked.elma', 'item.photo.seen', 'item.watch.seen', 'item.letter.seen'].every((f) => c.world.getFlag(f))).toBe(true);
+    // Старосте задают ровно два вопроса из пяти.
+    expect(['elma', 'ink', 'empty', 'people', 'tomorrow'].filter((k) => c.world.getFlag(`intro.q.${k}`))).toHaveLength(2);
+    expect(c.relationships.get('npc.village_head', 'player').stats.trust).toBeGreaterThan(0);
+    expect(Object.keys(result.choices).length).toBeGreaterThan(10);
+    // Голос Ольдена: без восклицаний.
+    expect(log.filter((l) => l.startsWith('npc.village_head:')).some((l) => l.includes('!'))).toBe(false);
   });
 
-  it('вариант «рыбалка» скрыт для других занятий; память NPC записывается', async () => {
+  it('пролог: шутка о рыбаке только у рыбака; путь «земля» записан в память Ольдена; записка Сандры повару', async () => {
     const c = ctx(playerVars('cooking', 'm'));
-    let offered: string[] = [];
+    let paths: string[] = [];
     const { p, log } = fakePresenter((texts) => {
-      offered = texts;
+      if (texts.some((t) => t.startsWith('Я давно мечтал о своей земле'))) paths = texts;
       return 0;
     });
     await new ScriptRunner(library).run('cutscene.intro', p, c);
-    expect(offered.some((t) => t.includes('клёв'))).toBe(false);
-    expect(offered[0]).toBe('Я давно мечтал о своей земле.');
-    expect(log.some((l) => l.includes('нашему рыбаку'))).toBe(false);
+    expect(paths).toHaveLength(4);
+    expect(c.world.getFlag('path.main')).toBe('earth');
+    expect(c.world.getFlag('intro.motivation')).toBe('dream');
+    expect(log.some((l) => l.includes('Обидится'))).toBe(false);
+    expect(log.some((l) => l.includes('Я шучу, когда уважаю'))).toBe(true);
+    expect(log.some((l) => l.includes('Слышала, ты готовишь'))).toBe(true);
     const mem = c.memory.recall('npc.village_head', 1);
-    expect(mem[0].summary).toBe('Алина сказал, что давно мечтал о своей земле.');
+    expect(mem[0].summary).toBe('Алина приехал ради своей земли. Сказал — вскопает сам.');
+  });
+
+  it('пролог: Ольден замечает «Эльму» в названии и пустое название', async () => {
+    for (const [flag, phrase] of [['farm.name_elma', 'Записал.'], ['farm.name_default', 'Без названия. Западный участок']] as const) {
+      const c = ctx(playerVars('farming', 'f'));
+      c.world.setFlag(flag, true);
+      const { p, log } = fakePresenter(() => 0);
+      await new ScriptRunner(library).run('cutscene.intro', p, c);
+      expect(log.some((l) => l.startsWith('npc.village_head:') && l.includes(phrase))).toBe(true);
+    }
   });
 
   it('диалог почтового ящика меняется после первого раза; сон вызывает действие', async () => {
