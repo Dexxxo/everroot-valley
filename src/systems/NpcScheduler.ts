@@ -73,8 +73,24 @@ export interface NpcDefinitionData {
    * (null — слой на время клипа скрыт). Так смена одежды не ломает рабочую анимацию.
    */
   layerSheets?: Record<string, (string | null)[]>;
+  /** 0.7.8: слои под телом (задние волосы, плащ) и их варианты для рабочих листов. */
+  under?: string[];
+  underSheets?: Record<string, (string | null)[]>;
+  /** Животное (MODULAR_ART_MASTER_PLAN.md §2): без диалога, бродит, ходит за хозяином. */
+  animal?: AnimalBehaviour;
+  /** Показывать, только когда графика готова (не выводить заглушку в обычной игре). */
+  requiresArt?: boolean;
   /** Занятия расписания → поза/цикл на месте. Неописанные занятия — обычная стойка. */
   activities?: Record<string, NpcActivityDef>;
+}
+
+export interface AnimalBehaviour {
+  /** Хозяин: если он на той же карте, животное держится позади него. */
+  owner?: string;
+  /** Зона брождения на карте (x, y, w, h), если хозяина рядом нет. */
+  zone?: { map: string; x: number; y: number; w: number; h: number };
+  /** «Влево» рисуется зеркалом строки «вбок» (симметричный окрас). */
+  mirrorSide?: boolean;
 }
 
 export interface NpcState {

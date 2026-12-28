@@ -138,6 +138,8 @@ export class Character {
     this.view.zIndex = p.y;
     const f = this.anim.frame;
     this.view.setFrame(f.column, f.row, this.anim.sheet);
+    // Зеркало только там, где раскладка разрешает (строка «вбок» у животных).
+    this.view.scale.x = f.mirror ? -1 : 1;
   }
 
   private completeAction(): void {

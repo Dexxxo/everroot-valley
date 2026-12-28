@@ -62,7 +62,14 @@ export interface FurnitureDefinition {
     defaultOn?: boolean;
     defaultOpen?: boolean;
     light?: { asset: string; radius: number; offset: [number, number]; color: string };
+    /** 0.7.8 hearth: горит, когда стоит флаг мира (огонь — анимированный эффект поверх). */
+    litFlag?: string;
+    fire?: { asset: string; offset: [number, number]; fps?: number };
   };
+  /** Встроенная (очаг, печь): одна ориентация, не переносится; появляется и в старых сохранениях. */
+  fixed?: boolean;
+  /** Не показывать, пока рисунок не готов: технические заглушки в обычной игре не выводим. */
+  requiresArt?: boolean;
   orientations: Partial<Record<FacingDirection, FurnitureOrientationDef>>;
 }
 
@@ -166,6 +173,7 @@ export type BuildError =
   | 'nothing_to_undo'
   | 'nothing_to_redo'
   | 'in_use'
+  | 'fixed'
   | 'decor_no_room';
 
 export type BuildResult = { ok: true } | { ok: false; error: BuildError };
@@ -408,6 +416,7 @@ export class BuildingSystem {
   move(ctx: BuildContext, uid: string, tx: number, ty: number, orientation?: FacingDirection): BuildResult {
     const p = this.placed.get(uid);
     if (!p) return fail('not_found');
+    if (this.defs.get(p.furnitureId)?.fixed) return fail('fixed');
     if (ctx.inUse?.(uid)) return fail('in_use');
     if (orientation && orientation !== p.orientation) {
       const decor = Object.values(p.surfaces).filter(Boolean).length;
@@ -440,6 +449,7 @@ export class BuildingSystem {
   remove(ctx: BuildContext, uid: string): BuildResult {
     const snapshot = this.placed.get(uid);
     if (!snapshot) return fail('not_found');
+    if (this.defs.get(snapshot.furnitureId)?.fixed) return fail('fixed');
     if (ctx.inUse?.(uid)) return fail('in_use');
     const saved = structuredClone(snapshot);
     return this.execute(ctx, {
@@ -590,7 +600,14 @@ export class BuildingSystem {
       const key = `${mapId}/${r.id}`;
       if (!this.rooms.has(key)) this.rooms.set(key, { floor: r.floor, wallpaper: r.wallpaper });
     }
-    if (this.seeded.has(mapId)) return;
+    if (this.seeded.has(mapId)) {
+      // Встроенная мебель, добавленная в обновлении, появляется и в старом сохранении.
+      for (const o of objects) {
+        const def = this.defs.get(o.furniture);
+        if (def?.fixed && !this.placed.has(o.id)) this.placed.set(o.id, this.createPlaced(o.id, o.furniture, mapId, o.tx, o.ty, o.orientation));
+      }
+      return;
+    }
     for (const o of objects) {
       if (!this.defs.has(o.furniture)) throw new Error(`Неизвестная мебель ${o.furniture} на карте ${mapId}`);
       this.placed.set(o.id, this.createPlaced(o.id, o.furniture, mapId, o.tx, o.ty, o.orientation));

@@ -1,4 +1,4 @@
-import { Container, Sprite, TilingSprite, type Texture } from 'pixi.js';
+import { Container, Sprite, TilingSprite, type Texture, AnimatedSprite } from 'pixi.js';
 import type { AssetManager } from '../core/AssetManager';
 import { radialPainter } from '../core/PlaceholderFactory';
 import type { BuildingSystem, PlacedFurniture } from '../systems/BuildingSystem';
@@ -46,15 +46,25 @@ export class FurnitureLayer {
   rebuild(mapId: string, collisions: CollisionSystem): void {
     for (const v of this.views.values()) this.destroyView(v, collisions);
     this.views.clear();
-    for (const p of this.building.onMap(mapId)) this.views.set(p.uid, this.createView(p, collisions));
+    for (const p of this.building.onMap(mapId)) {
+      const view = this.createView(p, collisions);
+      if (view) this.views.set(p.uid, view);
+    }
   }
 
-  private createView(p: PlacedFurniture, collisions: CollisionSystem): FurnitureView {
+  /** Мебель без готового рисунка и с requiresArt не показывается (и не мешает проходу). */
+  visible(p: PlacedFurniture): boolean {
+    const def = this.building.definition(p.furnitureId);
+    return !def?.requiresArt || this.assets.isFinal(this.building.orientationDef(p).sprite);
+  }
+
+  private createView(p: PlacedFurniture, collisions: CollisionSystem): FurnitureView | null {
+    if (!this.visible(p)) return null;
     const o = this.building.orientationDef(p);
     const def = this.building.definition(p.furnitureId)!;
     const frames = this.assets.frames(o.sprite);
     const fn = def.function?.type;
-    const frame = (fn === 'light' && p.state.on) || ((fn === 'door' || fn === 'storage') && p.state.open) ? 1 : 0;
+    const frame = ((fn === 'light' || fn === 'hearth') && p.state.on) || ((fn === 'door' || fn === 'storage') && p.state.open) ? 1 : 0;
     const entry = this.assets.entry(o.sprite);
     const sprite = new Sprite(frames[Math.min(frame, frames.length - 1)]);
     sprite.anchor.set(0.5, 1);
@@ -76,6 +86,18 @@ export class FurnitureLayer {
       ds.zIndex = baseY - 0.4;
       this.objectLayer.addChild(ds);
       decor.push(ds);
+    }
+    // Огонь очага (печи, горна) — анимированный эффект поверх, пока горит.
+    const fire = def.function?.fire;
+    if (fire && p.state.on && this.assets.isFinal(fire.asset)) {
+      const fs = new AnimatedSprite(this.assets.frames(fire.asset));
+      fs.anchor.set(0.5, 1);
+      fs.position.set(baseX + fire.offset[0], baseY + fire.offset[1]);
+      fs.zIndex = baseY - 0.3;
+      fs.animationSpeed = (fire.fps ?? 6) / 60;
+      fs.play();
+      this.objectLayer.addChild(fs);
+      decor.push(fs);
     }
     const box = this.building.worldCollider(p);
     if (box) collisions.addStatic(`furn:${p.uid}`, box);

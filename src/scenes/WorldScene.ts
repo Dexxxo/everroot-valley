@@ -36,6 +36,7 @@ import { WorldObjectView } from '../world/WorldObjectView';
 import type { Pickup } from '../systems/WorldObjectLifecycle';
 import { FurnitureLayer, FxLayer, LightLayer, RoomRenderer, mapLightSources, registerSoftPlaceholders, type LightSource } from '../world/WorldLayers';
 import { CutsceneScene } from './CutsceneScene';
+import type { ActOptions, DialogueStage } from '../systems/SceneDirection';
 import { SUPPLY_CRATE_ID, SUPPLY_PENDING, takeSupplyCrate } from '../core/Session';
 import { groupLevel, resolveLights, type LightGroupDef } from '../systems/LightGroups';
 import { MusicDirector, pickAmbience, type MusicContext } from '../systems/MusicDirector';
@@ -268,6 +269,108 @@ export class WorldScene implements Scene {
     if (this.isEve() && !s.world.getFlag('prologue.eve.arrived')) setTimeout(() => void this.runDialogue('dialogue.eve.arrive'), 400);
   }
 
+  /** Мебель, состояние которой задаёт сюжет (очаг горит с флагом hearth.lit). */
+  private syncFurnitureFlags(mapId: string): void {
+    const b = this.sys.building;
+    for (const p of b.onMap(mapId)) {
+      const flag = b.definition(p.furnitureId)?.function?.litFlag;
+      if (flag) p.state.on = !!this.session.world.getFlag(flag);
+    }
+  }
+
+  /** Участники текущей сцены в мире (жесты во время диалога). */
+  private readonly stageActors = new Set<string>();
+
+  /**
+   * Сцена в мире для диалога (SCENE_DIRECTION.md): жесты и взгляд участников, предметы.
+   * Нет клипа — стойка и запись в реестр пробелов; сцена не останавливается.
+   */
+  private makeStage(): DialogueStage {
+    const lib = this.game.content.gestures;
+    const gaps = this.game.artGaps;
+    const props = new Map<string, string>();
+    const actorOf = (id: string) => (id === 'player' ? this.player : this.npcs.actor(id));
+    const faceTo = (c: NonNullable<ReturnType<typeof actorOf>>, target: string) => {
+      const t = actorOf(target);
+      if (!t) return;
+      const dx = t.motor.x - c.motor.x;
+      const dy = t.motor.y - c.motor.y;
+      c.face(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down');
+    };
+    const play = async (id: string, opts: ActOptions, where: string): Promise<void> => {
+      const c = actorOf(id);
+      if (!c) {
+        gaps.note({ kind: 'sprite', character: id, wanted: opts.gesture, shown: 'нет фигуры рядом', where });
+        return;
+      }
+      this.stageActors.add(id);
+      if (opts.target) faceTo(c, opts.target);
+      if (opts.facing) c.face(opts.facing);
+      const r = lib.resolve(id, opts.gesture, (clip) => c.anim.has(clip));
+      if (!r) {
+        gaps.note({ kind: 'gesture', character: id, wanted: lib.normalize(id, opts.gesture), shown: 'стойка', where });
+        return;
+      }
+      if (r.substituted) gaps.note({ kind: 'gesture', character: id, wanted: lib.normalize(id, opts.gesture), shown: r.id, where });
+      if (id === 'player') return; // герой в диалоге в своей стойке; его жесты — портретом
+      if (r.def.loop || opts.loop) {
+        c.holdPose(r.def.clip, 'working', c.facing);
+        return;
+      }
+      c.clearPose();
+      await c.playAction({ clip: r.def.clip, state: 'interacting' });
+      if (opts.then) await play(id, { gesture: opts.then, loop: true }, where);
+    };
+    // Один жест на участника за раз: следующий ждёт конца предыдущего — анимации не конфликтуют.
+    const chains = new Map<string, Promise<void>>();
+    const queue = (id: string, opts: ActOptions, where: string): Promise<void> => {
+      const next = (chains.get(id) ?? Promise.resolve()).then(() => play(id, opts, where));
+      chains.set(id, next.catch(() => undefined));
+      return next;
+    };
+    return {
+      act: (id, opts, where) => queue(id, opts, where),
+      look: (id, at, facing) => {
+        const c = actorOf(id);
+        if (!c) return;
+        if (at) faceTo(c, at);
+        else if (facing) c.face(facing);
+      },
+      prop: (id, state, where) => {
+        if (state === null) props.delete(id);
+        else {
+          if (!props.has(id)) gaps.note({ kind: 'prop', character: '—', wanted: `${id}:${state}`, shown: 'нет рисунка предмета', where });
+          props.set(id, state);
+        }
+      },
+      autoTalk: (speaker, text, where) => {
+        const g = lib.autoTalk(speaker, text);
+        if (g && actorOf(speaker)) void queue(speaker, { gesture: g }, where);
+        for (const other of this.stageActors) {
+          if (other === speaker) continue;
+          const listen = lib.style(other).listen;
+          const c = actorOf(other);
+          if (listen && c && !c.busy) {
+            const r = lib.resolve(other, listen, (clip) => c.anim.has(clip));
+            if (r) c.holdPose(r.def.clip, 'working', c.facing);
+          }
+        }
+      },
+      end: () => {
+        for (const id of this.stageActors) {
+          const c = actorOf(id);
+          if (c && id !== 'player') {
+            c.clearPose();
+            c.anim.play('idle', c.facing);
+          }
+        }
+        this.stageActors.clear();
+        props.clear();
+        chains.clear();
+      },
+    };
+  }
+
   /** Первый вечер после пролога (до первого сна). */
   private isEve(): boolean {
     return !!this.session.world.getFlag('prologue.eve');
@@ -369,6 +472,7 @@ export class WorldScene implements Scene {
     this.groundCover.clear();
     for (const e of this.entities.byMap(mapId)) if (e.def.tags?.includes('understory')) this.groundCover.add(`${Math.floor(e.x / 16)},${Math.floor((e.y - 1) / 16)}`);
     this.forest?.rebuild(mapId, this.entities.byMap(mapId));
+    this.syncFurnitureFlags(mapId);
     this.furniture.rebuild(mapId, this.collisions);
     this.regrowFarmWeeds();
     this.nav.invalidate();
@@ -1014,6 +1118,7 @@ export class WorldScene implements Scene {
     if (this.modal !== 'none') {
       this.player.intent = { x: 0, y: 0 };
       this.player.fixedUpdate(dt);
+      if (this.modal === 'dialogue') this.npcs.animateInDialogue(dt, this.stageActors);
       return;
     }
 
@@ -1043,6 +1148,7 @@ export class WorldScene implements Scene {
     for (const ev of this.sys.npcs.update(dt, s.clock.displayMinute)) {
       if (ev.type === 'door' && this.sys.npcs.state(ev.id)?.map === this.map.id) void this.game.audio.playSfx('sfx.door');
     }
+    this.npcs.playerPos = { x: this.player.motor.x, y: this.player.motor.y };
     this.npcs.fixedUpdate(dt, this.nav, this.map.id, this.collisions);
     this.npcs.sync(this.map.id, this.collisions);
 
@@ -1829,7 +1935,7 @@ export class WorldScene implements Scene {
           this.hud.renderToolbar();
         }
       });
-      await this.runner.run(scriptId, new VNPresenter(this.game, mode, ctx.vars), ctx);
+      await this.runner.run(scriptId, new VNPresenter(this.game, mode, ctx.vars, mode === 'dialogue' ? this.makeStage() : undefined), ctx);
     } catch (err) {
       console.error(`[World] ошибка диалога ${scriptId}`, err);
     } finally {
@@ -2013,6 +2119,9 @@ export class WorldScene implements Scene {
       }
       this.npcs.clear();
       this.npcs.sync(this.map.id, this.collisions);
+      // Очаг загорелся ночью — в доме он теперь горит.
+      this.syncFurnitureFlags(this.map.id);
+      this.furniture.rebuild(this.map.id, this.collisions);
       this.refreshMailbox();
       this.hud.update(this.lighting.phaseAt(s.clock.displayMinute));
       this.hud.refreshQuests();
@@ -2184,6 +2293,15 @@ export class WorldScene implements Scene {
       { label: 'Выдать мебель', run: () => (['chair_wood', 'table_small', 'chest_wood', 'lamp_floor'].forEach((f) => s.inventory.add(`item.furniture.${f}`, 1)), this.hud.renderToolbar(), 'готово') },
       { label: 'Перейти в дом', run: () => (setTimeout(() => void this.transition(HOME_MAP, 'spawn.entry'), 50), 'переход') },
       { label: 'Перейти на ферму', run: () => (setTimeout(() => void this.transition('map.farm', 'spawn.house_door'), 50), 'переход') },
+      { label: 'Пилот режиссуры: Сандра в кофейне', run: () => (setTimeout(() => void this.runDialogue('dialogue.pilot.sandra_cafe'), 50), 'сцена') },
+      {
+        label: 'Пробелы сюжетной графики',
+        run: () => {
+          const list = this.game.artGaps.list();
+          console.table(list);
+          return list.length ? list.slice(0, 12).map((g) => `${g.kind} ${g.character} ${g.wanted} → ${g.shown} ×${g.count}`).join('; ') : 'нет';
+        },
+      },
       { label: 'Коллизии (F3)', run: () => ((this.debugColliders = !this.debugColliders), this.drawDebug(), this.debugColliders ? 'вкл' : 'выкл') },
       {
         label: 'Состояние',
@@ -2378,7 +2496,7 @@ export class WorldScene implements Scene {
     const b = this.sys.building;
     for (const p of b.onMap(this.map.id)) {
       const light = b.definition(p.furnitureId)?.function?.light;
-      if (!light) continue;
+      if (!light || !this.furniture.visible(p)) continue;
       list.push({ id: `lamp:${p.uid}`, x: p.tx * 16 + light.offset[0], y: p.ty * 16 + light.offset[1] + 16, asset: light.asset, radius: light.radius, color: parseInt(light.color.slice(1), 16), when: 'always', on: !!p.state.on });
     }
     const glow = this.sys.effects.value('lightRadius', 0);

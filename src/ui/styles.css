@@ -2276,3 +2276,6 @@ body.touch .build-rotate:active { transform: translateY(2px); box-shadow: 0 1px 
   .create-thought { font-size: 14px; margin: 0; }
   .create-panel > .hint { display: none; }
 }
+
+/* 0.7.8: портрета ещё нет — в сцене только табличка с именем, без заглушки. */
+.vn-char.no-portrait { display: none; }

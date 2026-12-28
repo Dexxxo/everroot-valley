@@ -349,7 +349,8 @@ def load_registered():
         }
         if not exists:
             e['status'] = 'placeholder'
-            e['batch'] = 'B02' if a['id'].startswith('item.') else ('—' if a['id'] in RETIRE else 'Claude')
+            m = re.search(r'\b(B\d\d)\b', a['purpose'])
+            e['batch'] = m.group(1) if m else ('B02' if a['id'].startswith('item.') else ('—' if a['id'] in RETIRE else 'Claude'))
             if a['id'] in RETIRE:
                 e['note'] = RETIRE[a['id']]
                 e['priority'] = 'P3'

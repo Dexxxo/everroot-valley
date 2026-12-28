@@ -330,7 +330,18 @@ export type ScriptStep =
   | { op: 'wait'; ms: number }
   | { op: 'fade'; to: 'black' | 'clear' | 'white'; duration?: number }
   | { op: 'unlockGallery'; entry?: string }
-  | { op: 'end' };
+  | { op: 'end' }
+  // 0.7.8 — режиссура (docs/art/SCENE_DIRECTION.md)
+  /** Жест или действие тела в мире. wait — дождаться конца клипа; delay — запуск через N мс. */
+  | { op: 'act'; character: string; gesture: string; facing?: FacingDirection; target?: string; item?: string; loop?: boolean; then?: string; wait?: boolean; delay?: number }
+  /** Взгляд и поворот: к участнику сцены (at) или в сторону (facing). */
+  | { op: 'look'; character: string; at?: string; facing?: FacingDirection }
+  /** Поза портрета: набор портретов (как outfit в cast.json). */
+  | { op: 'pose'; character: string; pose: string }
+  /** Предмет сцены: state — кадр/состояние, null — убрать. Без явного null предмет остаётся до конца сцены. */
+  | { op: 'prop'; id: string; state: string | null }
+  /** Шаги одновременно; переходы, выборы и метки внутри запрещены. */
+  | { op: 'parallel'; steps: ScriptStep[] };
 
 export interface ScriptDefinition {
   id: string;

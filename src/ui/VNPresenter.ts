@@ -1,14 +1,17 @@
 import type { Game } from '../Game';
+import { AssetManager } from '../core/AssetManager';
 import { t } from '../core/i18n';
 import { TEXT_SPEED_CPS } from '../core/Settings';
 import type { Emotion, ScriptDefinition, SlotPosition, Transition } from '../data/types';
 import { interpolate, type ChoiceView, type ScriptPresenter } from '../systems/CutsceneSystem';
+import type { ActOptions, DialogueStage } from '../systems/SceneDirection';
 import { h, nextFrame, sleep } from './dom';
 
 interface CastView {
   name: string;
   nameColor?: string;
-  portrait(emotion: Emotion, outfit?: string): string | undefined;
+  /** strict — только этот набор и эта эмоция, без замены (замены делает applyPortrait). */
+  portrait(emotion: Emotion, outfit?: string, strict?: boolean): string | undefined;
   outfit: string;
 }
 
@@ -33,10 +36,15 @@ export class VNPresenter implements ScriptPresenter {
   private advance: (() => void) | null = null;
   private skipping = false;
 
+  private scriptId = '';
+  /** Кто уже получил указание режиссёра (act) с прошлой реплики: им автожест не нужен. */
+  private readonly directed = new Set<string>();
+
   constructor(
     private readonly game: Game,
     private readonly mode: 'cutscene' | 'dialogue',
     private readonly vars: Record<string, unknown>,
+    private readonly stage?: DialogueStage,
   ) {}
 
   private readonly onKey = (e: KeyboardEvent) => {
@@ -48,6 +56,7 @@ export class VNPresenter implements ScriptPresenter {
   };
 
   async begin(script: ScriptDefinition): Promise<void> {
+    this.scriptId = script.id;
     await this.preload(script);
     this.bgLayers = [h('div', { class: 'vn-bg-layer' }), h('div', { class: 'vn-bg-layer' })];
     this.cgLayer = h('div', { class: 'vn-cg-layer' });
@@ -82,8 +91,12 @@ export class VNPresenter implements ScriptPresenter {
   }
 
   async end(): Promise<void> {
+    this.stage?.end();
     window.removeEventListener('keydown', this.onKey, true);
     this.root.remove();
+    // Картинки уже сняты с экрана; следующая сцена загрузит их заново (из кеша браузера).
+    this.game.assets.release(this.scoped);
+    this.scoped = [];
   }
 
   async background(asset: string, transition: Transition, duration: number): Promise<void> {
@@ -124,7 +137,7 @@ export class VNPresenter implements ScriptPresenter {
     entry.el.dataset.slot = slot;
     entry.emotion = emotion;
     entry.outfit = outfit ?? entry.outfit;
-    entry.el.src = view.portrait(emotion, entry.outfit) ?? '';
+    this.applyPortrait(character, entry);
     await nextFrame();
     entry.el.classList.add('on');
     await sleep(this.ms(380));
@@ -143,8 +156,60 @@ export class VNPresenter implements ScriptPresenter {
     const entry = this.shown.get(character);
     if (!entry) return;
     entry.emotion = emotion;
-    const url = this.castView(character).portrait(emotion, entry.outfit);
+    this.applyPortrait(character, entry);
+  }
+
+  /**
+   * Портрет с безопасной заменой: эмоция → нейтральный этой позы → та же эмоция в основной
+   * позе → нейтральный основной. Заглушку вместо портрета не показываем: без файла остаётся
+   * только табличка с именем. Каждая замена записывается в реестр пробелов.
+   */
+  private applyPortrait(character: string, entry: { el: HTMLImageElement; emotion: Emotion; outfit?: string }): void {
+    const view = this.castView(character);
+    const tries: [Emotion, string | undefined][] = [
+      [entry.emotion, entry.outfit],
+      ['neutral', entry.outfit],
+      [entry.emotion, undefined],
+      ['neutral', undefined],
+    ];
+    let url: string | undefined;
+    let used = -1;
+    for (let i = 0; i < tries.length && !url; i++) {
+      url = view.portrait(tries[i][0], tries[i][1], true);
+      if (url) used = i;
+    }
+    if (used !== 0) {
+      const pose = entry.outfit ?? view.outfit;
+      this.game.artGaps.note({
+        kind: used === 2 || used === 3 ? (entry.outfit && entry.outfit !== view.outfit ? 'pose' : 'portrait') : 'portrait',
+        character,
+        wanted: `${pose}.${entry.emotion}`,
+        shown: used < 0 ? 'только имя' : `${tries[used][1] ?? view.outfit}.${tries[used][0]}`,
+        where: this.scriptId,
+      });
+    }
+    entry.el.classList.toggle('no-portrait', !url);
     if (url) entry.el.src = url;
+    else entry.el.removeAttribute('src');
+  }
+
+  // ---------- Режиссура: тело в мире, взгляд, поза портрета, предметы ----------
+
+  async act(character: string, opts: ActOptions): Promise<void> {
+    this.directed.add(character);
+    await this.stage?.act(character, opts, this.scriptId);
+  }
+
+  look(character: string, at: string | undefined, facing: string | undefined): void {
+    this.stage?.look(character, at, facing as never);
+  }
+
+  pose(character: string, pose: string): void {
+    this.outfit(character, pose);
+  }
+
+  prop(id: string, state: string | null): void {
+    this.stage?.prop(id, state, this.scriptId);
   }
 
   outfit(character: string, outfit: string): void {
@@ -160,6 +225,8 @@ export class VNPresenter implements ScriptPresenter {
     // Мысль героя — в тёмной рамке рассказчика, но курсивом.
     this.box.classList.toggle('narration', speaker === null || style === 'thought');
     for (const s of ['thought', 'letter', 'note', 'voice'] as const) this.box.classList.toggle(`vn-${s}`, style === s);
+    if (speaker && style === undefined && !this.directed.has(speaker)) this.stage?.autoTalk(speaker, text, this.scriptId);
+    this.directed.clear();
     if (speaker) {
       const view = this.castView(speaker);
       this.nameEl.hidden = style === 'thought';
@@ -271,10 +338,10 @@ export class VNPresenter implements ScriptPresenter {
       return {
         name: session.profile.name,
         outfit: session.profile.outfit,
-        portrait: (emotion, outfit) => {
+        portrait: (emotion, outfit, strict) => {
           const o = hero.outfits.find((x) => x.id === (outfit ?? session.profile.outfit)) ?? hero.outfits[0];
-          const id = o.portraits[emotion] ?? o.portraits.neutral;
-          return id && assets.has(id) ? assets.url(id) : undefined;
+          const id = strict ? o.portraits[emotion] : (o.portraits[emotion] ?? o.portraits.neutral);
+          return id && assets.has(id) && assets.status(id) !== 'placeholder' ? assets.url(id) : undefined;
         },
       };
     }
@@ -284,10 +351,10 @@ export class VNPresenter implements ScriptPresenter {
       name: member.name,
       nameColor: member.nameColor,
       outfit: member.defaultOutfit,
-      portrait: (emotion, outfit) => {
-        const set = member.portraits[outfit ?? member.defaultOutfit] ?? member.portraits[member.defaultOutfit];
-        const id = set?.[emotion] ?? set?.neutral;
-        return id && assets.has(id) ? assets.url(id) : undefined;
+      portrait: (emotion, outfit, strict) => {
+        const set = strict ? member.portraits[outfit ?? member.defaultOutfit] : (member.portraits[outfit ?? member.defaultOutfit] ?? member.portraits[member.defaultOutfit]);
+        const id = strict ? set?.[emotion] : (set?.[emotion] ?? set?.neutral);
+        return id && assets.has(id) && assets.status(id) !== 'placeholder' ? assets.url(id) : undefined;
       },
     };
   }
@@ -296,7 +363,8 @@ export class VNPresenter implements ScriptPresenter {
   private async preload(script: ScriptDefinition): Promise<void> {
     const ids = new Set<string>();
     const chars = new Set<string>();
-    for (const s of script.steps) {
+    const all = script.steps.flatMap((s) => (s.op === 'parallel' ? s.steps : [s]));
+    for (const s of all) {
       if (s.op === 'background' || s.op === 'illustration') ids.add(interpolate(s.asset, this.vars));
       if (s.op === 'show' || s.op === 'say') chars.add(s.character);
     }
@@ -310,7 +378,12 @@ export class VNPresenter implements ScriptPresenter {
         if (m) Object.values(m.portraits).forEach((set) => Object.values(set).forEach((p) => p && ids.add(p)));
       }
     }
-    await this.game.assets.load([...ids].filter((id) => this.game.assets.has(id)));
+    const list = [...ids].filter((id) => this.game.assets.has(id));
+    // Что загрузили только ради этой сцены — освобождаем после неё (портреты, кадры сцен).
+    this.scoped = list.filter((id) => !this.game.assets.isLoaded(id) && AssetManager.isDomOnly(this.game.assets.entry(id)));
+    await this.game.assets.load(list);
   }
+
+  private scoped: string[] = [];
 }
 

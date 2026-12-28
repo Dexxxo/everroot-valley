@@ -32,19 +32,19 @@
   "source"
  ],
  "summary": {
-  "total": 621,
+  "total": 622,
   "by_status": {
    "approved": 328,
-   "placeholder": 10,
+   "placeholder": 23,
    "archived": 13,
    "ready_not_integrated": 12,
-   "missing": 250,
+   "missing": 238,
    "standard_only": 8
   },
   "to_draw_by_batch": {
    "B01": {
     "P0": 16,
-    "P1": 1,
+    "P1": 4,
     "P2": 3,
     "P3": 0
    },
@@ -5333,66 +5333,6 @@
    "batch": "—"
   },
   {
-   "id": "ui.panel.shipping_report",
-   "title": "Фон отчёта о продажах после сна: пергаментный лист с декоративной рамкой из колосьев и мон",
-   "purpose": "Фон отчёта о продажах после сна: пергаментный лист с декоративной рамкой из колосьев и монет, свободное поле под список (рамка ≤ 40 px по краям). Показывается поверх затемнённого экрана утром.",
-   "path": "public/assets/ui/panel_shipping_report.png",
-   "family": "ui",
-   "image": [
-    480,
-    360
-   ],
-   "frame": [
-    480,
-    360
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "лента слева направо, затем вниз"
-   },
-   "anchor": [
-    0.5,
-    0.5
-   ],
-   "priority": "P3",
-   "seasonal": false,
-   "filter": "linear",
-   "source": "public/data/assets.json",
-   "status": "placeholder",
-   "batch": "—",
-   "note": "не рисовать: отчёт продаж собирается из ui.panel.parchment + ui.frame.wood_bronze (9-slice)"
-  },
-  {
-   "id": "ui.panel.trade",
-   "title": "Фон окна торговли в лавке: пергамент с деревянной планкой-вывеской сверху (место под назва",
-   "purpose": "Фон окна торговли в лавке: пергамент с деревянной планкой-вывеской сверху (место под название лавки), слева поле под товары, справа под сумку. Рамка ≤ 40 px.",
-   "path": "public/assets/ui/panel_trade.png",
-   "family": "ui",
-   "image": [
-    560,
-    380
-   ],
-   "frame": [
-    560,
-    380
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "лента слева направо, затем вниз"
-   },
-   "anchor": [
-    0.5,
-    0.5
-   ],
-   "priority": "P3",
-   "seasonal": false,
-   "filter": "linear",
-   "source": "public/data/assets.json",
-   "status": "placeholder",
-   "batch": "—",
-   "note": "не рисовать: окно торговли собирается из ui.panel.parchment + ui.frame.wood_bronze (9-slice)"
-  },
-  {
    "id": "building.shop",
    "title": "Семенная лавка Томаса в Эвервуде: одноэтажный дом с витриной, вывеской с ростком и навесом",
    "purpose": "Семенная лавка Томаса в Эвервуде: одноэтажный дом с витриной, вывеской с ростком и навесом над дверью, ящики с рассадой у входа. Дверь по центру нижнего края. Основание 6×3 тайла, крыша выше.",
@@ -10269,6 +10209,441 @@
    ]
   },
   {
+   "id": "npc.sandra.portrait.default.neutral",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция neutral",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция neutral. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_default_neutral.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P0",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.default.happy",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция happy",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция happy. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_default_happy.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P0",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.default.sad",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция sad",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция sad. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_default_sad.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P0",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.default.surprised",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция surprised",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция surprised. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_default_surprised.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P0",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.default.angry",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция angry",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция angry. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_default_angry.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P0",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.default.thoughtful",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция thoughtful",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция thoughtful. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_default_thoughtful.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P0",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.default.embarrassed",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция embarrassed",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция embarrassed. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_default_embarrassed.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P0",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.default.tease",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция tease",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция tease. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_default_tease.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P2",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.default.verdict",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция verdict",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция verdict. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_default_verdict.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P2",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.default.sweet",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция sweet",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция sweet. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_default_sweet.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P2",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.seated.neutral",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза seated, эмоция neutral",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза seated, эмоция neutral. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_seated_neutral.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P1",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.seated.happy",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза seated, эмоция happy",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза seated, эмоция happy. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_seated_happy.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P1",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "npc.sandra.portrait.seated.surprised",
+   "title": "🎨 ГПТ (пакет B01): портрет Сандры, поза seated, эмоция surprised",
+   "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза seated, эмоция surprised. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+   "path": "public/assets/portraits/npc/sandra/sandra_seated_surprised.png",
+   "family": "portraits",
+   "image": [
+    1024,
+    1536
+   ],
+   "frame": [
+    1024,
+    1536
+   ],
+   "frames": {
+    "count": 1,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    512,
+    1536
+   ],
+   "priority": "P1",
+   "seasonal": false,
+   "filter": "linear",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B01"
+  },
+  {
+   "id": "furniture.hearth_stone.down",
+   "title": "🎨 ГПТ (B02): каменный очаг дома героя, 3×2 клетки у верхней стены",
+   "purpose": "🎨 ГПТ (B02): каменный очаг дома героя, 3×2 клетки у верхней стены. Кадр 0 — холодный, кадр 1 — горит (угли без пламени; пламя — fx.hearth_fire). Пока файла нет, очаг в игре не показывается (requiresArt).",
+   "path": "public/assets/furniture/hearth_stone_down.png",
+   "family": "furniture",
+   "image": [
+    96,
+    48
+   ],
+   "frame": [
+    48,
+    48
+   ],
+   "frames": {
+    "count": 2,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    24,
+    48
+   ],
+   "priority": "P0",
+   "seasonal": false,
+   "filter": "nearest",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B02"
+  },
+  {
+   "id": "fx.hearth_fire",
+   "title": "🎨 ГПТ (B02): огонь очага, цикл 4 кадра",
+   "purpose": "🎨 ГПТ (B02): огонь очага, цикл 4 кадра. Тот же огонь — камин Арденов и горн кузни.",
+   "path": "public/assets/fx/hearth_fire.png",
+   "family": "fx",
+   "image": [
+    128,
+    32
+   ],
+   "frame": [
+    32,
+    32
+   ],
+   "frames": {
+    "count": 4,
+    "layout": "лента слева направо, затем вниз"
+   },
+   "anchor": [
+    16,
+    32
+   ],
+   "priority": "P0",
+   "seasonal": false,
+   "filter": "nearest",
+   "source": "public/data/assets.json",
+   "status": "placeholder",
+   "batch": "B02"
+  },
+  {
    "id": "file:public/assets/ui/build_toolbar_icons_detailed.png",
    "path": "public/assets/ui/build_toolbar_icons_detailed.png",
    "source": "файл без записи в assets.json",
@@ -10826,364 +11201,6 @@
    "status": "missing"
   },
   {
-   "id": "npc.sandra.portrait.default.neutral",
-   "title": "Сандра: портрет «neutral»",
-   "purpose": "Диалоги: Сандра, эмоция neutral.",
-   "path": "public/assets/portraits/npc/sandra/sandra_default_neutral.png",
-   "family": "portrait",
-   "batch": "B01",
-   "priority": "P0",
-   "source": "docs/game_text/residents/SANDRA.md §17",
-   "image": [
-    1024,
-    1536
-   ],
-   "frame": [
-    1024,
-    1536
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "один кадр"
-   },
-   "anchor": "низ по центру (512, 1536)",
-   "camera": "фронтальный полуреалистичный портрет по пояс/в рост, свет тёплый сверху-слева",
-   "scale": "как портреты Ольдена и Томаса: тот же масштаб головы и линия низа",
-   "place": "окно диалога, слоты left/right",
-   "transparency": "прозрачный фон, мягкий край без ореола, фильтр linear",
-   "reference": [
-    "public/assets/portraits/npc/village_head/village_head_default_neutral.png",
-    "docs/art/olden_emotions_preview.jpg",
-    "docs/art/thomas_emotions_preview.jpg"
-   ],
-   "depends": [],
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.happy",
-   "title": "Сандра: портрет «happy»",
-   "purpose": "Диалоги: Сандра, эмоция happy.",
-   "path": "public/assets/portraits/npc/sandra/sandra_default_happy.png",
-   "family": "portrait",
-   "batch": "B01",
-   "priority": "P0",
-   "source": "docs/game_text/residents/SANDRA.md §17",
-   "image": [
-    1024,
-    1536
-   ],
-   "frame": [
-    1024,
-    1536
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "один кадр"
-   },
-   "anchor": "низ по центру (512, 1536)",
-   "camera": "фронтальный полуреалистичный портрет по пояс/в рост, свет тёплый сверху-слева",
-   "scale": "как портреты Ольдена и Томаса: тот же масштаб головы и линия низа",
-   "place": "окно диалога, слоты left/right",
-   "transparency": "прозрачный фон, мягкий край без ореола, фильтр linear",
-   "reference": [
-    "public/assets/portraits/npc/village_head/village_head_default_neutral.png",
-    "docs/art/olden_emotions_preview.jpg",
-    "docs/art/thomas_emotions_preview.jpg"
-   ],
-   "depends": [
-    "npc.sandra.portrait.default.neutral"
-   ],
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.sad",
-   "title": "Сандра: портрет «sad»",
-   "purpose": "Диалоги: Сандра, эмоция sad.",
-   "path": "public/assets/portraits/npc/sandra/sandra_default_sad.png",
-   "family": "portrait",
-   "batch": "B01",
-   "priority": "P0",
-   "source": "docs/game_text/residents/SANDRA.md §17",
-   "image": [
-    1024,
-    1536
-   ],
-   "frame": [
-    1024,
-    1536
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "один кадр"
-   },
-   "anchor": "низ по центру (512, 1536)",
-   "camera": "фронтальный полуреалистичный портрет по пояс/в рост, свет тёплый сверху-слева",
-   "scale": "как портреты Ольдена и Томаса: тот же масштаб головы и линия низа",
-   "place": "окно диалога, слоты left/right",
-   "transparency": "прозрачный фон, мягкий край без ореола, фильтр linear",
-   "reference": [
-    "public/assets/portraits/npc/village_head/village_head_default_neutral.png",
-    "docs/art/olden_emotions_preview.jpg",
-    "docs/art/thomas_emotions_preview.jpg"
-   ],
-   "depends": [
-    "npc.sandra.portrait.default.neutral"
-   ],
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.surprised",
-   "title": "Сандра: портрет «surprised»",
-   "purpose": "Диалоги: Сандра, эмоция surprised.",
-   "path": "public/assets/portraits/npc/sandra/sandra_default_surprised.png",
-   "family": "portrait",
-   "batch": "B01",
-   "priority": "P0",
-   "source": "docs/game_text/residents/SANDRA.md §17",
-   "image": [
-    1024,
-    1536
-   ],
-   "frame": [
-    1024,
-    1536
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "один кадр"
-   },
-   "anchor": "низ по центру (512, 1536)",
-   "camera": "фронтальный полуреалистичный портрет по пояс/в рост, свет тёплый сверху-слева",
-   "scale": "как портреты Ольдена и Томаса: тот же масштаб головы и линия низа",
-   "place": "окно диалога, слоты left/right",
-   "transparency": "прозрачный фон, мягкий край без ореола, фильтр linear",
-   "reference": [
-    "public/assets/portraits/npc/village_head/village_head_default_neutral.png",
-    "docs/art/olden_emotions_preview.jpg",
-    "docs/art/thomas_emotions_preview.jpg"
-   ],
-   "depends": [
-    "npc.sandra.portrait.default.neutral"
-   ],
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.angry",
-   "title": "Сандра: портрет «angry»",
-   "purpose": "Диалоги: Сандра, эмоция angry.",
-   "path": "public/assets/portraits/npc/sandra/sandra_default_angry.png",
-   "family": "portrait",
-   "batch": "B01",
-   "priority": "P0",
-   "source": "docs/game_text/residents/SANDRA.md §17",
-   "image": [
-    1024,
-    1536
-   ],
-   "frame": [
-    1024,
-    1536
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "один кадр"
-   },
-   "anchor": "низ по центру (512, 1536)",
-   "camera": "фронтальный полуреалистичный портрет по пояс/в рост, свет тёплый сверху-слева",
-   "scale": "как портреты Ольдена и Томаса: тот же масштаб головы и линия низа",
-   "place": "окно диалога, слоты left/right",
-   "transparency": "прозрачный фон, мягкий край без ореола, фильтр linear",
-   "reference": [
-    "public/assets/portraits/npc/village_head/village_head_default_neutral.png",
-    "docs/art/olden_emotions_preview.jpg",
-    "docs/art/thomas_emotions_preview.jpg"
-   ],
-   "depends": [
-    "npc.sandra.portrait.default.neutral"
-   ],
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.thoughtful",
-   "title": "Сандра: портрет «thoughtful»",
-   "purpose": "Диалоги: Сандра, эмоция thoughtful.",
-   "path": "public/assets/portraits/npc/sandra/sandra_default_thoughtful.png",
-   "family": "portrait",
-   "batch": "B01",
-   "priority": "P0",
-   "source": "docs/game_text/residents/SANDRA.md §17",
-   "image": [
-    1024,
-    1536
-   ],
-   "frame": [
-    1024,
-    1536
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "один кадр"
-   },
-   "anchor": "низ по центру (512, 1536)",
-   "camera": "фронтальный полуреалистичный портрет по пояс/в рост, свет тёплый сверху-слева",
-   "scale": "как портреты Ольдена и Томаса: тот же масштаб головы и линия низа",
-   "place": "окно диалога, слоты left/right",
-   "transparency": "прозрачный фон, мягкий край без ореола, фильтр linear",
-   "reference": [
-    "public/assets/portraits/npc/village_head/village_head_default_neutral.png",
-    "docs/art/olden_emotions_preview.jpg",
-    "docs/art/thomas_emotions_preview.jpg"
-   ],
-   "depends": [
-    "npc.sandra.portrait.default.neutral"
-   ],
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.embarrassed",
-   "title": "Сандра: портрет «embarrassed»",
-   "purpose": "Диалоги: Сандра, эмоция embarrassed.",
-   "path": "public/assets/portraits/npc/sandra/sandra_default_embarrassed.png",
-   "family": "portrait",
-   "batch": "B01",
-   "priority": "P0",
-   "source": "docs/game_text/residents/SANDRA.md §17",
-   "image": [
-    1024,
-    1536
-   ],
-   "frame": [
-    1024,
-    1536
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "один кадр"
-   },
-   "anchor": "низ по центру (512, 1536)",
-   "camera": "фронтальный полуреалистичный портрет по пояс/в рост, свет тёплый сверху-слева",
-   "scale": "как портреты Ольдена и Томаса: тот же масштаб головы и линия низа",
-   "place": "окно диалога, слоты left/right",
-   "transparency": "прозрачный фон, мягкий край без ореола, фильтр linear",
-   "reference": [
-    "public/assets/portraits/npc/village_head/village_head_default_neutral.png",
-    "docs/art/olden_emotions_preview.jpg",
-    "docs/art/thomas_emotions_preview.jpg"
-   ],
-   "depends": [
-    "npc.sandra.portrait.default.neutral"
-   ],
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.tease",
-   "title": "Сандра: особый портрет «tease»",
-   "purpose": "«Подкол»: полуулыбка, полотенце-указка.",
-   "path": "public/assets/portraits/npc/sandra/sandra_default_tease.png",
-   "family": "portrait",
-   "batch": "B01",
-   "priority": "P2",
-   "source": "docs/game_text/residents/SANDRA.md §17",
-   "image": [
-    1024,
-    1536
-   ],
-   "frame": [
-    1024,
-    1536
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "один кадр"
-   },
-   "anchor": "низ по центру (512, 1536)",
-   "camera": "фронтальный полуреалистичный портрет по пояс/в рост, свет тёплый сверху-слева",
-   "scale": "как портреты Ольдена и Томаса: тот же масштаб головы и линия низа",
-   "place": "окно диалога, слоты left/right",
-   "transparency": "прозрачный фон, мягкий край без ореола, фильтр linear",
-   "reference": [
-    "public/assets/portraits/npc/village_head/village_head_default_neutral.png",
-    "docs/art/olden_emotions_preview.jpg",
-    "docs/art/thomas_emotions_preview.jpg"
-   ],
-   "depends": [
-    "npc.sandra.portrait.default.neutral"
-   ],
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.verdict",
-   "title": "Сандра: особый портрет «verdict»",
-   "purpose": "«Приговор»: холодный прямой взгляд.",
-   "path": "public/assets/portraits/npc/sandra/sandra_default_verdict.png",
-   "family": "portrait",
-   "batch": "B01",
-   "priority": "P2",
-   "source": "docs/game_text/residents/SANDRA.md §17",
-   "image": [
-    1024,
-    1536
-   ],
-   "frame": [
-    1024,
-    1536
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "один кадр"
-   },
-   "anchor": "низ по центру (512, 1536)",
-   "camera": "фронтальный полуреалистичный портрет по пояс/в рост, свет тёплый сверху-слева",
-   "scale": "как портреты Ольдена и Томаса: тот же масштаб головы и линия низа",
-   "place": "окно диалога, слоты left/right",
-   "transparency": "прозрачный фон, мягкий край без ореола, фильтр linear",
-   "reference": [
-    "public/assets/portraits/npc/village_head/village_head_default_neutral.png",
-    "docs/art/olden_emotions_preview.jpg",
-    "docs/art/thomas_emotions_preview.jpg"
-   ],
-   "depends": [
-    "npc.sandra.portrait.default.neutral"
-   ],
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.sweet",
-   "title": "Сандра: особый портрет «sweet»",
-   "purpose": "«Милаха»: мягкая улыбка.",
-   "path": "public/assets/portraits/npc/sandra/sandra_default_sweet.png",
-   "family": "portrait",
-   "batch": "B01",
-   "priority": "P2",
-   "source": "docs/game_text/residents/SANDRA.md §17",
-   "image": [
-    1024,
-    1536
-   ],
-   "frame": [
-    1024,
-    1536
-   ],
-   "frames": {
-    "count": 1,
-    "layout": "один кадр"
-   },
-   "anchor": "низ по центру (512, 1536)",
-   "camera": "фронтальный полуреалистичный портрет по пояс/в рост, свет тёплый сверху-слева",
-   "scale": "как портреты Ольдена и Томаса: тот же масштаб головы и линия низа",
-   "place": "окно диалога, слоты left/right",
-   "transparency": "прозрачный фон, мягкий край без ореола, фильтр linear",
-   "reference": [
-    "public/assets/portraits/npc/village_head/village_head_default_neutral.png",
-    "docs/art/olden_emotions_preview.jpg",
-    "docs/art/thomas_emotions_preview.jpg"
-   ],
-   "depends": [
-    "npc.sandra.portrait.default.neutral"
-   ],
-   "status": "missing"
-  },
-  {
    "id": "npc.driver.portrait.default.neutral",
    "title": "Возница: портрет",
    "purpose": "Безымянный возница пролога: шляпа, трубка, лица почти не видно. Одна эмоция.",
@@ -11279,75 +11296,6 @@
     "public/assets/cutscenes/intro/cg_arrival_female.png",
     "docs/art/reference_concept.png"
    ],
-   "status": "missing"
-  },
-  {
-   "id": "furniture.hearth_stone.down",
-   "title": "Каменный очаг дома героя",
-   "purpose": "Очаг у стены фермерского дома: состояния «холодный», «горит». Очаг есть в сюжете, в доме его пока нет.",
-   "path": "public/assets/furniture/hearth_stone_down.png",
-   "family": "furniture",
-   "batch": "B02",
-   "priority": "P0",
-   "source": "docs/game_text/hero/PROLOGUE.md §10; docs/game_text/AUDIT_PROLOGUE_076.md §5",
-   "camera": "3/4 сверху; каждая ориентация — отдельный рисунок, без поворота пикселей",
-   "place": "интерьеры",
-   "transparency": "альфа 0/255, фильтр nearest; кадры = состояния",
-   "reference": [
-    "docs/art/everwood_interior_preview.png",
-    "public/data/furniture.json"
-   ],
-   "image": [
-    96,
-    48
-   ],
-   "frame": [
-    48,
-    48
-   ],
-   "frames": {
-    "count": 2,
-    "layout": "кадр 0 — холодный, кадр 1 — горит (без языков пламени: их рисует fx.hearth_fire)"
-   },
-   "anchor": "низ по центру занимаемой площади",
-   "scale": "3×2 клетки, на высоте стены 3 тайла",
-   "states": "down; огонь — отдельный эффект",
-   "depends": [
-    "fx.hearth_fire"
-   ],
-   "status": "missing"
-  },
-  {
-   "id": "fx.hearth_fire",
-   "title": "Огонь очага",
-   "purpose": "Язычки пламени поверх очага, цикл.",
-   "path": "public/assets/fx/hearth_fire.png",
-   "family": "fx",
-   "batch": "B02",
-   "priority": "P0",
-   "source": "docs/game_text/hero/PROLOGUE.md §10; docs/game_text/AUDIT_PROLOGUE_076.md §5",
-   "camera": "3/4 сверху",
-   "place": "мир",
-   "transparency": "альфа; без постоянного шума частиц (ART_BIBLE §5)",
-   "reference": [
-    "docs/ART_BIBLE.md"
-   ],
-   "image": [
-    128,
-    32
-   ],
-   "frame": [
-    32,
-    32
-   ],
-   "frames": {
-    "count": 4,
-    "layout": "4 кадра цикла слева направо"
-   },
-   "anchor": "низ по центру (16,32)",
-   "scale": "вписан в топку furniture.hearth_stone",
-   "states": "цикл 6 fps",
-   "note": "тот же огонь — для камина Арденов и горна кузни",
    "status": "missing"
   },
   {

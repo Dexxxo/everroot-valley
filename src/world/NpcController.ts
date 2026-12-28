@@ -39,6 +39,8 @@ interface NpcActor {
   repathAt: number;
   /** Разговор: стоит и смотрит на игрока. */
   talking: boolean;
+  /** Животное: текущая цель брождения. */
+  wander?: { x: number; y: number; until: number };
   mode: NpcMode;
   /** Когда можно (вернуться) к занятию. */
   resumeAt: number;
@@ -70,6 +72,8 @@ export class NpcController {
   assetIds(): string[] {
     return this.scheduler.all().flatMap((d) => [
       d.sprite,
+      ...(d.under ?? []),
+      ...Object.values(d.underSheets ?? {}).flat().filter((id): id is string => !!id),
       ...(d.layers ?? []),
       ...(d.sheets ?? []),
       ...Object.values(d.layerSheets ?? {}).flat().filter((id): id is string => !!id),
@@ -98,8 +102,11 @@ export class NpcController {
       if (here && !actor) {
         const layout = npcLayout(this.assets, def);
         if (!layout) continue;
-        const view = new CharacterView(this.assets, [def.sprite, ...(def.layers ?? [])]);
+        // Графики ещё нет — в обычной игре фигуру не показываем, заглушку не выдаём за жителя.
+        if (def.requiresArt && !this.assets.isFinal(def.sprite)) continue;
+        const view = new CharacterView(this.assets, [def.sprite, ...(def.layers ?? [])], { under: def.under, underSheets: def.underSheets });
         if (def.layerSheets) view.setSheetLayers(def.layerSheets);
+        if (def.layers?.length || def.under?.length) view.bakeNow();
         const c = new Character(def.id, layout, collisions, { ...this.motor, walkSpeed: def.speed }, view);
         c.motor.teleport(s.x, s.y, s.facing);
         c.face(s.facing);
@@ -163,6 +170,18 @@ export class NpcController {
     return c.playAction({ clip: 'interact' });
   }
 
+  /**
+   * Во время диалога мир стоит, но участники сцены живут: дышат, жестикулируют, слушают.
+   * Только анимация на месте — без расписания и перемещения.
+   */
+  animateInDialogue(dt: number, extra: Set<string>): void {
+    for (const a of this.actors.values()) {
+      if (!a.talking && !extra.has(a.id)) continue;
+      a.character.intent = { x: 0, y: 0 };
+      a.character.fixedUpdate(dt);
+    }
+  }
+
   /** Бросить занятие и сразу встать в стойку: во время диалога мир не обновляется, кадр должен смениться сейчас. */
   private stopWork(c: Character): void {
     if (c.state.state === 'working') c.state.finish();
@@ -179,6 +198,14 @@ export class NpcController {
       if (!own || own.map !== mapId || own.hidden) continue;
       const step = this.scheduler.nextStep(a.id);
       c.intent = { x: 0, y: 0 };
+      // Животное (тип animal): ходит за хозяином или бродит по зоне, если не идёт по расписанию.
+      const animal = this.scheduler.definition(a.id)?.animal;
+      if (animal && !a.talking && !(step && step.kind === 'walk' && step.target.map === mapId)) {
+        this.updateAnimal(a, animal, mapId);
+        c.fixedUpdate(dt);
+        this.scheduler.setPosition(a.id, c.motor.x, c.motor.y, c.facing);
+        continue;
+      }
       if (!a.talking && step && step.kind === 'walk' && step.target.map === mapId) {
         if (a.mode !== 'walk') {
           this.stopWork(c);
@@ -218,6 +245,47 @@ export class NpcController {
       const s = this.scheduler.state(id)!;
       if (s.map !== mapId || s.hidden) this.remove(id);
     }
+  }
+
+  /** Где герой (для реакции животных); задаёт WorldScene каждый шаг. */
+  playerPos: { x: number; y: number } | null = null;
+
+  /**
+   * Поведение животного (ANIMALS.md, MODULAR_ART_MASTER_PLAN.md §2):
+   * хозяин рядом — держится в шаге позади; иначе бродит по зоне с паузами; герой близко — смотрит на него.
+   */
+  private updateAnimal(a: NpcActor, b: import('../systems/NpcScheduler').AnimalBehaviour, mapId: string): void {
+    const c = a.character;
+    const seek = (x: number, y: number, near: number) => {
+      const dx = x - c.motor.x;
+      const dy = y - c.motor.y;
+      const d = Math.hypot(dx, dy);
+      if (d > near) c.intent = { x: dx / d, y: dy / d };
+      return d;
+    };
+    const owner = b.owner ? this.actors.get(b.owner) : undefined;
+    if (owner && this.scheduler.state(b.owner!)?.map === mapId) {
+      const o = owner.character;
+      const back = { down: [0, -14], up: [0, 14], left: [14, 0], right: [-14, 0] }[o.facing];
+      seek(o.motor.x + back[0], o.motor.y + back[1], 10);
+      return;
+    }
+    const p = this.playerPos;
+    if (p && Math.hypot(p.x - c.motor.x, p.y - c.motor.y) < 28) {
+      const dx = p.x - c.motor.x;
+      const dy = p.y - c.motor.y;
+      c.face(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down');
+      return;
+    }
+    if (!b.zone || b.zone.map !== mapId) return;
+    if (!a.wander || this.time >= a.wander.until) {
+      const z = b.zone;
+      const rest = Math.random() < 0.5;
+      a.wander = rest
+        ? { x: c.motor.x, y: c.motor.y, until: this.time + 5 + Math.random() * 15 }
+        : { x: z.x + Math.random() * z.w, y: z.y + Math.random() * z.h, until: this.time + 12 };
+    }
+    if (seek(a.wander.x, a.wander.y, 4) <= 4 && a.wander.until - this.time > 20) a.wander.until = this.time + 3;
   }
 
   /** Житель на месте: повернуться как положено в узле и взяться за занятие расписания. */

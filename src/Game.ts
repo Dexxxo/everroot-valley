@@ -1,3 +1,4 @@
+import { ArtGaps } from './systems/SceneDirection';
 import { Application, Container, TextureStyle } from 'pixi.js';
 import { AssetManager } from './core/AssetManager';
 import { ContentDatabase } from './core/Content';
@@ -33,6 +34,8 @@ export class Game {
   readonly assets = new AssetManager(this.base);
   readonly audio = new AudioManager(this.base);
   readonly saves = new SaveSystem(createDefaultStorage());
+  /** Пробелы сюжетной графики, замеченные при показе сцен (отладка, отчёты). */
+  readonly artGaps = new ArtGaps();
   readonly input = new InputManager(window);
   settings: Settings = { ...DEFAULT_SETTINGS };
   session: GameSession | null = null;

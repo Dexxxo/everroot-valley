@@ -47,7 +47,7 @@
 | № | Пакет | Приоритет | Позиций | Зависит от | Файл задания |
 |---|---|---|---|---|---|
 | B00 | Эталоны и схемы — **готово** (делает Claude) | — | — | — | [references/README.md](references/README.md) |
-| **B01** | **Сандра — пилот модульной жительницы** | **P0** | 20 | B00 + утверждённый образ Сандры | [batches/B01_sandra_pilot.md](batches/B01_sandra_pilot.md) |
+| **B01** | **Сандра — пилот модульной жительницы** | **P0** | 23 | B00 + утверждённый образ Сандры | [batches/B01_sandra_pilot.md](batches/B01_sandra_pilot.md) |
 | B02 | Пролог и первый вечер | P0 | 12 | — | [batches/B02_prologue.md](batches/B02_prologue.md) |
 | B03 | Новые жители: Тиана, Дамиан, Лекс, Виола, Ренар | P1 | 86 | приёмка B01 | [batches/B03_residents.md](batches/B03_residents.md) |
 | B04 | Животные: собаки Ренара, коза, птицы | P1 | 8 | собака-пилот в коде | [batches/B04_animals.md](batches/B04_animals.md) |

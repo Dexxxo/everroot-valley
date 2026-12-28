@@ -1,0 +1,505 @@
+{
+ "version": 1,
+ "scripts": [
+  {
+   "id": "dialogue.pilot.sandra_cafe",
+   "mode": "dialogue",
+   "title": "Пилот режиссуры: Сандра, первая встреча в кофейне",
+   "steps": [
+    {
+     "op": "show",
+     "character": "npc.sandra",
+     "slot": "right",
+     "emotion": "tease"
+    },
+    {
+     "op": "show",
+     "character": "player",
+     "slot": "left",
+     "emotion": "neutral"
+    },
+    {
+     "op": "look",
+     "character": "npc.sandra",
+     "at": "player"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "sandra.listen_hips",
+     "loop": true
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Так. Стоп. Стоять. Это ты. Ты мне вчера не {g:помахал|помахала}."
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "sandra.towel_point",
+     "target": "player"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Я кричала через всю площадь. Таня видела. Лекс видел. Даже Ольден слышал, а он глухой на всё, что не по делу. А ты {g:сидел|сидела} в повозке, как мешок с картошкой."
+    },
+    {
+     "op": "emotion",
+     "character": "player",
+     "emotion": "embarrassed"
+    },
+    {
+     "op": "choice",
+     "prompt": "Ответить Сандре",
+     "options": [
+      {
+       "text": "Я {g:растерялся|растерялась}. Мне никто никогда не кричал «солнце» через площадь.",
+       "goto": "a_honest",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.sandra",
+          "stat": "trust",
+          "delta": 2
+         }
+        }
+       ]
+      },
+      {
+       "text": "Я {g:махал|махала}. Внутренне.",
+       "goto": "a_joke",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.sandra",
+          "stat": "affection",
+          "delta": 2
+         }
+        }
+       ]
+      },
+      {
+       "text": "Простите. И спасибо за пирог. Он был ещё тёплый.",
+       "goto": "a_soft",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.sandra",
+          "stat": "trust",
+          "delta": 1
+         }
+        },
+        {
+         "relationship": {
+          "to": "npc.sandra",
+          "stat": "affection",
+          "delta": 1
+         }
+        }
+       ]
+      },
+      {
+       "text": "А вы всем так кричите?",
+       "goto": "a_bold",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.sandra",
+          "stat": "respect",
+          "delta": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "a_honest"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "talk_small"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Ох. Ну ладно. Ну тогда да. Тогда прощаю. Садись.",
+     "emotion": "sweet"
+    },
+    {
+     "op": "goto",
+     "label": "pie"
+    },
+    {
+     "op": "label",
+     "name": "a_joke"
+    },
+    {
+     "op": "parallel",
+     "steps": [
+      {
+       "op": "act",
+       "character": "npc.sandra",
+       "gesture": "sandra.laugh_head_back"
+      },
+      {
+       "op": "emotion",
+       "character": "npc.sandra",
+       "emotion": "happy"
+      },
+      {
+       "op": "emotion",
+       "character": "player",
+       "emotion": "happy"
+      }
+     ]
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Внутренне! Солнце, я тебя обожаю. Внутренне — это засчитывается. Только в первый раз."
+    },
+    {
+     "op": "goto",
+     "label": "pie"
+    },
+    {
+     "op": "label",
+     "name": "a_soft"
+    },
+    {
+     "op": "pose",
+     "character": "npc.sandra",
+     "pose": "seated"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "sit",
+     "loop": true
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Тёплый?! Я бежала! Через весь город! В тапках! Тильда видела меня в тапках, теперь неделю будет рассказывать.",
+     "emotion": "surprised"
+    },
+    {
+     "op": "goto",
+     "label": "pie"
+    },
+    {
+     "op": "label",
+     "name": "a_bold"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "sandra.towel_point",
+     "target": "player"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Всем, кого хочу видеть у себя завтра. Ты {g:пришёл|пришла}. Значит, сработало. Не хами, солнце.",
+     "emotion": "tease"
+    },
+    {
+     "op": "label",
+     "name": "pie"
+    },
+    {
+     "op": "pose",
+     "character": "npc.sandra",
+     "pose": "default"
+    },
+    {
+     "op": "emotion",
+     "character": "player",
+     "emotion": "neutral"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "sandra.towel_point",
+     "facing": "left"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Пирог {g:съел|съела}? Не отвечай. {g:Съел|Съела}, по лицу видно. Ладно. Садись. Нет, не туда. Туда — там свет лучше для разговора.",
+     "emotion": "happy"
+    },
+    {
+     "op": "look",
+     "character": "npc.sandra",
+     "at": "player"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "{g:Новенький|Новенькая}. Я Сандра. Что пьёшь? Не знаешь? Плохо. Я принесу, что тебе надо, а ты потом скажешь, что {g:сам выбрал|сама выбрала}.",
+     "emotion": "neutral"
+    },
+    {
+     "op": "prop",
+     "id": "prop.cafe.cup",
+     "state": "empty"
+    },
+    {
+     "op": "parallel",
+     "steps": [
+      {
+       "op": "act",
+       "character": "npc.sandra",
+       "gesture": "sandra.pour",
+       "facing": "up",
+       "wait": true
+      },
+      {
+       "op": "sfx",
+       "asset": "sfx.ui_click"
+      }
+     ]
+    },
+    {
+     "op": "prop",
+     "id": "prop.cafe.cup",
+     "state": "foam"
+    },
+    {
+     "op": "narrate",
+     "text": "Она ставит перед тобой чашку и смотрит на пенку дольше, чем на тебя."
+    },
+    {
+     "op": "look",
+     "character": "npc.sandra",
+     "at": "player"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "talk_still"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Пенка говорит: сегодня тебе кто-то соврёт. Не обижайся на него. Он сам не знает, что врёт.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Я не люблю кофе.",
+       "goto": "b1",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.sandra",
+          "stat": "affection",
+          "delta": 1
+         }
+        }
+       ]
+      },
+      {
+       "text": "А мне пенка про любовь ничего не говорит?",
+       "goto": "b2",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.sandra",
+          "stat": "affection",
+          "delta": 2
+         }
+        }
+       ]
+      },
+      {
+       "text": "У вас очень уютно.",
+       "goto": "b3",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.sandra",
+          "stat": "trust",
+          "delta": 2
+         }
+        }
+       ]
+      },
+      {
+       "text": "Гадания — ерунда.",
+       "goto": "b4",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.sandra",
+          "stat": "respect",
+          "delta": 1
+         }
+        },
+        {
+         "relationship": {
+          "to": "npc.sandra",
+          "stat": "affection",
+          "delta": -1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "b1"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "sandra.towel_slap",
+     "target": "player"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Это потому что тебе варили не я.",
+     "emotion": "tease"
+    },
+    {
+     "op": "goto",
+     "label": "free"
+    },
+    {
+     "op": "label",
+     "name": "b2"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "sandra.laugh_head_back"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Говорит: ешь сначала. Любовь потом.",
+     "emotion": "happy"
+    },
+    {
+     "op": "goto",
+     "label": "free"
+    },
+    {
+     "op": "label",
+     "name": "b3"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "sandra.sun"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Ещё бы. Я тут каждый гвоздь сама уговаривала.",
+     "emotion": "happy"
+    },
+    {
+     "op": "goto",
+     "label": "free"
+    },
+    {
+     "op": "label",
+     "name": "b4"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "sandra.cup_bang"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Солнце, не хами. Завтра посмотрим, кто прав.",
+     "emotion": "verdict"
+    },
+    {
+     "op": "label",
+     "name": "free"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "sandra.wipe_cup",
+     "loop": true
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Первый кофе — бесплатно, как обещала. Второй — уже нет. Третий — посмотрим, как будешь себя вести.",
+     "emotion": "neutral"
+    },
+    {
+     "op": "look",
+     "character": "npc.sandra",
+     "at": "player"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "И слушай, солнце. Тут все тебя будут спрашивать, откуда ты и зачем. Ты всем говори одно и то же. А мне — правду. Я всё равно узнаю, а так быстрее.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "path.main",
+      "equals": "people"
+     },
+     "goto": "people",
+     "else": "done"
+    },
+    {
+     "op": "label",
+     "name": "people"
+    },
+    {
+     "op": "act",
+     "character": "npc.sandra",
+     "gesture": "talk_big"
+    },
+    {
+     "op": "say",
+     "character": "npc.sandra",
+     "text": "Ольден сказал, ты «к людям». Он мне сам сказал. Он никогда мне ничего сам не говорит. Значит, ты ему {g:понравился|понравилась}. Не говори ему, что я сказала. Он покраснеет, и это будет некрасиво, у него нет навыка.",
+     "emotion": "tease"
+    },
+    {
+     "op": "label",
+     "name": "done"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "npc.sandra.met",
+       "value": true
+      },
+      {
+       "set": "sandra.d1.cafe",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "end"
+    }
+   ]
+  }
+ ]
+}

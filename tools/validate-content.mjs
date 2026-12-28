@@ -65,6 +65,25 @@ const scriptIds = new Set();
 const castIds = new Set(['player', ...data('cast.json').cast.map((c) => c.id)]);
 const audio = new Set(data('audio.json').tracks.map((t) => t.id));
 const heroKeys = ['male', 'female'];
+// 0.7.8: режиссура — жесты из gestures.json, участники из cast.json.
+const gestures = index.stage8?.gestures ? data(index.stage8.gestures) : { tags: {}, universal: {}, characters: {} };
+const gestureKnown = (ch, g) => {
+  const id = g === 'sig' ? gestures.characters[ch]?.style?.sig : (gestures.tags[g] ?? g);
+  return !!id && (!!gestures.universal[id] || !!gestures.characters[ch]?.gestures?.[id]);
+};
+for (const [ch, def] of Object.entries(gestures.characters ?? {})) {
+  for (const [gid, g] of Object.entries(def.gestures ?? {}))
+    (g.fallback ?? []).forEach((f) => gestureKnown(ch, f) || err(`gestures.json: ${gid} — запасной жест ${f} не найден`));
+  for (const k of ['sig', 'listen']) if (def.style?.[k] && !gestureKnown(ch, def.style[k])) err(`gestures.json: ${ch} — ${k} ${def.style[k]} не найден`);
+}
+const checkStep = (st, where) => {
+  if ((st.op === 'act' || st.op === 'look' || st.op === 'pose') && !castIds.has(st.character)) err(`${where}: участник ${st.character} не найден в cast.json`);
+  if (st.op === 'act' && !gestureKnown(st.character, st.gesture)) err(`${where}: жест ${st.gesture} не описан в gestures.json для ${st.character}`);
+  if (st.op === 'act' && st.then && !gestureKnown(st.character, st.then)) err(`${where}: жест then ${st.then} не описан`);
+  if (st.op === 'look' && st.at && !castIds.has(st.at)) err(`${where}: взгляд на неизвестного ${st.at}`);
+  if (st.op === 'prop' && !/^prop\.[a-z0-9_.]+$/.test(st.id)) err(`${where}: id предмета сцены должен начинаться с prop.`);
+  if (st.op === 'parallel') st.steps.forEach((x, j) => checkStep(x, `${where}.${j}`));
+};
 for (const file of index.scripts) {
   for (const s of data(file).scripts) {
     if (scriptIds.has(s.id)) err(`Повторный id сценария: ${s.id}`);
@@ -79,6 +98,7 @@ for (const file of index.scripts) {
       if ((st.op === 'music' && st.asset) || st.op === 'sfx') if (!audio.has(st.asset)) err(`${where}: звук ${st.asset} не описан в audio.json`);
       if ((st.op === 'show' || st.op === 'say' || st.op === 'emotion' || st.op === 'hide') && !castIds.has(st.character))
         err(`${where}: персонаж ${st.character} не найден в cast.json`);
+      checkStep(st, where);
       if (st.op === 'goto' && !labels.has(st.label)) err(`${where}: нет метки ${st.label}`);
       if (st.op === 'if' && (!labels.has(st.goto) || (st.else && !labels.has(st.else)))) err(`${where}: нет метки перехода`);
       if (st.op === 'choice') st.options.forEach((o) => o.goto && !labels.has(o.goto) && err(`${where}: нет метки ${o.goto}`));
@@ -130,7 +150,7 @@ const furniture = data('furniture.json');
 const furnIds = new Set();
 for (const f of furniture.furniture) {
   furnIds.add(f.id);
-  if (!data('items.json').items.some((i) => i.id === f.itemId)) err(`${f.id}: нет предмета ${f.itemId}`);
+  if (!f.fixed && !data('items.json').items.some((i) => i.id === f.itemId)) err(`${f.id}: нет предмета ${f.itemId}`);
   for (const [dir, o] of Object.entries(f.orientations)) {
     needAsset(o.sprite, `${f.id}/${dir}`);
     for (const s of o.slots ?? []) if (!manifest.layouts[0].animations[s.animation]) err(`${f.id}/${dir}: анимация ${s.animation} не описана в раскладке`);
@@ -142,7 +162,7 @@ const LEGACY_FURNITURE = new Set(['furniture.bed_simple', 'furniture.table_small
 const waitingDirections = [];
 for (const f of furniture.furniture) {
   const missing = ['down', 'up', 'left', 'right'].filter((d) => !f.orientations[d]);
-  if (!missing.length) continue;
+  if (!missing.length || f.fixed) continue; // встроенная (очаг) — одна ориентация у стены
   if (LEGACY_FURNITURE.has(f.id)) waitingDirections.push(`${f.id.replace('furniture.', '')}: ${missing.join(', ')}`);
   else err(`${f.id}: новой мебели нужны все 4 направления (нет: ${missing.join(', ')})`);
 }
@@ -327,6 +347,13 @@ for (const n of npcs) {
     if (!(n.sheets ?? []).includes(sh)) err(`${n.id}: layerSheets для листа ${sh}, которого нет в sheets`);
     if (list.length !== (n.layers ?? []).length) err(`${n.id}: layerSheets.${sh} — по одному ассету (или null) на каждый слой`);
     for (const id of list) if (id) sameFrame(id, 'слой рабочего листа');
+  }
+  // 0.7.8: слои под телом и их варианты.
+  for (const id of n.under ?? []) sameFrame(id, 'слой под телом');
+  for (const [sh, list] of Object.entries(n.underSheets ?? {})) {
+    if (!(n.sheets ?? []).includes(sh)) err(`${n.id}: underSheets для листа ${sh}, которого нет в sheets`);
+    if (list.length !== (n.under ?? []).length) err(`${n.id}: underSheets.${sh} — по ассету (или null) на каждый слой under`);
+    for (const id of list) if (id) sameFrame(id, 'слой под телом рабочего листа');
   }
   const festSchedules = (index.stage5 ? data(index.stage5.events).festivals : []).map((f) => f.npcs?.[n.id]?.schedule ?? []);
   const usedActivities = new Set([n.schedule, ...(n.variants ?? []).map((v) => v.schedule), ...festSchedules].flat().map((e) => e.activity).filter(Boolean));

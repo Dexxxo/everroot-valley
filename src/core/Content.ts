@@ -1,3 +1,4 @@
+import { GestureLibrary, type GestureLibraryData } from '../systems/SceneDirection';
 import type { EventsConfig } from '../systems/EventSystem';
 import type {
   CastMember,
@@ -52,6 +53,8 @@ export interface ContentIndex {
   stage4: Record<'social', string>;
   stage5?: Record<'events', string>;
   stage7?: Partial<Record<'everwood' | 'hobbies' | 'lightGroups', string>>;
+  /** 0.7.8: режиссура сцен. */
+  stage8?: Partial<Record<'gestures', string>>;
 }
 
 export interface LetterDefinition {
@@ -101,6 +104,8 @@ export class ContentDatabase {
   social!: SocialConfig;
   /** 07.0: участки, пути и пакеты прибытия Эвервуда. */
   everwood?: import('../systems/SettlementSystem').EverwoodConfig;
+  /** Библиотека жестов (gestures.json). */
+  gestures = new GestureLibrary();
   hobbies: import('../systems/HobbySystem').HobbyDefinition[] = [];
   lightGroups?: import('../systems/LightGroups').LightGroupsConfig;
   events: EventsConfig = { version: 1, festivals: [], encounters: [] };
@@ -182,6 +187,7 @@ export class ContentDatabase {
     if (index.stage7?.everwood) this.everwood = await this.json<import('../systems/SettlementSystem').EverwoodConfig>(index.stage7.everwood);
     if (index.stage7?.lightGroups) this.lightGroups = await this.json<import('../systems/LightGroups').LightGroupsConfig>(index.stage7.lightGroups);
     if (index.stage7?.hobbies) this.hobbies = (await this.json<{ hobbies: import('../systems/HobbySystem').HobbyDefinition[] }>(index.stage7.hobbies)).hobbies;
+    if (index.stage8?.gestures) this.gestures = new GestureLibrary(await this.json<GestureLibraryData>(index.stage8.gestures));
     const bundles = await Promise.all(index.scripts.map((p) => this.json<ScriptBundle>(p)));
     for (const b of bundles) this.scripts.add(b.scripts);
   }

@@ -190,3 +190,24 @@ describe('Машина состояний и буфер ввода', () => {
     expect(b.take(1000)).toBeUndefined();
   });
 });
+
+describe('Раскладка животных quadruped_32x24', () => {
+  const quad = (readJson('data/assets.json') as { layouts: { id: string }[] }).layouts.find((l) => l.id === 'quadruped_32x24') as never;
+  it('вправо — строка «вбок», влево — та же строка зеркалом; вниз и вверх — свои строки', () => {
+    const a = new AnimationController(quad);
+    a.play('walk', 'right');
+    expect(a.frame).toMatchObject({ row: 4, mirror: false });
+    a.setDirection('left');
+    expect(a.frame).toMatchObject({ row: 4, mirror: true });
+    a.setDirection('up');
+    expect(a.frame).toMatchObject({ row: 5, mirror: false });
+    a.play('sleep', 'left');
+    expect(a.frame).toMatchObject({ row: 13, mirror: true });
+  });
+
+  it('у людей зеркала нет: влево — своя строка', () => {
+    const a = new AnimationController(layout);
+    a.play('walk', 'left');
+    expect(a.frame.mirror).toBeFalsy();
+  });
+});

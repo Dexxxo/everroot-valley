@@ -4652,52 +4652,6 @@
       }
     },
     {
-      "id": "ui.panel.shipping_report",
-      "category": "ui",
-      "path": "assets/ui/panel_shipping_report.png",
-      "width": 480,
-      "height": 360,
-      "format": "png",
-      "transparent": true,
-      "frames": 1,
-      "frameWidth": 480,
-      "frameHeight": 360,
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "filter": "linear",
-      "purpose": "Фон отчёта о продажах после сна: пергаментный лист с декоративной рамкой из колосьев и монет, свободное поле под список (рамка ≤ 40 px по краям). Показывается поверх затемнённого экрана утром.",
-      "priority": "P2",
-      "stage": 3,
-      "placeholder": {
-        "color": "#e8d4a8"
-      }
-    },
-    {
-      "id": "ui.panel.trade",
-      "category": "ui",
-      "path": "assets/ui/panel_trade.png",
-      "width": 560,
-      "height": 380,
-      "format": "png",
-      "transparent": true,
-      "frames": 1,
-      "frameWidth": 560,
-      "frameHeight": 380,
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "filter": "linear",
-      "purpose": "Фон окна торговли в лавке: пергамент с деревянной планкой-вывеской сверху (место под название лавки), слева поле под товары, справа под сумку. Рамка ≤ 40 px.",
-      "priority": "P2",
-      "stage": 3,
-      "placeholder": {
-        "color": "#e8d4a8"
-      }
-    },
-    {
       "id": "building.shop",
       "category": "buildings",
       "path": "assets/buildings/shop_seeds.png",
@@ -8360,6 +8314,351 @@
       "stage": 7,
       "placeholder": {
         "color": "#e6cf8a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.default.neutral",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_default_neutral.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция neutral. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P0",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.default.happy",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_default_happy.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция happy. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P0",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.default.sad",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_default_sad.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция sad. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P0",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.default.surprised",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_default_surprised.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция surprised. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P0",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.default.angry",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_default_angry.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция angry. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P0",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.default.thoughtful",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_default_thoughtful.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция thoughtful. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P0",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.default.embarrassed",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_default_embarrassed.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция embarrassed. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P0",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.default.tease",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_default_tease.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция tease. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P2",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.default.verdict",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_default_verdict.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция verdict. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P2",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.default.sweet",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_default_sweet.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза default, эмоция sweet. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P2",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.seated.neutral",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_seated_neutral.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза seated, эмоция neutral. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P1",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.seated.happy",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_seated_happy.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза seated, эмоция happy. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P1",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "npc.sandra.portrait.seated.surprised",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_seated_surprised.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        512,
+        1536
+      ],
+      "filter": "linear",
+      "purpose": "🎨 ГПТ (пакет B01): портрет Сандры, поза seated, эмоция surprised. По утверждённому образу (PORTRAIT_CONSISTENCY.md). Пока файла нет — в сцене только табличка с именем, пробел в реестре.",
+      "priority": "P1",
+      "stage": 8,
+      "placeholder": {
+        "color": "#c98a6a"
+      }
+    },
+    {
+      "id": "furniture.hearth_stone.down",
+      "category": "furniture",
+      "path": "assets/furniture/hearth_stone_down.png",
+      "width": 96,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 2,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        24,
+        48
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (B02): каменный очаг дома героя, 3×2 клетки у верхней стены. Кадр 0 — холодный, кадр 1 — горит (угли без пламени; пламя — fx.hearth_fire). Пока файла нет, очаг в игре не показывается (requiresArt).",
+      "priority": "P0",
+      "stage": 8,
+      "placeholder": {
+        "color": "#8a7f74"
+      }
+    },
+    {
+      "id": "fx.hearth_fire",
+      "category": "fx",
+      "path": "assets/fx/hearth_fire.png",
+      "width": 128,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        16,
+        32
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (B02): огонь очага, цикл 4 кадра. Тот же огонь — камин Арденов и горн кузни.",
+      "priority": "P0",
+      "stage": 8,
+      "placeholder": {
+        "color": "#f08a3a"
       }
     }
   ]

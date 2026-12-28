@@ -1,0 +1,1176 @@
+{
+ "version": 1,
+ "tags": {
+  "still": "talk_still",
+  "small": "talk_small",
+  "big": "talk_big",
+  "point": "point",
+  "chest": "chest",
+  "listen": "listen",
+  "laugh": "laugh",
+  "nod": "nod",
+  "shake": "shake",
+  "shrug": "shrug",
+  "facepalm": "facepalm",
+  "startle": "startle",
+  "turn": "turn",
+  "pause": "pause"
+ },
+ "universal": {
+  "talk_still": {
+   "clip": "talk_still",
+   "frames": 4,
+   "desc": "говорит без рук: голова, кивок в конце фразы"
+  },
+  "talk_small": {
+   "clip": "talk_small",
+   "frames": 4,
+   "fallback": [
+    "talk_still"
+   ],
+   "desc": "одна рука, небольшое движение"
+  },
+  "talk_big": {
+   "clip": "talk_big",
+   "frames": 6,
+   "fallback": [
+    "talk_small"
+   ],
+   "desc": "обе руки широко"
+  },
+  "point": {
+   "clip": "point",
+   "frames": 4,
+   "fallback": [
+    "talk_small"
+   ],
+   "desc": "указывает рукой или предметом"
+  },
+  "chest": {
+   "clip": "chest",
+   "frames": 4,
+   "fallback": [
+    "talk_small"
+   ],
+   "desc": "рука к груди"
+  },
+  "listen": {
+   "clip": "listen",
+   "frames": 4,
+   "loop": true,
+   "desc": "поза слушания (петля), у каждого своя"
+  },
+  "laugh": {
+   "clip": "laugh",
+   "frames": 4,
+   "fallback": [
+    "talk_small"
+   ],
+   "desc": "смех"
+  },
+  "nod": {
+   "clip": "nod",
+   "frames": 4,
+   "fallback": [
+    "talk_still"
+   ],
+   "desc": "кивок"
+  },
+  "shake": {
+   "clip": "shake",
+   "frames": 4,
+   "fallback": [
+    "talk_still"
+   ],
+   "desc": "качает головой"
+  },
+  "shrug": {
+   "clip": "shrug",
+   "frames": 4,
+   "fallback": [
+    "talk_small"
+   ],
+   "desc": "пожимает плечами"
+  },
+  "facepalm": {
+   "clip": "facepalm",
+   "frames": 4,
+   "fallback": [
+    "shake"
+   ],
+   "desc": "ладонь к лицу"
+  },
+  "startle": {
+   "clip": "startle",
+   "frames": 4,
+   "desc": "вздрагивает"
+  },
+  "turn": {
+   "clip": "turn",
+   "frames": 4,
+   "desc": "отворачивается"
+  },
+  "pause": {
+   "clip": "idle",
+   "frames": 2,
+   "loop": true,
+   "desc": "замирает на 1–2 с (стоп-кадр стойки)"
+  },
+  "give": {
+   "clip": "interact",
+   "frames": 4,
+   "desc": "протягивает или принимает вещь"
+  },
+  "sit": {
+   "clip": "sit",
+   "frames": 2,
+   "loop": true,
+   "desc": "сидит"
+  },
+  "work": {
+   "clip": "work",
+   "frames": 6,
+   "loop": true,
+   "desc": "занятие жителя на месте"
+  }
+ },
+ "characters": {
+  "npc.village_head": {
+   "style": {
+    "hands": "rare",
+    "amplitude": "still",
+    "listen": "olden.listen_cane",
+    "sig": "olden.finger_up"
+   },
+   "gestures": {
+    "olden.finger_up": {
+     "clip": "sig",
+     "frames": 4,
+     "fallback": [
+      "talk_small"
+     ],
+     "desc": "поднимает палец перед анекдотом"
+    },
+    "olden.listen_cane": {
+     "clip": "listen",
+     "frames": 4,
+     "fallback": [
+      "listen"
+     ],
+     "desc": "обе руки на трости",
+     "loop": true
+    },
+    "olden.write_standing": {
+     "clip": "work",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "пишет на весу (рабочий лист work_archive)",
+     "loop": true
+    },
+    "olden.glasses_off": {
+     "clip": "glasses_off",
+     "frames": 4,
+     "fallback": [
+      "pause"
+     ],
+     "desc": "снимает очки — «долгий взгляд»"
+    },
+    "olden.book_close": {
+     "clip": "book_close",
+     "frames": 4,
+     "fallback": [
+      "nod"
+     ],
+     "desc": "хлопок обложки"
+    },
+    "olden.rub_cover": {
+     "clip": "rub_cover",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "протирает обложку"
+    },
+    "olden.ring_bell": {
+     "clip": "ring_bell",
+     "frames": 6,
+     "fallback": [],
+     "desc": "бьёт в колокол"
+    },
+    "olden.look_west": {
+     "clip": "look_west",
+     "frames": 4,
+     "fallback": [
+      "pause"
+     ],
+     "desc": "смотрит на западную дорогу"
+    },
+    "olden.point_pen": {
+     "clip": "point_pen",
+     "frames": 4,
+     "fallback": [
+      "point"
+     ],
+     "desc": "указывает пером"
+    },
+    "olden.cane_knock": {
+     "clip": "cane_knock",
+     "frames": 4,
+     "fallback": [
+      "nod"
+     ],
+     "desc": "раз стукает тростью (злость)"
+    },
+    "olden.rub_nose": {
+     "clip": "rub_nose",
+     "frames": 4,
+     "fallback": [
+      "facepalm"
+     ],
+     "desc": "трёт переносицу (смущение)"
+    },
+    "olden.laugh_cough": {
+     "clip": "laugh_cough",
+     "frames": 6,
+     "fallback": [
+      "laugh"
+     ],
+     "desc": "смеётся над своим анекдотом и закашливается"
+    }
+   }
+  },
+  "npc.thomas": {
+   "style": {
+    "hands": "never",
+    "amplitude": "still",
+    "listen": "thomas.listen_apron",
+    "sig": "thomas.tap_counter"
+   },
+   "gestures": {
+    "thomas.tap_counter": {
+     "clip": "sig",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "стучит пальцем по прилавку на цифре"
+    },
+    "thomas.listen_apron": {
+     "clip": "listen",
+     "frames": 4,
+     "fallback": [
+      "listen"
+     ],
+     "desc": "руки на краю фартука",
+     "loop": true
+    },
+    "thomas.sort": {
+     "clip": "work",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "сортирует пакетики (рабочий лист work_seeds)",
+     "loop": true
+    },
+    "thomas.wipe_hands": {
+     "clip": "wipe_hands",
+     "frames": 6,
+     "fallback": [
+      "shake"
+     ],
+     "desc": "молча вытирает руки фартуком, дольше обычного (злость)"
+    },
+    "thomas.pat_pocket": {
+     "clip": "pat_pocket",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "хлопает по пустому нагрудному карману (смущение)"
+    },
+    "thomas.look_road": {
+     "clip": "look_road",
+     "frames": 4,
+     "fallback": [
+      "pause"
+     ],
+     "desc": "смотрит на дорогу"
+    },
+    "thomas.weigh": {
+     "clip": "weigh",
+     "frames": 6,
+     "fallback": [
+      "give"
+     ],
+     "desc": "весы"
+    },
+    "thomas.kneel_write": {
+     "clip": "kneel_write",
+     "frames": 6,
+     "fallback": [],
+     "desc": "на коленях с тетрадью",
+     "loop": true
+    },
+    "thomas.flip_sign": {
+     "clip": "flip_sign",
+     "frames": 4,
+     "fallback": [
+      "give"
+     ],
+     "desc": "переворачивает табличку"
+    },
+    "thomas.feed_birds": {
+     "clip": "feed_birds",
+     "frames": 6,
+     "fallback": [
+      "give"
+     ],
+     "desc": "кормит воробьёв крошками"
+    },
+    "thomas.whistle": {
+     "clip": "whistle",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "свистит"
+    },
+    "thomas.shoulder_laugh": {
+     "clip": "shoulder_laugh",
+     "frames": 4,
+     "fallback": [
+      "laugh"
+     ],
+     "desc": "одно движение плеч, отворачивается (смех)"
+    }
+   }
+  },
+  "npc.faris": {
+   "style": {
+    "hands": "always",
+    "amplitude": "big",
+    "listen": "faris.listen_rock",
+    "sig": "faris.hand_heart"
+   },
+   "gestures": {
+    "faris.hand_heart": {
+     "clip": "sig",
+     "frames": 4,
+     "fallback": [
+      "chest"
+     ],
+     "desc": "рука к сердцу «клянусь»"
+    },
+    "faris.listen_rock": {
+     "clip": "listen",
+     "frames": 4,
+     "fallback": [
+      "listen"
+     ],
+     "desc": "руки скрещены, качается на пятках",
+     "loop": true
+    },
+    "faris.loupe": {
+     "clip": "loupe",
+     "frames": 4,
+     "fallback": [
+      "work"
+     ],
+     "desc": "лупа к глазу"
+    },
+    "faris.snap": {
+     "clip": "snap",
+     "frames": 4,
+     "fallback": [
+      "talk_small"
+     ],
+     "desc": "щелчок пальцами"
+    },
+    "faris.ring_twist": {
+     "clip": "ring_twist",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "вертит кольцо (пока стоит)"
+    },
+    "faris.circle_walk": {
+     "clip": "circle_walk",
+     "frames": 6,
+     "fallback": [
+      "talk_big"
+     ],
+     "desc": "руки вверх, ходит кругами (злость)"
+    },
+    "faris.rub_neck": {
+     "clip": "rub_neck",
+     "frames": 4,
+     "fallback": [
+      "talk_small"
+     ],
+     "desc": "трёт шею (смущение)"
+    },
+    "faris.laugh_knee": {
+     "clip": "laugh_knee",
+     "frames": 6,
+     "fallback": [
+      "laugh"
+     ],
+     "desc": "смех с хлопком по колену"
+    },
+    "faris.hide_peek": {
+     "clip": "hide_peek",
+     "frames": 4,
+     "fallback": [],
+     "desc": "выглядывает из-за дерева"
+    },
+    "faris.grind": {
+     "clip": "work",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "огранка за верстаком (рабочий лист work_jewelry)",
+     "loop": true
+    }
+   }
+  },
+  "npc.selin": {
+   "style": {
+    "hands": "sometimes",
+    "amplitude": "small",
+    "listen": "selin.listen_tilt",
+    "sig": "selin.finger_frame"
+   },
+   "gestures": {
+    "selin.finger_frame": {
+     "clip": "sig",
+     "frames": 4,
+     "fallback": [
+      "talk_small"
+     ],
+     "desc": "рамка из пальцев"
+    },
+    "selin.listen_tilt": {
+     "clip": "listen",
+     "frames": 4,
+     "fallback": [
+      "listen"
+     ],
+     "desc": "голова набок",
+     "loop": true
+    },
+    "selin.air_line": {
+     "clip": "air_line",
+     "frames": 4,
+     "fallback": [
+      "talk_small"
+     ],
+     "desc": "рисует пальцем в воздухе"
+    },
+    "selin.paint": {
+     "clip": "work",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "у мольберта (рабочий лист work_painting)",
+     "loop": true
+    },
+    "selin.squint": {
+     "clip": "squint",
+     "frames": 4,
+     "fallback": [
+      "pause"
+     ],
+     "desc": "прищур"
+    },
+    "selin.hide_easel": {
+     "clip": "hide_easel",
+     "frames": 4,
+     "fallback": [],
+     "desc": "выглядывает из-за мольберта"
+    },
+    "selin.laugh_silent": {
+     "clip": "laugh_silent",
+     "frames": 4,
+     "fallback": [
+      "laugh"
+     ],
+     "desc": "беззвучный смех, рука у рта"
+    },
+    "selin.tuck_hair": {
+     "clip": "tuck_hair",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "заправляет прядь (смущение)"
+    },
+    "selin.freeze_turn": {
+     "clip": "freeze_turn",
+     "frames": 4,
+     "fallback": [
+      "turn"
+     ],
+     "desc": "замирает и отворачивается (злость)"
+    }
+   }
+  },
+  "npc.irvin": {
+   "style": {
+    "hands": "sometimes",
+    "amplitude": "small",
+    "listen": "irvin.hand_pocket",
+    "sig": "irvin.cuff"
+   },
+   "gestures": {
+    "irvin.cuff": {
+     "clip": "sig",
+     "frames": 4,
+     "fallback": [
+      "talk_small"
+     ],
+     "desc": "поправляет манжету, смотрит на часы"
+    },
+    "irvin.hand_pocket": {
+     "clip": "listen",
+     "frames": 4,
+     "fallback": [
+      "listen"
+     ],
+     "desc": "одна рука в кармане",
+     "loop": true
+    },
+    "irvin.cane_gesture": {
+     "clip": "cane_gesture",
+     "frames": 4,
+     "fallback": [
+      "talk_small"
+     ],
+     "desc": "жест одной рукой, вторая на трости"
+    },
+    "irvin.bow": {
+     "clip": "bow",
+     "frames": 6,
+     "fallback": [
+      "nod"
+     ],
+     "desc": "салонный поклон"
+    },
+    "irvin.appraise": {
+     "clip": "appraise",
+     "frames": 4,
+     "fallback": [
+      "pause"
+     ],
+     "desc": "прищур, оценка"
+    },
+    "irvin.drum_fingers": {
+     "clip": "drum_fingers",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "барабанит пальцами (злость)"
+    },
+    "irvin.cravat_fix": {
+     "clip": "cravat_fix",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "поправляет платок"
+    },
+    "irvin.review": {
+     "clip": "work",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "листает блокнот (рабочий лист work_review)",
+     "loop": true
+    }
+   }
+  },
+  "npc.sandra": {
+   "style": {
+    "hands": "often",
+    "amplitude": "big",
+    "listen": "sandra.listen_hips",
+    "sig": "sandra.sun"
+   },
+   "gestures": {
+    "sandra.sun": {
+     "clip": "sig",
+     "frames": 6,
+     "fallback": [
+      "talk_big"
+     ],
+     "desc": "разводит руки «солнце!»"
+    },
+    "sandra.listen_hips": {
+     "clip": "listen",
+     "frames": 4,
+     "fallback": [
+      "listen"
+     ],
+     "desc": "руки на бёдрах, голова набок, бровь вверх",
+     "loop": true
+    },
+    "sandra.towel_point": {
+     "clip": "towel_point",
+     "frames": 4,
+     "fallback": [
+      "point"
+     ],
+     "desc": "полотенце как указка, полуулыбка — подкол"
+    },
+    "sandra.towel_slap": {
+     "clip": "towel_slap",
+     "frames": 4,
+     "fallback": [
+      "laugh"
+     ],
+     "desc": "хлопает собеседника полотенцем (смех)"
+    },
+    "sandra.pour": {
+     "clip": "work",
+     "frames": 6,
+     "fallback": [
+      "give"
+     ],
+     "desc": "наливает: кувшин в руке (рабочий лист work_pour)"
+    },
+    "sandra.wipe_cup": {
+     "clip": "wipe_cup",
+     "frames": 4,
+     "fallback": [
+      "work"
+     ],
+     "desc": "протирает чашку (пока стоит)",
+     "loop": true
+    },
+    "sandra.carry_tray": {
+     "clip": "carry_tray",
+     "frames": 6,
+     "fallback": [],
+     "desc": "несёт поднос на одной руке"
+    },
+    "sandra.cup_bang": {
+     "clip": "cup_bang",
+     "frames": 4,
+     "fallback": [
+      "talk_big"
+     ],
+     "desc": "ставит чашку со стуком (злость)"
+    },
+    "sandra.throw_plate": {
+     "clip": "throw_plate",
+     "frames": 6,
+     "fallback": [
+      "talk_big"
+     ],
+     "desc": "нарочно бьёт тарелку об стену (срыв) — цельный лист"
+    },
+    "sandra.sweep": {
+     "clip": "sweep",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "сама подметает после срыва",
+     "loop": true
+    },
+    "sandra.soft_touch": {
+     "clip": "soft_touch",
+     "frames": 4,
+     "fallback": [
+      "give"
+     ],
+     "desc": "трогает за рукав (с любимым)"
+    },
+    "sandra.laugh_head_back": {
+     "clip": "laugh_head_back",
+     "frames": 4,
+     "fallback": [
+      "laugh"
+     ],
+     "desc": "громко, запрокидывает голову"
+    },
+    "sandra.bake": {
+     "clip": "bake",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "месит, ставит в печь",
+     "loop": true
+    },
+    "sandra.count_tables": {
+     "clip": "count_tables",
+     "frames": 4,
+     "fallback": [
+      "point"
+     ],
+     "desc": "считает столы"
+    },
+    "sandra.chalk_score": {
+     "clip": "chalk_score",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "пишет мелом счёт перепалок"
+    },
+    "sandra.sit_floor": {
+     "clip": "sit_floor",
+     "frames": 2,
+     "fallback": [
+      "sit"
+     ],
+     "desc": "сидит на полу после закрытия",
+     "loop": true
+    }
+   }
+  },
+  "npc.viola": {
+   "style": {
+    "hands": "rare",
+    "amplitude": "small",
+    "listen": "viola.folder_hug",
+    "sig": "viola.glasses_fix"
+   },
+   "gestures": {
+    "viola.glasses_fix": {
+     "clip": "sig",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "поправляет очки"
+    },
+    "viola.folder_hug": {
+     "clip": "listen",
+     "frames": 4,
+     "fallback": [
+      "listen"
+     ],
+     "desc": "прижимает папку к груди",
+     "loop": true
+    },
+    "viola.tap_folder": {
+     "clip": "tap_folder",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "стучит ногтем по папке (злость)"
+    },
+    "viola.folder_up": {
+     "clip": "folder_up",
+     "frames": 4,
+     "fallback": [
+      "turn"
+     ],
+     "desc": "поднимает папку к лицу (смущение)"
+    },
+    "viola.red_pencil": {
+     "clip": "red_pencil",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "исправляет красным карандашом"
+    },
+    "viola.stamp": {
+     "clip": "stamp",
+     "frames": 4,
+     "fallback": [
+      "give"
+     ],
+     "desc": "ставит печать"
+    },
+    "viola.ruler": {
+     "clip": "ruler",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "вешает загадку по линейке"
+    },
+    "viola.glasses_off": {
+     "clip": "glasses_off",
+     "frames": 4,
+     "fallback": [
+      "pause"
+     ],
+     "desc": "снимает очки (редкий)"
+    },
+    "viola.write": {
+     "clip": "work",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "пишет (общая поза work_write)",
+     "loop": true
+    }
+   }
+  },
+  "npc.lex": {
+   "style": {
+    "hands": "always",
+    "amplitude": "big",
+    "listen": "lex.lean_wink",
+    "sig": "lex.toast"
+   },
+   "gestures": {
+    "lex.toast": {
+     "clip": "sig",
+     "frames": 4,
+     "fallback": [
+      "talk_big"
+     ],
+     "desc": "поднимает кружку"
+    },
+    "lex.lean_wink": {
+     "clip": "listen",
+     "frames": 4,
+     "fallback": [
+      "listen"
+     ],
+     "desc": "локоть на стойке, подмигивает",
+     "loop": true
+    },
+    "lex.announce": {
+     "clip": "announce",
+     "frames": 6,
+     "fallback": [
+      "talk_big"
+     ],
+     "desc": "на ящике, колокольчик над головой"
+    },
+    "lex.ring_bell": {
+     "clip": "ring_bell",
+     "frames": 4,
+     "fallback": [
+      "talk_big"
+     ],
+     "desc": "звонит в колокольчик"
+    },
+    "lex.juggle_cork": {
+     "clip": "juggle_cork",
+     "frames": 4,
+     "fallback": [
+      "work"
+     ],
+     "desc": "жонглирует пробкой (пока стоит)",
+     "loop": true
+    },
+    "lex.chalk_write": {
+     "clip": "chalk_write",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "пишет мелом"
+    },
+    "lex.read_note": {
+     "clip": "read_note",
+     "frames": 4,
+     "fallback": [
+      "give"
+     ],
+     "desc": "разворачивает записку"
+    },
+    "lex.counter_slap": {
+     "clip": "counter_slap",
+     "frames": 4,
+     "fallback": [
+      "talk_big"
+     ],
+     "desc": "хлопает по стойке"
+    },
+    "lex.quiet_pockets": {
+     "clip": "quiet_pockets",
+     "frames": 2,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "руки в карманах — тихий, пугающий",
+     "loop": true
+    }
+   }
+  },
+  "npc.tiana": {
+   "style": {
+    "hands": "rare",
+    "amplitude": "small",
+    "listen": "tiana.listen_floor",
+    "sig": "tiana.scissors_air"
+   },
+   "gestures": {
+    "tiana.scissors_air": {
+     "clip": "sig",
+     "frames": 4,
+     "fallback": [
+      "talk_small"
+     ],
+     "desc": "щёлкает ножницами в воздухе (только в салоне)"
+    },
+    "tiana.listen_floor": {
+     "clip": "listen",
+     "frames": 4,
+     "fallback": [
+      "listen"
+     ],
+     "desc": "смотрит в пол, кивает",
+     "loop": true
+    },
+    "tiana.sleeves_pull": {
+     "clip": "sleeves_pull",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "натягивает рукава"
+    },
+    "tiana.hide_behind": {
+     "clip": "hide_behind",
+     "frames": 4,
+     "fallback": [
+      "turn"
+     ],
+     "desc": "прячется за Сандрой или за дверью"
+    },
+    "tiana.mirror_talk": {
+     "clip": "mirror_talk",
+     "frames": 4,
+     "fallback": [
+      "talk_small"
+     ],
+     "desc": "говорит, глядя в зеркало, не в глаза"
+    },
+    "tiana.panic": {
+     "clip": "panic",
+     "frames": 4,
+     "fallback": [
+      "startle"
+     ],
+     "desc": "замерла, плечи вверх, дышит часто — цельный лист",
+     "loop": true
+    },
+    "tiana.glance_up": {
+     "clip": "glance_up",
+     "frames": 2,
+     "fallback": [
+      "pause"
+     ],
+     "desc": "взгляд в глаза на секунду (редкий кадр)"
+    },
+    "tiana.cut": {
+     "clip": "work",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "стрижёт (общая поза work_brush)",
+     "loop": true
+    },
+    "tiana.twirl_hair": {
+     "clip": "twirl_hair",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "крутит прядь (пока стоит)",
+     "loop": true
+    }
+   }
+  },
+  "npc.renar": {
+   "style": {
+    "hands": "often",
+    "amplitude": "big",
+    "listen": "renar.pet_dog",
+    "sig": "renar.clap_deal"
+   },
+   "gestures": {
+    "renar.clap_deal": {
+     "clip": "sig",
+     "frames": 4,
+     "fallback": [
+      "talk_big"
+     ],
+     "desc": "один хлопок в ладоши — сделка; собаки сбегаются"
+    },
+    "renar.pet_dog": {
+     "clip": "listen",
+     "frames": 4,
+     "fallback": [
+      "listen"
+     ],
+     "desc": "треплет собаку",
+     "loop": true
+    },
+    "renar.open_palms": {
+     "clip": "open_palms",
+     "frames": 6,
+     "fallback": [
+      "talk_big"
+     ],
+     "desc": "‹big›: раскрывает ладони, будто показывает товар"
+    },
+    "renar.two_finger": {
+     "clip": "two_finger",
+     "frames": 4,
+     "fallback": [
+      "point"
+     ],
+     "desc": "‹point›: двумя пальцами, всегда"
+    },
+    "renar.hand_chest": {
+     "clip": "hand_chest",
+     "frames": 4,
+     "fallback": [
+      "chest"
+     ],
+     "desc": "‹chest›: ладонь на груди, когда «честно» продаёт (примета лжи)"
+    },
+    "renar.ring_turn": {
+     "clip": "ring_turn",
+     "frames": 4,
+     "fallback": [
+      "talk_small"
+     ],
+     "desc": "‹small›: крутит перстень большим пальцем"
+    },
+    "renar.watch_check": {
+     "clip": "watch_check",
+     "frames": 4,
+     "fallback": [
+      "pause"
+     ],
+     "desc": "‹pause›: достаёт часы, смотрит, убирает"
+    },
+    "renar.hands_pockets": {
+     "clip": "hands_pockets",
+     "frames": 2,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "‹still›: руки в карманах — редко, и это правда",
+     "loop": true
+    },
+    "renar.turn_dogs": {
+     "clip": "turn_dogs",
+     "frames": 4,
+     "fallback": [
+      "turn"
+     ],
+     "desc": "‹turn›: отворачивается к собакам"
+    },
+    "renar.show": {
+     "clip": "work",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "показывает товар (общая поза work_show)",
+     "loop": true
+    }
+   }
+  },
+  "npc.damian": {
+   "style": {
+    "hands": "never",
+    "amplitude": "still",
+    "listen": "damian.work_listen",
+    "sig": "damian.open_palm"
+   },
+   "gestures": {
+    "damian.open_palm": {
+     "clip": "sig",
+     "frames": 4,
+     "fallback": [
+      "talk_still"
+     ],
+     "desc": "медленная открытая ладонь"
+    },
+    "damian.work_listen": {
+     "clip": "listen",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "работает и слушает, не поворачиваясь",
+     "loop": true
+    },
+    "damian.turn_full": {
+     "clip": "turn_full",
+     "frames": 4,
+     "fallback": [
+      "turn"
+     ],
+     "desc": "поворачивается целиком — «серьёзно», руки за спиной"
+    },
+    "damian.hammer_six": {
+     "clip": "work",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "шесть ударов — пауза (общая поза work_hammer)",
+     "loop": true
+    },
+    "damian.bellows": {
+     "clip": "bellows",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "мехи",
+     "loop": true
+    },
+    "damian.quench": {
+     "clip": "quench",
+     "frames": 6,
+     "fallback": [
+      "work"
+     ],
+     "desc": "закалка, пар"
+    },
+    "damian.give_gift": {
+     "clip": "give_gift",
+     "frames": 4,
+     "fallback": [
+      "give"
+     ],
+     "desc": "кладёт вещицу человеку в ладонь"
+    },
+    "damian.catch": {
+     "clip": "catch",
+     "frames": 4,
+     "fallback": [
+      "give"
+     ],
+     "desc": "ловит, не глядя"
+    },
+    "damian.stand_fire": {
+     "clip": "stand_fire",
+     "frames": 4,
+     "fallback": [
+      "work"
+     ],
+     "desc": "у огня, не щурится 🔒",
+     "loop": true
+    }
+   }
+  }
+ },
+ "note": "Стандарт — docs/art/CHARACTER_GESTURES.md. Новый жест: запись здесь + строка клипа в листе жителя. Нет клипа — запасной жест, потом стойка; пробел попадает в реестр."
+}

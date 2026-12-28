@@ -9,6 +9,7 @@ import type {
   Transition,
 } from '../data/types';
 import type { MemorySystem } from './MemorySystem';
+import type { ActOptions } from './SceneDirection';
 import { PLAYER_ID, type RelationshipSystem } from './RelationshipSystem';
 import type { ReputationSystem } from './ReputationSystem';
 
@@ -80,6 +81,11 @@ export interface ScriptPresenter {
   sfx(asset: string): Promise<void> | void;
   wait(ms: number): Promise<void>;
   fade(to: 'black' | 'clear' | 'white', duration: number): Promise<void> | void;
+  // Режиссура (необязательно: презентер без мира их пропускает).
+  act?(character: string, opts: ActOptions): Promise<void>;
+  look?(character: string, at: string | undefined, facing: string | undefined): void;
+  pose?(character: string, pose: string): Promise<void> | void;
+  prop?(id: string, state: string | null): void;
 }
 
 export interface ScriptResult {
@@ -241,6 +247,29 @@ export class ScriptRunner {
         return;
       case 'end':
         return 'end';
+      case 'act': {
+        if (!p.act) return;
+        const opts: ActOptions = { gesture: step.gesture, facing: step.facing, target: step.target, item: step.item, loop: step.loop, then: step.then };
+        const run = async () => {
+          if (step.delay) await p.wait(step.delay);
+          await p.act!(step.character, opts);
+        };
+        if (step.wait) await run();
+        else void run();
+        return;
+      }
+      case 'look':
+        p.look?.(step.character, step.at, step.facing);
+        return;
+      case 'pose':
+        await p.pose?.(step.character, step.pose);
+        return;
+      case 'prop':
+        p.prop?.(step.id, step.state);
+        return;
+      case 'parallel':
+        await Promise.all(step.steps.map((sub) => this.execute(sub, ip, script, p, ctx, result)));
+        return;
     }
   }
 }
@@ -367,6 +396,10 @@ export function validateScript(s: ScriptDefinition): void {
     if (step.op === 'if') {
       check(step.goto, `шаг ${i}`);
       check(step.else, `шаг ${i}`);
+    }
+    if (step.op === 'parallel') {
+      const bad = step.steps.find((x) => ['goto', 'if', 'choice', 'label', 'end', 'parallel'].includes(x.op));
+      if (bad) throw new Error(`Сценарий ${s.id}: в parallel на шаге ${i} нельзя ${bad.op}`);
     }
     if (step.op === 'choice') {
       if (!step.options.length) throw new Error(`Сценарий ${s.id}: пустой выбор на шаге ${i}`);

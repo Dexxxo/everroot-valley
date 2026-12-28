@@ -108,11 +108,15 @@ export class AnimationController {
   }
 
   /** Текущий кадр в листе. */
-  get frame(): { column: number; row: number } {
+  get frame(): { column: number; row: number; mirror?: boolean } {
     const clip = this.clip;
     if (!clip) return { column: 0, row: 0 };
-    const row = clip.rows[this.direction] ?? clip.rows.all ?? clip.rows.down ?? 0;
-    return { column: clip.frames[this.lastFrameIndex], row };
+    const rows = clip.rows as Record<string, number | undefined>;
+    // Раскладка животных (quadruped_32x24): «вбок» = вправо; влево — та же строка зеркалом.
+    const own = rows[this.direction];
+    const side = this.direction === 'left' || this.direction === 'right' ? rows.side : undefined;
+    const row = own ?? side ?? rows.all ?? rows.down ?? 0;
+    return { column: clip.frames[this.lastFrameIndex], row, mirror: own === undefined && side !== undefined && this.direction === 'left' };
   }
 
   private advance(deltaPhase: number): void {

@@ -1,7 +1,7 @@
 /**
  * Окна этапа 03: ящик продажи, лавка, утренний отчёт о продажах, письма.
- * Пергаментные панели в общем стиле интерфейса; если ChatGPT пришлёт фоны
- * ui.panel.trade / ui.panel.shipping_report — они подставятся автоматически.
+ * Окна собираются из общих частей интерфейса (пергамент, рамка, кнопки — 9-slice в CSS).
+ * Отдельных картинок окон нет и не будет (решение автора 28.12, MODULAR_ART_MASTER_PLAN.md §19).
  */
 import type { Game } from '../Game';
 import type { ShippingRecord, ShopFail } from '../systems/EconomySystem';
@@ -15,12 +15,6 @@ import { ItemTransfer } from './ItemGrid';
 
 const QUALITY = ['', 'хорошее', 'отличное', 'исключительное'];
 
-function artBackground(game: Game, el: HTMLElement, assetId: string): void {
-  if (game.assets.isFinal(assetId)) {
-    el.classList.add('has-art');
-    el.style.backgroundImage = `url(${game.assets.url(assetId)})`;
-  }
-}
 
 /** Ящик продажи: положить или забрать до конца дня, предварительная выручка. */
 export function openShipping(game: Game, onClose: () => void, onChanged: () => void): () => void {
@@ -215,7 +209,6 @@ export function openShop(game: Game, shopId: string, keeperPresent: () => boolea
         gold,
         h('div', { class: 'actions' }, h('button', { class: 'btn small', type: 'button', text: 'Уйти', onclick: close })),
       );
-      artBackground(game, panel, 'ui.panel.trade');
       return panel;
     },
     onClose,
@@ -249,7 +242,6 @@ export function showShippingReport(game: Game, record: ShippingRecord): Promise<
           h('div', { class: 'report-total' }, h('span', { text: 'Итого' }), h('b', { text: `${record.total} мон.` })),
           h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', text: 'Отлично', onclick: close })),
         );
-        artBackground(game, panel, 'ui.panel.shipping_report');
         return panel;
       },
       resolve,
