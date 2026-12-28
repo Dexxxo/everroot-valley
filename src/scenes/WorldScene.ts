@@ -260,15 +260,17 @@ export class WorldScene implements Scene {
     this.placePlayer();
     this.camera.centerOn(this.player.motor.x, this.player.motor.y);
     this.sys.evaluateUnlocks();
-    // Новая игра: утренняя записка Ольдена уже в ящике (пролог обещал «оставлю записку»).
-    if (this.options.autosaveOnEnter) {
-      this.sys.deliverMail();
-      this.refreshMailbox();
-    }
     this.hud.update(this.lighting.phaseAt(s.clock.displayMinute));
     this.hud.refreshQuests();
 
     if (this.options.autosaveOnEnter) await this.save(AUTOSAVE_SLOT, false);
+    // 0.7.7: первый вечер играется — у ворот короткая мысль, дальше герой сам.
+    if (this.isEve() && !s.world.getFlag('prologue.eve.arrived')) setTimeout(() => void this.runDialogue('dialogue.eve.arrive'), 400);
+  }
+
+  /** Первый вечер после пролога (до первого сна). */
+  private isEve(): boolean {
+    return !!this.session.world.getFlag('prologue.eve');
   }
 
   exit(): void {
@@ -848,6 +850,10 @@ export class WorldScene implements Scene {
       this.player.state.finish();
       this.modal = 'none';
     }
+    if (mapId === HOME_MAP && this.isEve() && !s.world.getFlag('prologue.eve.house_seen')) {
+      s.world.setFlag('prologue.eve.house_minute', s.clock.displayMinute);
+      await this.runDialogue('dialogue.eve.house');
+    }
   }
 
   /**
@@ -1065,9 +1071,28 @@ export class WorldScene implements Scene {
     sys.magic.tick(10);
     if (minute % 60 === 0) sys.evaluateUnlocks();
     void this.townTick(minute);
+    this.firstDaysTick(minute);
     this.hud.update(this.lighting.phaseAt(this.session.clock.displayMinute));
     // Цель «Сейчас» зависит от времени (вечер → сон) и состояния грядок — обновлять по часам.
     this.hud.refreshQuests();
+  }
+
+  /** 0.7.7: первый вечер (корзина Сандры) и первое утро (записка Ольдена, если герой не вышел к 8:30). */
+  private firstDaysTick(minute: number): void {
+    const w = this.session.world;
+    if (this.isEve()) {
+      const at = Number(w.getFlag('prologue.eve.house_minute') ?? 0);
+      const nearHome = this.map.id === HOME_MAP || this.map.id === 'map.farm';
+      if (at && nearHome && !w.getFlag('sandra.basket_arrived') && minute >= at + 20 && this.modal === 'none') {
+        void this.runDialogue(this.map.id === HOME_MAP ? 'dialogue.eve.knock' : 'dialogue.eve.basket_outside');
+      }
+      return;
+    }
+    if (w.getFlag('prologue.morning') && !w.getFlag('olden.d1.met') && !w.getFlag('olden.d1.note') && minute >= 8 * 60 + 30) {
+      w.setFlag('olden.d1.note', true);
+      this.sys.deliverMail();
+      this.refreshMailbox();
+    }
   }
 
   /** Встречи жителей (этап 06.3): не останавливают время; герой видит их, если рядом. */
@@ -1312,6 +1337,10 @@ export class WorldScene implements Scene {
       }
     }
     if (def.transition) {
+      if (def.transition.map === HOME_MAP && this.isEve() && !this.session.world.getFlag('prologue.key_found')) {
+        await this.runDialogue('dialogue.eve.locked');
+        return;
+      }
       await this.transition(def.transition.map, def.transition.spawn);
       return;
     }
@@ -1779,7 +1808,7 @@ export class WorldScene implements Scene {
   // ---------- Диалоги ----------
 
   /** Диалог поверх мира: время стоит, персонаж в состоянии dialogue. */
-  async runDialogue(scriptId: string): Promise<void> {
+  async runDialogue(scriptId: string, mode: 'dialogue' | 'cutscene' = 'dialogue'): Promise<void> {
     if ((this.modal !== 'none' && this.modal !== 'transition') || this.runner.isRunning) return;
     const s = this.session;
     const prevModal = this.modal;
@@ -1800,7 +1829,7 @@ export class WorldScene implements Scene {
           this.hud.renderToolbar();
         }
       });
-      await this.runner.run(scriptId, new VNPresenter(this.game, 'dialogue', ctx.vars), ctx);
+      await this.runner.run(scriptId, new VNPresenter(this.game, mode, ctx.vars), ctx);
     } catch (err) {
       console.error(`[World] ошибка диалога ${scriptId}`, err);
     } finally {
@@ -1884,6 +1913,7 @@ export class WorldScene implements Scene {
 
   /** Завершение дня: сон или 02:00. Календарь продвигается ровно один раз. */
   async endDay(reason: 'sleep' | 'exhausted'): Promise<void> {
+    if (this.isEve()) return this.endEve();
     if (this.dayEnding) return;
     this.dayEnding = true;
     const s = this.session;
@@ -1937,6 +1967,58 @@ export class WorldScene implements Scene {
       this.camera.centerOn(this.player.motor.x, this.player.motor.y);
       await this.game.fade('clear', 700);
       await this.morningNotes(this.lastReport);
+    } finally {
+      s.clock.resume('transition');
+      this.player.state.finish();
+      this.modal = 'none';
+      this.dayEnding = false;
+    }
+  }
+
+  /**
+   * Первый вечер кончается сном, но день не сменяется: сцена очага, потом утро того же
+   * первого дня (06:00). Так все события первой недели, привязанные к дням, остаются на местах.
+   */
+  private async endEve(): Promise<void> {
+    if (this.dayEnding) return;
+    this.dayEnding = true;
+    const s = this.session;
+    const w = s.world;
+    try {
+      while (this.modal !== 'none') await sleep(50);
+      if (!w.getFlag('sandra.basket_arrived')) w.setFlag('sandra.basket_arrived', true);
+      await this.runDialogue('cutscene.first_night', 'cutscene');
+      this.modal = 'transition';
+      s.clock.pause('transition');
+      this.player.state.force('transition');
+      this.cancelAuto();
+      await this.game.fade('black', 200);
+      w.setFlag('prologue.eve', false);
+      w.setFlag('prologue.morning', true);
+      s.clock.startNewDay();
+      this.sys.stats.fill('energy');
+      this.sys.npcs.startDay(s.clock.displayMinute);
+      this.sys.social.planTown();
+      this.player.clearPose();
+      if (this.map.id !== HOME_MAP) {
+        this.unloadMap();
+        s.mapId = HOME_MAP;
+        await this.loadMap(HOME_MAP);
+      }
+      s.pendingSpawn = 'bed';
+      this.placePlayer();
+      if (!this.bedWakePoint()) {
+        s.pendingSpawn = 'spawn.entry';
+        this.placePlayer();
+      }
+      this.npcs.clear();
+      this.npcs.sync(this.map.id, this.collisions);
+      this.refreshMailbox();
+      this.hud.update(this.lighting.phaseAt(s.clock.displayMinute));
+      this.hud.refreshQuests();
+      await this.save(AUTOSAVE_SLOT, false);
+      this.camera.centerOn(this.player.motor.x, this.player.motor.y);
+      await this.game.fade('clear', 700);
     } finally {
       s.clock.resume('transition');
       this.player.state.finish();

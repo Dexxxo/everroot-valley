@@ -38,6 +38,14 @@ export interface GoalWorld<Q extends QuestLike = QuestLike> {
 }
 
 export function currentGoal<Q extends QuestLike>(w: GoalWorld<Q>): string | null {
+  // 0.7.7: первый вечер после пролога.
+  if (w.flag('prologue.eve')) {
+    if (!w.flag('prologue.key_found')) return 'найди ключ под серым камнем у крыльца';
+    if (!w.flag('prologue.eve.house_seen')) return 'открой дом';
+    if (w.flag('sandra.basket_arrived') && !w.flag('sandra.basket_given')) return 'на крыльце корзина — забери её';
+    return 'осмотрись в доме и ложись спать';
+  }
+  if (w.flag('sandra.basket_arrived') && !w.flag('sandra.basket_given')) return 'на крыльце корзина Сандры — забери её';
   if (w.flag('supply.crate.pending')) return 'открой ящик с припасами у двери дома';
   if (!w.flag('house.entered')) return 'загляни в свой дом';
   const byId = new Map(w.active.map((q) => [q.id, q]));

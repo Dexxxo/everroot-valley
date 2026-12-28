@@ -2479,40 +2479,119 @@
      "text": "Он отдал мне фонарь и ушёл в темноту. Странный староста. Сухой, как его письмо. И как последняя строка в его письме — тоже."
     },
     {
-     "op": "fade",
-     "to": "black",
-     "duration": 900
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Ключ под серым камнем у крыльца. С белой полосой. Его не спутать."
     },
     {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "prologue.eve",
+       "value": true
+      },
+      {
+       "set": "intro.completed",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "unlockGallery"
+    },
+    {
+     "op": "music",
+     "asset": null,
+     "fade": 1500
+    },
+    {
+     "op": "fade",
+     "to": "black",
+     "duration": 1200
+    },
+    {
+     "op": "end"
+    }
+   ]
+  },
+  {
+   "id": "dialogue.eve.arrive",
+   "mode": "dialogue",
+   "steps": [
+    {
      "op": "narrate",
-     "text": "Камень с белой полосой и правда не спутать. Под ним — ключ, завёрнутый в промасленную тряпку, чтобы не ржавел."
+     "text": "Колёса затихли. У ворот пахнет ручьём и мокрой травой. Фонарь Ольдена тёплый, ручка ещё помнит его ладонь."
     },
     {
      "op": "say",
      "character": "hero.thought",
-     "text": "Кто-то очень аккуратный положил его сюда."
+     "text": "Дом там, за полем. Серая крыша. Ключ под камнем у крыльца."
     },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "prologue.eve.arrived",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dialogue.eve.key",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "narrate",
+     "text": "Камень с белой полосой и правда не спутать. Ты сдвигаешь его носком ботинка. Под ним — ключ, завёрнутый в промасленную тряпку, чтобы не ржавел."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Кто-то очень аккуратный положил его сюда. И завернул. И, кажется, не один раз перезаворачивал."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "prologue.key_found",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dialogue.eve.locked",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "narrate",
+     "text": "Дверь заперта. Замок старый, но смазанный."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Ключ. Под серым камнем у крыльца. Ольден же сказал — пункт первый."
+    }
+   ]
+  },
+  {
+   "id": "dialogue.eve.house",
+   "mode": "dialogue",
+   "steps": [
     {
      "op": "sfx",
      "asset": "sfx.door"
     },
     {
-     "op": "background",
-     "asset": "cutscene.morning.bg.bedroom",
-     "transition": "cut"
-    },
-    {
-     "op": "fade",
-     "to": "clear",
-     "duration": 900
+     "op": "narrate",
+     "text": "Дом меньше, чем казался снаружи. Пусто и чисто. Кровать у стены застелена простынёй — сухой, без пыли. На подушке засушенная веточка лаванды. Она ещё пахнет."
     },
     {
      "op": "narrate",
-     "text": "Дом был меньше, чем казался снаружи. Мебель стояла под простынями. Кто-то накрыл её — давно, но аккуратно, с подоткнутыми углами. Простыни сухие. Их меняли."
-    },
-    {
-     "op": "narrate",
-     "text": "За столом — два стула. У одного сиденье протёрто, у другого — как новое. На кровати лоскутное одеяло, на подушке — засушенная веточка лаванды. Лаванда ещё пахнет."
+     "text": "У другой стены сложена мебель и укрыта простынями с подоткнутыми углами: стол, два стула, сундук, лампа. Всё ждёт, когда хозяин решит, что куда."
     },
     {
      "op": "say",
@@ -2520,8 +2599,51 @@
      "text": "Кто меняет простыни в пустом доме?"
     },
     {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "prologue.eve.house_seen",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dialogue.eve.pile",
+   "mode": "dialogue",
+   "steps": [
+    {
      "op": "narrate",
-     "text": "На стене над столом — светлый прямоугольник на обоях и гвоздь. Здесь что-то висело. Небольшое. Размером… с фотографию."
+     "text": "Ты приподнимаешь угол простыни. Два стула: у одного сиденье протёрто до светлого дерева, у другого — как новое. Будто на втором никто никогда не сидел."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Расставлю завтра. Сегодня я даже не знаю, где у меня окно на восток."
+    },
+    {
+     "op": "narrate",
+     "text": "Мебель из сумки ставится в режиме строительства — кнопка «Стройка» или клавиша B."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "prologue.eve.pile_seen",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dialogue.eve.wall",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "narrate",
+     "text": "На стене светлый прямоугольник на обоях и гвоздь. Здесь что-то висело. Небольшое. Размером… с фотографию."
     },
     {
      "op": "choice",
@@ -2534,17 +2656,17 @@
          "value": true
         }
        ],
-       "goto": "photo_hang"
+       "goto": "hang"
       },
       {
        "text": "Не сейчас",
-       "goto": "photo_keep"
+       "goto": "keep"
       }
      ]
     },
     {
      "op": "label",
-     "name": "photo_hang"
+     "name": "hang"
     },
     {
      "op": "say",
@@ -2553,11 +2675,11 @@
     },
     {
      "op": "goto",
-     "label": "basket"
+     "label": "end"
     },
     {
      "op": "label",
-     "name": "photo_keep"
+     "name": "keep"
     },
     {
      "op": "say",
@@ -2566,19 +2688,91 @@
     },
     {
      "op": "label",
-     "name": "basket"
+     "name": "end"
     },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "prologue.eve.wall_seen",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dialogue.eve.knock",
+   "mode": "dialogue",
+   "steps": [
     {
      "op": "sfx",
-     "asset": "sfx.door"
+     "asset": "sfx.knock"
     },
     {
      "op": "narrate",
-     "text": "Короткий стук в дверь, два раза. На крыльце никого. Только топот по дороге к городу и голос издалека: «Не провожай! Ешь, пока горячий!»"
+     "text": "Короткий стук в дверь, два раза."
     },
     {
      "op": "narrate",
-     "text": "На ступеньке — корзина под полотенцем в клетку. Пирог, ещё тёплый. Бутылка молока, кусок сыра, свёрток соли, три свечи и записка."
+     "text": "Пока ты открываешь, на крыльце уже никого. Только топот по дороге к городу и голос издалека: «Не провожай! Ешь, пока горячий!»"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "На ступеньке корзина. Под полотенцем в клетку."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "sandra.basket_arrived",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dialogue.eve.basket_outside",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "narrate",
+     "text": "По дороге к городу быстро уходит женщина в фартуке. Оборачивается, машет полотенцем и почти бежит дальше."
+    },
+    {
+     "op": "say",
+     "character": "voice.cafe",
+     "text": "Это тебе! На крыльце! Не провожай! Ешь, пока горячий!"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "На ступеньке крыльца корзина. Когда она успела?"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "sandra.basket_arrived",
+       "value": true
+      },
+      {
+       "set": "sandra.basket_seen_running",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dialogue.eve.basket",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "narrate",
+     "text": "В корзине — пирог, ещё тёплый. Бутылка молока, кусок сыра, свёрток соли, три свечи и записка."
     },
     {
      "op": "say",
@@ -2596,12 +2790,12 @@
       "var": "player.favoriteActivity",
       "equals": "cooking"
      },
-     "goto": "basket_cook",
-     "else": "basket_end"
+     "goto": "cook",
+     "else": "after"
     },
     {
      "op": "label",
-     "name": "basket_cook"
+     "name": "cook"
     },
     {
      "op": "say",
@@ -2610,12 +2804,41 @@
     },
     {
      "op": "label",
-     "name": "basket_end"
+     "name": "after"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "prologue.eve"
+     },
+     "goto": "eve_thought",
+     "else": "morning_thought"
+    },
+    {
+     "op": "label",
+     "name": "eve_thought"
     },
     {
      "op": "say",
      "character": "hero.thought",
      "text": "Она прибежала в темноте через весь город, поставила корзину и убежала. Чтобы я не {g:успел|успела} сказать спасибо. Здесь все так делают? «Не благодарить», «не провожай»…"
+    },
+    {
+     "op": "goto",
+     "label": "give"
+    },
+    {
+     "op": "label",
+     "name": "morning_thought"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Пирог за ночь остыл, но пахнет так, будто его только что вынули. Сандра. Кофейня, синяя вывеска."
+    },
+    {
+     "op": "label",
+     "name": "give"
     },
     {
      "op": "effects",
@@ -2651,17 +2874,41 @@
       {
        "set": "letter.sandra_basket.read",
        "value": true
+      },
+      {
+       "memory": {
+        "owner": "npc.sandra",
+        "type": "gift_given",
+        "summary": "Принесла {player.name} корзину в первый вечер. {g:Он|Она} не {g:успел|успела} сказать спасибо — так и надо.",
+        "importance": 0.5,
+        "valence": 0.6,
+        "tags": [
+         "intro",
+         "basket"
+        ]
+       }
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "cutscene.first_night",
+   "mode": "cutscene",
+   "steps": [
+    {
+     "op": "fade",
+     "to": "black",
+     "duration": 0
+    },
+    {
+     "op": "background",
+     "asset": "cutscene.morning.bg.bedroom",
+     "transition": "cut"
     },
     {
      "op": "narrate",
      "text": "Ты ложишься. В доме тихо. Тикают часы деда. Где-то далеко — лютня, потом и она стихает."
-    },
-    {
-     "op": "fade",
-     "to": "black",
-     "duration": 1400
     },
     {
      "op": "wait",
@@ -2786,64 +3033,48 @@
      "text": "А на подоконнике лежал камень с прожилкой. Ты не помнишь, чтобы его {g:клал|клала}. Наверное, был там всегда."
     },
     {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "hero.stone_on_sill",
+       "value": true
+      }
+     ]
+    },
+    {
      "op": "label",
      "name": "m_end"
     },
     {
      "op": "if",
      "condition": {
-      "flag": "intro.asked_tomorrow"
+      "flag": "sandra.basket_given"
      },
-     "goto": "m_note",
-     "else": "m_after"
+     "goto": "m_olden",
+     "else": "m_basket"
     },
     {
      "op": "label",
-     "name": "m_note"
+     "name": "m_basket"
     },
     {
      "op": "say",
      "character": "hero.thought",
-     "text": "Рано. Ольден сказал, что утром заглянет. Или оставит записку. Он, наверное, оставляет записки ровно."
-    },
-    {
-     "op": "goto",
-     "label": "m_fin"
+     "text": "Корзина. Она так и стоит на крыльце. Надо забрать, пока не забрали птицы."
     },
     {
      "op": "label",
-     "name": "m_after"
+     "name": "m_olden"
     },
     {
      "op": "say",
      "character": "hero.thought",
-     "text": "Флажок на почтовом ящике поднят. Кто-то уже был у ворот. Рано же."
-    },
-    {
-     "op": "label",
-     "name": "m_fin"
-    },
-    {
-     "op": "unlockGallery"
-    },
-    {
-     "op": "effects",
-     "effects": [
-      {
-       "set": "intro.completed",
-       "value": true
-      }
-     ]
-    },
-    {
-     "op": "music",
-     "asset": null,
-     "fade": 1500
+     "text": "Ольден сказал — пункты. Наверное, он придёт к воротам ровно в восемь. Он похож на человека, который приходит ровно."
     },
     {
      "op": "fade",
      "to": "black",
-     "duration": 1200
+     "duration": 900
     },
     {
      "op": "end"

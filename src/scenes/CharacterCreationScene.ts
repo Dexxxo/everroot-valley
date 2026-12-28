@@ -180,6 +180,11 @@ export class CharacterCreationScene implements Scene {
     const intro = this.game.content.index.newGame.introScript;
     await this.game.setScene(
       new CutsceneScene(this.game, intro, async () => {
+        // 0.7.7: после пролога — вечер у ворот фермы (19:30), а не утро.
+        if (session.world.getFlag('prologue.eve')) {
+          session.clock.setMinute(19 * 60 + 30);
+          session.pendingSpawn = 'spawn.from_settlement';
+        }
         await this.game.setScene(new WorldScene(this.game, { autosaveOnEnter: true }), { fade: false });
       }),
     );

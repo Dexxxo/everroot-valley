@@ -71,7 +71,7 @@ describe('Движок сюжетных сцен', () => {
     expect(interpolate('{g:пришёл|пришла} {unknown}', { player: { gender: 'm' } })).toBe('пришёл {unknown}');
   });
 
-  it('пролог: рыбак, путь «заново», фото и часы, книга, фонарь, корзина, очаг', async () => {
+  it('пролог: рыбак, путь «заново», фото и часы, книга, фонарь; дальше — вечер на ферме', async () => {
     const c = ctx(playerVars('fishing', 'f'));
     const { p, log } = fakePresenter((texts) => {
       const i = texts.findIndex((t) => t.startsWith('Мне нужно было начать всё заново'));
@@ -83,7 +83,7 @@ describe('Движок сюжетных сцен', () => {
     expect(c.world.getFlag('intro.motivation')).toBe('fresh_start');
     expect(c.world.getFlag('farm.registered')).toBe(true);
     expect(c.world.getFlag('intro.completed')).toBe(true);
-    expect(c.world.getFlag('hearth.lit_by_itself')).toBe(true);
+    expect(c.world.getFlag('prologue.eve')).toBe(true);
     expect(c.world.getFlag('sandra.saw_arrival')).toBe(true);
     expect(c.world.galleryEntries).toContain('cutscene.intro');
     expect(log).toContain('cg:cutscene.intro.cg.arrival.female');
@@ -92,7 +92,7 @@ describe('Движок сюжетных сцен', () => {
     expect(log.some((l) => l.includes('«Тихий Ручей». Звучит'))).toBe(true);
     // Голос героини: формы женского рода.
     expect(log.some((l) => l.includes('Проснулась?'))).toBe(true);
-    expect(c.given).toMatchObject({ 'item.olden_lantern': 1, 'item.food_sandra_pie': 1, 'item.decor.candle': 3 });
+    expect(c.given).toEqual({ 'item.olden_lantern': 1 });
     // Все три вопроса вознице и все вещи в сумке — петли выбора заканчиваются.
     expect(['intro.asked.olden', 'intro.asked.valley', 'intro.asked.elma', 'item.photo.seen', 'item.watch.seen', 'item.letter.seen'].every((f) => c.world.getFlag(f))).toBe(true);
     // Старосте задают ровно два вопроса из пяти.
@@ -103,7 +103,30 @@ describe('Движок сюжетных сцен', () => {
     expect(log.filter((l) => l.startsWith('npc.village_head:')).some((l) => l.includes('!'))).toBe(false);
   });
 
-  it('пролог: шутка о рыбаке только у рыбака; путь «земля» записан в память Ольдена; записка Сандры повару', async () => {
+  it('первый вечер: ключ, корзина Сандры (с припиской повару), ночь у очага и утро по пути', async () => {
+    const c = ctx(playerVars('cooking', 'm'));
+    c.world.setFlag('prologue.eve', true);
+    c.world.setFlag('path.main', 'craft');
+    const runner = new ScriptRunner(library);
+    const run = async (id: string) => {
+      const f = fakePresenter(() => 0);
+      await runner.run(id, f.p, c);
+      return f.log;
+    };
+    await run('dialogue.eve.key');
+    expect(c.world.getFlag('prologue.key_found')).toBe(true);
+    await run('dialogue.eve.knock');
+    expect(c.world.getFlag('sandra.basket_arrived')).toBe(true);
+    const basket = await run('dialogue.eve.basket');
+    expect(basket.some((l) => l.includes('Слышала, ты готовишь'))).toBe(true);
+    expect(c.given).toMatchObject({ 'item.food_sandra_pie': 1, 'item.food_goat_milk': 1, 'item.food_goat_cheese': 1, 'item.decor.candle': 3 });
+    const night = await run('cutscene.first_night');
+    expect(c.world.getFlag('hearth.lit_by_itself')).toBe(true);
+    expect(night.some((l) => l.includes('камень с прожилкой'))).toBe(true);
+    expect(night.some((l) => l.includes('Корзина. Она так и стоит'))).toBe(false);
+  });
+
+  it('пролог: шутка о рыбаке только у рыбака; путь «земля» записан в память Ольдена', async () => {
     const c = ctx(playerVars('cooking', 'm'));
     let paths: string[] = [];
     const { p, log } = fakePresenter((texts) => {
@@ -116,7 +139,6 @@ describe('Движок сюжетных сцен', () => {
     expect(c.world.getFlag('intro.motivation')).toBe('dream');
     expect(log.some((l) => l.includes('Обидится'))).toBe(false);
     expect(log.some((l) => l.includes('Я шучу, когда уважаю'))).toBe(true);
-    expect(log.some((l) => l.includes('Слышала, ты готовишь'))).toBe(true);
     const mem = c.memory.recall('npc.village_head', 1);
     expect(mem[0].summary).toBe('Алина приехал ради своей земли. Сказал — вскопает сам.');
   });
