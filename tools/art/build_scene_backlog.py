@@ -68,6 +68,17 @@ def main():
     npcs = {n['id']: n for n in D('npcs.json')['npcs']}
     gest = D('gestures.json')
     layouts = {l['id']: l for l in D('assets.json')['layouts']}
+    rigs = {r['character']: r for r in (D(x) for x in D('content.json').get('stage9', {}).get('portraits', []))}
+
+    def modular_has(ch, pose, emo):
+        r = rigs.get(ch)
+        if not r:
+            return False
+        pid = (r.get('poseAliases') or {}).get(pose, pose)
+        if pid not in r['poses']:
+            return False
+        frames = set().union(*(a['frames'] for a in r['atlases'].values()))
+        return emo in frames or (r.get('emotionAliases') or {}).get(emo) in frames
 
     def clips(ch):
         n = npcs.get(ch)
@@ -125,7 +136,9 @@ def main():
             emo = key if kind == 'emotion' else 'neutral'
             aid = sets.get(pose, {}).get(emo) or f'npc.{folder}.portrait.{pose}.{emo}'
             demand = want_portrait.get((ch, pose, emo), {'count': 0, 'scenes': set()})
-            st = 'approved' if exists(aid) else 'missing'
+            st = 'approved' if exists(aid) or modular_has(ch, pose, emo) else 'missing'
+            if modular_has(ch, pose, emo):
+                aid = f'{rigs[ch]["id"]}.{pose}.{emo}'
             items.append({
                 'id': aid, 'kind': 'portrait' if kind == 'emotion' else 'portrait_pose', 'character': ch, 'name': name,
                 'action': desc, 'emotion': emo, 'pose': pose,

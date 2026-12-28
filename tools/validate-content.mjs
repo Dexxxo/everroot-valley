@@ -63,6 +63,33 @@ if (menu.particles) needAsset(menu.particles.asset, 'menu.json');
 // Сценарии
 const scriptIds = new Set();
 const castIds = new Set(['player', ...data('cast.json').cast.map((c) => c.id)]);
+
+// 0.7.9: модульные портреты. Полная проверка схемы — tests/portraits.test.ts (PortraitRig.check).
+const pngSize = (rel) => {
+  const b = readFileSync(resolve(root, 'public', rel));
+  return [b.readUInt32BE(16), b.readUInt32BE(20)];
+};
+const rigIds = new Set();
+for (const path of index.stage9?.portraits ?? []) {
+  const rig = data(path);
+  rigIds.add(rig.id);
+  if (rig.schema !== 'everroot.portrait.v1') err(`${path}: схема ${rig.schema}`);
+  if (!castIds.has(rig.character)) err(`${path}: житель ${rig.character} не найден в cast.json`);
+  const used = new Set(Object.values(rig.atlases ?? {}).map((a) => a.asset));
+  for (const p of Object.values(rig.poses ?? {})) for (const l of p.layers) for (const v of Object.values(l.variants ?? {})) if (v.asset) used.add(v.asset);
+  for (const id of used) {
+    const a = manifest.assets.find((x) => x.id === id);
+    if (!a) {
+      err(`${path}: модуль ${id} не найден в assets.json`);
+      continue;
+    }
+    if (existsSync(resolve(root, 'public', a.path))) {
+      const [w, h] = pngSize(a.path);
+      if (w !== a.width || h !== a.height) err(`${id}: файл ${w}×${h}, в манифесте ${a.width}×${a.height} — сборка портрета съедет`);
+    }
+  }
+}
+for (const c of data('cast.json').cast) if (c.modular && !rigIds.has(c.modular)) err(`cast.json: ${c.id} — модульный портрет ${c.modular} не найден`);
 const audio = new Set(data('audio.json').tracks.map((t) => t.id));
 const heroKeys = ['male', 'female'];
 // 0.7.8: режиссура — жесты из gestures.json, участники из cast.json.

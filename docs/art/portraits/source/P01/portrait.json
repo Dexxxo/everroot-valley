@@ -1,0 +1,39 @@
+{
+  "schema": "everroot.portrait.modules.draft.v1",
+  "character": "sandra",
+  "pose": "idle_cafe",
+  "canvas": { "width": 1024, "height": 1536, "origin": "top-left", "anchor": [512, 1536] },
+  "status": "pilot_exact_reconstruction_pending_in_game",
+  "files": {
+    "body": "body_cafe_static.png",
+    "headAndHair": "head_hair_static.png",
+    "expressions": "expressions_atlas.png"
+  },
+  "layers": [
+    { "id": "body_cafe_static", "file": "body_cafe_static.png", "offset": [0, 240], "size": [1024, 1296] },
+    { "id": "head_hair_static", "file": "head_hair_static.png", "offset": [0, 0], "size": [1024, 300] },
+    { "id": "expression", "atlas": "expressions_atlas.png", "offset": [416, 48], "size": [128, 192] }
+  ],
+  "expressionFrames": {
+    "neutral": [2, 2, 128, 192],
+    "happy": [134, 2, 128, 192],
+    "sad": [266, 2, 128, 192],
+    "surprised": [398, 2, 128, 192],
+    "angry": [2, 198, 128, 192],
+    "thoughtful": [134, 198, 128, 192],
+    "embarrassed": [266, 198, 128, 192]
+  },
+  "atlas": { "size": [528, 392], "gutter": 2, "rotateFrames": false, "trimFrames": false },
+  "constraints": {
+    "composeAtNativeResolution": true,
+    "compositionSampling": "nearest",
+    "displaySampling": "linear",
+    "neverMirrorHead": true,
+    "neverTransformIndividualParts": true,
+    "wholePortraitMotionAllowed": true,
+    "poseSpecificSeam": true,
+    "bodyAndOutfitAreOneLayerInThisPilot": true,
+    "headAndHairAreOneLayerInThisPilot": true
+  },
+  "fallback": "npc.sandra.portrait.default.<emotion>"
+}

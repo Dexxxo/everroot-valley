@@ -1,3 +1,4 @@
+import { PortraitRig, type PortraitRigData } from '../systems/PortraitRig';
 import { GestureLibrary, type GestureLibraryData } from '../systems/SceneDirection';
 import type { EventsConfig } from '../systems/EventSystem';
 import type {
@@ -55,6 +56,8 @@ export interface ContentIndex {
   stage7?: Partial<Record<'everwood' | 'hobbies' | 'lightGroups', string>>;
   /** 0.7.8: режиссура сцен. */
   stage8?: Partial<Record<'gestures', string>>;
+  /** 0.7.9: модульные портреты. */
+  stage9?: { portraits?: string[] };
 }
 
 export interface LetterDefinition {
@@ -106,6 +109,8 @@ export class ContentDatabase {
   everwood?: import('../systems/SettlementSystem').EverwoodConfig;
   /** Библиотека жестов (gestures.json). */
   gestures = new GestureLibrary();
+  /** Модульные портреты: id портрета → схема. */
+  readonly portraitRigs = new Map<string, PortraitRig>();
   hobbies: import('../systems/HobbySystem').HobbyDefinition[] = [];
   lightGroups?: import('../systems/LightGroups').LightGroupsConfig;
   events: EventsConfig = { version: 1, festivals: [], encounters: [] };
@@ -188,6 +193,10 @@ export class ContentDatabase {
     if (index.stage7?.lightGroups) this.lightGroups = await this.json<import('../systems/LightGroups').LightGroupsConfig>(index.stage7.lightGroups);
     if (index.stage7?.hobbies) this.hobbies = (await this.json<{ hobbies: import('../systems/HobbySystem').HobbyDefinition[] }>(index.stage7.hobbies)).hobbies;
     if (index.stage8?.gestures) this.gestures = new GestureLibrary(await this.json<GestureLibraryData>(index.stage8.gestures));
+    for (const path of index.stage9?.portraits ?? []) {
+      const rig = new PortraitRig(await this.json<PortraitRigData>(path));
+      this.portraitRigs.set(rig.data.id, rig);
+    }
     const bundles = await Promise.all(index.scripts.map((p) => this.json<ScriptBundle>(p)));
     for (const b of bundles) this.scripts.add(b.scripts);
   }
@@ -200,6 +209,12 @@ export class ContentDatabase {
 
   item(id: string): ItemDefinition | undefined {
     return this.items.find((i) => i.id === id);
+  }
+
+  /** Модульный портрет жителя, если есть. */
+  portraitRig(character: string): PortraitRig | undefined {
+    const id = this.castMember(character)?.modular;
+    return id ? this.portraitRigs.get(id) : undefined;
   }
 
   castMember(id: string): CastMember | undefined {

@@ -1,0 +1,15 @@
+{
+  "head_region_visible_pixel_mismatches": {
+    "neutral": 0,
+    "happy": 0,
+    "sad": 0,
+    "surprised": 0,
+    "angry": 0,
+    "thoughtful": 0,
+    "embarrassed": 0
+  },
+  "source_head": "P01 old approved Sandra",
+  "in_game_tested": false,
+  "status": "candidate_pose_pending_approval",
+  "comparison_scope": "Identical visible RGBA within fixed head/neck region of each previous emotion"
+}

@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "scripts": [
+    {
+      "id": "dialogue.qa.portraits_sandra",
+      "mode": "dialogue",
+      "title": "Проверка модульного портрета Сандры: 7 эмоций × 2 позы и сцена втроём",
+      "steps": [
+        {
+          "op": "show",
+          "character": "npc.sandra",
+          "slot": "center",
+          "emotion": "neutral"
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Стойка · neutral — спокойная."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Стойка · happy — улыбается."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Стойка · sad — грустит."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "surprised"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Стойка · surprised — удивлена."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "angry"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Стойка · angry — злится."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Стойка · thoughtful — задумалась."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "embarrassed"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Стойка · embarrassed — смущена."
+        },
+        {
+          "op": "act",
+          "character": "npc.sandra",
+          "gesture": "sandra.listen_hips",
+          "loop": true
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "neutral"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Рука на бедре · neutral — спокойная."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "happy"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Рука на бедре · happy — улыбается."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "sad"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Рука на бедре · sad — грустит."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "surprised"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Рука на бедре · surprised — удивлена."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "angry"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Рука на бедре · angry — злится."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "thoughtful"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Рука на бедре · thoughtful — задумалась."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "embarrassed"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Рука на бедре · embarrassed — смущена."
+        },
+        {
+          "op": "act",
+          "character": "npc.sandra",
+          "gesture": "talk_big"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Жест руками — портрет вернулся в стойку. Голова и лицо не сдвинулись ни на пиксель.",
+          "emotion": "happy"
+        },
+        {
+          "op": "hide",
+          "character": "npc.sandra"
+        },
+        {
+          "op": "show",
+          "character": "player",
+          "slot": "left",
+          "emotion": "neutral"
+        },
+        {
+          "op": "show",
+          "character": "npc.thomas",
+          "slot": "center",
+          "emotion": "neutral"
+        },
+        {
+          "op": "show",
+          "character": "npc.sandra",
+          "slot": "right",
+          "emotion": "tease"
+        },
+        {
+          "op": "say",
+          "character": "player",
+          "text": "Сандра, Томас говорит, что ваш пирог вчера был пересолен."
+        },
+        {
+          "op": "parallel",
+          "steps": [
+            {
+              "op": "emotion",
+              "character": "npc.sandra",
+              "emotion": "angry"
+            },
+            {
+              "op": "emotion",
+              "character": "npc.thomas",
+              "emotion": "surprised"
+            }
+          ]
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Я такого не говорил."
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Томас! Пересолен?! Солнце, держи его, пока я ищу полотенце!"
+        },
+        {
+          "op": "parallel",
+          "steps": [
+            {
+              "op": "emotion",
+              "character": "npc.thomas",
+              "emotion": "thoughtful"
+            },
+            {
+              "op": "emotion",
+              "character": "player",
+              "emotion": "happy"
+            }
+          ]
+        },
+        {
+          "op": "say",
+          "character": "npc.thomas",
+          "text": "Сказал «солоноват». Это другое слово."
+        },
+        {
+          "op": "emotion",
+          "character": "npc.sandra",
+          "emotion": "verdict"
+        },
+        {
+          "op": "say",
+          "character": "npc.sandra",
+          "text": "Принято. Неделю без пирога. Обоим."
+        },
+        {
+          "op": "end"
+        }
+      ]
+    }
+  ]
+}

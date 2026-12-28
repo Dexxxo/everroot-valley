@@ -6,6 +6,21 @@ import type { Emotion, ScriptDefinition, SlotPosition, Transition } from '../dat
 import { interpolate, type ChoiceView, type ScriptPresenter } from '../systems/CutsceneSystem';
 import type { ActOptions, DialogueStage } from '../systems/SceneDirection';
 import { h, nextFrame, sleep } from './dom';
+import { ModularPortraitView } from './ModularPortrait';
+import type { PortraitRig } from '../systems/PortraitRig';
+
+interface ShownEntry {
+  el: HTMLElement;
+  emotion: Emotion;
+  outfit?: string;
+  /** Модульный портрет (иначе — цельная картинка). */
+  view?: ModularPortraitView;
+  rig?: PortraitRig;
+  /** Поза из сценария (pose / outfit / show). */
+  scriptPose?: string;
+  /** Поза от жеста тела: auto — выбрана сама по характеру, держится до следующей реплики. */
+  gesturePose?: { pose: string; auto: boolean };
+}
 
 interface CastView {
   name: string;
@@ -32,7 +47,7 @@ export class VNPresenter implements ScriptPresenter {
   private textEl!: HTMLElement;
   private advanceEl!: HTMLElement;
   private choicesEl!: HTMLElement;
-  private readonly shown = new Map<string, { el: HTMLImageElement; emotion: Emotion; outfit?: string }>();
+  private readonly shown = new Map<string, ShownEntry>();
   private advance: (() => void) | null = null;
   private skipping = false;
 
@@ -93,9 +108,11 @@ export class VNPresenter implements ScriptPresenter {
   async end(): Promise<void> {
     this.stage?.end();
     window.removeEventListener('keydown', this.onKey, true);
+    for (const e of this.shown.values()) e.view?.destroy();
+    this.shown.clear();
     this.root.remove();
     // Картинки уже сняты с экрана; следующая сцена загрузит их заново (из кеша браузера).
-    this.game.assets.release(this.scoped);
+    this.game.assets.release(this.scoped.filter((id) => !this.game.portraits.inUse(id)));
     this.scoped = [];
   }
 
@@ -129,15 +146,31 @@ export class VNPresenter implements ScriptPresenter {
     const view = this.castView(character);
     let entry = this.shown.get(character);
     if (!entry) {
-      const el = h('img', { class: 'vn-char', alt: view.name, 'data-slot': slot }) as HTMLImageElement;
-      this.cast.append(el);
-      entry = { el, emotion, outfit };
+      const rig = this.modularRig(character);
+      if (rig) {
+        const v = new ModularPortraitView({
+          rig,
+          cache: this.game.portraits,
+          assets: this.game.assets,
+          name: view.name,
+          reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+          onGaps: (gaps) => {
+            for (const g of gaps) this.game.artGaps.note({ kind: g.kind, character, wanted: g.wanted, shown: g.shown, where: this.scriptId });
+          },
+        });
+        entry = { el: v.el, emotion, outfit, view: v, rig, scriptPose: outfit };
+      } else {
+        entry = { el: h('img', { class: 'vn-char', alt: view.name, 'data-slot': slot }), emotion, outfit };
+      }
+      this.cast.append(entry.el);
       this.shown.set(character, entry);
     }
     entry.el.dataset.slot = slot;
     entry.emotion = emotion;
     entry.outfit = outfit ?? entry.outfit;
-    this.applyPortrait(character, entry);
+    if (outfit && entry.view) entry.scriptPose = outfit;
+    if (entry.view) await this.applyModular(entry, 0);
+    else this.applyPortrait(character, entry);
     await nextFrame();
     entry.el.classList.add('on');
     await sleep(this.ms(380));
@@ -149,14 +182,56 @@ export class VNPresenter implements ScriptPresenter {
     entry.el.classList.remove('on');
     this.shown.delete(character);
     await sleep(this.ms(380));
-    entry.el.remove();
+    if (entry.view) entry.view.destroy();
+    else entry.el.remove();
   }
 
   emotion(character: string, emotion: Emotion): void {
     const entry = this.shown.get(character);
     if (!entry) return;
     entry.emotion = emotion;
-    this.applyPortrait(character, entry);
+    if (entry.view) void this.applyModular(entry);
+    else this.applyPortrait(character, entry);
+  }
+
+  /** Житель с модульным портретом, у которого модули позы по умолчанию на месте. */
+  private modularRig(character: string): PortraitRig | undefined {
+    const rig = this.game.content.portraitRig(character);
+    if (!rig) return undefined;
+    const { assets } = this.game;
+    const ok = rig.assetsOf(rig.data.defaults.pose).every((id) => assets.has(id) && assets.status(id) !== 'placeholder');
+    return ok ? rig : undefined;
+  }
+
+  /**
+   * Поза модульного портрета: поза от жеста (если она той же семьи, что поза сценария:
+   * стоя / сидя) → поза сценария → по умолчанию. Имя из сценария может быть и нарядом.
+   */
+  private applyModular(entry: ShownEntry, transitionMs = 220): Promise<void> {
+    const rig = entry.rig!;
+    const patch: { pose?: string; outfit?: string; emotion: string } = { emotion: entry.emotion };
+    const sp = entry.scriptPose;
+    let base = rig.data.defaults.pose;
+    if (sp && rig.poseId(sp)) base = rig.poseId(sp)!;
+    else if (sp && rig.data.outfits?.[sp]) patch.outfit = sp;
+    else if (sp) base = sp; // неизвестная поза: rig.resolve покажет допустимую и запишет пробел
+    const g = entry.gesturePose?.pose;
+    patch.pose = g && rig.poseId(base) && rig.family(g) === rig.family(rig.poseId(base)!) ? g : base;
+    return entry.view!.set(patch, this.skipping ? 0 : transitionMs);
+  }
+
+  /** Жест тела меняет позу портрета, если у жителя есть такая поза; жест головой — не меняет. */
+  private gestureToPortrait(character: string, gesture: string, auto: boolean): void {
+    const entry = this.shown.get(character);
+    if (!entry?.view || !entry.rig) return;
+    if (auto && entry.gesturePose && !entry.gesturePose.auto) return;
+    const lib = this.game.content.gestures;
+    const norm = lib.normalize(character, gesture);
+    const mapped = entry.rig.gesturePose(norm) ?? entry.rig.gesturePose(gesture);
+    const before = entry.gesturePose?.pose;
+    if (mapped) entry.gesturePose = { pose: mapped, auto };
+    else if (!lib.headOnly(character, norm)) entry.gesturePose = undefined;
+    if (entry.gesturePose?.pose !== before) void this.applyModular(entry);
   }
 
   /**
@@ -164,7 +239,7 @@ export class VNPresenter implements ScriptPresenter {
    * позе → нейтральный основной. Заглушку вместо портрета не показываем: без файла остаётся
    * только табличка с именем. Каждая замена записывается в реестр пробелов.
    */
-  private applyPortrait(character: string, entry: { el: HTMLImageElement; emotion: Emotion; outfit?: string }): void {
+  private applyPortrait(character: string, entry: ShownEntry): void {
     const view = this.castView(character);
     const tries: [Emotion, string | undefined][] = [
       [entry.emotion, entry.outfit],
@@ -188,15 +263,17 @@ export class VNPresenter implements ScriptPresenter {
         where: this.scriptId,
       });
     }
-    entry.el.classList.toggle('no-portrait', !url);
-    if (url) entry.el.src = url;
-    else entry.el.removeAttribute('src');
+    const img = entry.el as HTMLImageElement;
+    img.classList.toggle('no-portrait', !url);
+    if (url) img.src = url;
+    else img.removeAttribute('src');
   }
 
   // ---------- Режиссура: тело в мире, взгляд, поза портрета, предметы ----------
 
   async act(character: string, opts: ActOptions): Promise<void> {
     this.directed.add(character);
+    this.gestureToPortrait(character, opts.gesture, false);
     await this.stage?.act(character, opts, this.scriptId);
   }
 
@@ -216,6 +293,13 @@ export class VNPresenter implements ScriptPresenter {
     const entry = this.shown.get(character);
     if (!entry) return;
     entry.outfit = outfit;
+    if (entry.view) {
+      entry.scriptPose = outfit;
+      // Поза из сценария важнее позы от жеста.
+      entry.gesturePose = undefined;
+      void this.applyModular(entry);
+      return;
+    }
     this.emotion(character, entry.emotion);
   }
 
@@ -225,8 +309,12 @@ export class VNPresenter implements ScriptPresenter {
     // Мысль героя — в тёмной рамке рассказчика, но курсивом.
     this.box.classList.toggle('narration', speaker === null || style === 'thought');
     for (const s of ['thought', 'letter', 'note', 'voice'] as const) this.box.classList.toggle(`vn-${s}`, style === s);
-    if (speaker && style === undefined && !this.directed.has(speaker)) this.stage?.autoTalk(speaker, text, this.scriptId);
+    if (speaker && style === undefined && !this.directed.has(speaker)) {
+      this.stage?.autoTalk(speaker, text, this.scriptId);
+      this.portraitAutoTalk(speaker, text);
+    }
     this.directed.clear();
+    const talking = speaker ? this.shown.get(speaker)?.view : undefined;
     if (speaker) {
       const view = this.castView(speaker);
       this.nameEl.hidden = style === 'thought';
@@ -243,8 +331,10 @@ export class VNPresenter implements ScriptPresenter {
       let done = false;
       let raf = 0;
       let last = performance.now();
+      talking?.talk(Number.isFinite(cps));
       const finishTyping = () => {
         done = true;
+        talking?.talk(false);
         cancelAnimationFrame(raf);
         this.textEl.textContent = text;
         this.advanceEl.classList.add('on');
@@ -270,6 +360,21 @@ export class VNPresenter implements ScriptPresenter {
       else raf = requestAnimationFrame(tick);
       if (this.skipping) this.advance();
     });
+  }
+
+  /**
+   * Живой обычный разговор у портретов: говорящий — по своему жесту реплики, слушатели —
+   * по своей позе слушания. Те же смысловые id, что у тела в мире (DialogueStage.autoTalk).
+   */
+  private portraitAutoTalk(speaker: string, text: string): void {
+    const lib = this.game.content.gestures;
+    const g = lib.autoTalk(speaker, text);
+    if (g) this.gestureToPortrait(speaker, g, true);
+    for (const [id, e] of this.shown) {
+      if (id === speaker || !e.view) continue;
+      const listen = lib.style(id).listen;
+      if (listen) this.gestureToPortrait(id, listen, true);
+    }
   }
 
   async choice(prompt: string | undefined, options: ChoiceView[]): Promise<number> {
@@ -373,6 +478,10 @@ export class VNPresenter implements ScriptPresenter {
       if (c === 'player' && session) {
         const hero = content.hero(session.profile.hero);
         for (const o of hero.outfits) Object.values(o.portraits).forEach((p) => p && ids.add(p));
+      } else if (this.modularRig(c)) {
+        // Модульный портрет: сжатые модули всех поз (небольшие); распаковываются по мере показа.
+        const rig = this.modularRig(c)!;
+        for (const p of Object.keys(rig.data.poses)) rig.assetsOf(p).forEach((a) => ids.add(a));
       } else {
         const m = content.castMember(c);
         if (m) Object.values(m.portraits).forEach((set) => Object.values(set).forEach((p) => p && ids.add(p)));

@@ -1,0 +1,1608 @@
+{
+ "version": 1,
+ "generated": "2026-12-28",
+ "generator": "tools/art/build_portrait_registry.py",
+ "summary": {
+  "cut_from_static": 35,
+  "face": 79,
+  "pose": 32,
+  "covered": 5,
+  "outfit": 2,
+  "prop": 6,
+  "cg": 5,
+  "acc": 2
+ },
+ "people": [
+  {
+   "character": "npc.village_head",
+   "name": "Ольден",
+   "folder": "village_head",
+   "doc": "docs/game_text/residents/OLDEN.md",
+   "state": "static",
+   "reference": "static",
+   "static_emotions": [
+    "angry",
+    "happy",
+    "neutral",
+    "sad",
+    "surprised",
+    "thoughtful"
+   ],
+   "universal": [
+    {
+     "id": "face.neutral",
+     "what": "лицо neutral",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 23
+    },
+    {
+     "id": "face.happy",
+     "what": "лицо happy",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 10
+    },
+    {
+     "id": "face.sad",
+     "what": "лицо sad",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 6
+    },
+    {
+     "id": "face.surprised",
+     "what": "лицо surprised",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 0
+    },
+    {
+     "id": "face.angry",
+     "what": "лицо angry",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 0
+    },
+    {
+     "id": "face.thoughtful",
+     "what": "лицо thoughtful",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 26
+    },
+    {
+     "id": "face.embarrassed",
+     "what": "лицо embarrassed",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "pose.idle",
+     "what": "стойка (как утверждённый нейтральный портрет)",
+     "type": "pose",
+     "status": "из цельного → модуль"
+    },
+    {
+     "id": "pose.listen (olden.listen_cane)",
+     "what": "поза слушания: обе руки на трости",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P1"
+    },
+    {
+     "id": "face.blink",
+     "what": "закрытые глаза для neutral и happy (остальные эмоции — P3)",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "face.talk",
+     "what": "рот: полуоткрыт / открыт для neutral и happy",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P3"
+    }
+   ],
+   "individual": [
+    {
+     "id": "pose.sig (olden.finger_up)",
+     "what": "фирменный жест: поднимает палец перед анекдотом",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "gaze",
+     "what": "снял очки, долгий взгляд — важный разговор (LINE_A 🎨 8)",
+     "type": "face",
+     "decision": "долгий прямой взгляд без улыбки. ВНИМАНИЕ: в утверждённом портрете очков нет — очки не рисовать, пока автор не решит",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "look_west",
+     "what": "смотрит на западную дорогу — грусть",
+     "type": "face",
+     "decision": "look_away: взгляд в сторону, лёгкая грусть; голова не поворачивается",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "hm",
+     "what": "«хм», уголок рта — его улыбка",
+     "type": "face",
+     "decision": "«хм»: один уголок рта вверх, глаза открыты (не как happy с закрытыми глазами)",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    }
+   ],
+   "body_only_gestures": [
+    "olden.book_close",
+    "olden.cane_knock",
+    "olden.glasses_off",
+    "olden.laugh_cough",
+    "olden.look_west",
+    "olden.point_pen",
+    "olden.ring_bell",
+    "olden.rub_cover",
+    "olden.rub_nose",
+    "olden.write_standing"
+   ]
+  },
+  {
+   "character": "npc.thomas",
+   "name": "Томас",
+   "folder": "thomas",
+   "doc": "docs/game_text/residents/THOMAS.md",
+   "state": "static",
+   "reference": "static",
+   "static_emotions": [
+    "angry",
+    "happy",
+    "neutral",
+    "sad",
+    "surprised",
+    "thoughtful"
+   ],
+   "universal": [
+    {
+     "id": "face.neutral",
+     "what": "лицо neutral",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 12
+    },
+    {
+     "id": "face.happy",
+     "what": "лицо happy",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 18
+    },
+    {
+     "id": "face.sad",
+     "what": "лицо sad",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 0
+    },
+    {
+     "id": "face.surprised",
+     "what": "лицо surprised",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 1
+    },
+    {
+     "id": "face.angry",
+     "what": "лицо angry",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 0
+    },
+    {
+     "id": "face.thoughtful",
+     "what": "лицо thoughtful",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 18
+    },
+    {
+     "id": "face.embarrassed",
+     "what": "лицо embarrassed",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "pose.idle",
+     "what": "стойка (как утверждённый нейтральный портрет)",
+     "type": "pose",
+     "status": "из цельного → модуль"
+    },
+    {
+     "id": "pose.listen (thomas.listen_apron)",
+     "what": "поза слушания: руки на краю фартука",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P1"
+    },
+    {
+     "id": "face.blink",
+     "what": "закрытые глаза для neutral и happy (остальные эмоции — P3)",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "face.talk",
+     "what": "рот: полуоткрыт / открыт для neutral и happy",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P3"
+    }
+   ],
+   "individual": [
+    {
+     "id": "pose.sig (thomas.tap_counter)",
+     "what": "фирменный жест: стучит пальцем по прилавку на цифре",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "smile_corner",
+     "what": "улыбка краешком (редкая)",
+     "type": "alias",
+     "decision": "happy — у Томаса уже сдержанная улыбка",
+     "priority": "—",
+     "status": "закрыто без новой картинки",
+     "uses": 0
+    },
+    {
+     "id": "wipe_hands",
+     "what": "злость: вытирает руки фартуком",
+     "type": "pose",
+     "decision": "вытирает руки фартуком (злость), лицо angry",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "pat_pocket",
+     "what": "смущение: хлопает по карману",
+     "type": "sprite",
+     "decision": "хлопок по карману — жест тела в мире; портрет embarrassed",
+     "priority": "—",
+     "status": "закрыто без новой картинки",
+     "uses": 0
+    },
+    {
+     "id": "look_road",
+     "what": "фирменный «смотрит на дорогу»",
+     "type": "face",
+     "decision": "look_away: взгляд вдаль",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "wet",
+     "what": "мокрый после грозы",
+     "type": "outfit",
+     "decision": "мокрые рубашка и волосы после грозы: тело + голова позы idle",
+     "priority": "P3",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "her_tea",
+     "what": "пьёт её чай",
+     "type": "prop",
+     "decision": "чашка в руке в позе idle (слой спереди руки)",
+     "priority": "P3",
+     "status": "нарисовать",
+     "uses": 0
+    }
+   ],
+   "body_only_gestures": [
+    "thomas.feed_birds",
+    "thomas.flip_sign",
+    "thomas.kneel_write",
+    "thomas.look_road",
+    "thomas.pat_pocket",
+    "thomas.shoulder_laugh",
+    "thomas.sort",
+    "thomas.weigh",
+    "thomas.whistle",
+    "thomas.wipe_hands"
+   ]
+  },
+  {
+   "character": "npc.faris",
+   "name": "Фарис",
+   "folder": "faris",
+   "doc": "docs/game_text/residents/FARIS.md",
+   "state": "static",
+   "reference": "static",
+   "static_emotions": [
+    "angry",
+    "happy",
+    "neutral",
+    "sad",
+    "surprised",
+    "thoughtful"
+   ],
+   "universal": [
+    {
+     "id": "face.neutral",
+     "what": "лицо neutral",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 5
+    },
+    {
+     "id": "face.happy",
+     "what": "лицо happy",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 17
+    },
+    {
+     "id": "face.sad",
+     "what": "лицо sad",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 11
+    },
+    {
+     "id": "face.surprised",
+     "what": "лицо surprised",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 2
+    },
+    {
+     "id": "face.angry",
+     "what": "лицо angry",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 5
+    },
+    {
+     "id": "face.thoughtful",
+     "what": "лицо thoughtful",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 14
+    },
+    {
+     "id": "face.embarrassed",
+     "what": "лицо embarrassed",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "pose.idle",
+     "what": "стойка (как утверждённый нейтральный портрет)",
+     "type": "pose",
+     "status": "из цельного → модуль"
+    },
+    {
+     "id": "pose.listen (faris.listen_rock)",
+     "what": "поза слушания: руки скрещены, качается на пятках",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P1"
+    },
+    {
+     "id": "face.blink",
+     "what": "закрытые глаза для neutral и happy (остальные эмоции — P3)",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "face.talk",
+     "what": "рот: полуоткрыт / открыт для neutral и happy",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P3"
+    }
+   ],
+   "individual": [
+    {
+     "id": "pose.sig (faris.hand_heart)",
+     "what": "фирменный жест: рука к сердцу «клянусь»",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "jealous",
+     "what": "ревность: прищур через плечо",
+     "type": "face",
+     "decision": "прищур через плечо (только глаза и брови, голова на месте)",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "hold_hand",
+     "what": "держит руку рукой — срыв, правда",
+     "type": "cg",
+     "decision": "держит руку героя — двое в кадре, особый кадр",
+     "priority": "P3",
+     "status": "особый кадр (CG)",
+     "uses": 0
+    },
+    {
+     "id": "laugh_knee",
+     "what": "смех с хлопком по колену",
+     "type": "alias",
+     "decision": "happy + жест тела laugh в мире",
+     "priority": "—",
+     "status": "закрыто без новой картинки",
+     "uses": 0
+    }
+   ],
+   "body_only_gestures": [
+    "faris.circle_walk",
+    "faris.grind",
+    "faris.hide_peek",
+    "faris.laugh_knee",
+    "faris.loupe",
+    "faris.ring_twist",
+    "faris.rub_neck",
+    "faris.snap"
+   ]
+  },
+  {
+   "character": "npc.selin",
+   "name": "Селин",
+   "folder": "selin",
+   "doc": "docs/game_text/residents/SELIN.md",
+   "state": "static",
+   "reference": "static",
+   "static_emotions": [
+    "angry",
+    "happy",
+    "neutral",
+    "sad",
+    "surprised",
+    "thoughtful"
+   ],
+   "universal": [
+    {
+     "id": "face.neutral",
+     "what": "лицо neutral",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 3
+    },
+    {
+     "id": "face.happy",
+     "what": "лицо happy",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 26
+    },
+    {
+     "id": "face.sad",
+     "what": "лицо sad",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 11
+    },
+    {
+     "id": "face.surprised",
+     "what": "лицо surprised",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 6
+    },
+    {
+     "id": "face.angry",
+     "what": "лицо angry",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 1
+    },
+    {
+     "id": "face.thoughtful",
+     "what": "лицо thoughtful",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 18
+    },
+    {
+     "id": "face.embarrassed",
+     "what": "лицо embarrassed",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "pose.idle",
+     "what": "стойка (как утверждённый нейтральный портрет)",
+     "type": "pose",
+     "status": "из цельного → модуль"
+    },
+    {
+     "id": "pose.listen (selin.listen_tilt)",
+     "what": "поза слушания: голова набок",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P1"
+    },
+    {
+     "id": "face.blink",
+     "what": "закрытые глаза для neutral и happy (остальные эмоции — P3)",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "face.talk",
+     "what": "рот: полуоткрыт / открыт для neutral и happy",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P3"
+    }
+   ],
+   "individual": [
+    {
+     "id": "pose.sig (selin.finger_frame)",
+     "what": "фирменный жест: рамка из пальцев",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "squint",
+     "what": "прищур художника, голова наклонена",
+     "type": "face",
+     "decision": "прищур художника; наклон головы — только если голова в кадре лица",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "laugh_silent",
+     "what": "беззвучный смех, рука у рта, пятно краски на щеке",
+     "type": "pose",
+     "decision": "рука у рта, беззвучный смех + слой-аксессуар «пятно краски на щеке»",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "dry_brush",
+     "what": "«сухая кисть» — грусть",
+     "type": "prop",
+     "decision": "кисть в опущенной руке, лицо sad",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "tender",
+     "what": "нежность: рисует, глядя на человека",
+     "type": "prop",
+     "decision": "альбом и карандаш в позе рисования, лицо happy",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    }
+   ],
+   "body_only_gestures": [
+    "selin.air_line",
+    "selin.freeze_turn",
+    "selin.hide_easel",
+    "selin.laugh_silent",
+    "selin.paint",
+    "selin.squint",
+    "selin.tuck_hair"
+   ]
+  },
+  {
+   "character": "npc.irvin",
+   "name": "Ирвин",
+   "folder": "irvin",
+   "doc": "docs/game_text/residents/IRVIN.md",
+   "state": "static",
+   "reference": "static",
+   "static_emotions": [
+    "angry",
+    "happy",
+    "neutral",
+    "sad",
+    "surprised",
+    "thoughtful"
+   ],
+   "universal": [
+    {
+     "id": "face.neutral",
+     "what": "лицо neutral",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 3
+    },
+    {
+     "id": "face.happy",
+     "what": "лицо happy",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 4
+    },
+    {
+     "id": "face.sad",
+     "what": "лицо sad",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 2
+    },
+    {
+     "id": "face.surprised",
+     "what": "лицо surprised",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 2
+    },
+    {
+     "id": "face.angry",
+     "what": "лицо angry",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 0
+    },
+    {
+     "id": "face.thoughtful",
+     "what": "лицо thoughtful",
+     "type": "face",
+     "status": "из цельного → модуль",
+     "uses": 7
+    },
+    {
+     "id": "face.embarrassed",
+     "what": "лицо embarrassed",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "pose.idle",
+     "what": "стойка (как утверждённый нейтральный портрет)",
+     "type": "pose",
+     "status": "из цельного → модуль"
+    },
+    {
+     "id": "pose.listen (irvin.hand_pocket)",
+     "what": "поза слушания: одна рука в кармане",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P1"
+    },
+    {
+     "id": "face.blink",
+     "what": "закрытые глаза для neutral и happy (остальные эмоции — P3)",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "face.talk",
+     "what": "рот: полуоткрыт / открыт для neutral и happy",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P3"
+    }
+   ],
+   "individual": [
+    {
+     "id": "pose.sig (irvin.cuff)",
+     "what": "фирменный жест: поправляет манжету, смотрит на часы",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "truth",
+     "what": "«правда»: без улыбки, трость опущена",
+     "type": "face",
+     "decision": "serious: без улыбки (у Ирвина нейтральный уже с полуулыбкой)",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "brush_seated",
+     "what": "держит кисть, сидя, лампа",
+     "type": "pose",
+     "decision": "сидит с кистью (семья поз «сидя»)",
+     "priority": "P3",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "warm",
+     "what": "тёплый (роман)",
+     "type": "alias",
+     "decision": "happy",
+     "priority": "—",
+     "status": "закрыто без новой картинки",
+     "uses": 0
+    },
+    {
+     "id": "real_laugh",
+     "what": "настоящий смех — неуклюжий, громкий",
+     "type": "face",
+     "decision": "laugh: громкий, неуклюжий смех, рот открыт",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    }
+   ],
+   "body_only_gestures": [
+    "irvin.appraise",
+    "irvin.bow",
+    "irvin.cane_gesture",
+    "irvin.cravat_fix",
+    "irvin.drum_fingers",
+    "irvin.review"
+   ]
+  },
+  {
+   "character": "npc.sandra",
+   "name": "Сандра",
+   "folder": "sandra",
+   "doc": "docs/game_text/residents/SANDRA.md",
+   "state": "modular",
+   "reference": "approved",
+   "static_emotions": [],
+   "universal": [
+    {
+     "id": "face.neutral",
+     "what": "лицо neutral",
+     "type": "face",
+     "status": "есть",
+     "uses": 5
+    },
+    {
+     "id": "face.happy",
+     "what": "лицо happy",
+     "type": "face",
+     "status": "есть",
+     "uses": 7
+    },
+    {
+     "id": "face.sad",
+     "what": "лицо sad",
+     "type": "face",
+     "status": "есть",
+     "uses": 2
+    },
+    {
+     "id": "face.surprised",
+     "what": "лицо surprised",
+     "type": "face",
+     "status": "есть",
+     "uses": 2
+    },
+    {
+     "id": "face.angry",
+     "what": "лицо angry",
+     "type": "face",
+     "status": "есть",
+     "uses": 3
+    },
+    {
+     "id": "face.thoughtful",
+     "what": "лицо thoughtful",
+     "type": "face",
+     "status": "есть",
+     "uses": 4
+    },
+    {
+     "id": "face.embarrassed",
+     "what": "лицо embarrassed",
+     "type": "face",
+     "status": "есть",
+     "uses": 2
+    },
+    {
+     "id": "pose.idle",
+     "what": "стойка (как утверждённый нейтральный портрет)",
+     "type": "pose",
+     "status": "есть"
+    },
+    {
+     "id": "pose.listen (sandra.listen_hips)",
+     "what": "поза слушания: руки на бёдрах, голова набок, бровь вверх",
+     "type": "pose",
+     "status": "есть (кандидат)",
+     "priority": "P1"
+    },
+    {
+     "id": "face.blink",
+     "what": "закрытые глаза для neutral и happy (остальные эмоции — P3)",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "face.talk",
+     "what": "рот: полуоткрыт / открыт для neutral и happy",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P3"
+    }
+   ],
+   "individual": [
+    {
+     "id": "pose.sig (sandra.sun)",
+     "what": "фирменный жест: разводит руки «солнце!»",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "tease",
+     "what": "«подкол»: полуулыбка, полотенце-указка",
+     "type": "alias",
+     "decision": "happy + поза «рука на бедре» (P01b)",
+     "priority": "—",
+     "status": "закрыто без новой картинки",
+     "uses": 4
+    },
+    {
+     "id": "verdict",
+     "what": "«приговор»: холодный прямой взгляд",
+     "type": "face",
+     "decision": "cold: холодный прямой взгляд. Пока показывается thoughtful",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 2
+    },
+    {
+     "id": "outburst",
+     "what": "«срыв»: замах тарелкой",
+     "type": "cg",
+     "decision": "замах тарелкой — движение и осколки, особый кадр",
+     "priority": "P3",
+     "status": "особый кадр (CG)",
+     "uses": 0
+    },
+    {
+     "id": "floor",
+     "what": "«на полу» после закрытия",
+     "type": "pose",
+     "decision": "сидит на полу после закрытия (семья «сидя»)",
+     "priority": "P3",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "sweet",
+     "what": "«милаха»: мягкая улыбка, взгляд вниз",
+     "type": "face",
+     "decision": "sweet: мягкая улыбка, взгляд вниз. Пока показывается happy",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 1
+    },
+    {
+     "id": "seated",
+     "what": "«села» при всех / напротив героя",
+     "type": "pose",
+     "decision": "села на стул напротив героя (семья «сидя»); голова того же ракурса, если шея и плечи совпадают",
+     "priority": "P1",
+     "status": "нарисовать",
+     "uses": 0
+    }
+   ],
+   "body_only_gestures": [
+    "sandra.bake",
+    "sandra.carry_tray",
+    "sandra.chalk_score",
+    "sandra.count_tables",
+    "sandra.cup_bang",
+    "sandra.laugh_head_back",
+    "sandra.pour",
+    "sandra.sit_floor",
+    "sandra.soft_touch",
+    "sandra.sweep",
+    "sandra.throw_plate",
+    "sandra.towel_point",
+    "sandra.towel_slap",
+    "sandra.wipe_cup"
+   ]
+  },
+  {
+   "character": "npc.viola",
+   "name": "Виола",
+   "folder": "viola",
+   "doc": "docs/game_text/residents/VIOLA.md",
+   "state": "reference_pending",
+   "reference": "pending_review",
+   "static_emotions": [],
+   "universal": [
+    {
+     "id": "face.neutral",
+     "what": "лицо neutral",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.happy",
+     "what": "лицо happy",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.sad",
+     "what": "лицо sad",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.surprised",
+     "what": "лицо surprised",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.angry",
+     "what": "лицо angry",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.thoughtful",
+     "what": "лицо thoughtful",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.embarrassed",
+     "what": "лицо embarrassed",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "pose.idle",
+     "what": "стойка (как утверждённый нейтральный портрет)",
+     "type": "pose",
+     "status": "по эталону"
+    },
+    {
+     "id": "pose.listen (viola.folder_hug)",
+     "what": "поза слушания: прижимает папку к груди",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P1"
+    },
+    {
+     "id": "face.blink",
+     "what": "закрытые глаза для neutral и happy (остальные эмоции — P3)",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "face.talk",
+     "what": "рот: полуоткрыт / открыт для neutral и happy",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P3"
+    }
+   ],
+   "individual": [
+    {
+     "id": "pose.sig (viola.glasses_fix)",
+     "what": "фирменный жест: поправляет очки",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "no_glasses",
+     "what": "без очков (редкий)",
+     "type": "acc",
+     "decision": "очки — отдельный слой поверх лица с первого же портрета; без слоя — «без очков»",
+     "priority": "P1",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "folder",
+     "what": "папка у лица",
+     "type": "prop",
+     "decision": "папка у лица — её фирменная поза (слой спереди руки)",
+     "priority": "P1",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "lies",
+     "what": "«врёт»: папка чуть выше, взгляд в сторону",
+     "type": "face",
+     "decision": "look_away + папка чуть выше (та же поза folder)",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "laugh_loud",
+     "what": "смеётся вслух — один раз за игру",
+     "type": "face",
+     "decision": "laugh: смеётся вслух, один раз за игру",
+     "priority": "P3",
+     "status": "нарисовать",
+     "uses": 0
+    }
+   ],
+   "body_only_gestures": [
+    "viola.folder_up",
+    "viola.glasses_off",
+    "viola.red_pencil",
+    "viola.ruler",
+    "viola.stamp",
+    "viola.tap_folder",
+    "viola.write"
+   ]
+  },
+  {
+   "character": "npc.lex",
+   "name": "Лекс",
+   "folder": "lex",
+   "doc": "docs/game_text/residents/LEX.md",
+   "state": "reference_pending",
+   "reference": "pending_review",
+   "static_emotions": [],
+   "universal": [
+    {
+     "id": "face.neutral",
+     "what": "лицо neutral",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.happy",
+     "what": "лицо happy",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.sad",
+     "what": "лицо sad",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.surprised",
+     "what": "лицо surprised",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.angry",
+     "what": "лицо angry",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.thoughtful",
+     "what": "лицо thoughtful",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.embarrassed",
+     "what": "лицо embarrassed",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "pose.idle",
+     "what": "стойка (как утверждённый нейтральный портрет)",
+     "type": "pose",
+     "status": "по эталону"
+    },
+    {
+     "id": "pose.listen (lex.lean_wink)",
+     "what": "поза слушания: локоть на стойке, подмигивает",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P1"
+    },
+    {
+     "id": "face.blink",
+     "what": "закрытые глаза для neutral и happy (остальные эмоции — P3)",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "face.talk",
+     "what": "рот: полуоткрыт / открыт для neutral и happy",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P3"
+    }
+   ],
+   "individual": [
+    {
+     "id": "pose.sig (lex.toast)",
+     "what": "фирменный жест: поднимает кружку",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "announce",
+     "what": "«объявление»: рот открыт, колокольчик над головой",
+     "type": "prop",
+     "decision": "колокольчик над головой, рот открыт — поза announce",
+     "priority": "P1",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "quiet",
+     "what": "«тихий»: без улыбки, взгляд в пол — пугающий",
+     "type": "face",
+     "decision": "quiet: без улыбки, взгляд в пол",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "read_note",
+     "what": "читает записку",
+     "type": "prop",
+     "decision": "записка в руках",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "father_hat",
+     "what": "в шляпе отца — велика, сползает",
+     "type": "acc",
+     "decision": "шляпа отца — велика, сползает; совместима только с причёской под шляпу",
+     "priority": "P3",
+     "status": "нарисовать",
+     "uses": 0
+    }
+   ],
+   "body_only_gestures": [
+    "lex.announce",
+    "lex.chalk_write",
+    "lex.counter_slap",
+    "lex.juggle_cork",
+    "lex.quiet_pockets",
+    "lex.read_note",
+    "lex.ring_bell"
+   ]
+  },
+  {
+   "character": "npc.tiana",
+   "name": "Тиана",
+   "folder": "tiana",
+   "doc": "docs/game_text/residents/TIANA.md",
+   "state": "reference_pending",
+   "reference": "pending_review",
+   "static_emotions": [],
+   "universal": [
+    {
+     "id": "face.neutral",
+     "what": "лицо neutral",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.happy",
+     "what": "лицо happy",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.sad",
+     "what": "лицо sad",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.surprised",
+     "what": "лицо surprised",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.angry",
+     "what": "лицо angry",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.thoughtful",
+     "what": "лицо thoughtful",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.embarrassed",
+     "what": "лицо embarrassed",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "pose.idle",
+     "what": "стойка (как утверждённый нейтральный портрет)",
+     "type": "pose",
+     "status": "по эталону"
+    },
+    {
+     "id": "pose.listen (tiana.listen_floor)",
+     "what": "поза слушания: смотрит в пол, кивает",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P1"
+    },
+    {
+     "id": "face.blink",
+     "what": "закрытые глаза для neutral и happy (остальные эмоции — P3)",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "face.talk",
+     "what": "рот: полуоткрыт / открыт для neutral и happy",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P3"
+    }
+   ],
+   "individual": [
+    {
+     "id": "pose.sig (tiana.scissors_air)",
+     "what": "фирменный жест: щёлкает ножницами в воздухе (только в салоне)",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "mirror",
+     "what": "вид через зеркало салона",
+     "type": "cg",
+     "decision": "вид через зеркало салона — особый ракурс",
+     "priority": "P3",
+     "status": "особый кадр (CG)",
+     "uses": 0
+    },
+    {
+     "id": "eyes",
+     "what": "«в глаза» (редкий)",
+     "type": "face",
+     "decision": "direct: смотрит прямо в глаза (редкий)",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "panic",
+     "what": "паника",
+     "type": "face",
+     "decision": "panic",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "laugh_sandra",
+     "what": "смеётся с Сандрой в голос",
+     "type": "face",
+     "decision": "laugh: смеётся в голос",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    }
+   ],
+   "body_only_gestures": [
+    "tiana.cut",
+    "tiana.glance_up",
+    "tiana.hide_behind",
+    "tiana.mirror_talk",
+    "tiana.panic",
+    "tiana.sleeves_pull",
+    "tiana.twirl_hair"
+   ]
+  },
+  {
+   "character": "npc.renar",
+   "name": "Ренар",
+   "folder": "renar",
+   "doc": "docs/game_text/residents/RENAR.md",
+   "state": "reference_pending",
+   "reference": "pending_review",
+   "static_emotions": [],
+   "universal": [
+    {
+     "id": "face.neutral",
+     "what": "лицо neutral",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.happy",
+     "what": "лицо happy",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.sad",
+     "what": "лицо sad",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.surprised",
+     "what": "лицо surprised",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.angry",
+     "what": "лицо angry",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.thoughtful",
+     "what": "лицо thoughtful",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.embarrassed",
+     "what": "лицо embarrassed",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "pose.idle",
+     "what": "стойка (как утверждённый нейтральный портрет)",
+     "type": "pose",
+     "status": "по эталону"
+    },
+    {
+     "id": "pose.listen (renar.pet_dog)",
+     "what": "поза слушания: треплет собаку",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P1"
+    },
+    {
+     "id": "face.blink",
+     "what": "закрытые глаза для neutral и happy (остальные эмоции — P3)",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "face.talk",
+     "what": "рот: полуоткрыт / открыт для neutral и happy",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P3"
+    }
+   ],
+   "individual": [
+    {
+     "id": "pose.sig (renar.clap_deal)",
+     "what": "фирменный жест: один хлопок в ладоши — сделка; собаки сбегаются",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "ring",
+     "what": "задумчивый: крутит перстень",
+     "type": "pose",
+     "decision": "крутит перстень, лицо thoughtful",
+     "priority": "P2",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "warm_dog",
+     "what": "тёплый: без перчаток, Удача на руках",
+     "type": "outfit",
+     "decision": "без перчаток + Удача на руках (предмет-животное слоем спереди)",
+     "priority": "P3",
+     "status": "нарисовать",
+     "uses": 0
+    }
+   ],
+   "body_only_gestures": [
+    "renar.hand_chest",
+    "renar.hands_pockets",
+    "renar.open_palms",
+    "renar.ring_turn",
+    "renar.show",
+    "renar.turn_dogs",
+    "renar.two_finger",
+    "renar.watch_check"
+   ]
+  },
+  {
+   "character": "npc.damian",
+   "name": "Дамиан",
+   "folder": "damian",
+   "doc": "docs/game_text/residents/DAMIAN.md",
+   "state": "reference_pending",
+   "reference": "pending_review",
+   "static_emotions": [],
+   "universal": [
+    {
+     "id": "face.neutral",
+     "what": "лицо neutral",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.happy",
+     "what": "лицо happy",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.sad",
+     "what": "лицо sad",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.surprised",
+     "what": "лицо surprised",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.angry",
+     "what": "лицо angry",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.thoughtful",
+     "what": "лицо thoughtful",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "face.embarrassed",
+     "what": "лицо embarrassed",
+     "type": "face",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "pose.idle",
+     "what": "стойка (как утверждённый нейтральный портрет)",
+     "type": "pose",
+     "status": "по эталону"
+    },
+    {
+     "id": "pose.listen (damian.work_listen)",
+     "what": "поза слушания: работает и слушает, не поворачиваясь",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P1"
+    },
+    {
+     "id": "face.blink",
+     "what": "закрытые глаза для neutral и happy (остальные эмоции — P3)",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "face.talk",
+     "what": "рот: полуоткрыт / открыт для neutral и happy",
+     "type": "face",
+     "status": "нарисовать",
+     "priority": "P3"
+    }
+   ],
+   "individual": [
+    {
+     "id": "pose.sig (damian.open_palm)",
+     "what": "фирменный жест: медленная открытая ладонь",
+     "type": "pose",
+     "status": "нарисовать",
+     "priority": "P2"
+    },
+    {
+     "id": "serious",
+     "what": "«серьёзный» вместо злости — повернулся целиком",
+     "type": "face",
+     "decision": "serious — вместо angry (по документу Дамиан не злится): angry → serious",
+     "priority": "P1",
+     "status": "нарисовать",
+     "uses": 0
+    },
+    {
+     "id": "fire",
+     "what": "«у огня»: свет снизу, не щурится 🔒",
+     "type": "cg",
+     "decision": "у огня, свет снизу — особый свет, не модуль 🔒",
+     "priority": "P3",
+     "status": "особый кадр (CG)",
+     "uses": 0
+    },
+    {
+     "id": "after_666",
+     "what": "после 666: свет горна за спиной — только для героя 🔒",
+     "type": "cg",
+     "decision": "после 666: свет горна за спиной 🔒",
+     "priority": "P3",
+     "status": "особый кадр (CG)",
+     "uses": 0
+    }
+   ],
+   "body_only_gestures": [
+    "damian.bellows",
+    "damian.catch",
+    "damian.give_gift",
+    "damian.hammer_six",
+    "damian.quench",
+    "damian.stand_fire",
+    "damian.turn_full"
+   ]
+  }
+ ]
+}

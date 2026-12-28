@@ -1,0 +1,16 @@
+{
+  "schema": "everroot.portrait.modules.draft.v1",
+  "character": "sandra",
+  "pose": "hand_on_hip",
+  "canvas": {"width":1024,"height":1536,"anchor":[512,1536],"origin":"top-left"},
+  "status": "candidate_pose_pending_approval",
+  "layers": [
+    {"id":"body_cafe_hand_on_hip","file":"body_cafe_hand_on_hip.png","offset":[0,240],"size":[1024,1296]},
+    {"id":"head_hair_static","file":"../idle/head_hair_static.png","offset":[0,0],"size":[1024,300]},
+    {"id":"expression","atlas":"../idle/expressions_atlas.png","offset":[416,48],"size":[128,192]}
+  ],
+  "expressionFramesRef": "../idle/portrait.json#expressionFrames",
+  "compatibleExpressions": ["neutral","happy","sad","surprised","angry","thoughtful","embarrassed"],
+  "constraints":{"bodyPoseSpecific":true,"useIdenticalIdleHead":true,"neverTransformIndividualParts":true,"composeAtNativeResolution":true,"compositionSampling":"nearest","displaySampling":"linear"},
+  "fallbackPose": "idle_cafe"
+}

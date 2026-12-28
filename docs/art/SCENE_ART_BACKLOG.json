@@ -5,16 +5,16 @@
  "summary": {
   "total": 275,
   "by_status": {
-   "approved": 37,
-   "missing": 238
+   "approved": 47,
+   "missing": 228
   },
   "missing_by_kind": {
-   "portrait": 77,
+   "portrait": 67,
    "gesture": 108,
    "gesture_universal": 40,
    "portrait_pose": 13
   },
-  "scene_requests": 278
+  "scene_requests": 302
  },
  "pilot": "dialogue.pilot.sandra_cafe (docs/art/SCENE_DIRECTION.md §8)",
  "items": [
@@ -530,10 +530,11 @@
    "pose": "default",
    "scenes": [
     "dialogue.hobby.plants.crates",
+    "dialogue.qa.portraits_sandra",
     "dialogue.thomas.talk",
     "dialogue.w1.plaza_evening"
    ],
-   "scene_uses": 11,
+   "scene_uses": 12,
    "reference": "public/assets/portraits/npc/thomas/thomas_default_neutral.png",
    "source": "docs/game_text/residents/THOMAS.md (🎨 ГПТ, §2 «Тело»)",
    "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
@@ -590,8 +591,10 @@
    "action": "базовая эмоция surprised",
    "emotion": "surprised",
    "pose": "default",
-   "scenes": [],
-   "scene_uses": 0,
+   "scenes": [
+    "dialogue.qa.portraits_sandra"
+   ],
+   "scene_uses": 1,
    "reference": "public/assets/portraits/npc/thomas/thomas_default_neutral.png",
    "source": "docs/game_text/residents/THOMAS.md (🎨 ГПТ, §2 «Тело»)",
    "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
@@ -629,10 +632,11 @@
     "dialogue.festival.spring.ceremony",
     "dialogue.festival.spring.contest",
     "dialogue.festival.summer.lanterns",
+    "dialogue.qa.portraits_sandra",
     "dialogue.thomas.talk",
     "dialogue.w1.first_sale"
    ],
-   "scene_uses": 17,
+   "scene_uses": 18,
    "reference": "public/assets/portraits/npc/thomas/thomas_default_neutral.png",
    "source": "docs/game_text/residents/THOMAS.md (🎨 ГПТ, §2 «Тело»)",
    "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
@@ -2408,7 +2412,7 @@
    "status": "missing"
   },
   {
-   "id": "npc.sandra.portrait.default.neutral",
+   "id": "portrait.sandra.default.neutral",
    "kind": "portrait",
    "character": "npc.sandra",
    "name": "Сандра",
@@ -2416,18 +2420,19 @@
    "emotion": "neutral",
    "pose": "default",
    "scenes": [
-    "dialogue.pilot.sandra_cafe"
+    "dialogue.pilot.sandra_cafe",
+    "dialogue.qa.portraits_sandra"
    ],
-   "scene_uses": 2,
+   "scene_uses": 5,
    "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
    "source": "docs/game_text/residents/SANDRA.md (🎨 ГПТ, §2 «Тело»)",
    "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
    "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
    "priority": "P0",
-   "status": "missing"
+   "status": "approved"
   },
   {
-   "id": "npc.sandra.portrait.default.happy",
+   "id": "portrait.sandra.default.happy",
    "kind": "portrait",
    "character": "npc.sandra",
    "name": "Сандра",
@@ -2435,77 +2440,27 @@
    "emotion": "happy",
    "pose": "default",
    "scenes": [
-    "dialogue.pilot.sandra_cafe"
+    "dialogue.pilot.sandra_cafe",
+    "dialogue.qa.portraits_sandra"
    ],
-   "scene_uses": 4,
+   "scene_uses": 7,
    "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
    "source": "docs/game_text/residents/SANDRA.md (🎨 ГПТ, §2 «Тело»)",
    "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
    "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
    "priority": "P0",
-   "status": "missing"
+   "status": "approved"
   },
   {
-   "id": "npc.sandra.portrait.default.sad",
+   "id": "portrait.sandra.default.sad",
    "kind": "portrait",
    "character": "npc.sandra",
    "name": "Сандра",
    "action": "базовая эмоция sad",
    "emotion": "sad",
    "pose": "default",
-   "scenes": [],
-   "scene_uses": 0,
-   "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
-   "source": "docs/game_text/residents/SANDRA.md (🎨 ГПТ, §2 «Тело»)",
-   "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
-   "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
-   "priority": "P0",
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.surprised",
-   "kind": "portrait",
-   "character": "npc.sandra",
-   "name": "Сандра",
-   "action": "базовая эмоция surprised",
-   "emotion": "surprised",
-   "pose": "default",
-   "scenes": [],
-   "scene_uses": 0,
-   "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
-   "source": "docs/game_text/residents/SANDRA.md (🎨 ГПТ, §2 «Тело»)",
-   "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
-   "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
-   "priority": "P0",
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.angry",
-   "kind": "portrait",
-   "character": "npc.sandra",
-   "name": "Сандра",
-   "action": "базовая эмоция angry",
-   "emotion": "angry",
-   "pose": "default",
-   "scenes": [],
-   "scene_uses": 0,
-   "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
-   "source": "docs/game_text/residents/SANDRA.md (🎨 ГПТ, §2 «Тело»)",
-   "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
-   "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
-   "priority": "P0",
-   "status": "missing"
-  },
-  {
-   "id": "npc.sandra.portrait.default.thoughtful",
-   "kind": "portrait",
-   "character": "npc.sandra",
-   "name": "Сандра",
-   "action": "базовая эмоция thoughtful",
-   "emotion": "thoughtful",
-   "pose": "default",
    "scenes": [
-    "dialogue.pilot.sandra_cafe"
+    "dialogue.qa.portraits_sandra"
    ],
    "scene_uses": 2,
    "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
@@ -2513,27 +2468,87 @@
    "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
    "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
    "priority": "P0",
-   "status": "missing"
+   "status": "approved"
   },
   {
-   "id": "npc.sandra.portrait.default.embarrassed",
+   "id": "portrait.sandra.default.surprised",
+   "kind": "portrait",
+   "character": "npc.sandra",
+   "name": "Сандра",
+   "action": "базовая эмоция surprised",
+   "emotion": "surprised",
+   "pose": "default",
+   "scenes": [
+    "dialogue.qa.portraits_sandra"
+   ],
+   "scene_uses": 2,
+   "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
+   "source": "docs/game_text/residents/SANDRA.md (🎨 ГПТ, §2 «Тело»)",
+   "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
+   "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
+   "priority": "P0",
+   "status": "approved"
+  },
+  {
+   "id": "portrait.sandra.default.angry",
+   "kind": "portrait",
+   "character": "npc.sandra",
+   "name": "Сандра",
+   "action": "базовая эмоция angry",
+   "emotion": "angry",
+   "pose": "default",
+   "scenes": [
+    "dialogue.qa.portraits_sandra"
+   ],
+   "scene_uses": 3,
+   "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
+   "source": "docs/game_text/residents/SANDRA.md (🎨 ГПТ, §2 «Тело»)",
+   "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
+   "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
+   "priority": "P0",
+   "status": "approved"
+  },
+  {
+   "id": "portrait.sandra.default.thoughtful",
+   "kind": "portrait",
+   "character": "npc.sandra",
+   "name": "Сандра",
+   "action": "базовая эмоция thoughtful",
+   "emotion": "thoughtful",
+   "pose": "default",
+   "scenes": [
+    "dialogue.pilot.sandra_cafe",
+    "dialogue.qa.portraits_sandra"
+   ],
+   "scene_uses": 4,
+   "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
+   "source": "docs/game_text/residents/SANDRA.md (🎨 ГПТ, §2 «Тело»)",
+   "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
+   "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
+   "priority": "P0",
+   "status": "approved"
+  },
+  {
+   "id": "portrait.sandra.default.embarrassed",
    "kind": "portrait",
    "character": "npc.sandra",
    "name": "Сандра",
    "action": "базовая эмоция embarrassed",
    "emotion": "embarrassed",
    "pose": "default",
-   "scenes": [],
-   "scene_uses": 0,
+   "scenes": [
+    "dialogue.qa.portraits_sandra"
+   ],
+   "scene_uses": 2,
    "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
    "source": "docs/game_text/residents/SANDRA.md (🎨 ГПТ, §2 «Тело»)",
    "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
    "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
    "priority": "P0",
-   "status": "missing"
+   "status": "approved"
   },
   {
-   "id": "npc.sandra.portrait.default.tease",
+   "id": "portrait.sandra.default.tease",
    "kind": "portrait",
    "character": "npc.sandra",
    "name": "Сандра",
@@ -2541,18 +2556,19 @@
    "emotion": "tease",
    "pose": "default",
    "scenes": [
-    "dialogue.pilot.sandra_cafe"
+    "dialogue.pilot.sandra_cafe",
+    "dialogue.qa.portraits_sandra"
    ],
-   "scene_uses": 3,
+   "scene_uses": 4,
    "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
    "source": "docs/game_text/residents/SANDRA.md (🎨 ГПТ, §2 «Тело»)",
    "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
    "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
    "priority": "P2",
-   "status": "missing"
+   "status": "approved"
   },
   {
-   "id": "npc.sandra.portrait.default.verdict",
+   "id": "portrait.sandra.default.verdict",
    "kind": "portrait",
    "character": "npc.sandra",
    "name": "Сандра",
@@ -2560,15 +2576,16 @@
    "emotion": "verdict",
    "pose": "default",
    "scenes": [
-    "dialogue.pilot.sandra_cafe"
+    "dialogue.pilot.sandra_cafe",
+    "dialogue.qa.portraits_sandra"
    ],
-   "scene_uses": 1,
+   "scene_uses": 2,
    "reference": "docs/art/references/approved/sandra.png (передаёт автор)",
    "source": "docs/game_text/residents/SANDRA.md (🎨 ГПТ, §2 «Тело»)",
    "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
    "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
    "priority": "P2",
-   "status": "missing"
+   "status": "approved"
   },
   {
    "id": "npc.sandra.portrait.outburst.neutral",
@@ -2605,7 +2622,7 @@
    "status": "missing"
   },
   {
-   "id": "npc.sandra.portrait.default.sweet",
+   "id": "portrait.sandra.default.sweet",
    "kind": "portrait",
    "character": "npc.sandra",
    "name": "Сандра",
@@ -2621,7 +2638,7 @@
    "format": "1024×1536 PNG, прозрачный фон, низ по центру, масштаб и свет как у принятых портретов (PORTRAIT_CONSISTENCY.md)",
    "check": "лицо, глаза, причёска, одежда и аксессуары совпадают с основным референсом; 5 пальцев; смена эмоции не сдвигает голову; читается при высоте 300 px",
    "priority": "P2",
-   "status": "missing"
+   "status": "approved"
   },
   {
    "id": "npc.sandra.portrait.seated.neutral",
@@ -2677,9 +2694,10 @@
     "listen"
    ],
    "scenes": [
-    "dialogue.pilot.sandra_cafe"
+    "dialogue.pilot.sandra_cafe",
+    "dialogue.qa.portraits_sandra"
    ],
-   "scene_uses": 1,
+   "scene_uses": 2,
    "text_uses": 0,
    "reference": "docs/art/references/layout_humanoid_32x48.png; рабочие — layout_work_32x48.png",
    "source": "docs/game_text/residents/SANDRA.md §2; docs/game_text/01_LIVING_NPC.md §2.2",
@@ -3015,7 +3033,7 @@
    "clip": "talk_big",
    "frames": 6,
    "scenes": [],
-   "scene_uses": 1,
+   "scene_uses": 2,
    "text_uses": 12,
    "reference": "docs/art/references/layout_humanoid_32x48.png",
    "source": "метки ‹…› в текстах docs/game_text",

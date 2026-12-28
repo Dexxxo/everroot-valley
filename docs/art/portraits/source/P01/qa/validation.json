@@ -1,0 +1,11 @@
+{
+  "canvas": [1024, 1536],
+  "scope": "original seven static Sandra portraits, exact pixel reconstruction",
+  "comparison": "RGBA exact for every pixel where either source or reconstruction has alpha > 0; hidden RGB under alpha 0 is not significant",
+  "visible_pixel_mismatches": {
+    "neutral": 0, "happy": 0, "sad": 0, "surprised": 0, "angry": 0, "thoughtful": 0, "embarrassed": 0
+  },
+  "texture_bytes_rgba8_original": 44040192,
+  "texture_bytes_rgba8_modules": 7365120,
+  "in_game_tested": false
+}

@@ -11,6 +11,7 @@ import { SaveSystem, createDefaultStorage } from './systems/SaveSystem';
 import { computeIntegerScale } from './systems/CameraController';
 import { h, sleep } from './ui/dom';
 import { StubBadge } from './ui/StubBadge';
+import { PortraitModuleCache } from './ui/ModularPortrait';
 
 /**
  * Сцена — экран игры (меню, создание персонажа, сюжетная сцена, мир).
@@ -36,6 +37,8 @@ export class Game {
   readonly saves = new SaveSystem(createDefaultStorage());
   /** Пробелы сюжетной графики, замеченные при показе сцен (отладка, отчёты). */
   readonly artGaps = new ArtGaps();
+  /** Распакованные модули портретов: только то, что сейчас на экране. */
+  readonly portraits = new PortraitModuleCache(this.assets);
   readonly input = new InputManager(window);
   settings: Settings = { ...DEFAULT_SETTINGS };
   session: GameSession | null = null;

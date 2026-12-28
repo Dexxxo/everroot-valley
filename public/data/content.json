@@ -8,7 +8,8 @@
     "dialogues/festival.json",
     "dialogues/first_week.json",
     "dialogues/second_week.json",
-    "dialogues/scene_pilot.json"
+    "dialogues/scene_pilot.json",
+    "dialogues/portrait_qa.json"
   ],
   "maps": {
     "map.farm": "maps/farm.tmj",
@@ -130,5 +131,10 @@
   },
   "stage8": {
     "gestures": "gestures.json"
+  },
+  "stage9": {
+    "portraits": [
+      "portraits/sandra.json"
+    ]
   }
 }

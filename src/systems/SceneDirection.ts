@@ -56,6 +56,9 @@ export interface ResolvedGesture {
   substituted: boolean;
 }
 
+/** Общие жесты, при которых руки и корпус остаются как были. */
+export const HEAD_ONLY_GESTURES = new Set(['talk_still', 'nod', 'shake', 'pause', 'startle']);
+
 export class GestureLibrary {
   constructor(readonly data: GestureLibraryData = EMPTY_GESTURES) {}
 
@@ -98,6 +101,29 @@ export class GestureLibrary {
   }
 
   /**
+   * Общий жест, к которому сводится жест персонажа (сам он или первый общий по цепочке запасных).
+   * Нужен портрету: жест «только головой» не меняет позу рук.
+   */
+  root(character: string, gesture: string): string | undefined {
+    const queue = [this.normalize(character, gesture)];
+    const seen = new Set<string>();
+    while (queue.length) {
+      const id = queue.shift()!;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      if (this.data.universal[id]) return id;
+      queue.push(...(this.def(character, id)?.fallback ?? []));
+    }
+    return undefined;
+  }
+
+  /** Жест без рук и без смены позы тела (кивок, пауза…): поза портрета остаётся. */
+  headOnly(character: string, gesture: string): boolean {
+    const r = this.root(character, gesture);
+    return r !== undefined && HEAD_ONLY_GESTURES.has(r);
+  }
+
+  /**
    * Жест для обычной реплики без указаний режиссёра: по характеру и интонации. Детерминирован
    * (одна и та же реплика — один и тот же жест), спокойные почти не двигаются.
    */
@@ -125,7 +151,7 @@ export function hash01(s: string): number {
 
 // ---------- Реестр недостающей сюжетной графики ----------
 
-export type ArtGapKind = 'portrait' | 'pose' | 'gesture' | 'sprite' | 'prop';
+export type ArtGapKind = 'portrait' | 'pose' | 'gesture' | 'sprite' | 'prop' | 'outfit' | 'hair' | 'accessory';
 
 export interface ArtGap {
   kind: ArtGapKind;

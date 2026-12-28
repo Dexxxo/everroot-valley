@@ -142,25 +142,8 @@
       "name": "Сандра",
       "nameColor": "#8a3b2a",
       "defaultOutfit": "default",
-      "portraits": {
-        "default": {
-          "neutral": "npc.sandra.portrait.default.neutral",
-          "happy": "npc.sandra.portrait.default.happy",
-          "sad": "npc.sandra.portrait.default.sad",
-          "surprised": "npc.sandra.portrait.default.surprised",
-          "angry": "npc.sandra.portrait.default.angry",
-          "thoughtful": "npc.sandra.portrait.default.thoughtful",
-          "embarrassed": "npc.sandra.portrait.default.embarrassed",
-          "tease": "npc.sandra.portrait.default.tease",
-          "verdict": "npc.sandra.portrait.default.verdict",
-          "sweet": "npc.sandra.portrait.default.sweet"
-        },
-        "seated": {
-          "neutral": "npc.sandra.portrait.seated.neutral",
-          "happy": "npc.sandra.portrait.seated.happy",
-          "surprised": "npc.sandra.portrait.seated.surprised"
-        }
-      }
+      "portraits": {},
+      "modular": "portrait.sandra"
     }
   ]
 }

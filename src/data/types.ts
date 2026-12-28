@@ -374,6 +374,8 @@ export interface CastMember {
    * letter / note — бумага (письмо, записка), voice — голос за кадром без портрета.
    */
   style?: 'thought' | 'letter' | 'note' | 'voice';
+  /** 0.7.9: модульный портрет (id из public/data/portraits/*.json). Тогда portraits — только запас. */
+  modular?: string;
 }
 
 // ---------- Социальная модель ----------

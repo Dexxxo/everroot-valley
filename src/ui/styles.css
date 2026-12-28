@@ -2279,3 +2279,31 @@ body.touch .build-rotate:active { transform: translateY(2px); box-shadow: 0 1px 
 
 /* 0.7.8: портрета ещё нет — в сцене только табличка с именем, без заглушки. */
 .vn-char.no-portrait { display: none; }
+
+/* 0.7.9: модульный портрет — холст исходного размера, на экране плавное масштабирование. */
+.vn-char.vn-modular {
+  pointer-events: none;
+}
+.vn-modular .vn-breath {
+  position: absolute;
+  inset: 0;
+}
+.vn-modular .vn-breath.on {
+  animation: vn-breath var(--breath-ms, 4800ms) ease-in-out 420ms infinite;
+}
+.vn-modular .vn-pc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  image-rendering: auto;
+}
+@keyframes vn-breath {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc(-1 * var(--breath-px, 1.5px))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vn-modular .vn-breath.on { animation: none; }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "everroot.portrait.v1",
+  "id": "portrait.sandra",
+  "character": "npc.sandra",
+  "version": 1,
+  "canvas": [1024, 1536],
+  "anchor": [512, 1536],
+  "source": "ChatGPT P01 + P01b (docs/art/portraits/source). Утверждённое лицо, сборка совпадает с прежними портретами пиксель в пиксель.",
+  "defaults": { "pose": "idle", "outfit": "cafe", "hair": "bun", "emotion": "neutral" },
+  "poseAliases": { "default": "idle", "idle_cafe": "idle" },
+  "emotionAliases": { "tease": "happy", "sweet": "happy", "verdict": "thoughtful" },
+  "outfits": { "cafe": "кофейня: кремовое платье с вышивкой, оливковый фартук, коричневые ботинки" },
+  "hairs": { "bun": "собранные волосы, утверждённая причёска" },
+  "accessories": {},
+  "atlases": {
+    "face.front": {
+      "asset": "npc.sandra.pm.face.front",
+      "frames": {
+        "neutral": [2, 2, 128, 192],
+        "happy": [134, 2, 128, 192],
+        "sad": [266, 2, 128, 192],
+        "surprised": [398, 2, 128, 192],
+        "angry": [2, 198, 128, 192],
+        "thoughtful": [134, 198, 128, 192],
+        "embarrassed": [266, 198, 128, 192]
+      }
+    }
+  },
+  "poses": {
+    "idle": {
+      "status": "approved",
+      "family": "stand",
+      "desc": "утверждённая стойка, руки сложены у фартука",
+      "layers": [
+        { "slot": "body", "by": "outfit", "variants": { "cafe": { "asset": "npc.sandra.pm.body.idle.cafe", "at": [0, 240] } } },
+        { "slot": "head", "by": "hair", "variants": { "bun": { "asset": "npc.sandra.pm.head.front.bun", "at": [0, 0] } } },
+        { "slot": "face", "by": "emotion", "atlas": "face.front", "at": [416, 48] }
+      ]
+    },
+    "hand_on_hip": {
+      "status": "candidate",
+      "family": "stand",
+      "fallback": "idle",
+      "desc": "рука на бедре (P01b) — кандидат, ждёт утверждения автора",
+      "layers": [
+        { "slot": "body", "by": "outfit", "variants": { "cafe": { "asset": "npc.sandra.pm.body.hand_on_hip.cafe", "at": [0, 240] } } },
+        { "slot": "head", "by": "hair", "use": "idle.head" },
+        { "slot": "face", "by": "emotion", "use": "idle.face" }
+      ]
+    }
+  },
+  "gesturePoses": {
+    "sandra.listen_hips": "hand_on_hip"
+  },
+  "idle": { "breathPx": 1.5, "breathMs": 4800, "blinkEveryMs": [2600, 5600], "blinkMs": 130, "talkFrameMs": 110 }
+}
