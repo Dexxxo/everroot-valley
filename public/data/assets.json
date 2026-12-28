@@ -374,6 +374,153 @@
           "interruptible": true
         }
       }
+    },
+    {
+      "id": "quadruped_32x24",
+      "frameWidth": 32,
+      "frameHeight": 24,
+      "columns": 8,
+      "rows": 17,
+      "pivot": [
+        16,
+        22
+      ],
+      "description": "Стандарт четвероногих (собаки, коза): кадр 32×24, лапы (16,22). Направления: вниз, вбок (вправо), вверх; влево — зеркало «вбок», если окрас симметричен. Схема — docs/art/references/layout_quadruped_32x24.png. Движок животных — в работе (MODULAR_ART_MASTER_PLAN.md §2).",
+      "planned": [],
+      "animations": {
+        "idle": {
+          "rows": {
+            "down": 0,
+            "side": 1,
+            "up": 2
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 4,
+          "loop": true,
+          "interruptible": true
+        },
+        "walk": {
+          "rows": {
+            "down": 3,
+            "side": 4,
+            "up": 5
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": true,
+          "interruptible": true
+        },
+        "run": {
+          "rows": {
+            "down": 6,
+            "side": 7,
+            "up": 8
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "fps": 12,
+          "loop": true,
+          "interruptible": true
+        },
+        "sit": {
+          "rows": {
+            "down": 9,
+            "side": 10,
+            "up": 11
+          },
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 2,
+          "loop": true,
+          "interruptible": true
+        },
+        "lie": {
+          "rows": {
+            "side": 12
+          },
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 2,
+          "loop": true,
+          "interruptible": true
+        },
+        "sleep": {
+          "rows": {
+            "side": 13
+          },
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 2,
+          "loop": true,
+          "interruptible": true
+        },
+        "eat": {
+          "rows": {
+            "side": 14
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 6,
+          "loop": true,
+          "interruptible": true
+        },
+        "drink": {
+          "rows": {
+            "side": 15
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 6,
+          "loop": true,
+          "interruptible": true
+        },
+        "react": {
+          "rows": {
+            "down": 16
+          },
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": false,
+          "interruptible": true
+        }
+      }
     }
   ],
   "assets": [
