@@ -1,3 +1,4 @@
+import type { WaterConfig } from '../world/WaterLayer';
 import { requestQuests, type RequestsData } from '../systems/RequestSystem';
 import { PortraitRig, type PortraitRigData } from '../systems/PortraitRig';
 import { GestureLibrary, type GestureLibraryData } from '../systems/SceneDirection';
@@ -58,7 +59,7 @@ export interface ContentIndex {
   /** 0.7.8: режиссура сцен. */
   stage8?: Partial<Record<'gestures', string>>;
   /** 0.7.9: модульные портреты. */
-  stage9?: { portraits?: string[]; requests?: string };
+  stage9?: { portraits?: string[]; requests?: string; water?: string };
 }
 
 export interface LetterDefinition {
@@ -127,6 +128,8 @@ export class ContentDatabase {
   quests: QuestDataDefinition[] = [];
   /** 0.7.12: просьбы жителей на доске. */
   requests: RequestsData | null = null;
+  /** 0.7.13: раскладка атласа новой воды (Q6). */
+  water: WaterConfig | null = null;
   surfaces!: SurfaceCatalog;
 
   constructor(readonly baseUrl: string) {}
@@ -200,6 +203,7 @@ export class ContentDatabase {
       const rig = new PortraitRig(await this.json<PortraitRigData>(path));
       this.portraitRigs.set(rig.data.id, rig);
     }
+    if (index.stage9?.water) this.water = await this.json<WaterConfig>(index.stage9.water);
     if (index.stage9?.requests) {
       // 0.7.12: просьбы жителей — повторяемые задания из шаблонов (RequestSystem).
       this.requests = await this.json<RequestsData>(index.stage9.requests);

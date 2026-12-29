@@ -138,6 +138,7 @@
     "portraits": [
       "portraits/sandra.json"
     ],
-    "requests": "requests.json"
+    "requests": "requests.json",
+    "water": "water.json"
   }
 }

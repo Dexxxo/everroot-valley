@@ -1,3 +1,4 @@
+import { WaterLayer } from '../world/WaterLayer';
 import { qualityOf } from '../systems/InventorySystem';
 import { evaluateQuest } from '../systems/QuestSystem';
 import { Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js';
@@ -94,6 +95,7 @@ export class WorldScene implements Scene {
   private readonly overlayLayer = new Container();
   private readonly debugLayer = new Graphics();
   private tileRenderer!: TileMapRenderer;
+  private water!: WaterLayer;
   private rooms!: RoomRenderer;
   private furniture!: FurnitureLayer;
   private lights!: LightLayer;
@@ -177,6 +179,7 @@ export class WorldScene implements Scene {
     this.entities.registerDefinitions(game.content.entities);
     registerSoftPlaceholders(game.assets);
     this.tileRenderer = new TileMapRenderer(game.app.renderer, game.assets);
+    this.water = new WaterLayer(game.app.renderer, game.assets, game.content.water);
     // Сезонные тайлсеты: та же карта и те же индексы, другой рисунок (только улица).
     this.tileRenderer.resolveAsset = (id) => {
       const seasonal = `${id}.${this.session.calendar.season}`;
@@ -215,7 +218,7 @@ export class WorldScene implements Scene {
     const layers = [hero.baseSprite, ...outfit.spriteLayers];
     const fxIds = game.assets.idsWhere((e) => e.id.startsWith('fx.') || e.id.startsWith('light.'));
     const toolOverlays = game.content.items.map((i) => i.use?.overlay).filter(Boolean) as string[];
-    await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...(this.forest?.assetIds() ?? []), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', 'ui.keys', ...game.assets.idsWhere((e) => e.id.startsWith('weather.')), `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
+    await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...(this.forest?.assetIds() ?? []), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', 'ui.keys', ...(game.content.water ? [game.content.water.asset] : []), ...game.assets.idsWhere((e) => e.id.startsWith('weather.')), `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
 
     this.worldLayer.addChild(this.tinted, this.emissive, this.lights.root, this.overlayLayer);
     this.overlayLayer.addChild(this.debugLayer);
@@ -394,6 +397,7 @@ export class WorldScene implements Scene {
     this.touch.destroy();
     this.furniture.destroy(this.collisions);
     this.tileRenderer.destroy();
+    this.water.destroy();
     this.root.destroy({ children: true });
   }
 
@@ -424,6 +428,7 @@ export class WorldScene implements Scene {
     this.player.motor.collisions = this.collisions;
     this.nav = new NavigationSystem(this.collisions, (x, y) => this.player.motor.colliderAt(x, y));
     this.tileRenderer.build(map);
+    this.buildWater(map);
     this.tileSeason = this.session.calendar.season;
 
     // Строительство: участки, комнаты и начальная мебель из данных карты.
@@ -453,7 +458,7 @@ export class WorldScene implements Scene {
     this.rooms.rebuild(map);
 
     this.tinted.removeChildren();
-    this.tinted.addChild(this.tileRenderer.below, this.farmLayer.soilRoot, this.rooms.root, this.tileRenderer.aboveRoom, this.objectLayer, this.fx.root, this.tileRenderer.above);
+    this.tinted.addChild(this.tileRenderer.below, this.water.root, this.farmLayer.soilRoot, this.rooms.root, this.tileRenderer.aboveRoom, this.objectLayer, this.fx.root, this.tileRenderer.above);
     this.objectLayer.removeChildren();
     this.objectLayer.addChild(this.player.view!, this.shadow);
 
@@ -1917,7 +1922,10 @@ export class WorldScene implements Scene {
     this.refreshSeasonEntities();
     if (this.map.tileset.assetId !== 'tiles.farm' || this.map.indoor) return;
     await this.game.assets.load([`tiles.farm.${season}`]);
-    if (this.session.calendar.season === season) this.tileRenderer.build(this.map);
+    if (this.session.calendar.season === season) {
+      this.tileRenderer.build(this.map);
+      this.buildWater(this.map);
+    }
   }
 
   /** Подобрать дрова: сколько влезло — в сумку, остаток остаётся на земле. */
@@ -1961,6 +1969,20 @@ export class WorldScene implements Scene {
       out.push({ id: `forage|${mapId}|${today}|${i++}`, mapId, item: pick.item, qty: 1, x: Math.round(x), y: Math.round(y) });
     }
     lc.setForage(mapId, out);
+  }
+
+  /** 0.7.13: новая вода (Q6) поверх земли, если атлас готов; иначе остаётся прежняя. */
+  private buildWater(map: TileMapData): void {
+    const ts = map.tileSize;
+    const ground = map.layers.find((l) => l.name.toLowerCase() === 'ground');
+    const nameAt = (x: number, y: number) => (ground ? map.tileset.tiles.get(ground.data[y * map.width + x])?.name ?? '' : '');
+    this.water.build({
+      width: map.width,
+      height: map.height,
+      tileSize: ts,
+      isWater: (x, y) => x >= 0 && y >= 0 && x < map.width && y < map.height && surfaceAt(map, x * ts + 8, y * ts + 8) === 'water',
+      isSand: (x, y) => x >= 0 && y >= 0 && x < map.width && y < map.height && /sand|shore/.test(nameAt(x, y)),
+    });
   }
 
   private collectPickup(p: Pickup): void {
@@ -2836,6 +2858,7 @@ export class WorldScene implements Scene {
     this.farmLayer.update(frameDt, p.x, p.y);
     this.forest?.update(frameDt, p, (pk) => this.collectPickup(pk));
     this.updateWeather(frameDt);
+    this.water.update(frameDt);
     this.shadow.position.set(Math.round(p.x), Math.round(p.y));
     this.shadow.zIndex = p.y - 0.2;
 

@@ -8861,6 +8861,29 @@
       "purpose": "Широкие клавиши 32×16 (ChatGPT Q37d): Esc, Enter, Space, Shift, Ctrl, Backspace.",
       "priority": "P1",
       "stage": 13
+    },
+    {
+      "id": "tiles.water_v2",
+      "category": "tiles",
+      "path": "assets/tiles/water_v2.png",
+      "width": 256,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 96,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q6, эскиз E11 ✅): вода — 6 рядов по 16 тайлов: 0 глубина ×4 и мелководье ×4; 1 край глубины к мелководью (16 масок); 2 мелководье с песчаным берегом (16 масок); 3 с травяным берегом (16 масок); 4 внутренние углы (песок ×4, трава ×4); 5 блики, прозрачные: 4 кадра для глубины, 4 для мелководья. Раскладка — public/data/water.json.",
+      "priority": "P0",
+      "stage": 13,
+      "placeholder": {
+        "color": "#2f6f7f"
+      }
     }
   ]
 }
