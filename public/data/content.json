@@ -18,7 +18,8 @@
     "map.shop": "maps/shop.tmj",
     "map.arden_house": "maps/arden_house.tmj",
     "map.south_forest": "maps/south_forest.tmj",
-    "map.town_sample": "maps/town_sample.tmj"
+    "map.town_sample": "maps/town_sample.tmj",
+    "map.town_plan": "maps/town_plan.tmj"
   },
   "newGame": {
     "introScript": "cutscene.intro",
