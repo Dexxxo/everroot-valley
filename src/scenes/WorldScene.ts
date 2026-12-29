@@ -2293,6 +2293,7 @@ export class WorldScene implements Scene {
       { label: 'Выдать мебель', run: () => (['chair_wood', 'table_small', 'chest_wood', 'lamp_floor'].forEach((f) => s.inventory.add(`item.furniture.${f}`, 1)), this.hud.renderToolbar(), 'готово') },
       { label: 'Перейти в дом', run: () => (setTimeout(() => void this.transition(HOME_MAP, 'spawn.entry'), 50), 'переход') },
       { label: 'Перейти на ферму', run: () => (setTimeout(() => void this.transition('map.farm', 'spawn.house_door'), 50), 'переход') },
+      { label: 'Образец квартала (новая деревня)', run: () => (setTimeout(() => void this.transition('map.town_sample', 'spawn.entry'), 50), 'переход') },
       { label: 'Пилот режиссуры: Сандра в кофейне', run: () => (setTimeout(() => void this.runDialogue('dialogue.pilot.sandra_cafe'), 50), 'сцена') },
       { label: 'Портреты: проверка Сандры (эмоции × позы)', run: () => (setTimeout(() => void this.runDialogue('dialogue.qa.portraits_sandra'), 50), 'сцена') },
       {

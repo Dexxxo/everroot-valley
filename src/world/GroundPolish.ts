@@ -73,26 +73,32 @@ export class FringeCache {
     private readonly size: number,
   ) {}
 
-  get(grass: Texture, grassId: number, side: Side, variant: number): Texture {
-    const key = `${grassId}|${side}|${variant}`;
+  get(grass: Texture, grassId: number, side: Side, variant: number, smooth = false): Texture {
+    const key = `${grassId}|${side}|${variant}|${smooth ? 's' : 'r'}`;
     let t = this.cache.get(key);
     if (!t) {
-      t = this.build(grass, side, variant);
+      t = this.build(grass, side, variant, smooth);
       this.cache.set(key, t);
     }
     return t;
   }
 
-  private build(grass: Texture, side: Side, variant: number): Texture {
+  /** smooth — для берега: кромка 2–4 px, меняется плавно, без одиночных травинок. */
+  private build(grass: Texture, side: Side, variant: number, smooth = false): Texture {
     const n = this.size;
     const mask = new Graphics();
     const rnd = (i: number) => cellHash(i, variant, side.charCodeAt(0) + side.length * 31);
     if (side.length === 1) {
       // Глубина кромки — плавное случайное блуждание 1..5 px, плюс одиночные пиксели-«травинки».
       let d = 2 + Math.floor(rnd(0) * 3);
+      const lo = smooth ? 3 : 1;
+      const hi = smooth ? 5 : 5;
+      const step = smooth ? 0.14 : 0.33;
       for (let i = 0; i < n; i++) {
-        d = Math.max(1, Math.min(5, d + (rnd(i + 1) < 0.33 ? -1 : rnd(i + 1) > 0.66 ? 1 : 0)));
-        const tuft = rnd(i + 40) > 0.82 ? 1 : 0;
+        // Плавная кромка меняется не чаще раза в 2 px.
+        const r = rnd(i + 1);
+        if (!smooth || i % 2 === 0) d = Math.max(lo, Math.min(hi, d + (r < step ? -1 : r > 1 - step ? 1 : 0)));
+        const tuft = !smooth && rnd(i + 40) > 0.82 ? 1 : 0;
         if (side === 'n') mask.rect(i, 0, 1, d + tuft);
         if (side === 's') mask.rect(i, n - d - tuft, 1, d + tuft);
         if (side === 'w') mask.rect(0, i, d + tuft, 1);
@@ -100,7 +106,7 @@ export class FringeCache {
       }
     } else {
       // Уголок: четверть круга радиусом 4..6 px с неровным краем.
-      const r = 4 + Math.floor(rnd(1) * 3);
+      const r = smooth ? 7 + Math.floor(rnd(1) * 2) : 4 + Math.floor(rnd(1) * 3);
       for (let y = 0; y < r + 1; y++)
         for (let x = 0; x < r + 1; x++) {
           const dist = Math.hypot(x + 0.5, y + 0.5);
@@ -142,6 +148,10 @@ export interface PolishInput {
    * (маска 15) остаётся исходным тайлом карты — с его вариациями.
    */
   pathFamily?: (tile: number) => number | undefined;
+  /** Песок берега: заходит кромкой на воду. */
+  isShore?: (tile: number) => boolean;
+  /** Глубокая вода: на неё кромкой заходит мелководье. */
+  isDeep?: (tile: number) => boolean;
 }
 
 /**
@@ -183,11 +193,19 @@ export function polishedCell(p: PolishInput, fringes: FringeCache, tx: number, t
   // Траву и землю можно отражать; камень и воду — тоже (рисунок симметричный), остальное как есть.
   const flippable = kind === 'grass' || kind === 'soft' || kind === 'water';
   put(p.frames[tile], flippable && cellHash(tx, ty, 1) > 0.5, kind !== 'other');
-  if (kind !== 'soft') return true;
-  // Кромки: соседняя трава заходит на эту клетку.
+  if (kind !== 'soft' && kind !== 'water') return true;
+  // Кромки: соседняя трава заходит на эту клетку. На воду заходят и трава, и песок берега,
+  // а мелководье — на глубину: берег и переход глубины получаются неровными и скруглёнными,
+  // а не лесенкой из квадратов.
+  const deep = kind === 'water' && p.isDeep?.(tile) === true;
   const grassAt = (x: number, y: number) => {
     const t = at(x, y);
-    return t >= 0 && p.kindOf(t) === 'grass' ? t : -1;
+    if (t < 0) return -1;
+    const k = p.kindOf(t);
+    if (k === 'grass') return t;
+    if (kind === 'water' && k === 'soft' && p.isShore?.(t)) return t;
+    if (deep && k === 'water' && !p.isDeep?.(t)) return t;
+    return -1;
   };
   const sides: [Side, number, number][] = [
     ['n', 0, -1],
@@ -196,16 +214,27 @@ export function polishedCell(p: PolishInput, fringes: FringeCache, tx: number, t
     ['e', 1, 0],
   ];
   const has: Record<string, number> = {};
+  const onWater = kind === 'water';
+  /** Берег над водой: тень на 1 px от суши, потом сама кромка. На глубину от мелководья тени нет. */
+  const edge = (tex: Texture, g: number, dx: number, dy: number, tint: number) => {
+    if (onWater && p.kindOf(g) !== 'water') {
+      const sh = new Sprite(tex);
+      sh.x = tx * ts - ox - Math.sign(dx);
+      sh.y = ty * ts - oy - Math.sign(dy);
+      sh.tint = 0x1d3a4a;
+      sh.alpha = 0.45;
+      out.addChild(sh);
+    }
+    const s = new Sprite(tex);
+    s.x = tx * ts - ox;
+    s.y = ty * ts - oy;
+    s.tint = tint;
+    out.addChild(s);
+  };
   for (const [side, dx, dy] of sides) {
     const g = grassAt(tx + dx, ty + dy);
     has[side] = g;
-    if (g >= 0) {
-      const s = new Sprite(fringes.get(p.frames[g], g, side, Math.floor(cellHash(tx, ty, side.charCodeAt(0)) * VARIANTS)));
-      s.x = tx * ts - ox;
-      s.y = ty * ts - oy;
-      s.tint = toneTint(tx + dx, ty + dy);
-      out.addChild(s);
-    }
+    if (g >= 0) edge(fringes.get(p.frames[g], g, side, Math.floor(cellHash(tx, ty, side.charCodeAt(0)) * VARIANTS), onWater), g, dx, dy, toneTint(tx + dx, ty + dy));
   }
   // Уголки: трава по диагонали, а по обеим сторонам — нет.
   const corners: [Side, number, number, string, string][] = [
@@ -215,14 +244,16 @@ export function polishedCell(p: PolishInput, fringes: FringeCache, tx: number, t
     ['se', 1, 1, 's', 'e'],
   ];
   for (const [side, dx, dy, a, b] of corners) {
+    // У воды внутренний угол (берег с двух сторон) тоже скругляется: суша заполняет угол дугой.
+    if (onWater && has[a] >= 0 && has[b] >= 0) {
+      const g = has[a];
+      edge(fringes.get(p.frames[g], g, side, Math.floor(cellHash(tx, ty, 78) * VARIANTS), true), g, dx, dy, toneTint(tx + dx, ty + dy));
+      continue;
+    }
     if (has[a] >= 0 || has[b] >= 0) continue;
     const g = grassAt(tx + dx, ty + dy);
     if (g < 0) continue;
-    const s = new Sprite(fringes.get(p.frames[g], g, side, Math.floor(cellHash(tx, ty, 77) * VARIANTS)));
-    s.x = tx * ts - ox;
-    s.y = ty * ts - oy;
-    s.tint = toneTint(tx + dx, ty + dy);
-    out.addChild(s);
+    edge(fringes.get(p.frames[g], g, side, Math.floor(cellHash(tx, ty, 77) * VARIANTS), onWater), g, dx, dy, toneTint(tx + dx, ty + dy));
   }
   return true;
 }
