@@ -8,6 +8,9 @@ import { GOAL_ORDER, currentGoal } from '../systems/CurrentGoal';
 import { itemIcon } from './ItemGrid';
 import { h } from './dom';
 
+/** Порядок клавиш в листе ui.keys (GPT_QUEUE Q37d). */
+const HUD_KEYS = ['W', 'A', 'S', 'D', 'E', 'F', 'Q', 'R', 'I', 'J', 'M', 'B', 'C', 'X', 'Z', 'Tab', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '↑', '↓', '←', '→'];
+
 export type HudButton = 'inventory' | 'journal' | 'map' | 'build' | 'menu';
 
 /**
@@ -311,9 +314,23 @@ export class Hud {
     );
   }
 
-  setPrompt(text: string | null): void {
+  /**
+   * Подсказка действия. С клавишей (0.7.13) — нарисованная клавиша из ui.keys (Q37d),
+   * если лист есть; иначе текстом «E — …».
+   */
+  setPrompt(text: string | null, key?: string): void {
     this.promptEl.hidden = !text;
-    if (text) this.promptEl.textContent = text;
+    if (!text) return;
+    const assets = this.game.assets;
+    const idx = key ? HUD_KEYS.indexOf(key) : -1;
+    if (idx < 0 || !assets.has('ui.keys') || !assets.isFinal('ui.keys')) {
+      this.promptEl.textContent = key ? `${key} — ${text}` : text;
+      return;
+    }
+    const cap = h('span', { class: 'keycap', 'aria-label': key });
+    cap.style.backgroundImage = `url(${assets.url('ui.keys')})`;
+    cap.style.backgroundPosition = `${-(idx % 16) * 2}em ${-Math.floor(idx / 16) * 2}em`;
+    this.promptEl.replaceChildren(cap, h('span', { text }));
   }
 
   /** Положение героя на миникарте (доли 0..1). */

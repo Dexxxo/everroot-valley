@@ -1976,6 +1976,17 @@ body.touch .touch-controls {
   padding-top: 6px;
 }
 
+.hud-prompt .keycap {
+  display: inline-block;
+  width: 2em;
+  height: 2em;
+  font-size: 14px;
+  vertical-align: middle;
+  margin-right: 8px;
+  background-repeat: no-repeat;
+  background-size: 32em 6em;
+  image-rendering: pixelated;
+}
 .summary { max-width: 520px; max-height: 86vh; overflow-y: auto; }
 .summary-section { margin: 0 0 12px; }
 .summary-section h3 { margin: 0 0 4px; font-size: 1.02rem; letter-spacing: 0.02em; opacity: 0.9; }

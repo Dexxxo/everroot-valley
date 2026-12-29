@@ -8821,6 +8821,46 @@
       "placeholder": {
         "color": "#e8e0d0"
       }
+    },
+    {
+      "id": "ui.keys",
+      "category": "ui",
+      "path": "assets/ui/keys.png",
+      "width": 256,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 48,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Клавиши 16×16 (ChatGPT Q37d): ряд 0 — W A S D E F Q R I J M B C X Z Tab; ряд 1 — 1–0 - = стрелки; ряд 2 — мышь левая, правая, колесо, касание, удержание.",
+      "priority": "P1",
+      "stage": 13
+    },
+    {
+      "id": "ui.keys_wide",
+      "category": "ui",
+      "path": "assets/ui/keys_wide.png",
+      "width": 192,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Широкие клавиши 32×16 (ChatGPT Q37d): Esc, Enter, Space, Shift, Ctrl, Backspace.",
+      "priority": "P1",
+      "stage": 13
     }
   ]
 }
