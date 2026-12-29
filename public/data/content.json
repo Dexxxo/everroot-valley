@@ -136,6 +136,7 @@
   "stage9": {
     "portraits": [
       "portraits/sandra.json"
-    ]
+    ],
+    "requests": "requests.json"
   }
 }

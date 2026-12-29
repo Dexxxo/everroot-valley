@@ -380,7 +380,7 @@ describe('Погода', () => {
     expect(a.forecast(1, 'spring')).toBe('sunny');
     for (let d = 2; d < 30; d++) expect(a.forecast(d, 'spring')).toBe(b.forecast(d, 'spring'));
     const kinds = new Set(Array.from({ length: 60 }, (_, d) => a.forecast(d + 2, 'spring')));
-    expect([...kinds].every((k) => ['sunny', 'cloudy', 'rain'].includes(k))).toBe(true);
+    expect([...kinds].every((k) => ['sunny', 'cloudy', 'rain', 'storm', 'blossom'].includes(k))).toBe(true);
   });
 });
 

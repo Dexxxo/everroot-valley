@@ -19,7 +19,8 @@
     },
     {
       "id": "fishing",
-      "name": "Рыбалка"
+      "name": "Рыбалка",
+      "hiddenUntil": "mechanic.fishing"
     },
     {
       "id": "mining",
@@ -31,7 +32,8 @@
     },
     {
       "id": "husbandry",
-      "name": "Животноводство"
+      "name": "Животноводство",
+      "hiddenUntil": "mechanic.husbandry"
     },
     {
       "id": "crafting",
@@ -39,7 +41,8 @@
     },
     {
       "id": "cooking",
-      "name": "Кулинария"
+      "name": "Кулинария",
+      "hiddenUntil": "mechanic.cooking"
     },
     {
       "id": "building",

@@ -266,6 +266,10 @@ export function migrate(data: any, targetVersion = SAVE_VERSION, migrations = MI
 
 const SAVE_PREFIX = 'save:';
 export const AUTOSAVE_SLOT = 'auto';
+/** Резервная копия прошлого автосохранения (0.7.12). */
+export const BACKUP_SLOT = 'auto.bak';
+/** Сохранение, загруженное из файла. */
+export const IMPORT_SLOT = 'import';
 
 export class SaveSystem {
   constructor(private readonly storage: StorageAdapter) {}
@@ -273,7 +277,38 @@ export class SaveSystem {
   async save(data: Omit<SaveData, 'version' | 'savedAt'> & { savedAt?: number }): Promise<SaveData> {
     const full: SaveData = { ...data, version: SAVE_VERSION, savedAt: data.savedAt ?? Date.now() };
     validateSave(full);
+    // 0.7.12: перед перезаписью автосохранения прошлое кладём в резервный слот.
+    // Если новое окажется повреждённым, «Продолжить» возьмёт резервную копию (list пропускает битые).
+    if (full.slot === AUTOSAVE_SLOT) {
+      try {
+        const prev = await this.storage.get<SaveData>(SAVE_PREFIX + AUTOSAVE_SLOT);
+        if (prev && typeof prev === 'object') await this.storage.set(SAVE_PREFIX + BACKUP_SLOT, { ...prev, slot: BACKUP_SLOT });
+      } catch (err) {
+        console.warn('[SaveSystem] резервная копия не записана', err);
+      }
+    }
     await this.storage.set(SAVE_PREFIX + full.slot, full);
+    return full;
+  }
+
+  /** Сохранение как текст JSON — чтобы тестер мог скачать и прислать файл. */
+  async exportText(slot: string): Promise<string | undefined> {
+    const data = await this.load(slot);
+    return data ? JSON.stringify(data) : undefined;
+  }
+
+  /** Загрузить сохранение из текста (файл от тестера или с другого устройства). */
+  async importText(text: string): Promise<SaveData> {
+    let raw: unknown;
+    try {
+      raw = JSON.parse(text);
+    } catch {
+      throw new Error('Это не файл сохранения');
+    }
+    const data = migrate(raw);
+    validateSave(data);
+    const full: SaveData = { ...data, slot: IMPORT_SLOT, savedAt: Date.now() };
+    await this.storage.set(SAVE_PREFIX + IMPORT_SLOT, full);
     return full;
   }
 

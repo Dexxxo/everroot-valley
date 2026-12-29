@@ -1,3 +1,4 @@
+import { requestQuests, type RequestsData } from '../systems/RequestSystem';
 import { PortraitRig, type PortraitRigData } from '../systems/PortraitRig';
 import { GestureLibrary, type GestureLibraryData } from '../systems/SceneDirection';
 import type { EventsConfig } from '../systems/EventSystem';
@@ -57,7 +58,7 @@ export interface ContentIndex {
   /** 0.7.8: режиссура сцен. */
   stage8?: Partial<Record<'gestures', string>>;
   /** 0.7.9: модульные портреты. */
-  stage9?: { portraits?: string[] };
+  stage9?: { portraits?: string[]; requests?: string };
 }
 
 export interface LetterDefinition {
@@ -124,6 +125,8 @@ export class ContentDatabase {
   spells!: { schools: MagicSchool[]; spells: SpellDefinition[] };
   unlocks: UnlockDefinition[] = [];
   quests: QuestDataDefinition[] = [];
+  /** 0.7.12: просьбы жителей на доске. */
+  requests: RequestsData | null = null;
   surfaces!: SurfaceCatalog;
 
   constructor(readonly baseUrl: string) {}
@@ -196,6 +199,12 @@ export class ContentDatabase {
     for (const path of index.stage9?.portraits ?? []) {
       const rig = new PortraitRig(await this.json<PortraitRigData>(path));
       this.portraitRigs.set(rig.data.id, rig);
+    }
+    if (index.stage9?.requests) {
+      // 0.7.12: просьбы жителей — повторяемые задания из шаблонов (RequestSystem).
+      this.requests = await this.json<RequestsData>(index.stage9.requests);
+      const npcName = (id: string) => this.social?.residents.find((r) => r.id === id)?.name ?? this.npcs.find((n) => n.id === id)?.name ?? id;
+      this.quests = [...this.quests, ...requestQuests(this.requests, (id) => this.item(id)?.name ?? id, npcName)];
     }
     const bundles = await Promise.all(index.scripts.map((p) => this.json<ScriptBundle>(p)));
     for (const b of bundles) this.scripts.add(b.scripts);

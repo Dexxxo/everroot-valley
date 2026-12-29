@@ -37,6 +37,30 @@ describe('SaveSystem', () => {
     expect(latest?.player.x).toBe(100.5);
     expect((await saves.list()).map((s) => s.slot)).toEqual(['manual', 'auto']);
   });
+  it('0.7.12: перед перезаписью автосохранения остаётся резервная копия; битое автосохранение не мешает «Продолжить»', async () => {
+    const storage = new MemoryStorageAdapter();
+    const saves = new SaveSystem(storage);
+    await saves.save(sampleSave('auto', 1000));
+    const second = sampleSave('auto', 2000);
+    second.player.gold = 900;
+    await saves.save(second);
+    expect((await saves.load('auto.bak'))?.player.gold).toBe(500);
+    await storage.set('save:auto', { broken: true });
+    const latest = await saves.latest();
+    expect(latest?.slot).toBe('auto.bak');
+  });
+
+  it('0.7.12: экспорт и импорт сохранения файлом', async () => {
+    const saves = new SaveSystem(new MemoryStorageAdapter());
+    await saves.save(sampleSave('auto', 1000));
+    const text = (await saves.exportText('auto'))!;
+    const other = new SaveSystem(new MemoryStorageAdapter());
+    const data = await other.importText(text);
+    expect(data.slot).toBe('import');
+    expect(data.player.name).toBe('Алина');
+    await expect(other.importText('не json')).rejects.toThrow(/не файл/);
+  });
+
   it('работает поверх IndexedDB', async () => {
     const saves = new SaveSystem(new IndexedDBStorageAdapter('test-db'));
     await saves.save(sampleSave('auto'));

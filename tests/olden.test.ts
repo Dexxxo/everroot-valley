@@ -144,8 +144,8 @@ describe('Диалоги по месту, времени, погоде и пам
   it('дождь меняет реплику; портрет — по настроению', async () => {
     const s = GameSession.newGame(content, profile);
     s.world.setFlag('npc.village_head.met', true);
-    dayWhere(s, (w) => w === 'rain');
     s.clock.deserialize({ ...s.clock.serialize(), minute: 13 * 60 });
+    dayWhere(s, (w) => w === 'rain');
     let p = await talk(s, ['До свидания.'], { activity: 'rest', node: 'shop_corner' });
     expect(p.said[0]).toContain('Хороший дождь');
     dayWhere(s, (w) => !isRain(w));

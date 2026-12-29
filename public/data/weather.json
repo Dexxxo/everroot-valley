@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "weather": [
     {
       "id": "sunny",
@@ -7,10 +7,10 @@
       "icon": 0,
       "label": "Ясно",
       "chance": {
-        "spring": 0.55,
-        "summer": 0.65,
-        "autumn": 0.45,
-        "winter": 0.5
+        "spring": 0.45,
+        "summer": 0.55,
+        "autumn": 0.38,
+        "winter": 0.4
       }
     },
     {
@@ -21,10 +21,10 @@
       "icon": 1,
       "label": "Облачно",
       "chance": {
-        "spring": 0.25,
-        "summer": 0.2,
-        "autumn": 0.3,
-        "winter": 0.4
+        "spring": 0.22,
+        "summer": 0.17,
+        "autumn": 0.27,
+        "winter": 0.3
       }
     },
     {
@@ -36,10 +36,66 @@
       "watersCrops": true,
       "label": "Дождь",
       "chance": {
-        "spring": 0.2,
-        "summer": 0.15,
-        "autumn": 0.25,
-        "winter": 0.1
+        "spring": 0.18,
+        "summer": 0.12,
+        "autumn": 0.22,
+        "winter": 0
+      }
+    },
+    {
+      "id": "storm",
+      "effects": [
+        "weather.rain"
+      ],
+      "icon": 3,
+      "watersCrops": true,
+      "lightTint": "#8a93a8",
+      "label": "Гроза",
+      "chance": {
+        "spring": 0.04,
+        "summer": 0.1,
+        "autumn": 0.03,
+        "winter": 0
+      }
+    },
+    {
+      "id": "windy",
+      "effects": [],
+      "icon": 4,
+      "label": "Ветрено",
+      "chance": {
+        "spring": 0,
+        "summer": 0.06,
+        "autumn": 0.1,
+        "winter": 0
+      }
+    },
+    {
+      "id": "snow",
+      "effects": [
+        "weather.snow"
+      ],
+      "icon": 5,
+      "label": "Снег",
+      "chance": {
+        "spring": 0,
+        "summer": 0,
+        "autumn": 0,
+        "winter": 0.3
+      }
+    },
+    {
+      "id": "blossom",
+      "effects": [
+        "weather.petals_wind"
+      ],
+      "icon": 6,
+      "label": "Цветение",
+      "chance": {
+        "spring": 0.11,
+        "summer": 0,
+        "autumn": 0,
+        "winter": 0
       }
     }
   ]

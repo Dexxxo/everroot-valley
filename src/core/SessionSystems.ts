@@ -1,3 +1,4 @@
+import { RequestSystem, type RequestState } from '../systems/RequestSystem';
 import type { ContentDatabase } from './Content';
 import type { GameSession } from './Session';
 import { BuildingSystem, type BuildingState } from '../systems/BuildingSystem';
@@ -45,6 +46,8 @@ export class SessionSystems {
   readonly weather: WeatherSystem;
   readonly npcs: NpcScheduler;
   readonly quests: QuestTracker;
+  /** 0.7.12: просьбы жителей на доске объявлений. */
+  readonly requests: RequestSystem | null;
   /** Социальная симуляция (этап 04.2). */
   readonly social: SocialSystem;
   /** Календарь городских событий (этап 05). */
@@ -97,6 +100,36 @@ export class SessionSystems {
     this.weather = new WeatherSystem(content.weather);
     this.npcs = new NpcScheduler(content.npcs);
     this.quests = new QuestTracker(content.quests);
+    this.requests = content.requests
+      ? new RequestSystem(content.requests, {
+          today: () => session.calendar.totalDays,
+          season: () => session.calendar.season,
+          flag: (k) => session.world.getFlag(k),
+          setFlag: (k, v) => session.world.setFlag(k, v as never),
+          seed: () => this.weather.seed,
+          itemCount: (id) => session.inventory.count(id),
+          takeItem: (id, qty) => session.inventory.remove(id, qty),
+          itemName: (id) => content.item(id)?.name ?? id,
+          npcName: (id) => content.social?.residents.find((r) => r.id === id)?.name ?? id,
+          forgetQuest: (id) => {
+            this.quests.forget(id);
+            session.world.setFlag(`quest.done.${id}`, false);
+            session.world.setFlag(`quest.started.${id}`, false);
+          },
+          startQuest: (id) => {
+            if (this.quests.start(id, session.calendar.totalDays)) session.world.setFlag(`quest.started.${id}`, true);
+          },
+          dropQuest: (id) => {
+            this.quests.drop(id);
+            session.world.setFlag(`quest.started.${id}`, false);
+          },
+          befriend: (npc, points) => {
+            session.relationships.adjust(npc, PLAYER_ID, 'affection', points, session.calendar.totalDays);
+            session.relationships.adjust(npc, PLAYER_ID, 'trust', Math.ceil(points / 3), session.calendar.totalDays);
+          },
+          notify: (t) => this.onNotify(t),
+        })
+      : null;
     this.npcs.conditionCheck = (c) => {
       try {
         return evaluateCondition(c as never, session.scriptContext());
@@ -110,7 +143,7 @@ export class SessionSystems {
       reputation: session.reputation,
       skills: this.skills,
       item: (id) => content.item(id),
-      calendar: () => ({ totalDays: session.calendar.totalDays, season: session.calendar.season, day: session.calendar.day, weekday: session.calendar.weekday, weather: this.weather.forecast(session.calendar.totalDays, session.calendar.season) }),
+      calendar: () => ({ totalDays: session.calendar.totalDays, season: session.calendar.season, day: session.calendar.day, weekday: session.calendar.weekday, weather: this.weatherToday }),
       seed: () => this.weather.seed,
       flag: (k) => session.world.getFlag(k),
       setFlag: (k, v) => session.world.setFlag(k, v as never),
@@ -229,6 +262,10 @@ export class SessionSystems {
     );
     hook<FarmingState>('farming', () => this.farming.serialize(), (d) => this.farming.deserialize(d), () => this.farming.reset());
     hook<EconomyState>('economy', () => this.shipping.serialize(), (d) => this.shipping.deserialize(d), () => this.shipping.reset());
+    if (this.requests) {
+      const r = this.requests;
+      hook<RequestState>('requests', () => r.serialize(), (d) => r.deserialize(d), () => r.reset());
+    }
     hook<WeatherState>('weather', () => this.weather.serialize(), (d) => this.weather.deserialize(d), () => this.weather.reset());
     hook<NpcState[]>('npcs', () => this.npcs.serialize(), (d) => this.npcs.deserialize(d), () => this.npcs.startDay(session.clock.displayMinute));
     hook<{ delivered: string[]; read: string[] }>(
@@ -319,8 +356,26 @@ export class SessionSystems {
     return this.quests.active;
   }
 
+  /** Погода сейчас: с 0.7.12 она может смениться днём (WeatherSystem.day). */
   get weatherToday(): WeatherKind {
-    return this.weather.forecast(this.session.calendar.totalDays, this.session.calendar.season);
+    const c = this.session.calendar;
+    return this.weather.at(c.totalDays, c.season, this.session.clock.displayMinute);
+  }
+
+  private weatherSeen = '';
+  /**
+   * Смена погоды днём (вызывается по часам). Если пошёл дождь или гроза — грядки под небом
+   * политы сразу, как в Stardew. Возвращает новую погоду, если она сменилась.
+   */
+  weatherTick(): WeatherKind | null {
+    const key = `${this.session.calendar.totalDays}|${this.weatherToday}`;
+    const prevDay = this.weatherSeen.split('|')[0];
+    if (key === this.weatherSeen) return null;
+    const changedToday = prevDay === String(this.session.calendar.totalDays);
+    this.weatherSeen = key;
+    const kind = this.weatherToday;
+    if (this.weather.definition(kind)?.watersCrops) this.farming.rainWater();
+    return changedToday ? kind : null;
   }
 
   /** Проверка условия на языке открытий (задания, письма, товары). */
@@ -476,7 +531,8 @@ export class SessionSystems {
     // Погода нового дня, высыхание, утренний дождь.
     const weather = this.weatherToday;
     this.farming.dryAll();
-    const rained = this.weather.isRain(weather) ? this.farming.rainWater() : 0;
+    const rained = this.weather.definition(weather)?.watersCrops ? this.farming.rainWater() : 0;
+    this.weatherSeen = `${s.calendar.totalDays}|${weather}`;
     // Восстановление сил (усталость — только половина энергии).
     this.stats.fill('health');
     this.stats.fill('mana');
@@ -498,6 +554,7 @@ export class SessionSystems {
     const routeChanges = this.settlement?.morning(this.session.calendar.totalDays) ?? [];
     events.push(...(this.settlement?.openedNotes(routeChanges) ?? []));
     const letters = [...this.deliverTools(), ...this.deliverMail()];
+    this.requests?.morning();
     this.updateQuests();
     return { endedDay: ended, sales, growth, seasonChanged, withered, weather, rained, letters, social, events };
   }

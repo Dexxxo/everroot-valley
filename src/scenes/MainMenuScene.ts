@@ -162,6 +162,7 @@ export class MainMenuScene implements Scene {
           btn(t('menu.newGame'), () => void this.game.setScene(new CharacterCreationScene(this.game))),
           this.continueBtn,
           this.saveHint,
+          btn('Загрузить из файла', () => this.importSave()),
           btn(t('menu.settings'), () => openModal(this.game, (close) => settingsPanel(this.game, close))),
           btn(t('menu.credits'), () => openModal(this.game, (close) => creditsPanel(this.game, close))),
         ),
@@ -185,6 +186,25 @@ export class MainMenuScene implements Scene {
     } catch (err) {
       console.warn('[Menu] не удалось прочитать сохранения', err);
     }
+  }
+
+  /** 0.7.12: загрузить сохранение из файла (.json), например от другого тестера. */
+  private importSave(): void {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      try {
+        const data = await this.game.saves.importText(await file.text());
+        this.game.session = GameSession.fromSave(this.game.content, data);
+        await this.game.setScene(new WorldScene(this.game));
+      } catch (err) {
+        this.game.toast(`Не удалось загрузить: ${err instanceof Error ? err.message : String(err)}`, 4000);
+      }
+    };
+    input.click();
   }
 
   private async continueGame(): Promise<void> {

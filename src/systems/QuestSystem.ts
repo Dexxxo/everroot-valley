@@ -152,6 +152,20 @@ export class QuestTracker {
     return out;
   }
 
+  /** Забыть задание целиком (повторяемые просьбы): снова можно начать. */
+  forget(id: string): void {
+    this.active = this.active.filter((x) => x !== id);
+    this.completed.delete(id);
+    this.rewarded.delete(id);
+    delete this.startedDay[id];
+  }
+
+  /** Снять активное задание без награды (истёк срок). */
+  drop(id: string): void {
+    this.active = this.active.filter((x) => x !== id);
+    delete this.startedDay[id];
+  }
+
   serialize(): QuestTrackerState {
     return { active: [...this.active], completed: [...this.completed], rewarded: [...this.rewarded], startedDay: { ...this.startedDay } };
   }

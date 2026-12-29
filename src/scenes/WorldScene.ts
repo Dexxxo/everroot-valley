@@ -213,7 +213,7 @@ export class WorldScene implements Scene {
     const layers = [hero.baseSprite, ...outfit.spriteLayers];
     const fxIds = game.assets.idsWhere((e) => e.id.startsWith('fx.') || e.id.startsWith('light.'));
     const toolOverlays = game.content.items.map((i) => i.use?.overlay).filter(Boolean) as string[];
-    await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...(this.forest?.assetIds() ?? []), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', 'weather.rain', 'weather.cloud_shadow', `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
+    await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...(this.forest?.assetIds() ?? []), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', ...game.assets.idsWhere((e) => e.id.startsWith('weather.')), `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
 
     this.worldLayer.addChild(this.tinted, this.emissive, this.lights.root, this.overlayLayer);
     this.overlayLayer.addChild(this.debugLayer);
@@ -687,8 +687,8 @@ export class WorldScene implements Scene {
       const item = this.selectedItem();
       const resident = this.sys.social.resident(id);
       const giftable = !!item && !!resident && !['tool', 'quest'].includes(item.category) && item.sellable !== false;
-      let gifted = false;
-      if (giftable) gifted = await this.offerGift(id, item!.id);
+      let gifted = await this.deliverRequest(id);
+      if (!gifted && giftable) gifted = await this.offerGift(id, item!.id);
       if (!gifted) {
         this.sys.social.dailyTalk(id);
         await this.runDialogue(def.dialogue);
@@ -786,7 +786,7 @@ export class WorldScene implements Scene {
     // Сцены праздника и уникальные встречи (этап 05): отмечаются до запуска — не повторятся после загрузки.
     const ev = this.sys.events;
     const minute = this.session.clock.displayMinute;
-    const weather = this.sys.weather.forecast(this.session.calendar.totalDays, this.session.calendar.season);
+    const weather = this.sys.weatherToday;
     // Порядок: сцена праздника → глава арки → встреча. Встречи ждут, пока жители реально
     // на месте; авторских сцен — не больше одной за день.
     const present = (req: { npc: string; nodes?: string[]; near?: number }) => {
@@ -1176,6 +1176,11 @@ export class WorldScene implements Scene {
     if (regen.health) sys.stats.restore('health', regen.health);
     if (regen.mana) sys.stats.restore('mana', regen.mana);
     sys.magic.tick(10);
+    const shift = sys.weatherTick();
+    if (shift) {
+      const label = sys.weather.definition(shift)?.label ?? '';
+      this.game.toast(sys.weather.definition(shift)?.watersCrops && !this.map.indoor ? `${label}: грядки политы дождём` : `Погода сменилась: ${label.toLowerCase()}`);
+    }
     if (minute % 60 === 0) sys.evaluateUnlocks();
     void this.townTick(minute);
     this.firstDaysTick(minute);
@@ -1480,7 +1485,102 @@ export class WorldScene implements Scene {
       return;
     }
     await this.player.playAction({ clip: 'interact' });
+    if (e.def.id === this.sys.requests?.data.board.entity && (await this.requestBoard())) return;
     if (def.script) await this.runDialogue(def.script);
+  }
+
+  /**
+   * Доска просьб (0.7.12). true — показали просьбу (обычный текст доски не нужен).
+   * Как в Stardew: одна просьба в день, одна взятая за раз, срок несколько дней.
+   */
+  private async requestBoard(): Promise<boolean> {
+    const req = this.sys.requests;
+    if (!req) return false;
+    const lib = this.game.content.scripts;
+    const name = (id: string) => this.sys.social.resident(id)?.name ?? id;
+    const item = (id: string) => this.game.content.item(id)?.name ?? id;
+    const busy = req.active();
+    if (busy) {
+      const left = req.daysLeft();
+      lib.put({
+        id: 'dialogue.request.busy',
+        mode: 'dialogue',
+        steps: [
+          { op: 'narrate', text: `Твой листок ещё на доске, с пометкой «взято»: ${busy.title}. ${name(busy.giver)} ждёт: ${item(busy.item)} × ${busy.qty}.` },
+          { op: 'narrate', text: left > 0 ? `Осталось дней: ${left}. Принеси жителю сам, в руки.` : 'Сегодня последний день.' },
+        ],
+      } as never);
+      await this.runDialogue('dialogue.request.busy');
+      return true;
+    }
+    const t = req.offerToday();
+    if (!t) return false;
+    this.pendingAction = null;
+    lib.put({
+      id: 'dialogue.request.offer',
+      mode: 'dialogue',
+      steps: [
+        { op: 'narrate', text: `Свежий листок, приколот сегодня. «${t.post}» — ${name(t.giver)}.` },
+        { op: 'narrate', text: `Нужно: ${item(t.item)} × ${t.qty}. Плата: ${t.gold} монет. Срок: ${req.data.board.days} дн.` },
+        {
+          op: 'choice',
+          options: [
+            { text: 'Взять листок', effects: [{ action: 'request_accept' }], goto: 'end' },
+            { text: 'Оставить', goto: 'end' },
+          ],
+        },
+        { op: 'label', name: 'end' },
+      ],
+    } as never);
+    await this.runDialogue('dialogue.request.offer');
+    if ((this.pendingAction as { action: string } | null)?.action === 'request_accept') {
+      this.pendingAction = null;
+      const r = req.accept();
+      if (r.ok) {
+        this.game.toast(`Взята просьба: ${t.title}`);
+        this.sys.updateQuests();
+        this.hud.refreshQuests();
+      }
+    }
+    return true;
+  }
+
+  /** Сдать просьбу жителю в разговоре (0.7.12). true — разговор занят сдачей. */
+  private async deliverRequest(npc: string): Promise<boolean> {
+    const req = this.sys.requests;
+    const t = req?.readyFor(npc);
+    if (!req || !t) return false;
+    const lib = this.game.content.scripts;
+    const item = this.game.content.item(t.item)?.name ?? t.item;
+    this.pendingAction = null;
+    lib.put({
+      id: 'dialogue.request.deliver',
+      mode: 'dialogue',
+      steps: [
+        { op: 'show', character: npc, slot: 'right', emotion: 'neutral' },
+        {
+          op: 'choice',
+          options: [
+            { text: `Отдать: ${item} × ${t.qty}`, effects: [{ action: 'request_deliver' }], goto: 'end' },
+            { text: 'Просто поговорить', goto: 'end' },
+          ],
+        },
+        { op: 'label', name: 'end' },
+      ],
+    } as never);
+    await this.runDialogue('dialogue.request.deliver');
+    if ((this.pendingAction as { action: string } | null)?.action !== 'request_deliver') return false;
+    this.pendingAction = null;
+    if (!req.deliver(npc)) return false;
+    this.hud.renderToolbar();
+    lib.put({
+      id: 'dialogue.request.thanks',
+      mode: 'dialogue',
+      steps: [{ op: 'say', character: npc, text: t.thanks, emotion: 'happy' }],
+    } as never);
+    await this.runDialogue('dialogue.request.thanks');
+    this.sys.updateQuests();
+    return true;
   }
 
   private async runFurniture(p: PlacedFurniture, slot: WorldSlot): Promise<void> {
@@ -1928,7 +2028,7 @@ export class WorldScene implements Scene {
     try {
       const ctx = s.scriptContext(async (action, args) => {
         if (action === 'sleep') this.pendingSleep = true;
-        else if (action === 'openShop' || action === 'gift') this.pendingAction = { action, args };
+        else if (action === 'openShop' || action === 'gift' || action === 'request_accept' || action === 'request_deliver') this.pendingAction = { action, args };
         else if (action === 'contestSubmit') this.submitContest(String((args as { festival?: string }).festival ?? ''));
         else if (action === 'takeItem') {
           const a = args as { item: string; qty: number };
@@ -1957,7 +2057,7 @@ export class WorldScene implements Scene {
       this.interactCooldownUntil = this.time + 0.25;
     }
     const pending = this.pendingAction;
-    if (pending?.action !== 'gift') this.pendingAction = null;
+    if (pending?.action !== 'gift' && pending?.action !== 'request_accept' && pending?.action !== 'request_deliver') this.pendingAction = null;
     if (pending?.action === 'openShop') this.openShopPanel(String(pending.args?.shop ?? ''));
     if (this.pendingSleep && scriptId !== 'dialogue.bed.sleep') {
       this.pendingSleep = false;
@@ -1991,31 +2091,78 @@ export class WorldScene implements Scene {
   // ---------- Погода ----------
 
   private weatherSprite: TilingSprite | null = null;
+  private weatherAsset = '';
   private weatherTime = 0;
+  private lightning: Graphics | null = null;
+  private weatherShade: Graphics | null = null;
+  private nextFlash = 4;
+  private flash = 0;
 
+  /**
+   * Осадки поверх мира (0.7.12): дождь, гроза (гуще и с молниями), снег (медленно, с ветром).
+   * В помещении осадков нет. Ветер и цветение пока без своего листа (🎨 GPT_QUEUE Q41).
+   */
   private updateWeather(dt: number): void {
     const kind = this.sys.weatherToday;
     const def = this.sys.weather.definition(kind);
-    const rain = this.sys.weather.isRain(kind) && !this.map.indoor;
-    if (!rain) {
+    const asset = !this.map.indoor && (kind === 'rain' || kind === 'storm' || kind === 'snow') ? (def?.effects[0] ?? 'weather.rain') : '';
+    const storm = kind === 'storm' && !this.map.indoor;
+    if (!asset || !this.game.assets.has(asset)) {
       if (this.weatherSprite) this.weatherSprite.visible = false;
+      if (this.lightning) this.lightning.visible = false;
+      if (this.weatherShade) this.weatherShade.visible = false;
       return;
     }
-    if (!this.weatherSprite) {
-      const frames = this.game.assets.frames(def?.effects[0] ?? 'weather.rain');
+    // Небо темнеет в дождь и грозу, светлеет в снег: погоду видно и без капель.
+    if (!this.weatherShade) {
+      this.weatherShade = new Graphics();
+      this.root.addChild(this.weatherShade);
+    }
+    const shade = kind === 'snow' ? { c: 0xe6eef8, a: 0.1 } : storm ? { c: 0x1a2433, a: 0.26 } : { c: 0x22304a, a: 0.14 };
+    this.weatherShade.visible = true;
+    this.weatherShade.clear().rect(0, 0, this.game.deviceWidth, this.game.deviceHeight).fill({ color: shade.c, alpha: shade.a });
+    if (!this.weatherSprite || this.weatherAsset !== asset) {
+      this.weatherSprite?.destroy();
+      const frames = this.game.assets.frames(asset);
       this.weatherSprite = new TilingSprite({ texture: frames[0], width: 64, height: 64 });
-      this.weatherSprite.alpha = 0.55;
+      this.weatherAsset = asset;
       this.root.addChild(this.weatherSprite);
     }
+    // Тень неба — под осадками.
+    if (this.root.getChildIndex(this.weatherShade) > this.root.getChildIndex(this.weatherSprite)) this.root.setChildIndex(this.weatherShade, this.root.getChildIndex(this.weatherSprite));
     const ws = this.weatherSprite;
     ws.visible = true;
+    ws.alpha = kind === 'snow' ? 0.85 : 1;
     ws.width = this.game.deviceWidth;
     ws.height = this.game.deviceHeight;
     ws.tileScale.set(this.scale);
     this.weatherTime += dt;
-    const frames = this.game.assets.frames('weather.rain');
-    ws.texture = frames[Math.floor(this.weatherTime * 10) % frames.length];
-    ws.tilePosition.set((-this.camera.renderX * this.scale) % (64 * this.scale), (-this.camera.renderY * this.scale + this.weatherTime * 220) % (64 * this.scale));
+    const frames = this.game.assets.frames(asset);
+    const fps = kind === 'snow' ? 4 : 10;
+    ws.texture = frames[Math.floor(this.weatherTime * fps) % frames.length];
+    const fall = kind === 'snow' ? 38 : storm ? 320 : 220;
+    const drift = kind === 'snow' ? Math.sin(this.weatherTime * 0.7) * 14 * this.weatherTime * 0.05 + this.weatherTime * 9 : storm ? this.weatherTime * 40 : 0;
+    const tile = 64 * this.scale;
+    ws.tilePosition.set(((-this.camera.renderX * this.scale + drift) % tile), (-this.camera.renderY * this.scale + this.weatherTime * fall) % tile);
+    // Молнии в грозу: короткая белая вспышка раз в 6–14 секунд.
+    if (storm) {
+      if (!this.lightning) {
+        this.lightning = new Graphics();
+        this.root.addChild(this.lightning);
+      }
+      this.nextFlash -= dt;
+      if (this.nextFlash <= 0) {
+        this.flash = 0.35;
+        this.nextFlash = 6 + ((Math.floor(this.weatherTime * 1000) % 8000) / 1000);
+      }
+      this.flash = Math.max(0, this.flash - dt);
+      const lg = this.lightning;
+      lg.visible = this.flash > 0;
+      if (lg.visible) {
+        lg.clear().rect(0, 0, this.game.deviceWidth, this.game.deviceHeight).fill({ color: 0xffffff, alpha: Math.min(0.45, this.flash * 1.4) });
+        this.root.addChild(lg);
+      }
+    } else if (this.lightning) this.lightning.visible = false;
   }
 
   /** Завершение дня: сон или 02:00. Календарь продвигается ровно один раз. */
@@ -2243,6 +2390,7 @@ export class WorldScene implements Scene {
               { class: 'menu-buttons' },
               h('button', { class: 'btn', type: 'button', text: t('pause.resume'), onclick: c }),
               h('button', { class: 'btn', type: 'button', text: t('pause.save'), onclick: () => void this.save(MANUAL_SLOT, true) }),
+              h('button', { class: 'btn light', type: 'button', text: 'Скачать сохранение (файл)', onclick: () => void this.downloadSave() }),
               h('button', { class: 'btn', type: 'button', text: t('pause.settings'), onclick: () => openModal(this.game, (cc) => settingsPanel(this.game, cc)) }),
               h('button', {
                 class: 'btn',
@@ -2341,6 +2489,22 @@ export class WorldScene implements Scene {
     }
   }
 
+  /** 0.7.12: скачать сохранение файлом — тестер прикладывает его к отчёту об ошибке. */
+  private async downloadSave(): Promise<void> {
+    await this.save(AUTOSAVE_SLOT, false);
+    const text = await this.game.saves.exportText(AUTOSAVE_SLOT);
+    if (!text) return;
+    const c = this.session.calendar;
+    const name = `everroot_${this.session.profile.farmName || 'farm'}_y${c.year}_${c.season}_${c.day}.json`.replace(/[^\p{L}\p{N}._-]+/gu, '_');
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    this.game.toast('Файл сохранения скачан');
+  }
+
   private selectSlot(i: number): void {
     this.session.inventory.select(i);
     this.hud.renderToolbar();
@@ -2412,7 +2576,7 @@ export class WorldScene implements Scene {
       mapId: this.map.id,
       season: s.calendar.season as MusicContext['season'],
       minute: s.clock.displayMinute,
-      weather: this.sys.weather.forecast(s.calendar.totalDays, s.calendar.season),
+      weather: this.sys.weatherToday,
       festival,
       indoor: !!this.map.indoor,
     };
