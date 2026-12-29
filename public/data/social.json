@@ -141,7 +141,8 @@
         ],
         "like": [
           "tag:vegetable",
-          "item.wood"
+          "item.wood",
+          "tag:greens"
         ],
         "dislike": [
           "item.fiber"
@@ -501,7 +502,9 @@
         ],
         "like": [
           "item.stone",
-          "item.food_berry_tea"
+          "item.food_berry_tea",
+          "item.forage.hazelnut",
+          "item.forage.pine_cone"
         ],
         "dislike": [
           "item.fiber",
@@ -1001,7 +1004,8 @@
       "gifts": {
         "love": [
           "item.pendant_quartz",
-          "item.decor.flower_vase"
+          "item.decor.flower_vase",
+          "tag:flower"
         ],
         "like": [
           "tag:vegetable",
@@ -1492,7 +1496,8 @@
         ],
         "like": [
           "item.food_berry_tea",
-          "item.ring_copper"
+          "item.ring_copper",
+          "tag:mushroom"
         ],
         "dislike": [
           "tag:vegetable"
@@ -1823,7 +1828,9 @@
       "gifts": {
         "love": [
           "item.food_berry_tea",
-          "item.decor.book_stack"
+          "item.decor.book_stack",
+          "item.forage.rosehip",
+          "item.forage.birch_bark"
         ],
         "like": [
           "item.wood",
