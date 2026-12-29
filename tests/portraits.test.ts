@@ -62,7 +62,7 @@ describe('модульные портреты: Сандра', () => {
     const idle = sandra.resolve({ emotion: 'angry' }, size);
     const hip = sandra.resolve({ pose: 'hand_on_hip', emotion: 'angry' }, size);
     expect(hip.state.pose).toBe('hand_on_hip');
-    expect(hip.status).toBe('candidate');
+    expect(hip.status).toBe('approved');
     expect(hip.ops[0].asset).not.toBe(idle.ops[0].asset);
     expect(hip.ops.slice(1)).toEqual(idle.ops.slice(1));
   });

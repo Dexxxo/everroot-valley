@@ -41,7 +41,7 @@ FOLDER = lambda ch: {'npc.village_head': 'village_head'}.get(ch, ch.split('.')[1
 # (тип, что рисовать / чем закрыто, приоритет)
 DECISIONS = {
     'npc.village_head': {
-        'gaze': ('face', 'долгий прямой взгляд без улыбки. ВНИМАНИЕ: в утверждённом портрете очков нет — очки не рисовать, пока автор не решит', 'P2'),
+        'gaze': ('acc', 'очки — отдельный слой поверх лица (решение автора 29.12): обычно в очках, в этой сцене снимает; лицо — долгий прямой взгляд без улыбки (новый кадр)', 'P1'),
         'look_west': ('face', 'look_away: взгляд в сторону, лёгкая грусть; голова не поворачивается', 'P2'),
         'hm': ('face', '«хм»: один уголок рта вверх, глаза открыты (не как happy с закрытыми глазами)', 'P2'),
     },
@@ -72,10 +72,10 @@ DECISIONS = {
     },
     'npc.sandra': {
         'tease': ('alias', 'happy + поза «рука на бедре» (P01b)', '—'),
-        'verdict': ('face', 'cold: холодный прямой взгляд. Пока показывается thoughtful', 'P2'),
+        'verdict': ('face', 'cold: холодный прямой взгляд — своё лицо (решение автора: эмоция видна на лице, не в тексте). Пока показывается thoughtful', 'P1'),
         'outburst': ('cg', 'замах тарелкой — движение и осколки, особый кадр', 'P3'),
         'floor': ('pose', 'сидит на полу после закрытия (семья «сидя»)', 'P3'),
-        'sweet': ('face', 'sweet: мягкая улыбка, взгляд вниз. Пока показывается happy', 'P2'),
+        'sweet': ('face', 'sweet: мягкая улыбка, взгляд вниз — своё лицо. Пока показывается happy', 'P1'),
         'seated': ('pose', 'села на стул напротив героя (семья «сидя»); голова того же ракурса, если шея и плечи совпадают', 'P1'),
     },
     'npc.viola': {
@@ -136,6 +136,8 @@ def main():
             state = 'static'
         elif ref == 'pending_review':
             state = 'reference_pending'
+        elif ref == 'approved':
+            state = 'reference_approved'
         else:
             state = 'none'
         style = gest['characters'].get(ch, {}).get('style', {})
@@ -147,11 +149,11 @@ def main():
         universal = []
         for e in BASE:
             universal.append({'id': f'face.{e}', 'what': f'лицо {e}', 'type': 'face', 'status': 'есть' if e in have_faces else ('из цельного → модуль' if e in static else 'нарисовать'), 'uses': uses(e)})
-        universal.append({'id': 'pose.idle', 'what': 'стойка (как утверждённый нейтральный портрет)', 'type': 'pose', 'status': 'есть' if 'idle' in have_poses else ('из цельного → модуль' if static else 'по эталону')})
+        universal.append({'id': 'pose.idle', 'what': 'стойка (как утверждённый портрет-эталон)', 'type': 'pose', 'status': 'есть' if 'idle' in have_poses else ('из цельного → модуль' if static else 'по эталону')})
         lid = style.get('listen')
         ldesc = g.get(lid, {}).get('desc', '')
         mapped = rig and lid in (rig.get('gesturePoses') or {})
-        universal.append({'id': f'pose.listen ({lid})', 'what': f'поза слушания: {ldesc}', 'type': 'pose', 'status': 'есть (кандидат)' if mapped else 'нарисовать', 'priority': 'P1'})
+        universal.append({'id': f'pose.listen ({lid})', 'what': f'поза слушания: {ldesc}', 'type': 'pose', 'status': 'есть' if mapped else 'нарисовать', 'priority': 'P1'})
         universal.append({'id': 'face.blink', 'what': 'закрытые глаза для neutral и happy (остальные эмоции — P3)', 'type': 'face', 'status': 'нарисовать', 'priority': 'P2'})
         universal.append({'id': 'face.talk', 'what': 'рот: полуоткрыт / открыт для neutral и happy', 'type': 'face', 'status': 'нарисовать', 'priority': 'P3'})
 
@@ -181,7 +183,7 @@ def main():
     out = {'version': 1, 'generated': str(date.today()), 'generator': 'tools/art/build_portrait_registry.py', 'summary': dict(summary), 'people': people}
     json.dump(out, open(OUT_J, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-    STATE = {'modular': '✅ модульный', 'static': '🧩 цельные портреты → нарезать (P02)', 'reference_pending': '⏳ эталон ждёт автора (B00)', 'none': '⬜ нет эталона'}
+    STATE = {'modular': '✅ модульный', 'static': '🧩 цельные портреты → нарезать (P02)', 'reference_pending': '⏳ эталон ждёт автора (B00)', 'reference_approved': '🎨 эталон утверждён → модули с первого рисунка (P04)', 'none': '⬜ нет эталона'}
     L = ['# Реестр модульных портретов по жителям', '',
          '> Сгенерировано `tools/art/build_portrait_registry.py` из сценариев, текстов жителей, `gestures.json` и готовых модулей. Правки — в генераторе (DECISIONS), не здесь.', '',
          '**Правило без дублей.** Сначала проверяем, закрывает ли потребность уже нарисованный модуль: эмоция + поза, лицо из атласа, предмет слоем. Новая картинка — только если нет. Жесты тела в мире (113 у 11 жителей) портрет **не меняют**, кроме позы слушания и фирменного жеста: остальное — пиксельные клипы B-пакетов.', '',

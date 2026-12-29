@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
  "generator": "tools/art/build_scene_backlog.py",
  "summary": {
   "total": 275,
@@ -14,7 +14,7 @@
    "gesture_universal": 40,
    "portrait_pose": 13
   },
-  "scene_requests": 302
+  "scene_requests": 304
  },
  "pilot": "dialogue.pilot.sandra_cafe (docs/art/SCENE_DIRECTION.md §8)",
  "items": [

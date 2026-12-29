@@ -38,10 +38,10 @@
       ]
     },
     "hand_on_hip": {
-      "status": "candidate",
+      "status": "approved",
       "family": "stand",
       "fallback": "idle",
-      "desc": "рука на бедре (P01b) — кандидат, ждёт утверждения автора",
+      "desc": "рука на бедре (P01b), утверждена автором 29.12.2026",
       "layers": [
         { "slot": "body", "by": "outfit", "variants": { "cafe": { "asset": "npc.sandra.pm.body.hand_on_hip.cafe", "at": [0, 240] } } },
         { "slot": "head", "by": "hair", "use": "idle.head" },

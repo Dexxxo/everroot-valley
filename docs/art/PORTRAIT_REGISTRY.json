@@ -1,16 +1,16 @@
 {
  "version": 1,
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
  "generator": "tools/art/build_portrait_registry.py",
  "summary": {
   "cut_from_static": 35,
-  "face": 79,
+  "face": 78,
   "pose": 32,
+  "acc": 3,
   "covered": 5,
   "outfit": 2,
   "prop": 6,
-  "cg": 5,
-  "acc": 2
+  "cg": 5
  },
  "people": [
   {
@@ -80,7 +80,7 @@
     },
     {
      "id": "pose.idle",
-     "what": "стойка (как утверждённый нейтральный портрет)",
+     "what": "стойка (как утверждённый портрет-эталон)",
      "type": "pose",
      "status": "из цельного → модуль"
     },
@@ -117,9 +117,9 @@
     {
      "id": "gaze",
      "what": "снял очки, долгий взгляд — важный разговор (LINE_A 🎨 8)",
-     "type": "face",
-     "decision": "долгий прямой взгляд без улыбки. ВНИМАНИЕ: в утверждённом портрете очков нет — очки не рисовать, пока автор не решит",
-     "priority": "P2",
+     "type": "acc",
+     "decision": "очки — отдельный слой поверх лица (решение автора 29.12): обычно в очках, в этой сцене снимает; лицо — долгий прямой взгляд без улыбки (новый кадр)",
+     "priority": "P1",
      "status": "нарисовать",
      "uses": 0
     },
@@ -222,7 +222,7 @@
     },
     {
      "id": "pose.idle",
-     "what": "стойка (как утверждённый нейтральный портрет)",
+     "what": "стойка (как утверждённый портрет-эталон)",
      "type": "pose",
      "status": "из цельного → модуль"
     },
@@ -391,7 +391,7 @@
     },
     {
      "id": "pose.idle",
-     "what": "стойка (как утверждённый нейтральный портрет)",
+     "what": "стойка (как утверждённый портрет-эталон)",
      "type": "pose",
      "status": "из цельного → модуль"
     },
@@ -531,7 +531,7 @@
     },
     {
      "id": "pose.idle",
-     "what": "стойка (как утверждённый нейтральный портрет)",
+     "what": "стойка (как утверждённый портрет-эталон)",
      "type": "pose",
      "status": "из цельного → модуль"
     },
@@ -679,7 +679,7 @@
     },
     {
      "id": "pose.idle",
-     "what": "стойка (как утверждённый нейтральный портрет)",
+     "what": "стойка (как утверждённый портрет-эталон)",
      "type": "pose",
      "status": "из цельного → модуль"
     },
@@ -819,7 +819,7 @@
     },
     {
      "id": "pose.idle",
-     "what": "стойка (как утверждённый нейтральный портрет)",
+     "what": "стойка (как утверждённый портрет-эталон)",
      "type": "pose",
      "status": "есть"
     },
@@ -827,7 +827,7 @@
      "id": "pose.listen (sandra.listen_hips)",
      "what": "поза слушания: руки на бёдрах, голова набок, бровь вверх",
      "type": "pose",
-     "status": "есть (кандидат)",
+     "status": "есть",
      "priority": "P1"
     },
     {
@@ -866,8 +866,8 @@
      "id": "verdict",
      "what": "«приговор»: холодный прямой взгляд",
      "type": "face",
-     "decision": "cold: холодный прямой взгляд. Пока показывается thoughtful",
-     "priority": "P2",
+     "decision": "cold: холодный прямой взгляд — своё лицо (решение автора: эмоция видна на лице, не в тексте). Пока показывается thoughtful",
+     "priority": "P1",
      "status": "нарисовать",
      "uses": 2
     },
@@ -893,8 +893,8 @@
      "id": "sweet",
      "what": "«милаха»: мягкая улыбка, взгляд вниз",
      "type": "face",
-     "decision": "sweet: мягкая улыбка, взгляд вниз. Пока показывается happy",
-     "priority": "P2",
+     "decision": "sweet: мягкая улыбка, взгляд вниз — своё лицо. Пока показывается happy",
+     "priority": "P1",
      "status": "нарисовать",
      "uses": 1
     },
@@ -930,8 +930,8 @@
    "name": "Виола",
    "folder": "viola",
    "doc": "docs/game_text/residents/VIOLA.md",
-   "state": "reference_pending",
-   "reference": "pending_review",
+   "state": "reference_approved",
+   "reference": "approved",
    "static_emotions": [],
    "universal": [
     {
@@ -985,7 +985,7 @@
     },
     {
      "id": "pose.idle",
-     "what": "стойка (как утверждённый нейтральный портрет)",
+     "what": "стойка (как утверждённый портрет-эталон)",
      "type": "pose",
      "status": "по эталону"
     },
@@ -1071,8 +1071,8 @@
    "name": "Лекс",
    "folder": "lex",
    "doc": "docs/game_text/residents/LEX.md",
-   "state": "reference_pending",
-   "reference": "pending_review",
+   "state": "reference_approved",
+   "reference": "approved",
    "static_emotions": [],
    "universal": [
     {
@@ -1126,7 +1126,7 @@
     },
     {
      "id": "pose.idle",
-     "what": "стойка (как утверждённый нейтральный портрет)",
+     "what": "стойка (как утверждённый портрет-эталон)",
      "type": "pose",
      "status": "по эталону"
     },
@@ -1212,8 +1212,8 @@
    "name": "Тиана",
    "folder": "tiana",
    "doc": "docs/game_text/residents/TIANA.md",
-   "state": "reference_pending",
-   "reference": "pending_review",
+   "state": "reference_approved",
+   "reference": "approved",
    "static_emotions": [],
    "universal": [
     {
@@ -1267,7 +1267,7 @@
     },
     {
      "id": "pose.idle",
-     "what": "стойка (как утверждённый нейтральный портрет)",
+     "what": "стойка (как утверждённый портрет-эталон)",
      "type": "pose",
      "status": "по эталону"
     },
@@ -1353,8 +1353,8 @@
    "name": "Ренар",
    "folder": "renar",
    "doc": "docs/game_text/residents/RENAR.md",
-   "state": "reference_pending",
-   "reference": "pending_review",
+   "state": "reference_approved",
+   "reference": "approved",
    "static_emotions": [],
    "universal": [
     {
@@ -1408,7 +1408,7 @@
     },
     {
      "id": "pose.idle",
-     "what": "стойка (как утверждённый нейтральный портрет)",
+     "what": "стойка (как утверждённый портрет-эталон)",
      "type": "pose",
      "status": "по эталону"
     },
@@ -1477,8 +1477,8 @@
    "name": "Дамиан",
    "folder": "damian",
    "doc": "docs/game_text/residents/DAMIAN.md",
-   "state": "reference_pending",
-   "reference": "pending_review",
+   "state": "reference_approved",
+   "reference": "approved",
    "static_emotions": [],
    "universal": [
     {
@@ -1532,7 +1532,7 @@
     },
     {
      "id": "pose.idle",
-     "what": "стойка (как утверждённый нейтральный портрет)",
+     "what": "стойка (как утверждённый портрет-эталон)",
      "type": "pose",
      "status": "по эталону"
     },

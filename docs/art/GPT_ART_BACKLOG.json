@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
  "generator": "tools/art/build_backlog.py",
  "statuses": {
   "approved": "готово и утверждено, встроено в игру",
@@ -6835,7 +6835,7 @@
   {
    "id": "npc.sandra.pm.body.hand_on_hip.cafe",
    "title": "Модуль портрета Сандры (P01b, ChatGPT): тело и наряд «кофейня», поза «рука на бедре»",
-   "purpose": "Модуль портрета Сандры (P01b, ChatGPT): тело и наряд «кофейня», поза «рука на бедре». Позиция (0,240). Кандидат — ждёт утверждения автора.",
+   "purpose": "Модуль портрета Сандры (P01b, ChatGPT): тело и наряд «кофейня», поза «рука на бедре». Позиция (0,240). Утверждена автором 29.12.2026.",
    "path": "public/assets/portraits/modular/sandra/hand_on_hip/body_cafe_hand_on_hip.png",
    "family": "portraits",
    "image": [
