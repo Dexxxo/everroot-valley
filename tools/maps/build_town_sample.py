@@ -119,8 +119,9 @@ rect(22, 15, 33, 16, D)         # от площади к мосту
 rect(34, 15, 37, 16, D)         # (под мостом заменится досками)
 rect(38, 15, 47, 16, D)         # за мостом на восток
 rect(8, 11, 9, 14, D)           # от двери Томаса
-rect(26, 17, 27, 21, D)         # к пляжу
-rect(41, 0, 42, 14, D)          # на север за рекой
+rect(26, 17, 27, 22, D)         # с главной дороги на набережную
+rect(19, 22, 32, 23, D)         # набережная вдоль реки
+rect(41, 0, 42, 14, D)          # дорога в лес за рекой
 # мост поперёк русла
 for y in (15, 16):
     for x in range(34, 38):
@@ -136,114 +137,111 @@ for y in range(H):
             paths[y][x] = FT['stone_path_a'] if hsh(x, y, 61) > 0.3 else FT['stone_path_b']
 lay([(17.5, 9.5), (17.5, 10.8)], 1.1, FT['stone_path_a'], 9)  # крыльцо лавки
 
+# --- Каждая вещь стоит со смыслом (легенда — docs/maps/TOWN_SAMPLE.md):
+# скамейки смотрят на то, ради чего на них садятся (спрайт скамейки обращён к зрителю, то есть на юг,
+# поэтому скамейка стоит СЕВЕРНЕЕ вида); деревья — посадки (сад рядами, аллея вдоль набережной)
+# или лес (сплошная опушка по краю); у каждого двора — вещи хозяина и его работы.
+
 # --- постройки (точка = низ по центру спрайта)
 ent('shop', 'entity.shop_seeds', 17.5 * TS, 9.6 * TS)
 block(13, 3, 21, 9)
 ent('house_thomas', 'entity.house_thomas', 7.5 * TS, 10.8 * TS)
 block(4, 4, 11, 10)
-# двор Томаса: огород, забор, ящик, яблоня
-for y in (13, 14):
-    for x in range(2, 6):
-        ground[y][x] = FT['tilled_soil']
+
+# --- двор Томаса: он продаёт семена, у дома — пробные грядки. Грядки рядами через межу,
+# ограда отделяет их от дороги, калитка — там, где тропинка. Яблоня у стены дома.
+for y in (12, 14):
+    for x in range(2, 7):
+        ground[y][x] = FT['tilled_watered'] if (x + y) % 3 == 0 else FT['tilled_soil']
         blocked.add((x, y))
-for i, fx in enumerate((2.5, 4.5, 6.4)):
+block(1, 11, 7, 15)
+for i, fx in enumerate((1.6, 3.6, 5.6)):
     ent(f'thomas_fence_{i}', 'entity.yard_fence_panel', fx * TS, 15.9 * TS)
-ent('thomas_mailbox', 'entity.mailbox', 10.2 * TS, 12.4 * TS)
-ent('thomas_apple', 'entity.tree_apple', 2.2 * TS, 9.6 * TS)
-ent('thomas_planter', 'entity.farm_planter', 5.6 * TS, 12.4 * TS)
-ent('thomas_wheelbarrow', 'entity.farm_wheelbarrow', 1.6 * TS, 13.7 * TS)
-block(1, 12, 7, 16)
-# двор лавки
-ent('shop_crates', 'entity.town_seed_crates', 12.6 * TS, 9.8 * TS)
-ent('shop_potting', 'entity.yard_thomas_potting_bench', 22.6 * TS, 9.7 * TS)
-ent('shop_bin', 'entity.shipping_bin', 24.6 * TS, 9.8 * TS)
-block(11, 8, 25, 10)
+ent('thomas_planter', 'entity.farm_planter', 6.6 * TS, 13.7 * TS)     # рассада на конце грядки
+ent('thomas_wheelbarrow', 'entity.farm_wheelbarrow', 1.2 * TS, 13.6 * TS)
+ent('thomas_apple', 'entity.tree_apple', 2.6 * TS, 10.4 * TS)
+ent('thomas_mailbox', 'entity.mailbox', 10.4 * TS, 11.8 * TS)          # у его тропинки, рядом с дверью
 
-# --- площадь
+# --- лавка: товар у двери, у стены — стол, где Томас пересаживает рассаду
+ent('shop_crates', 'entity.town_seed_crates', 12.8 * TS, 9.8 * TS)
+ent('shop_potting', 'entity.yard_thomas_potting_bench', 22.4 * TS, 9.7 * TS)
+block(11, 8, 24, 10)
+
+# --- площадь: фонтан в центре; скамейки на северной стороне смотрят на фонтан;
+# клумбы — на южной, обрамляют вид; фонари и доска объявлений — у въездов дороги.
 ent('fountain', 'entity.garden_fountain', PX * TS, (PY + 1.1) * TS)
-ent('bench_w', 'entity.garden_bench', 13.4 * TS, 19.0 * TS)
-ent('bench_e', 'entity.garden_bench', 21.6 * TS, 19.0 * TS)
-ent('bed_w', 'entity.garden_flowerbed', 12.6 * TS, 13.4 * TS)
-ent('bed_e', 'entity.garden_flowerbed', 22.4 * TS, 13.4 * TS)
-ent('notice', 'entity.town_notice_board', 24.0 * TS, 19.6 * TS)
-for i, (lx, ly) in enumerate(((12.6, 11.9), (22.4, 18.6), (12.6, 18.6))):
-    ent(f'lantern_{i}', 'entity.garden_lantern', lx * TS, ly * TS)
-ent('planter_l', 'entity.town_stone_planter', 15.4 * TS, 11.3 * TS)
-ent('planter_r', 'entity.town_stone_planter', 19.6 * TS, 11.3 * TS)
-ent('signpost', 'entity.signpost_settlement', 10.6 * TS, 14.6 * TS)
+ent('bench_nw', 'entity.garden_bench', 14.0 * TS, 12.6 * TS)
+ent('bench_ne', 'entity.garden_bench', 21.0 * TS, 12.6 * TS)
+ent('bed_sw', 'entity.garden_flowerbed', 14.2 * TS, 19.4 * TS)
+ent('bed_se', 'entity.garden_flowerbed', 20.8 * TS, 19.4 * TS)
+ent('notice', 'entity.town_notice_board', 11.6 * TS, 14.2 * TS)       # входишь в город — видишь новости
+ent('lantern_w', 'entity.garden_lantern', 11.2 * TS, 17.9 * TS)
+ent('lantern_e', 'entity.garden_lantern', 23.8 * TS, 17.9 * TS)
+ent('signpost', 'entity.signpost_settlement', 25.4 * TS, 14.4 * TS)   # развилка: мост / набережная
+ent('planter_l', 'entity.town_stone_planter', 16.0 * TS, 11.2 * TS)   # по бокам крыльца лавки
+ent('planter_r', 'entity.town_stone_planter', 19.0 * TS, 11.2 * TS)
 
-# --- участок под кофейню Сандры: расчищенная земля, ящики, ограда с проходом к площади
-for y in range(9, 14):
-    for x in range(25, 32):
-        if hsh(x, y, 71) > 0.12 and (x, y) not in blocked:
-            ground[y][x] = FT['dirt']
-block(24, 8, 32, 14)
-ent('cafe_crate_a', 'entity.supply_crate', 27.0 * TS, 11.6 * TS)
-for i, fx in enumerate((25.0, 29.0, 31.0)):
-    ent(f'cafe_fence_{i}', 'entity.yard_fence_panel', fx * TS, 14.6 * TS)
+# --- набережная: прогулочная тропа вдоль воды. Скамейки — над водой, смотрят на реку;
+# между ними аллея — деревья для тени; фонари в начале и в конце.
+for i, bx in enumerate((21.0, 25.0, 30.0)):
+    ent(f'river_bench_{i}', 'entity.garden_bench', bx * TS, 22.2 * TS)
+for i, tx in enumerate((23.0, 28.0)):
+    ent(f'alley_tree_{i}', 'entity.tree_oak', tx * TS, 21.4 * TS)
+ent('lantern_prom_w', 'entity.garden_lantern', 19.2 * TS, 21.6 * TS)
+ent('lantern_prom_e', 'entity.garden_lantern', 32.6 * TS, 21.6 * TS)
+ent('lantern_bridge', 'entity.garden_lantern', 33.0 * TS, 14.4 * TS)
+ent('lantern_bridge_e', 'entity.garden_lantern', 38.8 * TS, 14.4 * TS)
+for i, (rx, ry) in enumerate(((22.6, 25.6), (31.4, 25.4), (33.4, 21.2))):   # камни на песке у воды
+    ent(f'beach_rock_{i}', 'entity.rock_small', rx * TS, ry * TS)
+for x in range(19, 34):
+    for y in (20, 21, 22, 23):
+        blocked.add((x, y))
 
-# --- у реки
-ent('river_bench', 'entity.garden_bench', 23.0 * TS, 23.4 * TS)
-ent('river_rock_a', 'entity.rock_small', 20.4 * TS, 31.6 * TS)
-ent('river_rock_b', 'entity.rock_small', 39.6 * TS, 19.2 * TS)
-ent('river_stump', 'entity.stump', 29.5 * TS, 22.2 * TS)
+# --- общинный вишнёвый сад: посадка рядами 3×3 с межой посередине
+for r, gy in enumerate((20.6, 24.4, 28.2)):
+    for c, gx in enumerate((3.0, 6.4, 9.8)):
+        ent(f'orchard_{r}_{c}', 'entity.tree_blossom', gx * TS, gy * TS)
+        block(int(gx) - 1, int(gy) - 1, int(gx) + 1, int(gy))
+ent('orchard_well', 'entity.farm_well', 6.4 * TS, 32.4 * TS)          # колодец — поливать сад
+block(5, 31, 8, 32)
 
-# --- мелочи у дорог: полевые цветы, кусты, фонарь у моста
-for i, (wx, wy) in enumerate(((14.5, 22.5), (19.0, 23.6), (30.5, 9.0), (11.5, 24.0), (21.5, 5.5), (6.0, 18.5), (44.5, 18.6))):
-    ent(f'wildflowers_{i}', 'entity.farm_wildflowers', wx * TS, wy * TS)
-for i, (bx, by) in enumerate(((12.0, 21.0), (20.5, 21.2), (31.5, 6.5), (39.8, 18.6), (2.5, 18.2))):
-    ent(f'bush_{i}', 'entity.bush' if i % 2 == 0 else 'entity.berry_shrub', bx * TS, by * TS)
-ent('lantern_bridge', 'entity.garden_lantern', 32.6 * TS, 14.6 * TS)
-ent('lantern_bridge_e', 'entity.garden_lantern', 39.4 * TS, 14.6 * TS)
-for x0, y0 in ((12, 21), (20, 21), (31, 6), (39, 18), (2, 18), (14, 22), (19, 23), (30, 9), (11, 24), (21, 5), (6, 18), (44, 18)):
-    blocked.add((x0, y0))
+# --- лес: сплошная опушка по краям — северный край деревни и чаща за рекой.
+# Деревья рядами со сдвигом (как растут на опушке), без одиночек посреди луга.
+def forest(x0, y0, x1, y1, kinds, salt, gap=None):
+    row = 0
+    y = y0
+    while y <= y1:
+        x = x0 + (1.1 if row % 2 else 0)
+        while x <= x1:
+            jx = (hsh(int(x * 10), int(y * 10), salt) - 0.5) * 0.8
+            jy = (hsh(int(x * 10), int(y * 10), salt + 1) - 0.5) * 0.6
+            px, py = x + jx, y + jy
+            if gap and gap[0] <= px <= gap[1]:
+                x += 2.2
+                continue
+            tx, ty = int(px), int(py)
+            if 0 <= tx < W and 0 <= ty < H and (tx, ty) not in blocked and paths[ty][tx] < 0:
+                kind = kinds[int(hsh(tx, ty, salt + 2) * len(kinds))]
+                ent(f'forest{salt}_{tx}_{ty}', f'entity.{kind}', px * TS, (py + 1) * TS)
+                for yy in range(ty - 1, ty + 2):
+                    for xx in range(tx - 1, tx + 2):
+                        if 0 <= xx < W and 0 <= yy < H and ground[yy][xx] in (FT['grass_a'], FT['grass_b'], FT['grass_c'], FT['grass_overgrown']):
+                            ground[yy][xx] = FT['grass_shadow']
+                blocked.add((tx, ty))
+            x += 2.2
+        y += 1.7
+        row += 1
 
-# --- рощи: группы деревьев по краям и у реки, под ними тень, кусты и папоротник
-GROVES = [
-    # (центр x, y, радиус, количество, породы)
-    (4, 2.5, 4, 7, ['tree_oak', 'tree_pine', 'tree_oak_broad']),
-    (28, 2.5, 5, 7, ['tree_pine', 'tree_spruce', 'tree_oak']),
-    (44, 6, 4, 7, ['tree_spruce', 'tree_pine']),
-    (43, 25, 5, 9, ['tree_oak', 'tree_oak_broad', 'tree_spruce']),
-    (3, 28, 4, 6, ['tree_blossom', 'tree_oak']),
-    (11, 31, 4, 5, ['tree_blossom', 'tree_apple']),
-    (44, 10, 3, 4, ['tree_pine', 'tree_spruce']),
-    (24, 33, 4, 5, ['tree_oak', 'tree_blossom']),
-    (6, 21, 3, 3, ['tree_oak', 'tree_apple']),
-]
-taken = []
-for gi, (cx, cy, r, n, kinds) in enumerate(GROVES):
-    placed = 0
-    for k in range(60):
-        if placed >= n:
-            break
-        a = hsh(gi, k, 81) * math.tau
-        d = r * math.sqrt(hsh(gi, k, 82))
-        x, y = cx + math.cos(a) * d, cy + math.sin(a) * d * 0.8
-        tx, ty = int(x), int(y)
-        if not (1 <= x < W - 1 and 2 <= y < H):
-            continue
-        if any((tx + dx, ty + dy) in blocked for dx in (-1, 0, 1) for dy in (-1, 0)) or paths[ty][tx] >= 0:
-            continue
-        if any((x - ox) ** 2 + (y - oy) ** 2 < 4.2 for ox, oy in taken):
-            continue
-        taken.append((x, y))
-        kind = kinds[int(hsh(gi, k, 83) * len(kinds))]
-        ent(f'grove{gi}_{placed}', f'entity.{kind}', x * TS, (y + 1) * TS)
-        for yy in range(ty - 1, ty + 2):
-            for xx in range(tx - 1, tx + 2):
-                if 0 <= xx < W and 0 <= yy < H and ground[yy][xx] in (FT['grass_a'], FT['grass_b'], FT['grass_c']) and hsh(xx, yy, 84) > 0.35:
-                    ground[yy][xx] = FT['grass_shadow']
-        placed += 1
-    # подлесок у рощи
-    for k in range(n // 2 + 1):
-        a = hsh(gi, k, 91) * math.tau
-        x, y = cx + math.cos(a) * (r + 0.8), cy + math.sin(a) * (r * 0.6 + 0.5)
-        tx, ty = int(x), int(y)
-        if 0 < tx < W - 1 and 1 < ty < H and (tx, ty) not in blocked and paths[ty][tx] < 0 and all((x - ox) ** 2 + (y - oy) ** 2 > 2.5 for ox, oy in taken):
-            kind = ['bush', 'berry_shrub', 'understory_fern', 'understory_moss'][int(hsh(gi, k, 92) * 4)]
-            ent(f'grove{gi}_u{k}', f'entity.{kind}', x * TS, (y + 1) * TS)
-            taken.append((x, y))
+
+forest(0.6, 0.6, 12.6, 3.4, ['tree_oak', 'tree_oak_broad', 'tree_pine'], 201)
+forest(12.6, 0.6, 22.5, 1.0, ['tree_pine', 'tree_oak'], 205)
+forest(22.6, 0.6, 32.6, 5.2, ['tree_pine', 'tree_spruce', 'tree_oak'], 202)
+forest(39.2, 0.2, 47.5, 12.2, ['tree_spruce', 'tree_pine'], 203, gap=(40.4, 43.4))
+forest(39.2, 18.6, 47.5, 34.5, ['tree_oak', 'tree_oak_broad', 'tree_spruce'], 204)
+# опушка: кусты и ягодник там, где лес встречается с лугом; пень у дороги в лес — тут рубят дрова
+for i, (bx, by) in enumerate(((38.6, 4.6), (38.6, 9.4), (38.4, 22.4), (38.6, 27.6), (22.2, 3.6), (12.2, 2.6))):
+    ent(f'edge_bush_{i}', 'entity.berry_shrub' if i % 2 else 'entity.bush', bx * TS, by * TS)
+ent('forest_stump', 'entity.stump', 43.8 * TS, 13.6 * TS)
 
 # --- луга: высокая трава, цветы и клевер пятнами, не на дорогах и не у дверей
 for y in range(H):
