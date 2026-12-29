@@ -190,6 +190,7 @@ export class WorldScene implements Scene {
     if (this.sys.lifecycle) {
       const scene = this;
       this.forest = new WorldObjectView(this.sys.lifecycle, {
+        itemIcon: (item) => this.game.content.item(item)?.icon,
         assets: game.assets,
         objectLayer: this.objectLayer,
         entityViews: this.entityViews,
@@ -472,6 +473,7 @@ export class WorldScene implements Scene {
     this.buildFacadePatches();
     this.groundCover.clear();
     for (const e of this.entities.byMap(mapId)) if (e.def.tags?.includes('understory')) this.groundCover.add(`${Math.floor(e.x / 16)},${Math.floor((e.y - 1) / 16)}`);
+    this.spawnForage(mapId);
     this.forest?.rebuild(mapId, this.entities.byMap(mapId));
     this.syncFurnitureFlags(mapId);
     this.furniture.rebuild(mapId, this.collisions);
@@ -1919,9 +1921,52 @@ export class WorldScene implements Scene {
   }
 
   /** Подобрать дрова: сколько влезло — в сумку, остаток остаётся на земле. */
+  /**
+   * 0.7.13: находки (как forage в Stardew). Раз в день на карте раскладываются сезонные
+   * находки в случайных проходимых местах; в дождь грибов втрое больше. Предмет появляется
+   * только если у него есть готовая иконка — заглушки в мир не попадают.
+   */
+  private spawnForage(mapId: string): void {
+    const cfg = this.game.content.farming.forage;
+    const lc = this.sys.lifecycle;
+    const range = cfg?.maps[mapId];
+    if (!cfg || !lc || !range || this.map.indoor) return;
+    const w = this.session.world;
+    const today = this.session.calendar.totalDays;
+    const key = `forage.${mapId}.day`;
+    if (w.getFlag(key) === today) return;
+    w.setFlag(key, today);
+    const season = this.session.calendar.season;
+    const rain = this.sys.weather.definition(this.sys.weather.forecast(today, season))?.watersCrops;
+    const pool = cfg.items
+      .filter((x) => x.seasons.includes(season) && this.game.assets.has(this.game.content.item(x.item)?.icon ?? '') && this.game.assets.isFinal(this.game.content.item(x.item)!.icon))
+      .map((x) => ({ ...x, weight: x.weight * (rain && cfg.rainBonus && this.game.content.item(x.item)?.tags?.includes(cfg.rainBonus.tag) ? cfg.rainBonus.mult : 1) }));
+    if (!pool.length) {
+      lc.setForage(mapId, []);
+      return;
+    }
+    const seed = this.sys.weather.seed;
+    const roll = (k: string) => hashRoll(seed, `forage|${mapId}|${today}|${k}`);
+    const n = range[0] + Math.floor(roll('n') * (range[1] - range[0] + 1));
+    const total = pool.reduce((a, x) => a + x.weight, 0);
+    const W = this.map.width * 16;
+    const H = this.map.height * 16;
+    const out: Pickup[] = [];
+    for (let i = 0, tries = 0; out.length < n && tries < 400; tries++) {
+      const x = 24 + roll(`x${tries}`) * (W - 48);
+      const y = 24 + roll(`y${tries}`) * (H - 48);
+      if (!this.nav.canStand({ x, y }) || out.some((p) => Math.hypot(p.x - x, p.y - y) < 48)) continue;
+      let r = roll(`i${tries}`) * total;
+      const pick = pool.find((x) => (r -= x.weight) < 0) ?? pool[0];
+      out.push({ id: `forage|${mapId}|${today}|${i++}`, mapId, item: pick.item, qty: 1, x: Math.round(x), y: Math.round(y) });
+    }
+    lc.setForage(mapId, out);
+  }
+
   private collectPickup(p: Pickup): void {
     const r = this.sys.lifecycle!.collect(p.id, (item, qty) => this.session.inventory.add(item, qty));
     const name = this.game.content.item(p.item)?.name ?? p.item;
+    if (r.taken > 0 && p.id.startsWith('forage|')) this.sys.skills.addXp('foraging', 4);
     if (r.taken > 0) {
       this.game.toast(`+${r.taken} ${name}${r.left ? ` (ещё ${r.left} на земле)` : ''}`);
       void this.game.audio.playSfx('sfx.harvest');
@@ -2058,6 +2103,12 @@ export class WorldScene implements Scene {
       return;
     }
     if (e.pointerType === 'mouse' && e.button === 0 && FarmActionController.kindOf(item)) {
+      void this.farm.use(item!, this.session.inventory.selected, this.cellAt(p));
+      return;
+    }
+    // 0.7.13: касание по клетке рядом с героем на телефоне — действие инструментом или семенами
+    // прямо там (как в Stardew на телефоне). Дальше — обычная ходьба.
+    if (e.pointerType !== 'mouse' && FarmActionController.kindOf(item) && this.farm.inReach(this.cellAt(p))) {
       void this.farm.use(item!, this.session.inventory.selected, this.cellAt(p));
       return;
     }

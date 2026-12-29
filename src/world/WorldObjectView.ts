@@ -45,6 +45,8 @@ export interface ForestryHost {
   /** Объект расчищен (ствол дерева разрублен, камень разбит, сорняк срезан) — задания. */
   onCleared(): void;
   today(): number;
+  /** Иконка предмета (для находок на земле). */
+  itemIcon?(item: string): string | undefined;
 }
 
 export class WorldObjectView {
@@ -203,7 +205,9 @@ export class WorldObjectView {
     const res = this.forestry.config.resources;
     const fr = res?.pickupFrames[p.item];
     const sapling = this.forestry.plantingSpecies(p.item);
-    const s = sapling ? this.sprite(0, p.x, p.y + 2, p.y - 1, p.item) :
+    // 0.7.13: находки леса лежат на земле своей иконкой.
+    const forage = p.id.startsWith('forage|') ? this.host.itemIcon?.(p.item) : undefined;
+    const s = forage ? this.sprite(0, p.x, p.y + 2, p.y - 1, forage) : sapling ? this.sprite(0, p.x, p.y + 2, p.y - 1, p.item) :
       fr !== undefined ? this.sprite(fr, p.x, p.y + 2, p.y - 1, res!.atlas) : this.sprite(this.forestry.config.frames.woodPickup, p.x, p.y + 2, p.y - 1);
     if (fr !== undefined) s.scale.set(0.75);
     else if (!sapling) s.scale.set(this.forestry.config.partScale ?? 1); // дрова — того же масштаба, что бревно

@@ -464,6 +464,12 @@ export class WorldObjectLifecycle {
     return mapId ? all.filter((p) => p.mapId === mapId) : all;
   }
 
+  /** 0.7.13: находки — вчерашние на этой карте убираются (завяли), сегодняшние ложатся. */
+  setForage(mapId: string, list: Pickup[]): void {
+    const rest = this.pickups().filter((p) => !(p.mapId === mapId && p.id.startsWith('forage|')));
+    this.setPickups([...rest, ...list]);
+  }
+
   private setPickups(list: Pickup[]): void {
     this.world.updateEntity(PICKUPS_KEY, { data: { list } });
   }

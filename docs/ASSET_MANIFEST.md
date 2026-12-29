@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 332 из 342.** Отсутствуют: P0 — 2, P1 — 4, P2 — 4, P3 — 0.
+**Готово файлов: 332 из 358.** Отсутствуют: P0 — 2, P1 — 20, P2 — 4, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -350,6 +350,22 @@
 | `item.food_sandra_pie` | item_food_sandra_pie.png | `public/assets/items/item_food_sandra_pie.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ: иконка «Яблочный пирог Сандры» — пирог с решёткой на клетчатом полотенце. Пока заглушка. | P1 | 7 | заглушка |
 | `item.food_goat_milk` | item_food_goat_milk.png | `public/assets/items/item_food_goat_milk.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ: иконка «Козье молоко» — стеклянная бутылка с пробкой. Пока заглушка. | P1 | 7 | заглушка |
 | `item.food_goat_cheese` | item_food_goat_cheese.png | `public/assets/items/item_food_goat_cheese.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ: иконка «Козий сыр» — кусок сыра в бумаге. Пока заглушка. | P1 | 7 | заглушка |
+| `item.forage.wild_garlic` | wild_garlic.png | `public/assets/items/forage/wild_garlic.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Черемша» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.primrose` | primrose.png | `public/assets/items/forage/primrose.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Первоцвет» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.morel` | morel.png | `public/assets/items/forage/morel.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Сморчок» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.sorrel` | sorrel.png | `public/assets/items/forage/sorrel.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Щавель» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.wild_strawberry` | wild_strawberry.png | `public/assets/items/forage/wild_strawberry.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Земляника» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.chamomile` | chamomile.png | `public/assets/items/forage/chamomile.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Ромашка» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.chanterelle` | chanterelle.png | `public/assets/items/forage/chanterelle.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Лисичка» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.raspberry` | raspberry.png | `public/assets/items/forage/raspberry.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Малина» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.porcini` | porcini.png | `public/assets/items/forage/porcini.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Белый гриб» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.rosehip` | rosehip.png | `public/assets/items/forage/rosehip.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Шиповник» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.hazelnut` | hazelnut.png | `public/assets/items/forage/hazelnut.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Лесной орех» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.blackberry` | blackberry.png | `public/assets/items/forage/blackberry.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Ежевика» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.pine_cone` | pine_cone.png | `public/assets/items/forage/pine_cone.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Еловая шишка» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.lingonberry` | lingonberry.png | `public/assets/items/forage/lingonberry.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Брусника» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.winter_mushroom` | winter_mushroom.png | `public/assets/items/forage/winter_mushroom.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Зимний опёнок» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.forage.birch_bark` | birch_bark.png | `public/assets/items/forage/birch_bark.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Береста» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
 
 ## Освещение и магические эффекты
 

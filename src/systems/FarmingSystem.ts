@@ -59,6 +59,8 @@ export interface QualityConfig {
 }
 
 export interface FarmingConfig {
+  /** 0.7.13: находки в лесу и на ферме (как forage в Stardew). Появляются только с готовой иконкой. */
+  forage?: { maps: Record<string, [number, number]>; rainBonus?: { tag: string; mult: number }; items: { item: string; seasons: string[]; weight: number }[] };
   /** Напоминания Томаса о смене сезона (этап 06.5): одно письмо на сезон и год. */
   seasonReminders?: { dayOfSeason: number; from: string; messages: { season: string; title: string; text: string }[] };
   /** Объекты мира: деревья, камни, сорняки, предметы на земле. */

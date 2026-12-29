@@ -1024,6 +1024,214 @@
           "energy": 20
         }
       }
+    },
+    {
+      "id": "item.forage.wild_garlic",
+      "name": "Черемша",
+      "description": "Пахнет чесноком на весь лес. Томас говорит, что от неё весной просыпаются.",
+      "icon": "item.forage.wild_garlic",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 30,
+      "tags": [
+        "forage",
+        "greens"
+      ]
+    },
+    {
+      "id": "item.forage.primrose",
+      "name": "Первоцвет",
+      "description": "Жёлтый, как первое тёплое утро. Селин всегда берёт один для палитры.",
+      "icon": "item.forage.primrose",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 35,
+      "tags": [
+        "forage",
+        "flower"
+      ]
+    },
+    {
+      "id": "item.forage.morel",
+      "name": "Сморчок",
+      "description": "Морщинистый весенний гриб. Растёт после дождя у старых пней.",
+      "icon": "item.forage.morel",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 70,
+      "tags": [
+        "forage",
+        "mushroom"
+      ]
+    },
+    {
+      "id": "item.forage.sorrel",
+      "name": "Щавель",
+      "description": "Кислый лист для супа. Сандра берёт всегда.",
+      "icon": "item.forage.sorrel",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 25,
+      "tags": [
+        "forage",
+        "greens"
+      ]
+    },
+    {
+      "id": "item.forage.wild_strawberry",
+      "name": "Земляника",
+      "description": "Мелкая, но слаще садовой. Пахнет июлем.",
+      "icon": "item.forage.wild_strawberry",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 45,
+      "tags": [
+        "forage",
+        "berry"
+      ]
+    },
+    {
+      "id": "item.forage.chamomile",
+      "name": "Ромашка",
+      "description": "Для чая и для гадания. Тиана гадает только на ромашке.",
+      "icon": "item.forage.chamomile",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 30,
+      "tags": [
+        "forage",
+        "flower"
+      ]
+    },
+    {
+      "id": "item.forage.chanterelle",
+      "name": "Лисичка",
+      "description": "Рыжий гриб, растёт стайками после дождя.",
+      "icon": "item.forage.chanterelle",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 60,
+      "tags": [
+        "forage",
+        "mushroom"
+      ]
+    },
+    {
+      "id": "item.forage.raspberry",
+      "name": "Малина",
+      "description": "С куста у опушки. Кусты колются, малина того стоит.",
+      "icon": "item.forage.raspberry",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 40,
+      "tags": [
+        "forage",
+        "berry"
+      ]
+    },
+    {
+      "id": "item.forage.porcini",
+      "name": "Белый гриб",
+      "description": "Король леса. Найти — уже праздник.",
+      "icon": "item.forage.porcini",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 95,
+      "tags": [
+        "forage",
+        "mushroom"
+      ]
+    },
+    {
+      "id": "item.forage.rosehip",
+      "name": "Шиповник",
+      "description": "Для отвара зимой. Ольден пьёт его без сахара.",
+      "icon": "item.forage.rosehip",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 35,
+      "tags": [
+        "forage",
+        "berry"
+      ]
+    },
+    {
+      "id": "item.forage.hazelnut",
+      "name": "Лесной орех",
+      "description": "В тонкой скорлупе. Белки знают места лучше тебя.",
+      "icon": "item.forage.hazelnut",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 40,
+      "tags": [
+        "forage",
+        "nut"
+      ]
+    },
+    {
+      "id": "item.forage.blackberry",
+      "name": "Ежевика",
+      "description": "Тёмная, почти чёрная. Пальцы потом фиолетовые до вечера.",
+      "icon": "item.forage.blackberry",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 45,
+      "tags": [
+        "forage",
+        "berry"
+      ]
+    },
+    {
+      "id": "item.forage.pine_cone",
+      "name": "Еловая шишка",
+      "description": "Смолистая, для растопки и для красоты на окне.",
+      "icon": "item.forage.pine_cone",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 20,
+      "tags": [
+        "forage",
+        "wood"
+      ]
+    },
+    {
+      "id": "item.forage.lingonberry",
+      "name": "Брусника",
+      "description": "Красные ягоды прямо из-под снега.",
+      "icon": "item.forage.lingonberry",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 50,
+      "tags": [
+        "forage",
+        "berry"
+      ]
+    },
+    {
+      "id": "item.forage.winter_mushroom",
+      "name": "Зимний опёнок",
+      "description": "Растёт на стволах даже в мороз. Ясна знает, где.",
+      "icon": "item.forage.winter_mushroom",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 75,
+      "tags": [
+        "forage",
+        "mushroom"
+      ]
+    },
+    {
+      "id": "item.forage.birch_bark",
+      "name": "Береста",
+      "description": "Лёгкая, как бумага. Ольден когда-то писал на ней.",
+      "icon": "item.forage.birch_bark",
+      "category": "resource",
+      "maxStack": 999,
+      "basePrice": 25,
+      "tags": [
+        "forage",
+        "wood"
+      ]
     }
   ]
 }

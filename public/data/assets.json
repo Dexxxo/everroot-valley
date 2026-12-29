@@ -8453,6 +8453,374 @@
       "placeholder": {
         "color": "#f08a3a"
       }
+    },
+    {
+      "id": "item.forage.wild_garlic",
+      "category": "items",
+      "path": "assets/items/forage/wild_garlic.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Черемша» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#6aa84f"
+      }
+    },
+    {
+      "id": "item.forage.primrose",
+      "category": "items",
+      "path": "assets/items/forage/primrose.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Первоцвет» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#f1c232"
+      }
+    },
+    {
+      "id": "item.forage.morel",
+      "category": "items",
+      "path": "assets/items/forage/morel.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Сморчок» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#a07850"
+      }
+    },
+    {
+      "id": "item.forage.sorrel",
+      "category": "items",
+      "path": "assets/items/forage/sorrel.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Щавель» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#8fbf5a"
+      }
+    },
+    {
+      "id": "item.forage.wild_strawberry",
+      "category": "items",
+      "path": "assets/items/forage/wild_strawberry.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Земляника» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#e06666"
+      }
+    },
+    {
+      "id": "item.forage.chamomile",
+      "category": "items",
+      "path": "assets/items/forage/chamomile.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Ромашка» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#ffffff"
+      }
+    },
+    {
+      "id": "item.forage.chanterelle",
+      "category": "items",
+      "path": "assets/items/forage/chanterelle.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Лисичка» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#e69138"
+      }
+    },
+    {
+      "id": "item.forage.raspberry",
+      "category": "items",
+      "path": "assets/items/forage/raspberry.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Малина» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#cc4466"
+      }
+    },
+    {
+      "id": "item.forage.porcini",
+      "category": "items",
+      "path": "assets/items/forage/porcini.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Белый гриб» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#8b5a2b"
+      }
+    },
+    {
+      "id": "item.forage.rosehip",
+      "category": "items",
+      "path": "assets/items/forage/rosehip.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Шиповник» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#c0392b"
+      }
+    },
+    {
+      "id": "item.forage.hazelnut",
+      "category": "items",
+      "path": "assets/items/forage/hazelnut.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Лесной орех» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#b07d48"
+      }
+    },
+    {
+      "id": "item.forage.blackberry",
+      "category": "items",
+      "path": "assets/items/forage/blackberry.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Ежевика» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#4b2a5a"
+      }
+    },
+    {
+      "id": "item.forage.pine_cone",
+      "category": "items",
+      "path": "assets/items/forage/pine_cone.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Еловая шишка» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#7a5230"
+      }
+    },
+    {
+      "id": "item.forage.lingonberry",
+      "category": "items",
+      "path": "assets/items/forage/lingonberry.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Брусника» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#b22222"
+      }
+    },
+    {
+      "id": "item.forage.winter_mushroom",
+      "category": "items",
+      "path": "assets/items/forage/winter_mushroom.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Зимний опёнок» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#c9a66b"
+      }
+    },
+    {
+      "id": "item.forage.birch_bark",
+      "category": "items",
+      "path": "assets/items/forage/birch_bark.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q43): находка «Береста» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу.",
+      "priority": "P1",
+      "stage": 13,
+      "placeholder": {
+        "color": "#e8e0d0"
+      }
     }
   ]
 }

@@ -826,5 +826,139 @@
       }
     },
     "partScale": 1
+  },
+  "forage": {
+    "maps": {
+      "map.south_forest": [
+        5,
+        8
+      ],
+      "map.farm": [
+        1,
+        3
+      ]
+    },
+    "rainBonus": {
+      "tag": "mushroom",
+      "mult": 3
+    },
+    "items": [
+      {
+        "item": "item.forage.wild_garlic",
+        "seasons": [
+          "spring"
+        ],
+        "weight": 3
+      },
+      {
+        "item": "item.forage.primrose",
+        "seasons": [
+          "spring"
+        ],
+        "weight": 3
+      },
+      {
+        "item": "item.forage.morel",
+        "seasons": [
+          "spring"
+        ],
+        "weight": 1
+      },
+      {
+        "item": "item.forage.sorrel",
+        "seasons": [
+          "spring",
+          "summer"
+        ],
+        "weight": 3
+      },
+      {
+        "item": "item.forage.wild_strawberry",
+        "seasons": [
+          "summer"
+        ],
+        "weight": 3
+      },
+      {
+        "item": "item.forage.chamomile",
+        "seasons": [
+          "summer"
+        ],
+        "weight": 3
+      },
+      {
+        "item": "item.forage.chanterelle",
+        "seasons": [
+          "summer",
+          "autumn"
+        ],
+        "weight": 1
+      },
+      {
+        "item": "item.forage.raspberry",
+        "seasons": [
+          "summer"
+        ],
+        "weight": 3
+      },
+      {
+        "item": "item.forage.porcini",
+        "seasons": [
+          "autumn"
+        ],
+        "weight": 1
+      },
+      {
+        "item": "item.forage.rosehip",
+        "seasons": [
+          "autumn"
+        ],
+        "weight": 3
+      },
+      {
+        "item": "item.forage.hazelnut",
+        "seasons": [
+          "autumn"
+        ],
+        "weight": 3
+      },
+      {
+        "item": "item.forage.blackberry",
+        "seasons": [
+          "autumn"
+        ],
+        "weight": 3
+      },
+      {
+        "item": "item.forage.pine_cone",
+        "seasons": [
+          "winter",
+          "autumn"
+        ],
+        "weight": 3
+      },
+      {
+        "item": "item.forage.lingonberry",
+        "seasons": [
+          "winter"
+        ],
+        "weight": 3
+      },
+      {
+        "item": "item.forage.winter_mushroom",
+        "seasons": [
+          "winter"
+        ],
+        "weight": 1
+      },
+      {
+        "item": "item.forage.birch_bark",
+        "seasons": [
+          "winter",
+          "spring"
+        ],
+        "weight": 3
+      }
+    ]
   }
 }
