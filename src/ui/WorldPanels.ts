@@ -90,8 +90,8 @@ export function openJournal(game: Game, onClose: () => void, onCast: (spellId: s
         ['Календарь', () => calendarTab(game)],
         [
           'Навыки',
-          () =>
-            sys.skills.skills
+          () => [
+            ...sys.skills.skills
               .filter((s) => !s.hiddenUntil || sys.hasUnlock(s.hiddenUntil))
               .map((s) =>
                 h(
@@ -102,6 +102,8 @@ export function openJournal(game: Game, onClose: () => void, onCast: (spellId: s
                   h('strong', { text: String(sys.skills.level(s.id)) }),
                 ),
               ),
+            ...pathPerks(game),
+          ],
         ],
         [
           'Увлечения',
@@ -258,6 +260,24 @@ function residentsTab(game: Game): HTMLElement[] {
   for (const r of met) list.append(h('button', { type: 'button', class: 'res-tab', 'data-id': r.id, text: r.name, onclick: () => select(r.id) }));
   select(met[0].id);
   return [h('div', { class: 'residents' }, list, card)];
+}
+
+/** 0.7.13: открытые ветки путей и выбранные улучшения (ярус I). */
+const PATH_INFO: Record<string, { name: string; perks: Record<string, string> }> = {
+  earth: { name: 'Земля', perks: { rows: 'Ровные грядки — мотыга и лейка тратят на 15% меньше сил', seed_eye: 'Глаз на семена — семена у Томаса на 10% дешевле' } },
+  forest: { name: 'Лес', perks: { quiet_step: 'Тихий шаг — топор тратит на 15% меньше сил', colors: 'Цвета долины — Селин просит находки для красок' } },
+  craft: { name: 'Ремесло', perks: { clean_chip: 'Чистый скол — кирка −15% сил, камень иногда даёт лишний', own_measure: 'Своя мерка — заказы у городского мастера на 15% дешевле' } },
+  people: { name: 'Люди', perks: { gossip: 'Слух с площади — слух дня в утренней сводке', to_the_point: 'К месту — первый разговор за день даёт плюс к симпатии' } },
+};
+function pathPerks(game: Game): HTMLElement[] {
+  const w = game.session!.world;
+  const rows = Object.entries(PATH_INFO)
+    .filter(([p]) => w.getFlag(`path.${p}.tier1`))
+    .map(([p, info]) => {
+      const perk = String(w.getFlag(`path.${p}.perk1`) ?? '');
+      return h('p', {}, h('strong', { text: `${info.name}, ярус I: ` }), info.perks[perk] ?? 'улучшение не выбрано');
+    });
+  return rows.length ? [h('h4', { text: 'Пути' }), ...rows] : [];
 }
 
 /** Портрет в дневнике: если ещё не загружен, догружаем (раньше показывалась заглушка). */

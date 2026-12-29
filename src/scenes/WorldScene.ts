@@ -1,3 +1,4 @@
+import { PLAYER_ID } from '../systems/RelationshipSystem';
 import { WaterLayer } from '../world/WaterLayer';
 import { qualityOf } from '../systems/InventorySystem';
 import { evaluateQuest } from '../systems/QuestSystem';
@@ -698,6 +699,8 @@ export class WorldScene implements Scene {
       let gifted = await this.deliverRequest(id);
       if (!gifted && giftable) gifted = await this.offerGift(id, item!.id);
       if (!gifted) {
+        // 0.7.13: Люди I «К месту» — первый разговор за день даёт +1 симпатии.
+        if (this.sys.perk('people', 'to_the_point') && s.world.getFlag(`${id}.lastTalkDay`) !== today) s.relationships.adjust(id, PLAYER_ID, 'affection', 1, today);
         this.sys.social.dailyTalk(id);
         await this.runDialogue(def.dialogue);
       }
@@ -1776,7 +1779,8 @@ export class WorldScene implements Scene {
       return;
     }
     // Инструмент: энергия тратится на работу, а не на ходьбу.
-    const cost = Math.max(0, Math.round((use.energy ?? 0) * sys.effects.value('energyCost', 1)));
+    const toolKind = item.id.includes('axe') && !item.id.includes('pickaxe') ? 'axe' : item.id.includes('pickaxe') ? 'pickaxe' : null;
+    const cost = Math.max(0, Math.round((use.energy ?? 0) * sys.effects.value('energyCost', 1) * (toolKind ? sys.toolEnergy(toolKind) : 1)));
     if (sys.stats.get('energy') < cost) {
       this.game.toast('Нет сил. Нужно отдохнуть или перекусить.');
       return;
@@ -2230,6 +2234,11 @@ export class WorldScene implements Scene {
     if (report.seasonChanged) farm.push('Новый сезон: в лавке Томаса другие семена');
     // Только то, что герой может знать: объявления и события города. Ночную жизнь жителей он узнаёт слухами (02_PACING.md §2).
     const village = [...(report.events ?? [])].slice(0, 5);
+    // 0.7.13: Люди I «Слух с площади» — один слух дня.
+    if (sys.perk('people', 'gossip')) {
+      const g = sys.social.latestGossip();
+      if (g) village.unshift(`Говорят: ${g}`);
+    }
     const todo: string[] = [];
     if (report.letters.length) todo.push(report.letters.length === 1 ? 'В почтовом ящике письмо' : `В почтовом ящике писем: ${report.letters.length}`);
     const req = sys.requests;

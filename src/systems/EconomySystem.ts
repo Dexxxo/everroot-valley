@@ -219,6 +219,8 @@ export const parseHHMM = (s: string): number => {
 
 export class ShopSystem {
   private readonly shops = new Map<string, ShopDefinition>();
+  /** 0.7.13: скидки от улучшений пути (Ремесло «Свой угол», Земля «Глаз на семена»). */
+  priceMultiplier: (shopId: string, itemId: string) => number = () => 1;
 
   constructor(
     defs: ShopDefinition[],
@@ -254,7 +256,12 @@ export class ShopSystem {
    */
   stock(id: string, hasUnlock: (u: string) => boolean): ShopStockEntry[] {
     const season = this.season();
-    return (this.shops.get(id)?.stock ?? []).filter((s) => (!s.requires || hasUnlock(s.requires)) && (!s.requiresFlag || this.hasFlag(s.requiresFlag)) && (!s.seasons || s.seasons.includes(season)));
+    return (this.shops.get(id)?.stock ?? [])
+      .filter((s) => (!s.requires || hasUnlock(s.requires)) && (!s.requiresFlag || this.hasFlag(s.requiresFlag)) && (!s.seasons || s.seasons.includes(season)))
+      .map((s) => {
+        const m = this.priceMultiplier(id, s.item);
+        return m === 1 ? s : { ...s, price: Math.max(1, Math.round(s.price * m)) };
+      });
   }
 
   /** Проверка покупки без изменений. */

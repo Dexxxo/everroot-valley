@@ -72,7 +72,10 @@ scripts.append({"id":"dialogue.guest.thomas.done","mode":"dialogue","steps":[
  say(T,"Покажи. *(вертит в пальцах, смотрит на свет, взвешивает на ладони)* Ровное. Не крупное, но честное. Земля у тебя не врёт, и ты не врёшь."),
  say(T,"Значит, будем работать. Буду тебе подсказывать, что когда сажать. Не каждый день, не надейся. Но когда надо — скажу."),
  eff(setf("path.earth.tier1"),rel(T,"trust",3)),
- nar("Открыта ветка пути «Земля», ярус I."),
+ nar("Открыта ветка пути «Земля», ярус I. Одно улучшение на выбор — второе откроется позже."),
+ choice([opt("Ровные грядки: мотыга и лейка тратят на 15% меньше сил","perk_a",setf("path.earth.perk1","rows")),opt("Глаз на семена: семена у Томаса на 10% дешевле","perk_b",setf("path.earth.perk1","seed_eye"))]),
+ label("perk_a"), goto("perk_end"), label("perk_b"), label("perk_end"),
+ nar("Улучшение выбрано. Его видно в дневнике, во вкладке «Навыки»."),
 ]})
 # ---------- Селин ----------
 scripts.append({"id":"dialogue.guest.selin","mode":"dialogue","steps":[
@@ -131,7 +134,10 @@ scripts.append({"id":"dialogue.guest.selin.done","mode":"dialogue","steps":[
  nar("Селин в три линии рисует твоё крыльцо и показывает тебе."),
  say(S,"Вот. Твоё крыльцо. Не похоже? Это потому что я нарисовала, каким оно будет через год. Через год оно будет обжитое.","happy"),
  eff(setf("path.forest.tier1"),rel(S,"trust",3)),
- nar("Открыта ветка пути «Лес», ярус I."),
+ nar("Открыта ветка пути «Лес», ярус I. Одно улучшение на выбор — второе откроется позже."),
+ choice([opt("Тихий шаг: топор тратит на 15% меньше сил","perk_a",setf("path.forest.perk1","quiet_step")),opt("Цвета долины: Селин будет просить находки для красок и щедро платить","perk_b",setf("path.forest.perk1","colors"),setf("path.forest.colors"))]),
+ label("perk_a"), goto("perk_end"), label("perk_b"), label("perk_end"),
+ nar("Улучшение выбрано. Его видно в дневнике, во вкладке «Навыки»."),
 ]})
 # ---------- Фарис ----------
 scripts.append({"id":"dialogue.guest.faris","mode":"dialogue","steps":[
@@ -166,7 +172,10 @@ scripts.append({"id":"dialogue.guest.faris.done","mode":"dialogue","steps":[
  say(F,"Знаешь, что я вижу? Ты бил ровно. Не со злости, а по делу. Из тебя выйдет толк. Не ювелир, конечно, ювелир в долине один. Но толк выйдет."),
  say(F,"Кстати, крыша у тебя держит. Кто-то её подбивал года три назад. Это Дамиан, его гвозди, квадратные. Он всем подбивает крыши, и никто его не просит. Странный. Хороший. Странный."),
  eff(setf("path.craft.tier1"),rel(F,"trust",3),setf("story.topic.damian_roof")),
- nar("Открыта ветка пути «Ремесло», ярус I."),
+ nar("Открыта ветка пути «Ремесло», ярус I. Одно улучшение на выбор — второе откроется позже."),
+ choice([opt("Чистый скол: кирка тратит на 15% меньше сил, камень иногда даёт лишний","perk_a",setf("path.craft.perk1","clean_chip")),opt("Своя мерка: заказы у городского мастера на 15% дешевле","perk_b",setf("path.craft.perk1","own_measure"))]),
+ label("perk_a"), goto("perk_end"), label("perk_b"), label("perk_end"),
+ nar("Улучшение выбрано. Его видно в дневнике, во вкладке «Навыки»."),
 ]})
 # ---------- Ольден ----------
 scripts.append({"id":"dialogue.guest.olden","mode":"dialogue","steps":[
@@ -197,7 +206,10 @@ scripts.append({"id":"dialogue.guest.olden.done","mode":"dialogue","steps":[
  say(O,"Почерк ровный. Хорошо. Теперь вы не только в книге. Вы в ней пишете. Это разное.","thoughtful"),
  think("Он знает про каждый дом всё. И про каждого человека. И ни про кого не сказал ни одного плохого слова. Только про себя — сухо. Как будто про себя ему не положено."),
  eff(setf("path.people.tier1"),rel(O,"trust",3)),
- nar("Открыта ветка пути «Люди», ярус I."),
+ nar("Открыта ветка пути «Люди», ярус I. Одно улучшение на выбор — второе откроется позже."),
+ choice([opt("Слух с площади: каждое утро в сводке — слух дня","perk_a",setf("path.people.perk1","gossip")),opt("К месту: первый разговор за день с жителем — плюс к симпатии","perk_b",setf("path.people.perk1","to_the_point"))]),
+ label("perk_a"), goto("perk_end"), label("perk_b"), label("perk_end"),
+ nar("Улучшение выбрано. Его видно в дневнике, во вкладке «Навыки»."),
 ]})
 json.dump({"version":1,"scripts":scripts},open('public/data/dialogues/path_guests.json','w'),ensure_ascii=False,indent=1)
 print(len(scripts))

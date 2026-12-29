@@ -391,7 +391,52 @@
     },
     {
      "op": "narrate",
-     "text": "Открыта ветка пути «Земля», ярус I."
+     "text": "Открыта ветка пути «Земля», ярус I. Одно улучшение на выбор — второе откроется позже."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Ровные грядки: мотыга и лейка тратят на 15% меньше сил",
+       "goto": "perk_a",
+       "effects": [
+        {
+         "set": "path.earth.perk1",
+         "value": "rows"
+        }
+       ]
+      },
+      {
+       "text": "Глаз на семена: семена у Томаса на 10% дешевле",
+       "goto": "perk_b",
+       "effects": [
+        {
+         "set": "path.earth.perk1",
+         "value": "seed_eye"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "perk_a"
+    },
+    {
+     "op": "goto",
+     "label": "perk_end"
+    },
+    {
+     "op": "label",
+     "name": "perk_b"
+    },
+    {
+     "op": "label",
+     "name": "perk_end"
+    },
+    {
+     "op": "narrate",
+     "text": "Улучшение выбрано. Его видно в дневнике, во вкладке «Навыки»."
     }
    ]
   },
@@ -1022,7 +1067,56 @@
     },
     {
      "op": "narrate",
-     "text": "Открыта ветка пути «Лес», ярус I."
+     "text": "Открыта ветка пути «Лес», ярус I. Одно улучшение на выбор — второе откроется позже."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Тихий шаг: топор тратит на 15% меньше сил",
+       "goto": "perk_a",
+       "effects": [
+        {
+         "set": "path.forest.perk1",
+         "value": "quiet_step"
+        }
+       ]
+      },
+      {
+       "text": "Цвета долины: Селин будет просить находки для красок и щедро платить",
+       "goto": "perk_b",
+       "effects": [
+        {
+         "set": "path.forest.perk1",
+         "value": "colors"
+        },
+        {
+         "set": "path.forest.colors",
+         "value": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "perk_a"
+    },
+    {
+     "op": "goto",
+     "label": "perk_end"
+    },
+    {
+     "op": "label",
+     "name": "perk_b"
+    },
+    {
+     "op": "label",
+     "name": "perk_end"
+    },
+    {
+     "op": "narrate",
+     "text": "Улучшение выбрано. Его видно в дневнике, во вкладке «Навыки»."
     }
    ]
   },
@@ -1286,7 +1380,52 @@
     },
     {
      "op": "narrate",
-     "text": "Открыта ветка пути «Ремесло», ярус I."
+     "text": "Открыта ветка пути «Ремесло», ярус I. Одно улучшение на выбор — второе откроется позже."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Чистый скол: кирка тратит на 15% меньше сил, камень иногда даёт лишний",
+       "goto": "perk_a",
+       "effects": [
+        {
+         "set": "path.craft.perk1",
+         "value": "clean_chip"
+        }
+       ]
+      },
+      {
+       "text": "Своя мерка: заказы у городского мастера на 15% дешевле",
+       "goto": "perk_b",
+       "effects": [
+        {
+         "set": "path.craft.perk1",
+         "value": "own_measure"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "perk_a"
+    },
+    {
+     "op": "goto",
+     "label": "perk_end"
+    },
+    {
+     "op": "label",
+     "name": "perk_b"
+    },
+    {
+     "op": "label",
+     "name": "perk_end"
+    },
+    {
+     "op": "narrate",
+     "text": "Улучшение выбрано. Его видно в дневнике, во вкладке «Навыки»."
     }
    ]
   },
@@ -1516,7 +1655,52 @@
     },
     {
      "op": "narrate",
-     "text": "Открыта ветка пути «Люди», ярус I."
+     "text": "Открыта ветка пути «Люди», ярус I. Одно улучшение на выбор — второе откроется позже."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Слух с площади: каждое утро в сводке — слух дня",
+       "goto": "perk_a",
+       "effects": [
+        {
+         "set": "path.people.perk1",
+         "value": "gossip"
+        }
+       ]
+      },
+      {
+       "text": "К месту: первый разговор за день с жителем — плюс к симпатии",
+       "goto": "perk_b",
+       "effects": [
+        {
+         "set": "path.people.perk1",
+         "value": "to_the_point"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "perk_a"
+    },
+    {
+     "op": "goto",
+     "label": "perk_end"
+    },
+    {
+     "op": "label",
+     "name": "perk_b"
+    },
+    {
+     "op": "label",
+     "name": "perk_end"
+    },
+    {
+     "op": "narrate",
+     "text": "Улучшение выбрано. Его видно в дневнике, во вкладке «Навыки»."
     }
    ]
   }

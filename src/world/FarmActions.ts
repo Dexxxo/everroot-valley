@@ -210,7 +210,7 @@ export class FarmActionController {
     const world = h.session.world;
     const px = cell.x * TILE + 8;
     const py = cell.y * TILE + 12;
-    const spend = (n: number) => n > 0 && sys.stats.spend('energy', Math.max(0, Math.round(n * sys.effects.value('energyCost', 1))));
+    const spend = (n: number) => n > 0 && sys.stats.spend('energy', Math.max(0, Math.round(n * sys.effects.value('energyCost', 1) * sys.toolEnergy(kind === 'hoe' ? 'hoe' : 'water'))));
     switch (kind) {
       case 'hoe': {
         if (farming.clearWithered(mapId, cell.x, cell.y)) {

@@ -363,6 +363,66 @@
       "seasons": [
         "spring"
       ]
+    },
+    {
+      "id": "selin_paint_sunflower",
+      "giver": "npc.selin",
+      "item": "item.sunflower",
+      "qty": 3,
+      "gold": 210,
+      "friendship": 8,
+      "title": "Жёлтый для неба",
+      "post": "Мне нужны три подсолнуха. Не для вазы — для краски. Хочу небо перед грозой, а оно жёлтое, никто не верит.",
+      "thanks": "Вот. Теперь поверят. Я покажу тебе, когда высохнет. Первому.",
+      "seasons": [
+        "summer"
+      ],
+      "needFlag": "path.forest.colors"
+    },
+    {
+      "id": "selin_paint_beet",
+      "giver": "npc.selin",
+      "item": "item.beet",
+      "qty": 4,
+      "gold": 190,
+      "friendship": 8,
+      "title": "Тёмно-красный",
+      "post": "Четыре свёклы, пожалуйста. Красный из лавки мёртвый, а из свёклы — живой, он темнеет, как вечер.",
+      "thanks": "Пахнет землёй. Краска будет пахнуть так же. Это правильно.",
+      "seasons": [
+        "autumn"
+      ],
+      "needFlag": "path.forest.colors"
+    },
+    {
+      "id": "selin_paint_strawberry",
+      "giver": "npc.selin",
+      "item": "item.strawberry",
+      "qty": 5,
+      "gold": 200,
+      "friendship": 8,
+      "title": "Розовый рассвет",
+      "post": "Пять ягод клубники. Я нашла способ делать из них розовый, который не выцветает. Почти не выцветает.",
+      "thanks": "Если выцветет — я скажу, что так задумано. Спасибо.",
+      "seasons": [
+        "spring"
+      ],
+      "needFlag": "path.forest.colors"
+    },
+    {
+      "id": "selin_paint_pumpkin",
+      "giver": "npc.selin",
+      "item": "item.pumpkin",
+      "qty": 1,
+      "gold": 240,
+      "friendship": 9,
+      "title": "Оранжевый на зиму",
+      "post": "Одну тыкву. Самую рыжую. Зимой мне будет не хватать этого цвета, хочу запасти.",
+      "thanks": "Ох, какая. Я её сначала нарисую, а потом уже краску. Нельзя же так сразу.",
+      "seasons": [
+        "autumn"
+      ],
+      "needFlag": "path.forest.colors"
     }
   ]
 }

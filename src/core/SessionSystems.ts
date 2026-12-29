@@ -85,7 +85,14 @@ export class SessionSystems {
     this.prices = new PriceList(content.economy, lookup);
     this.shipping = new ShippingBin(lookup, this.prices, content.economy.shippingSlots);
     this.shops = new ShopSystem(content.economy.shops, lookup);
+    // 0.7.13: улучшения пути, ярус I (PATHS_AND_GROWTH.md §4).
+    this.shops.priceMultiplier = (shopId, itemId) => {
+      const it = content.item(itemId);
+      if (this.perk('earth', 'seed_eye') && shopId === 'shop.seeds' && it?.category === 'seed') return 0.9;
+      return 1;
+    };
     this.toolUpgrades = new ToolUpgradeSystem(content.economy.toolUpgrades, session.world);
+    this.toolUpgrades.priceMultiplier = () => (this.perk('craft', 'own_measure') ? 0.85 : 1);
     this.settlement = content.everwood
       ? new SettlementSystem(content.everwood, session.world, {
           // Пакет готов, только если житель уже есть в данных и интерьер зарегистрирован;
@@ -216,6 +223,8 @@ export class SessionSystems {
         out.push({ item: u.yield[defId][0], qty: u.yield[defId][1] });
         const b = u.bonusYield?.[defId];
         if (b) out.push({ item: b[0], qty: b[1], chance: b[2] });
+        // 0.7.13: Ремесло I «Чистый скол» — камень даёт +1 с шансом 25%.
+        if (defId.startsWith('entity.rock') && this.perk('craft', 'clean_chip')) out.push({ item: u.yield[defId][0], qty: 1, chance: 0.25 });
         break; // улучшенные инструменты повторяют те же награды — считаем один раз
       }
       return out;
@@ -354,6 +363,19 @@ export class SessionSystems {
   /** Совместимость с интерфейсом этапа 02. */
   get activeQuests(): string[] {
     return this.quests.active;
+  }
+
+  /** 0.7.13: выбранное улучшение пути, ярус I: `path.<путь>.perk1` = id улучшения. */
+  perk(path: string, id: string): boolean {
+    return this.session.world.getFlag(`path.${path}.perk1`) === id;
+  }
+
+  /** Множитель энергии инструмента от улучшений пути (−15%). */
+  toolEnergy(tool: 'hoe' | 'water' | 'axe' | 'pickaxe'): number {
+    if ((tool === 'hoe' || tool === 'water') && this.perk('earth', 'rows')) return 0.85;
+    if (tool === 'axe' && this.perk('forest', 'quiet_step')) return 0.85;
+    if (tool === 'pickaxe' && this.perk('craft', 'clean_chip')) return 0.85;
+    return 1;
   }
 
   /** Погода сейчас: с 0.7.12 она может смениться днём (WeatherSystem.day). */

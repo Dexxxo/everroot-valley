@@ -49,6 +49,14 @@ const countIn = (slots: (InventorySlot | null)[], id: string) => slots.reduce((n
 
 export class ToolUpgradeSystem {
   private readonly defs: ToolUpgradeDefinition[];
+  /** 0.7.13: скидка от улучшения пути (Ремесло I «Своя мерка»). */
+  priceMultiplier = (): number => 1;
+
+  /** Цена заказа с учётом скидок. */
+  price(d: ToolUpgradeDefinition): number {
+    const m = this.priceMultiplier();
+    return m === 1 ? d.price : Math.max(1, Math.round(d.price * m));
+  }
 
   constructor(
     defs: ToolUpgradeDefinition[] | undefined,
@@ -91,7 +99,7 @@ export class ToolUpgradeSystem {
     if (!this.owns(d.from, ctx.containers)) return { ok: false, reason: 'no_tool' };
     if (!ctx.shopOpen) return { ok: false, reason: 'closed' };
     if (!ctx.keeperPresent) return { ok: false, reason: 'keeper_away' };
-    if (ctx.gold < d.price) return { ok: false, reason: 'gold' };
+    if (ctx.gold < this.price(d)) return { ok: false, reason: 'gold' };
     if (d.materials.some(([item, qty]) => countIn(ctx.bag, item) < qty)) return { ok: false, reason: 'materials' };
     return { ok: true };
   }
@@ -122,7 +130,7 @@ export class ToolUpgradeSystem {
       throw new Error('Нарушена сохранность заказа');
     }
     this.setOrders([...this.orders(), { upgrade: id, orderedDay: today }]);
-    return { ok: true, cost: d.price };
+    return { ok: true, cost: this.price(d) };
   }
 
   /**

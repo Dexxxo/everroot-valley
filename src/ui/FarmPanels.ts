@@ -114,7 +114,7 @@ export function openShop(game: Game, shopId: string, keeperPresent: () => boolea
               { class: 'shop-row' },
               game.assets.has(to.icon) ? h('img', { src: game.assets.url(to.icon), alt: '' }) : h('span'),
               h('div', { class: 'shop-name' }, h('b', { text: to.name }), h('small', { text: `${d.note} · ${mats}` })),
-              h('div', { class: 'shop-price', text: `${d.price} мон.` }),
+              h('div', { class: 'shop-price', text: `${sys.toolUpgrades.price(d)} мон.` }),
               state
                 ? h('small', { class: 'shop-state', text: state })
                 : h('button', {
