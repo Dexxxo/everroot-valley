@@ -802,6 +802,61 @@
           "path.people.tier1"
         ]
       }
+    },
+    {
+      "id": "quest.trail",
+      "title": "Тропа к мельнице",
+      "giver": "npc.village_head",
+      "description": "Ольден зовёт расчистить старую северную тропу к мельнице: тридцать брёвен на настил и три утра работы вдвоём.",
+      "availableWhen": {
+        "flag": "trail.started"
+      },
+      "objectives": [
+        {
+          "id": "wood",
+          "text": "Собрать 30 древесины",
+          "check": {
+            "any": [
+              {
+                "item": {
+                  "id": "item.wood",
+                  "qty": 30
+                }
+              },
+              {
+                "flag": "trail.wood_given"
+              }
+            ]
+          }
+        },
+        {
+          "id": "stack",
+          "text": "Сложить древесину у калитки северной тропы",
+          "condition": {
+            "flag": "trail.wood_given"
+          }
+        },
+        {
+          "id": "clear",
+          "text": "Расчищать тропу с Ольденом по утрам, до 14:00",
+          "progress": {
+            "flag": "trail.days",
+            "target": 3
+          }
+        }
+      ],
+      "rewards": {
+        "gold": 300,
+        "xp": [
+          {
+            "skill": "foraging",
+            "amount": 30
+          }
+        ],
+        "flags": [
+          "town.growth.north_mill"
+        ]
+      }
     }
   ]
 }

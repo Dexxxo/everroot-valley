@@ -2170,7 +2170,13 @@ export class WorldScene implements Scene {
         if (action === 'sleep') this.pendingSleep = true;
         else if (action === 'openShop' || action === 'gift' || action === 'request_accept' || action === 'request_deliver') this.pendingAction = { action, args };
         else if (action === 'contestSubmit') this.submitContest(String((args as { festival?: string }).festival ?? ''));
-        else if (action === 'takeItem') {
+        else if (action === 'work') {
+          // 0.7.14: работа в сцене (расчистка тропы): силы и время дня.
+          const a = args as { energy?: number; minutes?: number };
+          if (a.energy) this.sys.stats.spend('energy', Math.min(a.energy, this.sys.stats.get('energy')));
+          if (a.minutes) s.clock.setMinute(s.clock.exactMinute + a.minutes);
+          this.hud.updateStats();
+        } else if (action === 'takeItem') {
           const a = args as { item: string; qty: number };
           if (!s.inventory.remove(a.item, a.qty)) console.warn('[World] takeItem: не хватает предметов', a);
           this.hud.renderToolbar();

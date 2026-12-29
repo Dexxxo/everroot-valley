@@ -182,6 +182,8 @@ export class GameSession {
         heroKey,
         gender: heroKey === 'female' ? 'f' : 'm',
         gold: this.gold,
+        // 0.7.14: работа в сценах (расчистка тропы) проверяет силы.
+        energy: this.systems?.stats.get('energy') ?? 0,
       },
       calendar: { ...this.calendar.serialize(), weekday: this.calendar.weekday, totalDays: this.calendar.totalDays },
       time: { minute: this.clock.displayMinute },

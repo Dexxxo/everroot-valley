@@ -1665,6 +1665,52 @@
         ]
       },
       "script": "dialogue.guest.olden"
+    },
+    {
+      "id": "enc.trail_olden",
+      "title": "Ольден с топором",
+      "map": "map.farm",
+      "from": "06:30",
+      "to": "12:00",
+      "story": true,
+      "noWeather": [
+        "rain",
+        "storm",
+        "snow"
+      ],
+      "availableWhen": {
+        "all": [
+          {
+            "not": {
+              "flag": "trail.started"
+            }
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "calendar.totalDays",
+                    "gte": 10
+                  },
+                  {
+                    "relationship": {
+                      "to": "npc.village_head",
+                      "stat": "affection",
+                      "gte": 20
+                    }
+                  }
+                ]
+              },
+              {
+                "var": "calendar.totalDays",
+                "gte": 16
+              }
+            ]
+          }
+        ]
+      },
+      "script": "dialogue.trail.start"
     }
   ]
 }

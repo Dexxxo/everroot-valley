@@ -1,0 +1,587 @@
+{
+ "version": 1,
+ "scripts": [
+  {
+   "id": "dialogue.trail.start",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "narrate",
+     "text": "Утром у калитки стоит Ольден. В одной руке книга, в другой почему-то топор."
+    },
+    {
+     "op": "show",
+     "character": "npc.village_head",
+     "slot": "right",
+     "emotion": "happy"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Доброе утро. Не пугайтесь топора, он для дела, а не для разговора.",
+     "emotion": "happy"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт первый: на северной окраине деревни есть старая лесная тропа к мельнице. Одиннадцать лет её никто не расчищал, и теперь там бурелом выше моего роста."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт второй: одному мне не справиться, я староста, а не лесоруб. Нужны тридцать брёвен на настил через топкое место и три утра работы вдвоём."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Конечно, помогу.",
+       "goto": "yes"
+      },
+      {
+       "text": "А что там, у мельницы?",
+       "goto": "mill"
+      },
+      {
+       "text": "Три утра с топором? Звучит как свидание.",
+       "goto": "joke"
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "mill"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Мельница. Когда-то в ней мололи муку на всю долину, а теперь там живут совы и мои воспоминания. Совы, впрочем, гораздо громче.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "goto",
+     "label": "yes"
+    },
+    {
+     "op": "label",
+     "name": "joke"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Запишу как рабочую встречу. В книге свиданий нет графы, и я не собираюсь её заводить из-за бурелома.",
+     "emotion": "happy"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "relationship": {
+        "to": "npc.village_head",
+        "stat": "affection",
+        "delta": 2
+       }
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "yes"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Древесину складывайте у калитки северной тропы, возле старого пня. А потом приходите туда по утрам, до двух часов дня, я буду ждать с топорами."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "trail.started",
+       "value": true
+      },
+      {
+       "relationship": {
+        "to": "npc.village_head",
+        "stat": "trust",
+        "delta": 2
+       }
+      },
+      {
+       "memory": {
+        "owner": "npc.village_head",
+        "type": "shared_work",
+        "summary": "{player.name} согласил{g:ся|ась} расчистить со мной тропу к мельнице.",
+        "importance": 0.6,
+        "valence": 0.5,
+        "tags": [
+         "trail",
+         "town_growth"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Новое задание — «Тропа к мельнице»: сложить 30 древесины у калитки северной тропы и три утра расчищать её с Ольденом."
+    }
+   ]
+  },
+  {
+   "id": "dialogue.route.north",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "if",
+     "condition": {
+      "flag": "trail.cleared"
+     },
+     "goto": "done"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "not": {
+       "flag": "trail.started"
+      }
+     },
+     "goto": "closed"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "not": {
+       "flag": "trail.wood_given"
+      }
+     },
+     "goto": "wood"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "all": [
+       {
+        "flag": "trail.last",
+        "exists": true
+       },
+       {
+        "not": {
+         "daysSince": {
+          "flag": "trail.last",
+          "gte": 1
+         }
+        }
+       }
+      ]
+     },
+     "goto": "today_done"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "var": "time.minute",
+      "gte": 840
+     },
+     "goto": "late"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "var": "player.energy",
+      "lt": 25
+     },
+     "goto": "tired"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "trail.days",
+      "gte": 2
+     },
+     "goto": "day3"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "trail.days",
+      "gte": 1
+     },
+     "goto": "day2"
+    },
+    {
+     "op": "goto",
+     "label": "day1"
+    },
+    {
+     "op": "label",
+     "name": "closed"
+    },
+    {
+     "op": "narrate",
+     "text": "Калитка на лесную тропу заперта, за ней бурелом и тёмные ели. На столбе записка Ольдена: тропу ещё не расчистили, ходить по ней пока опасно."
+    },
+    {
+     "op": "end"
+    },
+    {
+     "op": "label",
+     "name": "wood"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "var": "inv.item.wood",
+      "gte": 30
+     },
+     "goto": "wood_ok"
+    },
+    {
+     "op": "narrate",
+     "text": "У калитки табличка рукой Ольдена: «Древесина для настила складывается здесь. Нужно 30 штук». Пока у тебя меньше, придётся ещё порубить."
+    },
+    {
+     "op": "end"
+    },
+    {
+     "op": "label",
+     "name": "wood_ok"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Сложить 30 древесины у калитки",
+       "goto": "wood_put"
+      },
+      {
+       "text": "Не сейчас",
+       "goto": "wood_later"
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "wood_later"
+    },
+    {
+     "op": "end"
+    },
+    {
+     "op": "label",
+     "name": "wood_put"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "action": "takeItem",
+       "args": {
+        "item": "item.wood",
+        "qty": 30
+       }
+      },
+      {
+       "set": "trail.wood_given",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Ты складываешь брёвна ровной поленницей. Через минуту на ней появляется бумажка: «Принято. 30 штук. Начинаем завтра утром. О.»"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Когда он успел? Я даже шагов не {g:слышал|слышала}."
+    },
+    {
+     "op": "end"
+    },
+    {
+     "op": "label",
+     "name": "today_done"
+    },
+    {
+     "op": "narrate",
+     "text": "На сегодня расчистка закончена. Ольден ушёл на обход, приходи завтра утром."
+    },
+    {
+     "op": "end"
+    },
+    {
+     "op": "label",
+     "name": "late"
+    },
+    {
+     "op": "narrate",
+     "text": "Ольден приходит к тропе по утрам, до двух часов дня. Сейчас его здесь нет, только топоры аккуратно прислонены к столбу."
+    },
+    {
+     "op": "end"
+    },
+    {
+     "op": "label",
+     "name": "tired"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Сил на расчистку сегодня уже не хватит. Лучше выспаться и прийти завтра пораньше."
+    },
+    {
+     "op": "end"
+    },
+    {
+     "op": "label",
+     "name": "day1"
+    },
+    {
+     "op": "narrate",
+     "text": "Ольден уже ждёт у калитки, рядом с ним два топора и термос."
+    },
+    {
+     "op": "show",
+     "character": "npc.village_head",
+     "slot": "right",
+     "emotion": "happy"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Начнём с краю. Валежник налево, сучья направо, а мысли о жизни оставим на обед.",
+     "emotion": "happy"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "action": "work",
+       "args": {
+        "energy": 25,
+        "minutes": 120
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Два часа вы растаскиваете бурелом. Ольден работает медленно, но ни разу не останавливается."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Для первого дня отлично. Я записал двенадцать шагов тропы, а завтра запишем больше.",
+     "emotion": "happy"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "trail.days",
+       "value": 1
+      },
+      {
+       "setDay": "trail.last"
+      },
+      {
+       "relationship": {
+        "to": "npc.village_head",
+        "stat": "trust",
+        "delta": 2
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Расчистка тропы: 1 из 3. Приходи завтра утром."
+    },
+    {
+     "op": "end"
+    },
+    {
+     "op": "label",
+     "name": "day2"
+    },
+    {
+     "op": "narrate",
+     "text": "Сегодня Ольден ждёт у самого топкого места."
+    },
+    {
+     "op": "show",
+     "character": "npc.village_head",
+     "slot": "right",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Вот тут ваши брёвна и пригодятся. Без настила здесь можно потерять сапог, а при желании и два."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "action": "work",
+       "args": {
+        "energy": 25,
+        "minutes": 120
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Вы укладываете брёвна поперёк топи и проверяете каждое ногой. Ольден что-то тихо считает вслух."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Знаете, я думал, что эту тропу расчистят уже после меня. Хорошо, что я ошибся. Это первая ошибка в моей книге, которой я рад.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "trail.days",
+       "value": 2
+      },
+      {
+       "setDay": "trail.last"
+      },
+      {
+       "relationship": {
+        "to": "npc.village_head",
+        "stat": "affection",
+        "delta": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Расчистка тропы: 2 из 3. Остался последний участок."
+    },
+    {
+     "op": "end"
+    },
+    {
+     "op": "label",
+     "name": "day3"
+    },
+    {
+     "op": "narrate",
+     "text": "Последнее утро. Ольден сегодня пришёл раньше и уже снял очки, будто собирается смотреть далеко."
+    },
+    {
+     "op": "show",
+     "character": "npc.village_head",
+     "slot": "right",
+     "emotion": "happy"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Последний участок. Если я правильно помню, а помню я всегда правильно, за этим поворотом будет мельница."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "action": "work",
+       "args": {
+        "energy": 25,
+        "minutes": 120
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Последний ствол откатывается в сторону, и между елей открывается старая мельница: крылья замерли, на двери висит ржавый замок."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Вот она. Крыша держит, колесо на месте, а замок я открою, когда найду ключ. Он где-то в архиве, между прошлым и позапрошлым годом.",
+     "emotion": "happy"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Спасибо вам, {player.name}. Запишу так: «Тропа к мельнице расчищена, работали двое». Это самая короткая и самая приятная запись за много лет.",
+     "emotion": "happy"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "trail.days",
+       "value": 3
+      },
+      {
+       "set": "trail.cleared",
+       "value": true
+      },
+      {
+       "set": "expansion.north_mill.cleared",
+       "value": true
+      },
+      {
+       "relationship": {
+        "to": "npc.village_head",
+        "stat": "trust",
+        "delta": 5
+       }
+      },
+      {
+       "relationship": {
+        "to": "npc.village_head",
+        "stat": "affection",
+        "delta": 4
+       }
+      },
+      {
+       "deed": {
+        "npc": "npc.village_head",
+        "type": "promise_kept",
+        "event": "trail.cleared"
+       }
+      },
+      {
+       "memory": {
+        "owner": "npc.village_head",
+        "type": "shared_work",
+        "summary": "Мы с {player.name} расчистили тропу к мельнице. Три утра, тридцать брёвен, ни одной жалобы.",
+        "importance": 0.8,
+        "valence": 0.8,
+        "tags": [
+         "trail",
+         "town_growth"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Задание выполнено: тропа к мельнице расчищена. Сама мельница пока заперта — Ольден ищет ключ в архиве."
+    },
+    {
+     "op": "end"
+    },
+    {
+     "op": "label",
+     "name": "done"
+    },
+    {
+     "op": "narrate",
+     "text": "Тропа к мельнице расчищена, настил через топь держит крепко. В конце тропы стоит мельница, пока запертая: Ольден всё ещё ищет ключ в архиве."
+    }
+   ]
+  }
+ ]
+}
