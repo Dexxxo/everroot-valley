@@ -9030,6 +9030,29 @@
       "placeholder": {
         "color": "#c9a46a"
       }
+    },
+    {
+      "id": "decor.wall_mark",
+      "category": "decor",
+      "path": "assets/decor/wall_mark.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ (Q48): светлый прямоугольник на обоях, где висела фотография, и гвоздь над ним. Дом героя, первый вечер. Пока файла нет, место отмечено искрами.",
+      "priority": "P1",
+      "stage": 7,
+      "placeholder": {
+        "color": "#e9d8b8"
+      }
     }
   ]
 }

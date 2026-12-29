@@ -2815,6 +2815,12 @@ export class WorldScene implements Scene {
       for (const part of spec.split(';')) {
         const [id, off] = part.split('@');
         if (!id || !this.game.assets.has(id)) continue;
+        // Только настоящая графика: заглушки в мир не ставим (место отмечают искры зоны).
+        if (this.game.assets.status(id) === undefined) {
+          void this.game.assets.load([id]).then(() => this.refreshZoneDecor());
+          continue;
+        }
+        if (!this.game.assets.isFinal(id)) continue;
         const [dx, dy] = (off ?? '0,0').split(',').map(Number);
         const entry = this.game.assets.entry(id);
         const sp = new Sprite(this.game.assets.frames(id)[0] ?? this.game.assets.texture(id));
