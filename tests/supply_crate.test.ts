@@ -23,7 +23,9 @@ describe('Ящик припасов (07.0 B1)', () => {
     expect(s.world.getFlag(SUPPLY_PENDING)).toBe(true);
     expect(s.inventory.count('item.tool.hoe')).toBe(0);
     expect(s.inventory.count('item.seeds_turnip')).toBe(0);
-    expect(s.inventory.count('item.furniture.chair_wood')).toBe(2);
+    // 0.7.15: стол, стулья, сундук и лампа стоят кучей у стены в доме, а не в сумке.
+    expect(s.inventory.count('item.furniture.chair_wood')).toBe(0);
+    expect(s.world.getFlag('house.pile.pending')).toBe(true);
   });
 
   it('открыть: всё сразу, один раз, ящик убран', () => {
@@ -32,9 +34,8 @@ describe('Ящик припасов (07.0 B1)', () => {
     expect(takeSupplyCrate(s, items)).toEqual(items);
     for (const t of ['hoe', 'watering_can', 'axe', 'pickaxe', 'scythe']) expect(s.inventory.count(`item.tool.${t}`)).toBe(1);
     expect(s.inventory.count('item.seeds_turnip')).toBe(10);
-    // мотыга, лейка, семена — первые ячейки панели; мебель сдвинута за припасы
+    // мотыга, лейка, семена — первые ячейки панели
     expect(s.inventory.slots.slice(0, 3).map((x) => x?.itemId)).toEqual(['item.tool.hoe', 'item.tool.watering_can', 'item.seeds_turnip']);
-    expect(s.inventory.count('item.furniture.chair_wood')).toBe(2);
     expect(s.world.getEntityOverride(SUPPLY_CRATE_ID)?.removed).toBe(true);
     expect(takeSupplyCrate(s, items)).toBeNull();
     expect(s.inventory.count('item.seeds_turnip')).toBe(10);

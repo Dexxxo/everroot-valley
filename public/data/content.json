@@ -34,22 +34,6 @@
     },
     "inventory": [
       [
-        "item.furniture.chair_wood",
-        2
-      ],
-      [
-        "item.furniture.table_small",
-        1
-      ],
-      [
-        "item.furniture.chest_wood",
-        1
-      ],
-      [
-        "item.furniture.lamp_floor",
-        1
-      ],
-      [
         "item.furniture.door_wood",
         1
       ],
@@ -101,6 +85,9 @@
           3
         ]
       ]
+    },
+    "flags": {
+      "house.pile.pending": true
     }
   },
   "scripts_daily": {

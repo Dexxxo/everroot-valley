@@ -283,7 +283,7 @@ describe('06.5 Полный год и напоминания', () => {
     const g = s.gold;
     await s.systems.endDay('sleep');
     expect(s.calendar.season).toBe('summer');
-    expect(s.gold - g).toBe(3 * s.systems.prices.sellPrice('item.turnip'));
+    expect(s.gold - g).toBe(3 * s.systems.prices.sellPrice('item.turnip', 0, 28));
     // Сейв 0.6.3: без новых полей, с репой на грядке.
     const t = game();
     t.systems.farming.till(M, 4, 4, open);

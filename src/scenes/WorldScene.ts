@@ -462,6 +462,7 @@ export class WorldScene implements Scene {
     this.tinted.removeChildren();
     this.tinted.addChild(this.tileRenderer.below, this.water.root, this.farmLayer.soilRoot, this.rooms.root, this.tileRenderer.aboveRoom, this.objectLayer, this.fx.root, this.tileRenderer.above);
     this.objectLayer.removeChildren();
+    this.zoneDecor = [];
     this.objectLayer.addChild(this.player.view!, this.shadow);
 
     this.entities.clearMap(mapId);
@@ -481,6 +482,7 @@ export class WorldScene implements Scene {
     this.groundCover.clear();
     for (const e of this.entities.byMap(mapId)) if (e.def.tags?.includes('understory')) this.groundCover.add(`${Math.floor(e.x / 16)},${Math.floor((e.y - 1) / 16)}`);
     this.spawnForage(mapId);
+    this.refreshZoneDecor();
     this.forest?.rebuild(mapId, this.entities.byMap(mapId));
     this.syncFurnitureFlags(mapId);
     this.furniture.rebuild(mapId, this.collisions);
@@ -2196,6 +2198,7 @@ export class WorldScene implements Scene {
       this.modal = prevModal === 'transition' ? 'transition' : 'none';
       // Диалог мог поставить флаги заданий (осмотр, сдача) — цель «Сейчас» сразу по ним.
       this.sys.updateQuests();
+      this.refreshZoneDecor();
       this.hud.refreshQuests();
       this.hud.setVisible(true);
       this.touch.el.hidden = false;
@@ -2790,6 +2793,35 @@ export class WorldScene implements Scene {
     }
     if (level > 0.02) void audio.setAmbience('water', 'ambience.river', level, force ? 800 : 900);
     else void audio.setAmbience('water', null, 0, 1200);
+  }
+
+  /**
+   * 0.7.15: у зоны осмотра может быть «декор» — настоящие спрайты (куча мебели у стены и т. п.),
+   * видимые, пока зона активна. Формат: `assetId@dx,dy;…` от середины нижнего края зоны.
+   */
+  private zoneDecor: Sprite[] = [];
+  private refreshZoneDecor(): void {
+    for (const sp of this.zoneDecor) sp.destroy();
+    this.zoneDecor = [];
+    if (!this.map) return;
+    for (const z of this.activeInspectZones()) {
+      const spec = String(z.props?.decor ?? '');
+      if (!spec) continue;
+      const bx = z.box.x + z.box.w / 2;
+      const by = z.box.y + z.box.h;
+      for (const part of spec.split(';')) {
+        const [id, off] = part.split('@');
+        if (!id || !this.game.assets.has(id)) continue;
+        const [dx, dy] = (off ?? '0,0').split(',').map(Number);
+        const entry = this.game.assets.entry(id);
+        const sp = new Sprite(this.game.assets.frames(id)[0] ?? this.game.assets.texture(id));
+        sp.anchor.set(entry.anchor[0] > 1 ? entry.anchor[0] / entry.frameWidth : entry.anchor[0], entry.anchor[1] > 1 ? entry.anchor[1] / entry.frameHeight : entry.anchor[1]);
+        sp.position.set(Math.round(bx + (dx || 0)), Math.round(by + (dy || 0)));
+        sp.zIndex = sp.y;
+        this.objectLayer.addChild(sp);
+        this.zoneDecor.push(sp);
+      }
+    }
   }
 
   /** Зоны осмотра этой карты, доступные сейчас (флаг-условие есть, флаг «готово» ещё нет). */

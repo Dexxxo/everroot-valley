@@ -51,6 +51,8 @@ export interface ContentIndex {
     quests?: string[];
     /** P0: ящик припасов у двери — стартовые инструменты и семена лежат в нём, а не в сумке. */
     supplyCrate?: { map: string; x: number; y: number; items: [string, number][] };
+    /** 0.7.15: флаги мира новой игры (например, куча мебели в доме). */
+    flags?: Record<string, boolean | number | string>;
   };
   scripts_daily: { exhausted: string };
   stage2: Record<'furniture' | 'effects' | 'skills' | 'spells' | 'unlocks' | 'quests', string>;

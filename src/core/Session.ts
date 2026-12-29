@@ -103,6 +103,7 @@ export class GameSession {
       if (s.inventory.add(id, qty) > 0) throw new Error(`Стартовый набор не помещается в сумку: ${id}`);
     }
     if (ng.supplyCrate) s.world.setFlag(SUPPLY_PENDING, true);
+    for (const [k, v] of Object.entries(ng.flags ?? {})) s.world.setFlag(k, v);
     s.systems = new SessionSystems(s, content);
     return s;
   }

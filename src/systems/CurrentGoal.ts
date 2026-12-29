@@ -65,6 +65,8 @@ export function currentGoal<Q extends QuestLike>(w: GoalWorld<Q>): string | null
     if (q.id === 'quest.first_harvest' && !w.flag('farm.harvested_any') && w.unwateredCrops === 0 && w.ripeCrops === 0) continue;
     // Урожай уже в ящике продажи — не просить «продать» ещё раз, выручка придёт утром.
     if (q.id === 'quest.first_sale' && (w.shippingPending ?? 0) > 0) continue;
+    // 0.7.15: мебель сначала нужно разобрать из кучи у стены, потом расставлять.
+    if (q.id === 'quest.settle_in' && w.flag('house.pile.pending') && !w.flag('house.pile.taken')) return 'по желанию: разбери мебель у стены в доме';
     const o = w.openObjective(q);
     // Обустройство дома — не срочное дело: подсказка мягкая.
     if (o) return q.id === 'quest.settle_in' ? `по желанию: ${fmt(o).toLowerCase()}` : fmt(o);
