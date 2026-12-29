@@ -75,8 +75,11 @@ export class CameraController {
  * `targetShortSide` пикселей мира (270 ≈ 17 тайлов — как в Stardew Valley при 1080p ×4).
  * Размеры передаются в физических пикселях устройства.
  */
-export function computeIntegerScale(deviceWidth: number, deviceHeight: number, targetShortSide = 270, override?: number): number {
+export function computeIntegerScale(deviceWidth: number, deviceHeight: number, targetShortSide = 270, override?: number, targetLongSide = 0): number {
   if (override && override >= 1) return Math.floor(override);
   const shortSide = Math.min(deviceWidth, deviceHeight);
-  return Math.max(1, Math.round(shortSide / targetShortSide));
+  const longSide = Math.max(deviceWidth, deviceHeight);
+  // 0.7.14: на вытянутом телефоне короткой стороны мало — иначе по длинной видно всю карту.
+  const byLong = targetLongSide > 0 ? Math.round(longSide / targetLongSide) : 0;
+  return Math.max(1, Math.round(shortSide / targetShortSide), byLong);
 }

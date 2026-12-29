@@ -124,6 +124,9 @@ describe('Камера', () => {
     expect(computeIntegerScale(1170, 2532)).toBe(4);
     expect(computeIntegerScale(640, 360)).toBe(1);
     expect(computeIntegerScale(1920, 1080, 270, 3)).toBe(3);
+    // 0.7.14: телефон в портрете — по длинной стороне, ~12×26 тайлов, а не вся карта.
+    expect(computeIntegerScale(1170, 2532, 288, 0, 448)).toBe(6);
+    expect(computeIntegerScale(1920, 1080, 288, 0, 448)).toBe(4);
   });
 });
 

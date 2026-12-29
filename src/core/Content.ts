@@ -84,7 +84,7 @@ export interface CharacterConfig {
   movement: MotorConfig;
   interaction: { reach: number; actionBufferSize: number; actionBufferMs: number };
   stats: Record<'health' | 'energy' | 'mana', { max: number; start: number; hiddenUntilUnlock?: string }>;
-  camera: { smoothing: number; lookAhead: number; targetShortSide: number };
+  camera: { smoothing: number; lookAhead: number; targetShortSide: number; targetLongSide?: number };
   loop: { fixedStep: number; maxStepsPerFrame: number };
 }
 

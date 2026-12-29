@@ -200,6 +200,7 @@ export class Game {
       this.deviceHeight,
       this.content.character?.camera.targetShortSide ?? 270,
       this.settings.pixelScale,
+      this.content.character?.camera.targetLongSide ?? 0,
     );
   }
 

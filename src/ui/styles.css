@@ -2269,19 +2269,25 @@ body.touch .build-rotate:active { transform: translateY(2px); box-shadow: 0 1px 
   }
   .vn-name { top: -16px; padding: 3px 14px 4px; font-size: 16px; }
   .has--art-dialogue .vn-box:not(.narration) .vn-name { top: -44px; left: -6px; }
+  /* 0.7.14 (автор): выборы не закрывают лица — на время выбора они встают на место окна текста, внизу. */
   .vn-choices {
-    top: calc(50px + var(--safe-top));
-    bottom: auto;
+    top: auto;
+    bottom: calc(6px + var(--safe-bottom));
     left: 50%;
     right: auto;
     translate: -50% 0;
-    width: min(860px, calc(100vw - 20px));
+    width: min(980px, calc(100vw - 20px));
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
-    max-height: calc(100dvh - 50px - 132px);
+    max-height: calc(100dvh - 120px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+  .vn:has(.vn-choices .vn-choice) .vn-box { visibility: hidden; }
+  .vn:has(.vn-choices .vn-choice) .vn-name { visibility: hidden; }
+  /* Портреты ниже: лицо видно над окном текста. */
+  .vn-char { height: min(118vh, 980px); max-width: 40vw; bottom: -38vh; }
+  .vn[data-mode='dialogue'] .vn-char { height: min(110vh, 720px); bottom: -34vh; }
   .vn-choices .prompt { grid-column: 1 / -1; justify-self: center; padding: 3px 12px; font-size: 14px; }
   .vn-choice { min-height: 40px; padding: 6px 10px 6px 30px; font-size: 14px; line-height: 1.25; }
   .vn-choice::before { left: 11px; width: 8px; height: 8px; }

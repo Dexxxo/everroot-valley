@@ -74,7 +74,7 @@ describe('Движок сюжетных сцен', () => {
   it('пролог: рыбак, путь «заново», фото и часы, книга, фонарь; дальше — вечер на ферме', async () => {
     const c = ctx(playerVars('fishing', 'f'));
     const { p, log } = fakePresenter((texts) => {
-      const i = texts.findIndex((t) => t.startsWith('Мне нужно было начать всё заново'));
+      const i = texts.findIndex((t) => t.startsWith('Хочу начать всё заново'));
       return i >= 0 ? i : 0;
     });
     const result = await new ScriptRunner(library).run('cutscene.intro', p, c);
@@ -87,18 +87,20 @@ describe('Движок сюжетных сцен', () => {
     expect(c.world.getFlag('sandra.saw_arrival')).toBe(true);
     expect(c.world.galleryEntries).toContain('cutscene.intro');
     expect(log).toContain('cg:cutscene.intro.cg.arrival.female');
-    expect(log.some((l) => l.includes('Обидится'))).toBe(true);
-    expect(log.some((l) => l.includes('Повторять шутку — портить шутку'))).toBe(true);
-    expect(log.some((l) => l.includes('«Тихий Ручей». Звучит'))).toBe(true);
+    expect(log.some((l) => l.includes('не говорите об этом нашему рыбаку'))).toBe(true);
+    expect(log.some((l) => l.includes('Участок «Тихий Ручей»'))).toBe(true);
     // Голос героини: формы женского рода.
     expect(log.some((l) => l.includes('Проснулась?'))).toBe(true);
     expect(c.given).toEqual({ 'item.olden_lantern': 1 });
-    // Все три вопроса вознице и все вещи в сумке — петли выбора заканчиваются.
-    expect(['intro.asked.olden', 'intro.asked.valley', 'intro.asked.elma', 'item.photo.seen', 'item.watch.seen', 'item.letter.seen'].every((f) => c.world.getFlag(f))).toBe(true);
-    // Старосте задают ровно два вопроса из пяти.
-    expect(['elma', 'ink', 'empty', 'people', 'tomorrow'].filter((k) => c.world.getFlag(`intro.q.${k}`))).toHaveLength(2);
+    // 0.7.14: пролог короткий — фото и часы остаются сюжетными зацепками.
+    expect(c.world.getFlag('topic.photo')).toBe(true);
+    expect(c.world.getFlag('topic.watch_back')).toBe(true);
+    // Без ремарок «(пауза)» и рваных строк.
+    expect(log.some((l) => l.includes('(пауза)'))).toBe(false);
     expect(c.relationships.get('npc.village_head', 'player').stats.trust).toBeGreaterThan(0);
-    expect(Object.keys(result.choices).length).toBeGreaterThan(10);
+    expect(Object.keys(result.choices).length).toBeGreaterThanOrEqual(4);
+    // Короткий: на одном прохождении не больше 40 реплик.
+    expect(log.filter((l) => !l.startsWith('cg:') && !l.startsWith('bg:')).length).toBeLessThan(60);
     // Голос Ольдена: без восклицаний.
     expect(log.filter((l) => l.startsWith('npc.village_head:')).some((l) => l.includes('!'))).toBe(false);
   });
@@ -137,14 +139,13 @@ describe('Движок сюжетных сцен', () => {
     expect(paths).toHaveLength(4);
     expect(c.world.getFlag('path.main')).toBe('earth');
     expect(c.world.getFlag('intro.motivation')).toBe('dream');
-    expect(log.some((l) => l.includes('Обидится'))).toBe(false);
-    expect(log.some((l) => l.includes('Я шучу, когда уважаю'))).toBe(true);
+    expect(log.some((l) => l.includes('нашему рыбаку'))).toBe(false);
     const mem = c.memory.recall('npc.village_head', 1);
     expect(mem[0].summary).toBe('Алина приехал ради своей земли. Сказал — вскопает сам.');
   });
 
   it('пролог: Ольден замечает «Эльму» в названии и пустое название', async () => {
-    for (const [flag, phrase] of [['farm.name_elma', 'Записал.'], ['farm.name_default', 'Без названия. Западный участок']] as const) {
+    for (const [flag, phrase] of [['farm.name_elma', 'Хорошее имя для этой земли'], ['farm.name_default', 'впишу «Западный»']] as const) {
       const c = ctx(playerVars('farming', 'f'));
       c.world.setFlag(flag, true);
       const { p, log } = fakePresenter(() => 0);

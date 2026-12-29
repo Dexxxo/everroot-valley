@@ -51,7 +51,6 @@ export class Hud {
     private readonly onButton: (b: HudButton) => void,
     private readonly onSelectSlot: (i: number) => void,
   ) {
-    const s = game.session!;
     this.sunEl = h('div', { class: 'hud-sun' }, h('i'));
     this.dateEl = h('div', { class: 'hud-box' });
     this.timeEl = h('div', { class: 'hud-box' });
@@ -61,13 +60,10 @@ export class Hud {
     this.questEl = h('div', { class: 'hud-quests panel ornate' });
     this.effectsEl = h('div', { class: 'hud-effects' });
 
-    const portraitId = `${s.profile.hero}.portrait.hud`;
-    const fallbackId = game.content.hero(s.profile.hero).outfits[0].portraits.neutral!;
-    const portraitUrl = game.assets.isFinal(portraitId) ? game.assets.url(portraitId) : game.assets.url(fallbackId);
+    // 0.7.14 (автор): аватарка героя в HUD не нужна — место отдаём игре, остаются полоски.
     const statsBlock = h(
       'div',
-      { class: 'hud-stats' },
-      h('div', { class: 'hud-portrait' }, h('img', { src: portraitUrl, alt: s.profile.name })),
+      { class: 'hud-stats no-portrait' },
       h('div', { class: 'hud-bars' }, ...(['health', 'energy', 'mana'] as StatId[]).map((id) => this.bar(id)), this.effectsEl),
     );
 

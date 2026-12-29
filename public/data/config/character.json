@@ -21,7 +21,8 @@
   "camera": {
     "smoothing": 14,
     "lookAhead": 6,
-    "targetShortSide": 360
+    "targetShortSide": 288,
+    "targetLongSide": 448
   },
   "loop": {
     "fixedStep": 0.016666666666666666,
