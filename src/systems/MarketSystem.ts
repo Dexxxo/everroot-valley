@@ -40,7 +40,8 @@ export interface WeekMarket {
 export interface MarketDeps {
   seed: () => number;
   today: () => number;
-  season: () => string;
+  /** Сезон этого сквозного дня (спрос считается по сезону дня продажи, а не по сегодняшнему). */
+  seasonOf: (day: number) => string;
   /** Урожаи сезона: id предмета урожая. */
   seasonCrops: (season: string) => string[];
   itemName: (id: string) => string;
@@ -65,7 +66,7 @@ export class MarketSystem {
   week(day = this.deps.today()): WeekMarket {
     const week = weekOf(day);
     const untilDay = week * 7 + 7;
-    const pool = [...new Set(this.deps.seasonCrops(this.deps.season()))].filter((id) => !this.data.exclude?.includes(id)).sort();
+    const pool = [...new Set(this.deps.seasonCrops(this.deps.seasonOf(day)))].filter((id) => !this.data.exclude?.includes(id)).sort();
     // Перемешать детерминированно (Фишер — Йетс на семени недели).
     for (let i = pool.length - 1; i > 0; i--) {
       const j = Math.floor(roll(this.deps.seed(), week * 31 + i) * (i + 1));

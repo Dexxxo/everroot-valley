@@ -9,6 +9,7 @@ import { ReservationSystem } from '../systems/ReservationSystem';
 import { QuestTracker, type QuestDataDefinition, type QuestTrackerState } from '../systems/QuestSystem';
 import { FarmingSystem, type DayGrowthReport, type FarmingState } from '../systems/FarmingSystem';
 import { PriceList, ShippingBin, ShopSystem, type EconomyState, type ShippingRecord } from '../systems/EconomySystem';
+import { SEASONS, DAYS_PER_SEASON } from './CalendarSystem';
 import { MarketSystem, MillSystem, type MillState } from '../systems/MarketSystem';
 import { CommunitySystem, type CommunityState } from '../systems/CommunitySystem';
 import type { Quality } from '../systems/InventorySystem';
@@ -153,7 +154,7 @@ export class SessionSystems {
       ? new MarketSystem(content.market, {
           seed: () => this.weather.seed,
           today: () => session.calendar.totalDays,
-          season: () => session.calendar.season,
+          seasonOf: (day) => SEASONS[Math.floor((Math.max(1, day) - 1) / DAYS_PER_SEASON) % SEASONS.length],
           seasonCrops: cropsOf,
           itemName: (id) => content.item(id)?.name ?? id,
         })
