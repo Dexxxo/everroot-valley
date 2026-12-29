@@ -434,6 +434,72 @@
           },
           "text": "Вон тот угол площади хорош для скамейки. Не всё в городе должно приносить выручку.",
           "emotion": "thoughtful"
+        },
+        {
+          "id": "thomas.weather.01",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "snow"
+            ]
+          },
+          "text": "Снег лёг ровно. Это хорошо: под ровным снегом земля спит спокойно. Под кривым — ворочается, я проверял.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "thomas.weather.02",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "snow"
+            ]
+          },
+          "text": "Зимой я считаю семена. Все тридцать два сорта. Каждый вечер. Нет, не скучно. Ну, немного скучно.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "thomas.weather.03",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "storm"
+            ]
+          },
+          "text": "Гроза. Закрой парник, если он у тебя есть. Если нет — закрой окно. Это я всем говорю, не обижайся.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "thomas.weather.04",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "rain"
+            ]
+          },
+          "text": "Дождь сам полил твои грядки. Не благодари его, он не для тебя старался. Но всё равно приятно.",
+          "emotion": "happy"
+        },
+        {
+          "id": "thomas.weather.05",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "windy"
+            ]
+          },
+          "text": "Ветер сдувает пыль с прилавка быстрее, чем я её вытираю. Это не помощь. Это соревнование.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "thomas.weather.06",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "blossom"
+            ]
+          },
+          "text": "Яблони цветут — значит, заморозков больше не будет. Это не примета. Это я тридцать лет записываю.",
+          "emotion": "happy"
         }
       ],
       "giftFeedback": {
@@ -939,6 +1005,72 @@
           },
           "text": "{player.name}! Хороший день. Даже напильник сегодня поёт.",
           "emotion": "happy"
+        },
+        {
+          "id": "faris.weather.01",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "snow"
+            ]
+          },
+          "text": "Снег! Ты видел, как он блестит на солнце? Это же как алмазная крошка, только бесплатно и тает. Обидно, что тает.",
+          "emotion": "happy"
+        },
+        {
+          "id": "faris.weather.02",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "snow"
+            ]
+          },
+          "text": "Зимой камни звенят по-другому. Холодный кварц поёт выше. Не смейся, я правда слышу.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "faris.weather.03",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "storm"
+            ]
+          },
+          "text": "В грозу я не работаю с серебром. Не потому что опасно. Просто руки дрожат от грома, а она смеётся.",
+          "emotion": "surprised"
+        },
+        {
+          "id": "faris.weather.04",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "rain"
+            ]
+          },
+          "text": "Селин ушла рисовать под дождём. Опять. В капюшоне. А я тут стою и делаю вид, что не волнуюсь.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "faris.weather.05",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "windy"
+            ]
+          },
+          "text": "Ветер унёс мою лупу со стола. Я её нашёл. Через два двора. У Томаса в ящике с семенами. Он ничего не сказал.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "faris.weather.06",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "blossom"
+            ]
+          },
+          "text": "Цветение! Самое время для кольца с розовым кварцем. Ты не собираешься никому дарить? Нет? Жаль.",
+          "emotion": "happy"
         }
       ],
       "giftFeedback": {
@@ -1429,6 +1561,72 @@
           },
           "text": "Привет. Не обращайте внимания — краски сегодня не слушаются.",
           "emotion": "sad"
+        },
+        {
+          "id": "selin.weather.01",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "snow"
+            ]
+          },
+          "text": "Снег не белый. Посмотри внимательно: в тени он синий, на солнце розовый, а у забора серый. Белого вообще не бывает.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "selin.weather.02",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "snow"
+            ]
+          },
+          "text": "Зимой я рисую по памяти. Летнюю площадь — из окна, где сейчас сугробы. Так честнее, я помню главное.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "selin.weather.03",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "storm"
+            ]
+          },
+          "text": "Гроза — это когда небо пишет углём. Я бы стояла и смотрела, но Фарис запирает дверь.",
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.weather.04",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "rain"
+            ]
+          },
+          "text": "В дождь краски на площади текут, поэтому я рисую ручей. Ручью всё равно, он и так мокрый.",
+          "emotion": "happy"
+        },
+        {
+          "id": "selin.weather.05",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "windy"
+            ]
+          },
+          "text": "Ветер всё время переворачивает мне лист. Наверное, хочет, чтобы я нарисовала другую сторону.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "selin.weather.06",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "blossom"
+            ]
+          },
+          "text": "Лепестки летят в краску. Я их не убираю. Пусть картина знает, когда её писали.",
+          "emotion": "happy"
         }
       ],
       "giftFeedback": {
@@ -1763,6 +1961,72 @@
           },
           "text": "Простите, я сегодня плохая компания. Даже эскизы не радуют.",
           "emotion": "sad"
+        },
+        {
+          "id": "irvin.weather.01",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "snow"
+            ]
+          },
+          "text": "Очаровательно! В Валемонте снег сразу серый от дилижансов. А здесь он лежит, как на открытке. Я пришлю такую открытку себе.",
+          "emotion": "happy"
+        },
+        {
+          "id": "irvin.weather.02",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "snow"
+            ]
+          },
+          "text": "Зимой провинция особенно хороша. Если смотреть из окна. С чаем. P.S. Это не снобизм, это наблюдение.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "irvin.weather.03",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "storm"
+            ]
+          },
+          "text": "Гроза в деревне — это почти опера. Только без антракта и без буфета.",
+          "emotion": "surprised"
+        },
+        {
+          "id": "irvin.weather.04",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "rain"
+            ]
+          },
+          "text": "Мои ботинки не созданы для вашей глины. Я им это объяснял. Они не слушают.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "irvin.weather.05",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "windy"
+            ]
+          },
+          "text": "Ветер растрепал мне причёску. В Валемонте за такую причёску платят. Здесь просто ветер.",
+          "emotion": "happy"
+        },
+        {
+          "id": "irvin.weather.06",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "blossom"
+            ]
+          },
+          "text": "Цветение! Если бы это можно было выставить в галерее, я бы продал за сезон. Увы, вы не продаётесь.",
+          "emotion": "happy"
         }
       ],
       "giftFeedback": {
@@ -2208,6 +2472,61 @@
           },
           "text": "Добрый день, {player.name}. Как земля — слушается?",
           "emotion": "neutral"
+        },
+        {
+          "id": "village_head.weather.01",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "snow"
+            ]
+          },
+          "text": "Снег. Первый в этом году. Записываю: «снег, ровный, без ветра». Через год сравню. Я всегда сравниваю.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "village_head.weather.02",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "snow"
+            ]
+          },
+          "text": "Зимой обход короче. Не потому что холодно. Потому что следы видно, и я знаю, кто куда ходил. Но не записываю. Почти.",
+          "emotion": "thoughtful"
+        },
+        {
+          "id": "village_head.weather.03",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "storm"
+            ]
+          },
+          "text": "Гроза. В ратуше течёт крыша над третьей полкой. Там как раз мои старые жалобы от Тильды. Пусть промокнут, они уже решены. Нет. Не решены.",
+          "emotion": "surprised"
+        },
+        {
+          "id": "village_head.weather.04",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "windy"
+            ]
+          },
+          "text": "Ветрено. Держите шляпу. И бумаги. Особенно бумаги: шляпу потом найдёте, а бумагу ветер читает и уносит.",
+          "emotion": "neutral"
+        },
+        {
+          "id": "village_head.weather.05",
+          "topic": "weather",
+          "when": {
+            "weather": [
+              "blossom"
+            ]
+          },
+          "text": "Цветение. В книге раньше писали отдельную строку, когда зацветала старая яблоня у колодца. Я продолжаю. Сорок один год подряд.",
+          "emotion": "happy"
         }
       ],
       "giftFeedback": {

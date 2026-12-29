@@ -407,7 +407,7 @@ for (const r of social.residents) {
 }
 for (const rel of social.relations) for (const id of [rel.a, rel.b]) if (!residentIds.has(id)) err(`relations: неизвестный житель ${id}`);
 // Этап 06.1: бытовые реплики, отклик на подарок, способ встречи.
-const LINE_KEYS = { activity: null, node: null, season: ['spring', 'summer', 'autumn', 'winter'], weather: ['sunny', 'cloudy', 'rain', 'storm', 'snow'], period: ['morning', 'afternoon', 'evening', 'night'], mood: null };
+const LINE_KEYS = { activity: null, node: null, season: ['spring', 'summer', 'autumn', 'winter'], weather: JSON.parse(readFileSync(new URL('../public/data/weather.json', import.meta.url), 'utf8')).weather.map((w) => w.id), period: ['morning', 'afternoon', 'evening', 'night'], mood: null };
 const lineIds = new Set();
 const lineNotes = [];
 const npcsData = data('npcs.json');
