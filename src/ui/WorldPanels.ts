@@ -260,6 +260,30 @@ function residentsTab(game: Game): HTMLElement[] {
   return [h('div', { class: 'residents' }, list, card)];
 }
 
+/** Портрет в дневнике: если ещё не загружен, догружаем (раньше показывалась заглушка). */
+function lazyPortrait(game: Game, id: string, alt: string): HTMLElement {
+  const img = h('img', { class: 'res-portrait', alt }) as HTMLImageElement;
+  if (game.assets.isFinal(id)) img.src = game.assets.url(id);
+  else void game.assets.load([id]).then(() => (img.src = game.assets.url(id)));
+  return img;
+}
+
+/** 0.7.13: сердечки дружбы как в Stardew (ChatGPT Q37c): 10 сердец, симпатия 0…100. */
+function hearts(game: Game, affection: number): HTMLElement | null {
+  if (!game.assets.has('ui.hearts') || !game.assets.isFinal('ui.hearts')) return null;
+  const v = Math.max(0, Math.min(100, affection));
+  const row = h('div', { class: 'res-hearts', title: `Симпатия: ${Math.round(v)} из 100` });
+  for (let i = 0; i < 10; i++) {
+    const left = v - i * 10;
+    const frame = left >= 8 ? 2 : left >= 3 ? 1 : 0;
+    const icon = h('i');
+    icon.style.backgroundImage = `url(${game.assets.url('ui.hearts')})`;
+    icon.style.backgroundPosition = `${-frame * 20}px 0`;
+    row.append(icon);
+  }
+  return row;
+}
+
 function residentCard(game: Game, id: string): HTMLElement[] {
   const s = game.session!;
   const social = s.systems.social;
@@ -290,11 +314,12 @@ function residentCard(game: Game, id: string): HTMLElement[] {
     h(
       'div',
       { class: 'res-head' },
-      portraitId && game.assets.has(portraitId) ? h('img', { class: 'res-portrait', src: game.assets.url(portraitId), alt: r.name }) : h('div', { class: 'res-portrait' }),
+      portraitId && game.assets.has(portraitId) ? lazyPortrait(game, portraitId, r.name) : h('div', { class: 'res-portrait' }),
       h(
         'div',
         {},
         h('h3', { text: r.name }),
+        hearts(game, (rel?.stats as Record<string, number> | undefined)?.affection ?? 0),
         h('p', { class: 'hint', text: `${r.profession} · ${years(r.age)} · день рождения ${r.birthday.day} ${SEASON_NAMES[r.birthday.season] ?? ''}` }),
         h('p', { text: r.about }),
         h('p', {}, h('strong', { text: 'С вами: ' }), statuses.join(', ') || 'Незнакомцы', h('span', { class: 'hint', text: ` · настроение: ${social.moodLabel(id).toLowerCase()}` })),

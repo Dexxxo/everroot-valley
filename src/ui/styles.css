@@ -1780,6 +1780,24 @@ body.touch .touch-controls {
   pointer-events: none;
 }
 
+.has--art-toast .toast {
+  background: none;
+  box-shadow: none;
+  border: 12px solid transparent;
+  border-image: var(--art-toast) 12 fill / 12px round;
+  padding: 4px 12px;
+  image-rendering: pixelated;
+}
+.has--art-letter .panel.letter {
+  background: none;
+  box-shadow: none;
+  border: 32px solid transparent;
+  border-image: var(--art-letter) 32 fill / 32px round;
+  image-rendering: pixelated;
+}
+.has--art-letter .panel.letter::before, .has--art-letter .panel.letter::after { display: none; }
+.res-hearts { display: flex; gap: 3px; margin: 2px 0 6px; }
+.res-hearts i { width: 20px; height: 18px; background-repeat: no-repeat; background-size: 120px 18px; image-rendering: pixelated; }
 .toast.on {
   opacity: 1;
   translate: -50% 0;

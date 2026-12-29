@@ -11,6 +11,9 @@ const UI_ART: Record<string, { cssVar: string; slice: number }> = {
   'ui.dialogue.nameplate': { cssVar: '--art-nameplate', slice: 32 },
   'ui.button.wood': { cssVar: '--art-button', slice: 24 },
   'ui.hud.clock_panel': { cssVar: '--art-clock', slice: 24 },
+  // 0.7.13: ChatGPT Q37a.
+  'ui.toast': { cssVar: '--art-toast', slice: 12 },
+  'ui.letter': { cssVar: '--art-letter', slice: 32 },
 };
 
 export async function applyUiArt(assets: AssetManager): Promise<void> {

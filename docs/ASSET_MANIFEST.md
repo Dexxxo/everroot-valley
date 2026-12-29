@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 334 из 361.** Отсутствуют: P0 — 3, P1 — 20, P2 — 4, P3 — 0.
+**Готово файлов: 339 из 366.** Отсутствуют: P0 — 3, P1 — 20, P2 — 4, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -69,6 +69,11 @@
 | `ui.quality` | quality_marks.png | `public/assets/ui/quality_marks.png` | 32×8 | PNG (nearest) | да | 4 | 8×8 | центр (4, 4) | — | Метка качества в углу иконки предмета: 4 кадра 8×8 — обычное (пусто/прозрачно), хорошее (серебряная звезда), отличное (золотая), исключительное (фиолетовая сияющая). | P1 | 3 | готово |
 | `ui.keys` | keys.png | `public/assets/ui/keys.png` | 256×48 | PNG (nearest) | да | 48 | 16×16 | левый верх (0, 0) | — | Клавиши 16×16 (ChatGPT Q37d): ряд 0 — W A S D E F Q R I J M B C X Z Tab; ряд 1 — 1–0 - = стрелки; ряд 2 — мышь левая, правая, колесо, касание, удержание. | P1 | 13 | готово |
 | `ui.keys_wide` | keys_wide.png | `public/assets/ui/keys_wide.png` | 192×16 | PNG (nearest) | да | 6 | 32×16 | левый верх (0, 0) | — | Широкие клавиши 32×16 (ChatGPT Q37d): Esc, Enter, Space, Shift, Ctrl, Backspace. | P1 | 13 | готово |
+| `ui.hearts` | ui_hearts.png | `public/assets/ui/ui_hearts.png` | 60×9 | PNG (nearest) | да | 6 | 10×9 | левый верх (0, 0) | — | Сердечки дружбы (ChatGPT Q37c): пустое, половина, полное, розовое (встречаемся), разбитое, замок. 10×9. | P1 | 13 | готово |
+| `ui.toast` | ui_toast.png | `public/assets/ui/ui_toast.png` | 64×32 | PNG (nearest) | да | 1 | 64×32 | левый верх (0, 0) | — | Всплывающее сообщение (ChatGPT Q37a): деревянная табличка, 9-slice, поля 12. | P1 | 13 | готово |
+| `ui.letter` | ui_letter.png | `public/assets/ui/ui_letter.png` | 96×96 | PNG (nearest) | да | 1 | 96×96 | левый верх (0, 0) | — | Письмо (ChatGPT Q37a): бумага в клетку со сгибом, 9-slice, поля 32. | P1 | 13 | готово |
+| `ui.note` | ui_note.png | `public/assets/ui/ui_note.png` | 64×64 | PNG (nearest) | да | 1 | 64×64 | левый верх (0, 0) | — | Записка (ChatGPT Q37a): сложенный листок, 9-slice, поля 20. | P1 | 13 | готово |
+| `ui.subpanel` | ui_subpanel.png | `public/assets/ui/ui_subpanel.png` | 48×48 | PNG (nearest) | да | 1 | 48×48 | левый верх (0, 0) | — | Вложенная панель (ChatGPT Q37a): светлый пергамент, 9-slice, поля 16. | P1 | 13 | готово |
 
 ## Главные герои
 

@@ -8884,6 +8884,106 @@
       "placeholder": {
         "color": "#2f6f7f"
       }
+    },
+    {
+      "id": "ui.hearts",
+      "category": "ui",
+      "path": "assets/ui/ui_hearts.png",
+      "width": 60,
+      "height": 9,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 10,
+      "frameHeight": 9,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Сердечки дружбы (ChatGPT Q37c): пустое, половина, полное, розовое (встречаемся), разбитое, замок. 10×9.",
+      "priority": "P1",
+      "stage": 13
+    },
+    {
+      "id": "ui.toast",
+      "category": "ui",
+      "path": "assets/ui/ui_toast.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Всплывающее сообщение (ChatGPT Q37a): деревянная табличка, 9-slice, поля 12.",
+      "priority": "P1",
+      "stage": 13
+    },
+    {
+      "id": "ui.letter",
+      "category": "ui",
+      "path": "assets/ui/ui_letter.png",
+      "width": 96,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Письмо (ChatGPT Q37a): бумага в клетку со сгибом, 9-slice, поля 32.",
+      "priority": "P1",
+      "stage": 13
+    },
+    {
+      "id": "ui.note",
+      "category": "ui",
+      "path": "assets/ui/ui_note.png",
+      "width": 64,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Записка (ChatGPT Q37a): сложенный листок, 9-slice, поля 20.",
+      "priority": "P1",
+      "stage": 13
+    },
+    {
+      "id": "ui.subpanel",
+      "category": "ui",
+      "path": "assets/ui/ui_subpanel.png",
+      "width": 48,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Вложенная панель (ChatGPT Q37a): светлый пергамент, 9-slice, поля 16.",
+      "priority": "P1",
+      "stage": 13
     }
   ]
 }
