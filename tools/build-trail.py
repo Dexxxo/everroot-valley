@@ -126,7 +126,15 @@ scripts.append({"id": "dialogue.route.north", "mode": "dialogue", "steps": [
     {"op": "end"},
 
     label("done"),
+    IF({"flag": "mill.open"}, "mill"),
     nar("Тропа к мельнице расчищена, настил через топь держит крепко. В конце тропы стоит мельница, пока запертая: Ольден всё ещё ищет ключ в архиве."),
+    {"op": "end"},
+    label("mill"),
+    nar("По расчищенной тропе слышно, как на мельнице поскрипывают жернова."),
+    choice(opt("Пойти на мельницу", "mill_go"), opt("Не сейчас", "mill_no")),
+    label("mill_go"),
+    eff(act("openMill")),
+    label("mill_no"),
 ]})
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

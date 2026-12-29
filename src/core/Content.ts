@@ -1,4 +1,6 @@
 import type { WaterConfig } from '../world/WaterLayer';
+import type { MarketData } from '../systems/MarketSystem';
+import type { CommunityData } from '../systems/CommunitySystem';
 import { requestQuests, type RequestsData } from '../systems/RequestSystem';
 import { PortraitRig, type PortraitRigData } from '../systems/PortraitRig';
 import { GestureLibrary, type GestureLibraryData } from '../systems/SceneDirection';
@@ -60,6 +62,7 @@ export interface ContentIndex {
   stage8?: Partial<Record<'gestures', string>>;
   /** 0.7.9: модульные портреты. */
   stage9?: { portraits?: string[]; requests?: string; water?: string };
+  stage10?: { market?: string; community?: string };
 }
 
 export interface LetterDefinition {
@@ -130,6 +133,8 @@ export class ContentDatabase {
   requests: RequestsData | null = null;
   /** 0.7.13: раскладка атласа новой воды (Q6). */
   water: WaterConfig | null = null;
+  market: MarketData | null = null;
+  community: CommunityData | null = null;
   surfaces!: SurfaceCatalog;
 
   constructor(readonly baseUrl: string) {}
@@ -204,6 +209,9 @@ export class ContentDatabase {
       this.portraitRigs.set(rig.data.id, rig);
     }
     if (index.stage9?.water) this.water = await this.json<WaterConfig>(index.stage9.water);
+    // 0.7.15: спрос недели, мельница, Книга общины.
+    if (index.stage10?.market) this.market = await this.json<MarketData>(index.stage10.market);
+    if (index.stage10?.community) this.community = await this.json<CommunityData>(index.stage10.community);
     if (index.stage9?.requests) {
       // 0.7.12: просьбы жителей — повторяемые задания из шаблонов (RequestSystem).
       this.requests = await this.json<RequestsData>(index.stage9.requests);

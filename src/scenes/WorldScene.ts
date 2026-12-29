@@ -1,3 +1,4 @@
+import { openCommunity, openMill } from '../ui/EconomyPanels';
 import { PLAYER_ID } from '../systems/RelationshipSystem';
 import { WaterLayer } from '../world/WaterLayer';
 import { qualityOf } from '../systems/InventorySystem';
@@ -2168,7 +2169,7 @@ export class WorldScene implements Scene {
     try {
       const ctx = s.scriptContext(async (action, args) => {
         if (action === 'sleep') this.pendingSleep = true;
-        else if (action === 'openShop' || action === 'gift' || action === 'request_accept' || action === 'request_deliver') this.pendingAction = { action, args };
+        else if (action === 'openShop' || action === 'gift' || action === 'request_accept' || action === 'request_deliver' || action === 'openCommunity' || action === 'openMill') this.pendingAction = { action, args };
         else if (action === 'contestSubmit') this.submitContest(String((args as { festival?: string }).festival ?? ''));
         else if (action === 'work') {
           // 0.7.14: работа в сцене (расчистка тропы): силы и время дня.
@@ -2205,6 +2206,8 @@ export class WorldScene implements Scene {
     const pending = this.pendingAction;
     if (pending?.action !== 'gift' && pending?.action !== 'request_accept' && pending?.action !== 'request_deliver') this.pendingAction = null;
     if (pending?.action === 'openShop') this.openShopPanel(String(pending.args?.shop ?? ''));
+    if (pending?.action === 'openCommunity' && this.sys.community) this.openPanel((close) => openCommunity(this.game, true, close, () => this.hud.renderToolbar()));
+    if (pending?.action === 'openMill' && this.sys.mill) this.openPanel((close) => openMill(this.game, close, () => this.hud.renderToolbar()));
     if (this.pendingSleep && scriptId !== 'dialogue.bed.sleep') {
       this.pendingSleep = false;
       await this.endDay('sleep');
@@ -2245,7 +2248,12 @@ export class WorldScene implements Scene {
       const g = sys.social.latestGossip();
       if (g) village.unshift(`Говорят: ${g}`);
     }
+    // 0.7.15: спрос недели — видно каждое утро.
+    const market = sys.market?.line();
+    if (market) village.unshift(market);
+    if (s.world.getFlag('town.fountain.fixed') && s.calendar.weekday === 5) village.unshift('Суббота: ярмарка у фонтана, весь урожай сегодня на 10% дороже.');
     const todo: string[] = [];
+    if (sys.mill?.ready().length) todo.push('На мельнице готова мука: забрать у калитки северной тропы');
     if (report.letters.length) todo.push(report.letters.length === 1 ? 'В почтовом ящике письмо' : `В почтовом ящике писем: ${report.letters.length}`);
     const req = sys.requests;
     const active = req?.active();

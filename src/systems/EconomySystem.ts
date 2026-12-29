@@ -9,6 +9,8 @@ import { addTo, countIn, normalizeSlots, qualityOf, transferSlot, type ItemLooku
 export interface PriceModifier {
   itemId?: string;
   tag?: string;
+  /** 0.7.15: вся категория (crop — весь урожай). */
+  category?: string;
   multiplier: number;
   reason: string;
   untilDay?: number;
@@ -84,6 +86,18 @@ export class PriceList {
     public modifiers: PriceModifier[] = [],
   ) {}
 
+  /** 0.7.15: модификаторы, которые считаются на лету (спрос недели, субботняя ярмарка). */
+  dynamic: (day: number) => PriceModifier[] = () => [];
+
+  /** Все модификаторы, которые действуют на предмет в этот день. */
+  activeFor(itemId: string, day = 0): PriceModifier[] {
+    const item = this.lookup(itemId);
+    if (!item) return [];
+    return [...this.modifiers, ...this.dynamic(day)].filter(
+      (mod) => !(mod.untilDay !== undefined && day > mod.untilDay) && (mod.itemId === itemId || (mod.tag && item.tags?.includes(mod.tag)) || (mod.category && item.category === mod.category)),
+    );
+  }
+
   qualityName(q: Quality): string {
     return this.config.qualities.find((x) => x.id === q)?.name ?? 'Обычное';
   }
@@ -101,10 +115,7 @@ export class PriceList {
     if (!this.isSellable(item)) return 0;
     const qm = this.config.qualities.find((x) => x.id === quality)?.priceMultiplier ?? 1;
     let m = qm;
-    for (const mod of this.modifiers) {
-      if (mod.untilDay !== undefined && day > mod.untilDay) continue;
-      if (mod.itemId === itemId || (mod.tag && item!.tags?.includes(mod.tag))) m *= mod.multiplier;
-    }
+    for (const mod of this.activeFor(itemId, day)) m *= mod.multiplier;
     return Math.max(1, Math.round(item!.basePrice * m));
   }
 }
@@ -258,6 +269,7 @@ export class ShopSystem {
     const season = this.season();
     return (this.shops.get(id)?.stock ?? [])
       .filter((s) => (!s.requires || hasUnlock(s.requires)) && (!s.requiresFlag || this.hasFlag(s.requiresFlag)) && (!s.seasons || s.seasons.includes(season)))
+      .filter((s, i, all) => all.findIndex((x) => x.item === s.item) === i)
       .map((s) => {
         const m = this.priceMultiplier(id, s.item);
         return m === 1 ? s : { ...s, price: Math.max(1, Math.round(s.price * m)) };

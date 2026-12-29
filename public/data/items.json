@@ -1232,6 +1232,32 @@
         "forage",
         "wood"
       ]
+    },
+    {
+      "id": "item.flour_buckwheat",
+      "name": "Гречневая мука",
+      "description": "Тёмная, душистая, смолота на старой мельнице. Сандра печёт из неё блины, которые съедают раньше, чем они остынут.",
+      "icon": "item.flour_buckwheat",
+      "category": "food",
+      "tags": [
+        "artisan",
+        "flour"
+      ],
+      "maxStack": 99,
+      "basePrice": 230
+    },
+    {
+      "id": "item.cornmeal",
+      "name": "Кукурузная мука",
+      "description": "Жёлтая, как летнее солнце. Из неё выходят лепёшки, каша и хлеб, который крошится в руках.",
+      "icon": "item.cornmeal",
+      "category": "food",
+      "tags": [
+        "artisan",
+        "flour"
+      ],
+      "maxStack": 99,
+      "basePrice": 160
     }
   ]
 }

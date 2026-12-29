@@ -141,5 +141,9 @@
     ],
     "requests": "requests.json",
     "water": "water.json"
+  },
+  "stage10": {
+    "market": "market.json",
+    "community": "community.json"
   }
 }

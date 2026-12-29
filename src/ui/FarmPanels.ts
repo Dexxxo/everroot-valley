@@ -43,7 +43,9 @@ export function openShipping(game: Game, onClose: () => void, onChanged: () => v
           },
           extraInfo: (sl) => {
             const p = sys.prices.sellPrice(sl.itemId, qualityOf(sl), s.calendar.totalDays);
-            return p ? `Цена: ${p} мон. за шт.` : 'Не продаётся.';
+            if (!p) return 'Не продаётся.';
+            const why = sys.prices.activeFor(sl.itemId, s.calendar.totalDays).map((m) => `${m.reason} ${m.multiplier > 1 ? '+' : '−'}${Math.round(Math.abs(m.multiplier - 1) * 100)}%`);
+            return `Цена: ${p} мон. за шт.${why.length ? ` (${why.join(', ')})` : ''}`;
           },
         },
       );
@@ -158,6 +160,12 @@ export function openShop(game: Game, shopId: string, keeperPresent: () => boolea
               if (!crop.seasons.includes(s.calendar.season)) warn = 'Сейчас не сезон для этой культуры.';
               else if (days > avail) warn = `Осталось ${left} дн. сезона — при ежедневном поливе не успеет созреть.`;
               else note += ` · осталось ${left} дн. сезона${avail > left ? ', переживёт смену сезона' : ''}`;
+              // 0.7.15: спрос недели — подсказка, что сажать.
+              // Подсказываем, только если урожай успеет созреть до конца недели спроса.
+              const dm = sys.market?.multiplier(crop.harvestItem) ?? 1;
+              const weekLeft = sys.market ? sys.market.week().untilDay - s.calendar.totalDays : 0;
+              if (dm > 1 && days <= weekLeft) note += ` · успеет к концу недели: скупщики берут на ${Math.round((dm - 1) * 100)}% дороже`;
+              else if (dm < 1) note += ' · на этой неделе переизбыток, продаётся дешевле';
             }
             const qty = h('input', { type: 'number', min: '1', max: '99', value: '1', class: 'shop-qty', 'aria-label': `Количество: ${item.name}` }) as HTMLInputElement;
             const step = (d: number) => {

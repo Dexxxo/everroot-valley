@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "openFlag": "community.book.open",
+  "places": [
+    {
+      "id": "fountain",
+      "title": "Фонтан на площади",
+      "description": "Фонтан молчит с того года, как сломался насос. Ольден записал в книгу: «Починить, когда будет кому». Похоже, теперь есть кому.",
+      "bundles": [
+        {
+          "id": "fountain.spring",
+          "title": "Весенний урожай",
+          "slots": [
+            { "item": "item.turnip", "qty": 5 },
+            { "item": "item.radish", "qty": 5 },
+            { "item": "item.parsnip", "qty": 5 },
+            { "item": "item.peas", "qty": 5 }
+          ],
+          "reward": { "items": [["item.seeds_strawberry", 10]], "text": "Томас прислал десять пакетиков клубники: «Чтобы было что продавать на починенной площади»." }
+        },
+        {
+          "id": "fountain.build",
+          "title": "Камень и дерево",
+          "slots": [
+            { "item": "item.wood", "qty": 50 },
+            { "item": "item.stone", "qty": 50 },
+            { "item": "item.fiber", "qty": 20 }
+          ],
+          "reward": { "gold": 250, "text": "Ольден вернул 250 монет из общинной кассы: «Материалы ваши, а работа общая»." }
+        },
+        {
+          "id": "fountain.coins",
+          "title": "На новый насос",
+          "gold": 800,
+          "reward": { "text": "Насос заказан в Валемонте, привезут с ближайшей почтой." }
+        }
+      ],
+      "reward": {
+        "flags": ["town.fountain.fixed"],
+        "text": "фонтан снова бьёт. По субботам у фонтана ярмарка: весь урожай продаётся на 10% дороже."
+      }
+    },
+    {
+      "id": "shop",
+      "title": "Лавка Томаса",
+      "description": "Томас мечтает снова возить семена из-за перевала, как при отце. Для этого ему нужно показать поставщикам, что в долине умеют растить.",
+      "bundles": [
+        {
+          "id": "shop.quality",
+          "title": "Лучшее с грядки",
+          "slots": [{ "tag": "vegetable", "label": "Любые овощи хорошего качества и выше", "qty": 5, "quality": 1 }],
+          "reward": { "items": [["item.fertilizer_basic", 10]], "text": "Томас отдал мешок удобрения: «Хорошее к хорошему»." }
+        },
+        {
+          "id": "shop.summer",
+          "title": "Летний урожай",
+          "slots": [
+            { "item": "item.tomato", "qty": 5 },
+            { "item": "item.cucumber", "qty": 5 },
+            { "item": "item.corn", "qty": 5 },
+            { "item": "item.sunflower", "qty": 1 }
+          ],
+          "reward": { "gold": 400, "text": "Поставщик из Валемонта заплатил за образцы 400 монет." }
+        },
+        {
+          "id": "shop.autumn",
+          "title": "Осенний урожай",
+          "slots": [
+            { "item": "item.pumpkin", "qty": 2 },
+            { "item": "item.carrot", "qty": 5 },
+            { "item": "item.beet", "qty": 5 },
+            { "item": "item.cabbage", "qty": 3 }
+          ],
+          "reward": { "items": [["item.fertilizer_quality", 5]], "text": "Томас припас пять мешков отборного удобрения." }
+        }
+      ],
+      "reward": {
+        "flags": ["shop.seeds.extended"],
+        "text": "поставщики снова возят семена в долину: у Томаса всё на 10% дешевле, а отборное удобрение теперь всегда в продаже."
+      }
+    },
+    {
+      "id": "mill",
+      "title": "Мельница",
+      "description": "Тропа расчищена, ключ нашёлся, жернова крутятся. Но крылья старые, и мельница мелет понемногу. Починим крылья — будет молоть вдвое больше.",
+      "requires": "trail.cleared",
+      "locked": "Сначала нужно расчистить тропу к мельнице вместе с Ольденом.",
+      "bundles": [
+        {
+          "id": "mill.wings",
+          "title": "Новые крылья",
+          "slots": [
+            { "item": "item.wood", "qty": 120 },
+            { "item": "item.fiber", "qty": 40 }
+          ],
+          "reward": { "gold": 300, "text": "Ольден записал в книгу: «Крылья — общие, мука — ваша»." }
+        },
+        {
+          "id": "mill.grain",
+          "title": "Первый большой помол",
+          "slots": [
+            { "item": "item.corn", "qty": 10 },
+            { "item": "item.buckwheat", "qty": 10 }
+          ],
+          "reward": { "items": [["item.seeds_buckwheat", 15]], "text": "Мельник из Валемонта прислал семена гречихи: «Сейте больше, мелите здесь»." }
+        }
+      ],
+      "reward": {
+        "flags": ["community.mill.done"],
+        "text": "крылья мельницы снова ловят ветер: за раз можно смолоть 50 мер зерна вместо 20."
+      }
+    },
+    {
+      "id": "bridge",
+      "title": "Старый мост на юг",
+      "description": "Опоры моста подмыло шесть лет назад. За рекой стоят пустые приречные хозяйства. Ольден говорит, что мост починят, когда за рекой снова будет для кого.",
+      "bundles": [
+        {
+          "id": "bridge.stone",
+          "title": "Камень для опор",
+          "slots": [
+            { "item": "item.stone", "qty": 150 },
+            { "item": "item.quartz", "qty": 5 }
+          ],
+          "reward": { "gold": 300, "text": "Фарис выкупил лишний кварц для мастерской." }
+        },
+        {
+          "id": "bridge.wood",
+          "title": "Доски для настила",
+          "slots": [{ "item": "item.wood", "qty": 150 }],
+          "reward": { "gold": 200, "text": "Из обрезков Ольден велел сделать скамейку у моста." }
+        },
+        {
+          "id": "bridge.coins",
+          "title": "Плотники из Валемонта",
+          "gold": 2500,
+          "reward": { "text": "Плотники приедут с первым дилижансом." }
+        }
+      ],
+      "reward": {
+        "flags": ["route.south_bridge.repaired"],
+        "text": "мост снова держит. Земли за рекой откроются, когда туда переедут новые соседи (следующее обновление)."
+      }
+    }
+  ]
+}

@@ -578,8 +578,56 @@
      "name": "done"
     },
     {
+     "op": "if",
+     "condition": {
+      "flag": "mill.open"
+     },
+     "goto": "mill"
+    },
+    {
      "op": "narrate",
      "text": "Тропа к мельнице расчищена, настил через топь держит крепко. В конце тропы стоит мельница, пока запертая: Ольден всё ещё ищет ключ в архиве."
+    },
+    {
+     "op": "end"
+    },
+    {
+     "op": "label",
+     "name": "mill"
+    },
+    {
+     "op": "narrate",
+     "text": "По расчищенной тропе слышно, как на мельнице поскрипывают жернова."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Пойти на мельницу",
+       "goto": "mill_go"
+      },
+      {
+       "text": "Не сейчас",
+       "goto": "mill_no"
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "mill_go"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "action": "openMill",
+       "args": {}
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "mill_no"
     }
    ]
   }

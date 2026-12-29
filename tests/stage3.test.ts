@@ -417,6 +417,8 @@ describe('Сессия: завершение дня, задания, сохра�
     s.inventory.add('item.radish', 2);
     const idx = s.inventory.slots.findIndex((x) => x?.itemId === 'item.radish');
     sys.shipping.put(s.inventory.slots, idx);
+    // Спрос недели (0.7.15) может поднять цену редиса — проверяем базовую цену без него.
+    sys.prices.dynamic = () => [];
     const r = (await sys.endDay('sleep'))!;
     expect(r.sales?.total).toBe(130);
     expect(s.gold).toBe(630);

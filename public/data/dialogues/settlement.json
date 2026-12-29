@@ -2997,6 +2997,13 @@
         {
           "op": "if",
           "condition": {
+            "flag": "community.book.open"
+          },
+          "goto": "book"
+        },
+        {
+          "op": "if",
+          "condition": {
             "flag": "npc.village_head.met"
           },
           "goto": "met",
@@ -3020,6 +3027,46 @@
         {
           "op": "narrate",
           "text": "Дверь ратуши заперта. В жилом крыле за ней живёт Ольден — книги наделов и старые карты долины он держит под замком. Если нужен староста, проще найти его на площади."
+        },
+        {
+          "op": "end"
+        },
+        {
+          "op": "label",
+          "name": "book"
+        },
+        {
+          "op": "narrate",
+          "text": "Дверь ратуши заперта, но у крыльца на пюпитре лежит Книга общины, придавленная гладким речным камнем, чтобы не листал ветер."
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "text": "Открыть Книгу общины",
+              "goto": "open"
+            },
+            {
+              "text": "Уйти",
+              "goto": "leave"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "open"
+        },
+        {
+          "op": "effects",
+          "effects": [
+            {
+              "action": "openCommunity"
+            }
+          ]
+        },
+        {
+          "op": "label",
+          "name": "leave"
         }
       ]
     },

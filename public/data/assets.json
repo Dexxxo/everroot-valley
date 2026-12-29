@@ -8984,6 +8984,52 @@
       "purpose": "Вложенная панель (ChatGPT Q37a): светлый пергамент, 9-slice, поля 16.",
       "priority": "P1",
       "stage": 13
+    },
+    {
+      "id": "item.flour_buckwheat",
+      "category": "items",
+      "path": "assets/items/item_flour_buckwheat.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ: иконка 16×16: Гречневая мука. 🎨 Q47 (ChatGPT).",
+      "priority": "P1",
+      "stage": 7,
+      "placeholder": {
+        "color": "#c9a46a"
+      }
+    },
+    {
+      "id": "item.cornmeal",
+      "category": "items",
+      "path": "assets/items/item_cornmeal.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "🎨 ГПТ: иконка 16×16: Кукурузная мука. 🎨 Q47 (ChatGPT).",
+      "priority": "P1",
+      "stage": 7,
+      "placeholder": {
+        "color": "#c9a46a"
+      }
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 339 из 366.** Отсутствуют: P0 — 3, P1 — 20, P2 — 4, P3 — 0.
+**Готово файлов: 339 из 368.** Отсутствуют: P0 — 3, P1 — 22, P2 — 4, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -374,6 +374,8 @@
 | `item.forage.lingonberry` | lingonberry.png | `public/assets/items/forage/lingonberry.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Брусника» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
 | `item.forage.winter_mushroom` | winter_mushroom.png | `public/assets/items/forage/winter_mushroom.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Зимний опёнок» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
 | `item.forage.birch_bark` | birch_bark.png | `public/assets/items/forage/birch_bark.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ (Q43): находка «Береста» — иконка 16×16 по MINIMAL_ICONS.md; та же иконка лежит на земле в лесу. | P1 | 13 | заглушка |
+| `item.flour_buckwheat` | item_flour_buckwheat.png | `public/assets/items/item_flour_buckwheat.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ: иконка 16×16: Гречневая мука. 🎨 Q47 (ChatGPT). | P1 | 7 | заглушка |
+| `item.cornmeal` | item_cornmeal.png | `public/assets/items/item_cornmeal.png` | 16×16 | PNG (nearest) | да | 1 | 16×16 | центр (8, 8) | — | 🎨 ГПТ: иконка 16×16: Кукурузная мука. 🎨 Q47 (ChatGPT). | P1 | 7 | заглушка |
 
 ## Освещение и магические эффекты
 

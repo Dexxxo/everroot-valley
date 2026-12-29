@@ -9,6 +9,9 @@ import { ReservationSystem } from '../systems/ReservationSystem';
 import { QuestTracker, type QuestDataDefinition, type QuestTrackerState } from '../systems/QuestSystem';
 import { FarmingSystem, type DayGrowthReport, type FarmingState } from '../systems/FarmingSystem';
 import { PriceList, ShippingBin, ShopSystem, type EconomyState, type ShippingRecord } from '../systems/EconomySystem';
+import { MarketSystem, MillSystem, type MillState } from '../systems/MarketSystem';
+import { CommunitySystem, type CommunityState } from '../systems/CommunitySystem';
+import type { Quality } from '../systems/InventorySystem';
 import { WeatherSystem, type WeatherKind, type WeatherState } from '../systems/WeatherSystem';
 import { NpcScheduler, type NpcState } from '../systems/NpcScheduler';
 import { SocialSystem, type Meeting, type Presence, type SocialState } from '../systems/SocialSystem';
@@ -48,6 +51,10 @@ export class SessionSystems {
   readonly quests: QuestTracker;
   /** 0.7.12: просьбы жителей на доске объявлений. */
   readonly requests: RequestSystem | null;
+  /** 0.7.15: спрос недели, мельница, Книга общины. */
+  readonly market: MarketSystem | null;
+  readonly mill: MillSystem | null;
+  readonly community: CommunitySystem | null;
   /** Социальная симуляция (этап 04.2). */
   readonly social: SocialSystem;
   /** Календарь городских событий (этап 05). */
@@ -88,8 +95,11 @@ export class SessionSystems {
     // 0.7.13: улучшения пути, ярус I (PATHS_AND_GROWTH.md §4).
     this.shops.priceMultiplier = (shopId, itemId) => {
       const it = content.item(itemId);
-      if (this.perk('earth', 'seed_eye') && shopId === 'shop.seeds' && it?.category === 'seed') return 0.9;
-      return 1;
+      let m = 1;
+      if (this.perk('earth', 'seed_eye') && shopId === 'shop.seeds' && it?.category === 'seed') m *= 0.9;
+      // Книга общины: «Лавка Томаса» — поставщики снова возят семена.
+      if (session.world.getFlag('shop.seeds.extended') && shopId === 'shop.seeds') m *= 0.9;
+      return m;
     };
     this.toolUpgrades = new ToolUpgradeSystem(content.economy.toolUpgrades, session.world);
     this.toolUpgrades.priceMultiplier = () => (this.perk('craft', 'own_measure') ? 0.85 : 1);
@@ -135,6 +145,61 @@ export class SessionSystems {
             session.relationships.adjust(npc, PLAYER_ID, 'trust', Math.ceil(points / 3), session.calendar.totalDays);
           },
           notify: (t) => this.onNotify(t),
+        })
+      : null;
+    // 0.7.15: живая экономика.
+    const cropsOf = (season: string) => content.farming.crops.filter((c) => c.seasons.includes(season as never)).map((c) => c.harvestItem);
+    this.market = content.market
+      ? new MarketSystem(content.market, {
+          seed: () => this.weather.seed,
+          today: () => session.calendar.totalDays,
+          season: () => session.calendar.season,
+          seasonCrops: cropsOf,
+          itemName: (id) => content.item(id)?.name ?? id,
+        })
+      : null;
+    this.prices.dynamic = (day) => {
+      const out = this.market ? this.market.modifiers(day || session.calendar.totalDays) : [];
+      // Субботняя ярмарка у починенного фонтана: весь урожай +10%.
+      const d = day || session.calendar.totalDays;
+      if (session.world.getFlag('town.fountain.fixed') && (d - 1) % 7 === 5) out.push({ category: 'crop', multiplier: 1.1, reason: 'ярмарка у фонтана', untilDay: d });
+      return out;
+    };
+    const md = content.market?.mill;
+    this.mill = md
+      ? new MillSystem(md, {
+          today: () => session.calendar.totalDays,
+          flag: (k) => session.world.getFlag(k),
+          count: (id) => session.inventory.count(id),
+          take: (id, n) => session.inventory.remove(id, n),
+          give: (id, n) => session.inventory.add(id, n),
+        })
+      : null;
+    this.community = content.community
+      ? new CommunitySystem(content.community, {
+          flag: (k) => session.world.getFlag(k),
+          setFlag: (k, v) => session.world.setFlag(k, v as never),
+          gold: () => session.gold,
+          spendGold: (n) => (session.gold -= n),
+          addGold: (n) => (session.gold += n),
+          give: (id, n) => session.inventory.add(id, n),
+          bag: () => {
+            const out: { itemId: string; quality: Quality; qty: number; tags: string[] }[] = [];
+            for (const sl of session.inventory.slots) {
+              if (!sl) continue;
+              const q = (sl.quality ?? 0) as Quality;
+              const e = out.find((x) => x.itemId === sl.itemId && x.quality === q);
+              if (e) e.qty += sl.quantity;
+              else out.push({ itemId: sl.itemId, quality: q, qty: sl.quantity, tags: content.item(sl.itemId)?.tags ?? [] });
+            }
+            return out;
+          },
+          take: (id, n, q) => session.inventory.remove(id, n, q),
+          notify: (t) => this.onNotify(t),
+          onPlaceDone: (place) => {
+            session.memory.remember({ owner: 'npc.village_head', type: 'shared_work', summary: `${session.profile.name} — восстановлено: ${place.title}.`, importance: 0.8, valence: 0.8, tags: ['community', place.id], day: session.calendar.totalDays });
+            session.reputation.adjust('evervud', 3);
+          },
         })
       : null;
     this.npcs.conditionCheck = (c) => {
@@ -271,6 +336,14 @@ export class SessionSystems {
     );
     hook<FarmingState>('farming', () => this.farming.serialize(), (d) => this.farming.deserialize(d), () => this.farming.reset());
     hook<EconomyState>('economy', () => this.shipping.serialize(), (d) => this.shipping.deserialize(d), () => this.shipping.reset());
+    if (this.mill) {
+      const m = this.mill;
+      hook<MillState>('mill', () => m.serialize(), (d) => m.deserialize(d), () => m.reset());
+    }
+    if (this.community) {
+      const c = this.community;
+      hook<CommunityState>('community', () => c.serialize(), (d) => c.deserialize(d), () => c.reset());
+    }
     if (this.requests) {
       const r = this.requests;
       hook<RequestState>('requests', () => r.serialize(), (d) => r.deserialize(d), () => r.reset());

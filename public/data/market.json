@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "weekly": { "boost": 1.5, "count": 2, "glut": 0.75 },
+  "exclude": [],
+  "mill": {
+    "openFlag": "mill.open",
+    "capacity": 20,
+    "capacityFlag": "community.mill.done",
+    "capacityUpgraded": 50,
+    "recipes": [
+      { "input": "item.buckwheat", "output": "item.flour_buckwheat", "ratio": 1 },
+      { "input": "item.corn", "output": "item.cornmeal", "ratio": 1 }
+    ]
+  }
+}

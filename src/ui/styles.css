@@ -2350,3 +2350,24 @@ body.touch .build-rotate:active { transform: translateY(2px); box-shadow: 0 1px 
 @media (prefers-reduced-motion: reduce) {
   .vn-modular .vn-breath.on { animation: none; }
 }
+
+/* ---------- 0.7.15: Книга общины и мельница ---------- */
+.community-list { display: grid; gap: 12px; max-height: 60vh; overflow: auto; padding-right: 6px; }
+.community-place { padding: 10px 12px; border-radius: 10px; background: rgba(255, 246, 225, 0.55); box-shadow: inset 0 0 0 1px rgba(122, 78, 44, 0.25); }
+.community-place.locked { opacity: 0.7; }
+.community-place.done h3 { color: #4f7a32; }
+.community-place h3 { margin: 0 0 4px; }
+.community-bundle { display: grid; gap: 4px; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 252, 240, 0.7); }
+.community-bundle.done { opacity: 0.75; }
+.community-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.community-bundle ul, .community-mini ul { margin: 0; padding-left: 18px; }
+.community-bundle li.ok { color: #4f7a32; }
+.community-bundle .have { color: #8a5a34; }
+.community-reward { color: #6b4a2e; font-style: italic; }
+.community-reward.place { display: block; margin-top: 8px; }
+.community-bundle .btn { justify-self: start; }
+.community-mini { margin: 6px 0; }
+@media (max-height: 520px) {
+  .community-list { max-height: 54vh; }
+  .community-place { padding: 6px 8px; }
+}

@@ -106,6 +106,29 @@ export function openJournal(game: Game, onClose: () => void, onCast: (spellId: s
           ],
         ],
         [
+          'Община',
+          () => {
+            const c = sys.community;
+            if (!c || !c.open) return [h('p', { class: 'hint', text: 'Ольден ещё не показывал Книгу общины.' })];
+            return [
+              h('p', { class: 'hint', text: 'Сдавать вещи — у пюпитра с книгой у двери ратуши.' }),
+              ...c.data.places.map((p) =>
+                h(
+                  'div',
+                  { class: 'community-mini' },
+                  h('strong', { text: `${c.isDone(p.id) ? '✓ ' : ''}${p.title}` }),
+                  c.placeOpen(p)
+                    ? h('ul', {}, ...p.bundles.map((b) => {
+                        const [a, n] = c.progress(b.id);
+                        return h('li', { text: `${c.isDone(b.id) ? '✓ ' : ''}${b.title}${b.gold ? ` — ${b.gold} мон.` : ` — ${a} / ${n}`}` });
+                      }))
+                    : h('p', { class: 'hint', text: p.locked ?? 'Пока закрыто.' }),
+                ),
+              ),
+            ];
+          },
+        ],
+        [
           'Увлечения',
           () => {
             const list = sys.hobbies.known();
