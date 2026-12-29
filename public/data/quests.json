@@ -531,6 +531,277 @@
           }
         }
       ]
+    },
+    {
+      "id": "quest.path.earth",
+      "title": "Аванс Томаса",
+      "giver": "npc.thomas",
+      "description": "Томас оставил ящик с тремя сортами семян. Посадить, полить и принести ему первое, что вырастет.",
+      "availableWhen": {
+        "flag": "guest.thomas.came"
+      },
+      "objectives": [
+        {
+          "id": "grow",
+          "text": "Вырастить первый урожай",
+          "check": {
+            "any": [
+              {
+                "flag": "quest.done.quest.first_harvest"
+              },
+              {
+                "flag": "path.earth.delivered"
+              }
+            ]
+          }
+        },
+        {
+          "id": "bring",
+          "text": "Показать урожай Томасу",
+          "condition": {
+            "flag": "path.earth.delivered"
+          }
+        }
+      ],
+      "deliver": {
+        "npc": "npc.thomas",
+        "items": [
+          [
+            "tag:vegetable",
+            1
+          ]
+        ],
+        "flag": "path.earth.delivered",
+        "script": "dialogue.guest.thomas.done",
+        "label": "Показать первый урожай"
+      },
+      "rewards": {
+        "xp": [
+          {
+            "skill": "farming",
+            "amount": 20
+          }
+        ],
+        "flags": [
+          "path.earth.tier1"
+        ]
+      }
+    },
+    {
+      "id": "quest.path.forest",
+      "title": "Цвета долины",
+      "giver": "npc.selin",
+      "description": "Селин просит три разные вещи из леса и одно слово про цвет каждой.",
+      "availableWhen": {
+        "flag": "guest.selin.came"
+      },
+      "objectives": [
+        {
+          "id": "wood",
+          "text": "Найти древесину",
+          "check": {
+            "any": [
+              {
+                "item": {
+                  "id": "item.wood",
+                  "qty": 1
+                }
+              },
+              {
+                "flag": "path.forest.delivered"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fiber",
+          "text": "Найти волокно (трава, сорняки)",
+          "check": {
+            "any": [
+              {
+                "item": {
+                  "id": "item.fiber",
+                  "qty": 1
+                }
+              },
+              {
+                "flag": "path.forest.delivered"
+              }
+            ]
+          }
+        },
+        {
+          "id": "stone",
+          "text": "Найти камень",
+          "check": {
+            "any": [
+              {
+                "item": {
+                  "id": "item.stone",
+                  "qty": 1
+                }
+              },
+              {
+                "flag": "path.forest.delivered"
+              }
+            ]
+          }
+        },
+        {
+          "id": "bring",
+          "text": "Показать находки Селин",
+          "condition": {
+            "flag": "path.forest.delivered"
+          }
+        }
+      ],
+      "deliver": {
+        "npc": "npc.selin",
+        "items": [
+          [
+            "item.wood",
+            1
+          ],
+          [
+            "item.fiber",
+            1
+          ],
+          [
+            "item.stone",
+            1
+          ]
+        ],
+        "flag": "path.forest.delivered",
+        "script": "dialogue.guest.selin.done",
+        "label": "Показать три находки из леса"
+      },
+      "rewards": {
+        "xp": [
+          {
+            "skill": "foraging",
+            "amount": 20
+          }
+        ],
+        "flags": [
+          "path.forest.tier1"
+        ]
+      }
+    },
+    {
+      "id": "quest.path.craft",
+      "title": "Камень для Фариса",
+      "giver": "npc.faris",
+      "description": "Фарис просит разбить пять камней и принести один необычный.",
+      "availableWhen": {
+        "flag": "guest.faris.came"
+      },
+      "objectives": [
+        {
+          "id": "rocks",
+          "text": "Разбить камни киркой",
+          "progress": {
+            "flag": "stats.rocks_broken",
+            "target": 5
+          }
+        },
+        {
+          "id": "quartz",
+          "text": "Найти необычный камень (кварц)",
+          "check": {
+            "any": [
+              {
+                "item": {
+                  "id": "item.quartz",
+                  "qty": 1
+                }
+              },
+              {
+                "flag": "path.craft.delivered"
+              }
+            ]
+          }
+        },
+        {
+          "id": "bring",
+          "text": "Показать камень Фарису",
+          "condition": {
+            "flag": "path.craft.delivered"
+          }
+        }
+      ],
+      "deliver": {
+        "npc": "npc.faris",
+        "items": [
+          [
+            "item.quartz",
+            1
+          ]
+        ],
+        "flag": "path.craft.delivered",
+        "script": "dialogue.guest.faris.done",
+        "label": "Показать необычный камень"
+      },
+      "rewards": {
+        "xp": [
+          {
+            "skill": "mining",
+            "amount": 20
+          }
+        ],
+        "flags": [
+          "path.craft.tier1"
+        ]
+      }
+    },
+    {
+      "id": "quest.path.people",
+      "title": "Обход со старостой",
+      "giver": "npc.village_head",
+      "description": "Ольден зовёт обойти площадь: кто где живёт и что кому нужно. В конце — запись в книгу.",
+      "availableWhen": {
+        "flag": "guest.olden.came"
+      },
+      "objectives": [
+        {
+          "id": "walk",
+          "text": "Обойти площадь и познакомиться",
+          "check": {
+            "any": [
+              {
+                "flag": "quest.done.quest.visit_shop"
+              },
+              {
+                "flag": "path.people.signed"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sign",
+          "text": "Расписаться в книге у Ольдена",
+          "condition": {
+            "flag": "path.people.signed"
+          }
+        }
+      ],
+      "deliver": {
+        "npc": "npc.village_head",
+        "items": [],
+        "flag": "path.people.signed",
+        "script": "dialogue.guest.olden.done",
+        "label": "Расписаться в книге"
+      },
+      "rewards": {
+        "xp": [
+          {
+            "skill": "eloquence",
+            "amount": 20
+          }
+        ],
+        "flags": [
+          "path.people.tier1"
+        ]
+      }
     }
   ]
 }

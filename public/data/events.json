@@ -1370,6 +1370,125 @@
         "snow"
       ],
       "script": "dialogue.w1.plaza_evening"
+    },
+    {
+      "id": "enc.guest_thomas",
+      "title": "Гость: Томас",
+      "map": "map.farm",
+      "from": "06:30",
+      "to": "12:00",
+      "story": true,
+      "noWeather": [
+        "rain",
+        "storm",
+        "snow"
+      ],
+      "availableWhen": {
+        "all": [
+          {
+            "var": "calendar.totalDays",
+            "gte": 2
+          },
+          {
+            "flag": "path.main",
+            "equals": "earth"
+          },
+          {
+            "not": {
+              "flag": "guest.thomas.came"
+            }
+          }
+        ]
+      },
+      "script": "dialogue.guest.thomas"
+    },
+    {
+      "id": "enc.guest_selin",
+      "title": "Гость: Селин",
+      "map": "map.farm",
+      "from": "07:30",
+      "to": "12:00",
+      "story": true,
+      "availableWhen": {
+        "all": [
+          {
+            "var": "calendar.totalDays",
+            "gte": 2
+          },
+          {
+            "flag": "path.main",
+            "equals": "forest"
+          },
+          {
+            "not": {
+              "flag": "guest.selin.came"
+            }
+          }
+        ]
+      },
+      "script": "dialogue.guest.selin"
+    },
+    {
+      "id": "enc.guest_faris",
+      "title": "Гость: Фарис",
+      "map": "map.farm",
+      "from": "07:00",
+      "to": "12:00",
+      "story": true,
+      "noWeather": [
+        "rain",
+        "storm",
+        "snow"
+      ],
+      "availableWhen": {
+        "all": [
+          {
+            "var": "calendar.totalDays",
+            "gte": 2
+          },
+          {
+            "flag": "path.main",
+            "equals": "craft"
+          },
+          {
+            "not": {
+              "flag": "guest.faris.came"
+            }
+          }
+        ]
+      },
+      "script": "dialogue.guest.faris"
+    },
+    {
+      "id": "enc.guest_olden",
+      "title": "Гость: Ольден",
+      "map": "map.farm",
+      "from": "07:00",
+      "to": "12:00",
+      "story": true,
+      "noWeather": [
+        "rain",
+        "storm",
+        "snow"
+      ],
+      "availableWhen": {
+        "all": [
+          {
+            "var": "calendar.totalDays",
+            "gte": 2
+          },
+          {
+            "flag": "path.main",
+            "equals": "people"
+          },
+          {
+            "not": {
+              "flag": "guest.olden.came"
+            }
+          }
+        ]
+      },
+      "script": "dialogue.guest.olden"
     }
   ]
 }

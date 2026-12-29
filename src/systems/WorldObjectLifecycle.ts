@@ -428,6 +428,8 @@ export class WorldObjectLifecycle {
       return { kind: 'damaged', part: 'tree', hp: kind.hp - hits, max: kind.hp };
     }
     this.world.updateEntity(id, { removed: true, data: { life: { hits, cleared: true, ...(kind.cutFramesBySeason ? { clearedDay: today } : {}) } } });
+    // 0.7.12: счётчик разбитых камней — для порога Фариса (путь Ремесла).
+    if (defId.startsWith('entity.rock')) this.world.setFlag('stats.rocks_broken', Number(this.world.getFlag('stats.rocks_broken') ?? 0) + 1);
     const offsets = [
       [-5, 1],
       [6, 3],

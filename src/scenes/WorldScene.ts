@@ -1,4 +1,5 @@
 import { qualityOf } from '../systems/InventorySystem';
+import { evaluateQuest } from '../systems/QuestSystem';
 import { Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js';
 import type { Game, Scene } from '../Game';
 import { EntityManager, worldCollider, type Entity } from '../core/EntityManager';
@@ -1545,8 +1546,70 @@ export class WorldScene implements Scene {
     return true;
   }
 
+  /** Предметы для сдачи: ID или `tag:<метка>` → какие именно ячейки снимать. */
+  private resolveDelivery(items: [string, number][]): { id: string; qty: number; label: string }[] | null {
+    const inv = this.session.inventory;
+    const out: { id: string; qty: number; label: string }[] = [];
+    for (const [key, qty] of items) {
+      if (!key.startsWith('tag:')) {
+        if (inv.count(key) < qty) return null;
+        out.push({ id: key, qty, label: this.game.content.item(key)?.name ?? key });
+        continue;
+      }
+      const tag = key.slice(4);
+      const slot = inv.slots.find((x) => x && (this.game.content.item(x.itemId)?.tags ?? []).includes(tag) && inv.count(x.itemId) >= qty);
+      if (!slot) return null;
+      out.push({ id: slot.itemId, qty, label: this.game.content.item(slot.itemId)?.name ?? slot.itemId });
+    }
+    return out;
+  }
+
+  /** 0.7.12: задания со сдачей жителю (`deliver` в quests.json): пороги гостей пути и подобное. */
+  private async deliverQuestItems(npc: string): Promise<boolean> {
+    const s = this.session;
+    for (const q of this.game.content.quests) {
+      const d = q.deliver;
+      if (!d || d.npc !== npc || !this.sys.activeQuests.includes(q.id) || s.world.getFlag(d.flag)) continue;
+      // Сдавать можно, только когда все остальные шаги выполнены (камни разбиты, урожай собран).
+      const steps = evaluateQuest(q, (k) => s.world.getFlag(k), this.sys.check).objectives;
+      const own = new Set(q.objectives.filter((o) => o.condition?.flag === d.flag).map((o) => o.id));
+      if (steps.some((o) => !own.has(o.id) && !o.done)) continue;
+      const take = this.resolveDelivery(d.items);
+      if (!take) continue;
+      const lib = this.game.content.scripts;
+      this.pendingAction = null;
+      lib.put({
+        id: 'dialogue.quest.deliver',
+        mode: 'dialogue',
+        steps: [
+          { op: 'show', character: npc, slot: 'right', emotion: 'neutral' },
+          {
+            op: 'choice',
+            options: [
+              { text: d.label ?? `Отдать: ${take.map((t) => `${t.label} × ${t.qty}`).join(', ')}`, effects: [{ action: 'request_deliver' }], goto: 'end' },
+              { text: 'Просто поговорить', goto: 'end' },
+            ],
+          },
+          { op: 'label', name: 'end' },
+        ],
+      } as never);
+      await this.runDialogue('dialogue.quest.deliver');
+      if ((this.pendingAction as { action: string } | null)?.action !== 'request_deliver') return false;
+      this.pendingAction = null;
+      if (!take.every((t) => s.inventory.count(t.id) >= t.qty)) return false;
+      for (const t of take) s.inventory.remove(t.id, t.qty);
+      s.world.setFlag(d.flag, true);
+      this.hud.renderToolbar();
+      if (d.script) await this.runDialogue(d.script);
+      this.sys.updateQuests();
+      return true;
+    }
+    return false;
+  }
+
   /** Сдать просьбу жителю в разговоре (0.7.12). true — разговор занят сдачей. */
   private async deliverRequest(npc: string): Promise<boolean> {
+    if (await this.deliverQuestItems(npc)) return true;
     const req = this.sys.requests;
     const t = req?.readyFor(npc);
     if (!req || !t) return false;

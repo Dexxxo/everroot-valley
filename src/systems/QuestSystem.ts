@@ -64,6 +64,11 @@ export interface QuestDataDefinition {
   rewards?: QuestRewards;
   /** Задания, которые открываются после выполнения. */
   next?: string[];
+  /**
+   * 0.7.12: отдать предметы жителю в разговоре. Предмет — ID или `tag:<метка>` (любой с меткой).
+   * После сдачи ставится флаг `flag`, затем идёт сценарий `script` (благодарность, выбор).
+   */
+  deliver?: { npc: string; items: [string, number][]; flag: string; script?: string; label?: string };
 }
 
 /** Состояние заданий вычисляется из флагов мира — отдельного сохранения не требует. */

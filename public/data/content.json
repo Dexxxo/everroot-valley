@@ -9,7 +9,8 @@
     "dialogues/first_week.json",
     "dialogues/second_week.json",
     "dialogues/scene_pilot.json",
-    "dialogues/portrait_qa.json"
+    "dialogues/portrait_qa.json",
+    "dialogues/path_guests.json"
   ],
   "maps": {
     "map.farm": "maps/farm.tmj",

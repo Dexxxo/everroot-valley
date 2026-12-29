@@ -1,0 +1,1512 @@
+{
+ "version": 1,
+ "scripts": [
+  {
+   "id": "dialogue.guest.thomas",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "narrate",
+     "text": "Утро. Тихий стук: кто-то поставил на крыльцо что-то тяжёлое. У калитки стоит Томас, будто только подошёл, а рядом с дверью — деревянный ящик."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Он пришёл раньше и ждал. А сделал вид, что только подошёл."
+    },
+    {
+     "op": "show",
+     "character": "npc.thomas",
+     "slot": "right",
+     "emotion": "neutral"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "npc.thomas.met"
+     },
+     "goto": "known",
+     "else": "stranger"
+    },
+    {
+     "op": "label",
+     "name": "known"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Утро. Ты брал{g:|а} у меня семена, помнишь. Я помню. Сегодня я не продавец, сегодня я по делу. Ящик — тебе."
+    },
+    {
+     "op": "goto",
+     "label": "box"
+    },
+    {
+     "op": "label",
+     "name": "stranger"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Утро. Я Томас, лавка семян на площади. Ящик — тебе. Не подарок, а аванс."
+    },
+    {
+     "op": "label",
+     "name": "box"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "quest.done.quest.first_field"
+     },
+     "goto": "beds",
+     "else": "nobeds"
+    },
+    {
+     "op": "label",
+     "name": "beds"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Три грядки. Ровно. Ольден сказал — три, и ты сделал{g:|а} три. Хорошо. Люди обычно делают пять, чтобы показать, а потом две бросают."
+    },
+    {
+     "op": "goto",
+     "label": "seeds"
+    },
+    {
+     "op": "label",
+     "name": "nobeds"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Грядок пока нет. Ничего. Ольден сказал, ты только приехал{g:|а}. Земля подождёт, она терпеливая."
+    },
+    {
+     "op": "label",
+     "name": "seeds"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "В ящике три сорта. Посади, полей и принеси мне первое, что вырастет. Тогда и поговорим о деле."
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Как говорили деды: кто сажает в среду, тот в пятницу не плачет. Деды так, конечно, не говорили. Но ведь правда же."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Я ничего не понимаю в семенах, если честно.",
+       "goto": "c1",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.thomas",
+          "stat": "trust",
+          "delta": 2
+         }
+        }
+       ]
+      },
+      {
+       "text": "А если вырастет что-то не то?",
+       "goto": "c2",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.thomas",
+          "stat": "affection",
+          "delta": 1
+         }
+        }
+       ]
+      },
+      {
+       "text": "Спасибо, что пришли сами.",
+       "goto": "c3",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.thomas",
+          "stat": "trust",
+          "delta": 1
+         }
+        }
+       ]
+      },
+      {
+       "text": "Принесу лучшее, что вы видели.",
+       "goto": "c4",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.thomas",
+          "stat": "respect",
+          "delta": 2
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "c1"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Это хорошо. Значит, будешь слушать, а не спорить."
+    },
+    {
+     "op": "goto",
+     "label": "after"
+    },
+    {
+     "op": "label",
+     "name": "c2"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Тогда продашь мне это «не то» дороже. Я люблю редкости.",
+     "emotion": "happy"
+    },
+    {
+     "op": "goto",
+     "label": "after"
+    },
+    {
+     "op": "label",
+     "name": "c3"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Не за что. Ты на дороге к лесу, мне по пути."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Ему не по пути."
+    },
+    {
+     "op": "goto",
+     "label": "after"
+    },
+    {
+     "op": "label",
+     "name": "c4"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Посмотрим. Я видел много. Но посмотрим."
+    },
+    {
+     "op": "goto",
+     "label": "after"
+    },
+    {
+     "op": "label",
+     "name": "after"
+    },
+    {
+     "op": "narrate",
+     "text": "Томас присаживается на корточки у края поля, берёт щепоть земли и растирает её в пальцах."
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Земля спит, но не мёртвая. Тут раньше хорошо росло. Горох белый, поздний. Тут был.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Откуда вы знаете?",
+       "goto": "g1"
+      },
+      {
+       "text": "Мне посадить горох?",
+       "goto": "g2"
+      },
+      {
+       "text": "Промолчать",
+       "goto": "g3",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.thomas",
+          "stat": "trust",
+          "delta": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "g1"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Я его продавал. Сюда. Давно. Всё, пошёл. Лавка сама себя не откроет."
+    },
+    {
+     "op": "goto",
+     "label": "fin"
+    },
+    {
+     "op": "label",
+     "name": "g2"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Не сейчас, не сезон. И не тот. Того гороха больше нет, сорт ушёл. Вместе с хозяйкой."
+    },
+    {
+     "op": "goto",
+     "label": "fin"
+    },
+    {
+     "op": "label",
+     "name": "g3"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Молчишь. Правильно. Земля любит, когда молчат."
+    },
+    {
+     "op": "goto",
+     "label": "fin"
+    },
+    {
+     "op": "label",
+     "name": "fin"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "giveItem": {
+        "item": "item.seeds_turnip",
+        "qty": 5
+       }
+      },
+      {
+       "giveItem": {
+        "item": "item.seeds_radish",
+        "qty": 5
+       }
+      },
+      {
+       "giveItem": {
+        "item": "item.parsnip_seeds",
+        "qty": 5
+       }
+      },
+      {
+       "set": "guest.thomas.came",
+       "value": true
+      },
+      {
+       "set": "npc.thomas.met",
+       "value": true
+      },
+      {
+       "set": "story.topic.white_peas",
+       "value": true
+      },
+      {
+       "memory": {
+        "owner": "npc.thomas",
+        "type": "first_impression",
+        "summary": "{player.name} принял{g:|а} ящик семян. Обещал{g:|а} принести первое, что вырастет.",
+        "importance": 0.5,
+        "valence": 0.3,
+        "tags": [
+         "guest",
+         "path.earth"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "В ящике три мешочка: репа, редис, пастернак. Новое задание — «Аванс Томаса»."
+    }
+   ]
+  },
+  {
+   "id": "dialogue.guest.thomas.done",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "show",
+     "character": "npc.thomas",
+     "slot": "right",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Покажи. *(вертит в пальцах, смотрит на свет, взвешивает на ладони)* Ровное. Не крупное, но честное. Земля у тебя не врёт, и ты не врёшь."
+    },
+    {
+     "op": "say",
+     "character": "npc.thomas",
+     "text": "Значит, будем работать. Буду тебе подсказывать, что когда сажать. Не каждый день, не надейся. Но когда надо — скажу."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "path.earth.tier1",
+       "value": true
+      },
+      {
+       "relationship": {
+        "to": "npc.thomas",
+        "stat": "trust",
+        "delta": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Открыта ветка пути «Земля», ярус I."
+    }
+   ]
+  },
+  {
+   "id": "dialogue.guest.selin",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "narrate",
+     "text": "У ручья на южном краю фермы стоит женщина с альбомом под мышкой и смотрит в воду так, будто там что-то написано."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Она стоит в моём ручье. То есть у моего ручья."
+    },
+    {
+     "op": "show",
+     "character": "npc.selin",
+     "slot": "right",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Тише. Сейчас… Видел{g:|а}? Нет? Ничего. Он возвращается, когда вода чистая. Значит, у тебя чистая. Это первое хорошее, что я про тебя знаю."
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "npc.selin.met"
+     },
+     "goto": "known",
+     "else": "stranger"
+    },
+    {
+     "op": "label",
+     "name": "known"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Мы уже виделись. Ты пил{g:|а} кофе так, будто он тебя сейчас укусит. Сегодня без кофе. Сегодня у меня к тебе цвет."
+    },
+    {
+     "op": "goto",
+     "label": "ask"
+    },
+    {
+     "op": "label",
+     "name": "stranger"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Не пугайся, я не к тебе, я к твоему ручью. С твоего берега видно цвет, который бывает раз в месяц."
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Я Селин. Рисую. А ты новенький, это видно: держишься так, будто долина может тебя выгнать. Не может."
+    },
+    {
+     "op": "label",
+     "name": "ask"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Слушай. Если бы кто-нибудь случайно принёс мне три разные вещи из леса и сказал, какого они цвета, одним словом… я была бы не против."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Я не умею называть цвета.",
+       "goto": "c1",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.selin",
+          "stat": "trust",
+          "delta": 1
+         }
+        }
+       ]
+      },
+      {
+       "text": "Какого цвета вещь, которую я ещё не {g:нашёл|нашла}?",
+       "goto": "c2",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.selin",
+          "stat": "affection",
+          "delta": 2
+         }
+        }
+       ]
+      },
+      {
+       "text": "Хотите, посидим у ручья вместе?",
+       "goto": "c3",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.selin",
+          "stat": "affection",
+          "delta": 1
+         }
+        }
+       ]
+      },
+      {
+       "text": "А что мне за это будет?",
+       "goto": "c4",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.selin",
+          "stat": "respect",
+          "delta": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "c1"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Все умеют. Просто никто не спрашивал."
+    },
+    {
+     "op": "goto",
+     "label": "faris"
+    },
+    {
+     "op": "label",
+     "name": "c2"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Прозрачного. Иди ищи.",
+     "emotion": "happy"
+    },
+    {
+     "op": "goto",
+     "label": "faris"
+    },
+    {
+     "op": "label",
+     "name": "c3"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Ох. Нет. То есть да. Через три дня."
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Кажется, её «да» всегда через три дня."
+    },
+    {
+     "op": "goto",
+     "label": "faris"
+    },
+    {
+     "op": "label",
+     "name": "c4"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Портрет. Плохой. Зато твой."
+    },
+    {
+     "op": "goto",
+     "label": "faris"
+    },
+    {
+     "op": "label",
+     "name": "faris"
+    },
+    {
+     "op": "narrate",
+     "text": "За забором у пустыря кто-то очень старательно рассматривает куст."
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Фарис. Куст не заказывал огранку."
+    },
+    {
+     "op": "show",
+     "character": "npc.faris",
+     "slot": "left",
+     "emotion": "surprised"
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "Я не… Я камни ищу! Тут, говорят, камни!"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Говорят. А кто говорит?"
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "…Все!"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Это мой муж. Он не ревнует. Он просто всегда рядом. Это разное. Он так думает."
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "Мы ещё познакомимся. Как следует, а не из-за куста."
+    },
+    {
+     "op": "hide",
+     "character": "npc.faris"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "guest.selin.came",
+       "value": true
+      },
+      {
+       "set": "npc.selin.met",
+       "value": true
+      },
+      {
+       "memory": {
+        "owner": "npc.selin",
+        "type": "first_impression",
+        "summary": "{player.name} обещал{g:|а} принести три вещи из леса и назвать их цвет.",
+        "importance": 0.5,
+        "valence": 0.3,
+        "tags": [
+         "guest",
+         "path.forest"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Новое задание — «Цвета долины»: три разные находки леса для Селин."
+    }
+   ]
+  },
+  {
+   "id": "dialogue.guest.selin.done",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "show",
+     "character": "npc.selin",
+     "slot": "right",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "{g:Принёс|Принесла}! Покажи. Нет, не говори пока, дай посмотреть."
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "А это? Древесина. Какого цвета, одним словом?"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Медовый",
+       "goto": "col1_0",
+       "effects": [
+        {
+         "set": "selin.color.1",
+         "value": "Медовый"
+        }
+       ]
+      },
+      {
+       "text": "Бурый",
+       "goto": "col1_1",
+       "effects": [
+        {
+         "set": "selin.color.1",
+         "value": "Бурый"
+        }
+       ]
+      },
+      {
+       "text": "Тёплый",
+       "goto": "col1_2",
+       "effects": [
+        {
+         "set": "selin.color.1",
+         "value": "Тёплый"
+        }
+       ]
+      },
+      {
+       "text": "Сонный",
+       "goto": "col1_3",
+       "effects": [
+        {
+         "set": "selin.color.1",
+         "value": "Сонный"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "col1_0"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Медовый. Хорошо. Ты смотришь на свет, а не на кору."
+    },
+    {
+     "op": "goto",
+     "label": "next1"
+    },
+    {
+     "op": "label",
+     "name": "col1_1"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Бурый — честно. Так скажет любой. Но честно."
+    },
+    {
+     "op": "goto",
+     "label": "next1"
+    },
+    {
+     "op": "label",
+     "name": "col1_2"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Тёплый — это не цвет. Это лучше цвета."
+    },
+    {
+     "op": "goto",
+     "label": "next1"
+    },
+    {
+     "op": "label",
+     "name": "col1_3"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Сонный. Ха. Да, она спит. Ты угадал{g:|а}."
+    },
+    {
+     "op": "goto",
+     "label": "next1"
+    },
+    {
+     "op": "label",
+     "name": "next1"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "А это? Волокно. Какого цвета, одним словом?"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Седой",
+       "goto": "col2_0",
+       "effects": [
+        {
+         "set": "selin.color.2",
+         "value": "Седой"
+        }
+       ]
+      },
+      {
+       "text": "Зелёный",
+       "goto": "col2_1",
+       "effects": [
+        {
+         "set": "selin.color.2",
+         "value": "Зелёный"
+        }
+       ]
+      },
+      {
+       "text": "Шёлковый",
+       "goto": "col2_2",
+       "effects": [
+        {
+         "set": "selin.color.2",
+         "value": "Шёлковый"
+        }
+       ]
+      },
+      {
+       "text": "Утренний",
+       "goto": "col2_3",
+       "effects": [
+        {
+         "set": "selin.color.2",
+         "value": "Утренний"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "col2_0"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Седой. Как будто трава состарилась за одно утро."
+    },
+    {
+     "op": "goto",
+     "label": "next2"
+    },
+    {
+     "op": "label",
+     "name": "col2_1"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Зелёный. Слишком просто. Но иногда просто — правильно."
+    },
+    {
+     "op": "goto",
+     "label": "next2"
+    },
+    {
+     "op": "label",
+     "name": "col2_2"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Шёлковый. Это на ощупь, а не на глаз. Мне нравится."
+    },
+    {
+     "op": "goto",
+     "label": "next2"
+    },
+    {
+     "op": "label",
+     "name": "col2_3"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Утренний… Я запомню это слово."
+    },
+    {
+     "op": "goto",
+     "label": "next2"
+    },
+    {
+     "op": "label",
+     "name": "next2"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "А это? Камень. Какого цвета, одним словом?"
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Холодный",
+       "goto": "col3_0",
+       "effects": [
+        {
+         "set": "selin.color.3",
+         "value": "Холодный"
+        }
+       ]
+      },
+      {
+       "text": "Серый",
+       "goto": "col3_1",
+       "effects": [
+        {
+         "set": "selin.color.3",
+         "value": "Серый"
+        }
+       ]
+      },
+      {
+       "text": "Лунный",
+       "goto": "col3_2",
+       "effects": [
+        {
+         "set": "selin.color.3",
+         "value": "Лунный"
+        }
+       ]
+      },
+      {
+       "text": "Терпеливый",
+       "goto": "col3_3",
+       "effects": [
+        {
+         "set": "selin.color.3",
+         "value": "Терпеливый"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "col3_0"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Холодный. Да. Камни всегда немного обижены."
+    },
+    {
+     "op": "goto",
+     "label": "next3"
+    },
+    {
+     "op": "label",
+     "name": "col3_1"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Серый. В сером сто цветов, если смотреть дольше минуты."
+    },
+    {
+     "op": "goto",
+     "label": "next3"
+    },
+    {
+     "op": "label",
+     "name": "col3_2"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Лунный. Красиво. Фарис бы заплакал."
+    },
+    {
+     "op": "goto",
+     "label": "next3"
+    },
+    {
+     "op": "label",
+     "name": "col3_3"
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Терпеливый. Ты странный человек. Хороший."
+    },
+    {
+     "op": "goto",
+     "label": "next3"
+    },
+    {
+     "op": "label",
+     "name": "next3"
+    },
+    {
+     "op": "narrate",
+     "text": "Селин в три линии рисует твоё крыльцо и показывает тебе."
+    },
+    {
+     "op": "say",
+     "character": "npc.selin",
+     "text": "Вот. Твоё крыльцо. Не похоже? Это потому что я нарисовала, каким оно будет через год. Через год оно будет обжитое.",
+     "emotion": "happy"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "path.forest.tier1",
+       "value": true
+      },
+      {
+       "relationship": {
+        "to": "npc.selin",
+        "stat": "trust",
+        "delta": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Открыта ветка пути «Лес», ярус I."
+    }
+   ]
+  },
+  {
+   "id": "dialogue.guest.faris",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "narrate",
+     "text": "Что-то тяжёлое ударяется о доски крыльца. Это камень. Рядом стоит мужчина с лупой на шнурке и сияет так, будто принёс подарок."
+    },
+    {
+     "op": "show",
+     "character": "npc.faris",
+     "slot": "right",
+     "emotion": "happy"
+    },
+    {
+     "op": "if",
+     "condition": {
+      "flag": "npc.faris.met"
+     },
+     "goto": "known",
+     "else": "stranger"
+    },
+    {
+     "op": "label",
+     "name": "known"
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "Мы виделись! Это считается. Фарис, ювелир. Лучший в долине — другого нет, так что это даже не хвастовство."
+    },
+    {
+     "op": "goto",
+     "label": "stone"
+    },
+    {
+     "op": "label",
+     "name": "stranger"
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "А! Ты тот, у кого дым из трубы. Фарис, ювелир. Лучший в долине — другого нет, так что это даже не хвастовство."
+    },
+    {
+     "op": "label",
+     "name": "stone"
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "Вот это — камень. С твоей земли. Обычный. А под ним, может быть, необычный. Разбей пять таких и принеси мне один, на который не стыдно посмотреть."
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "И да. Если увидишь мою жену — она рисует где попало — передай, что я не ревную. Я просто спрашиваю, где она."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Я никогда не держал{g:|а} кирку.",
+       "goto": "c1",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.faris",
+          "stat": "respect",
+          "delta": 1
+         }
+        }
+       ]
+      },
+      {
+       "text": "Вы точно не ревнуете?",
+       "goto": "c2",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.faris",
+          "stat": "affection",
+          "delta": 1
+         }
+        },
+        {
+         "set": "faris.asked_about_selin",
+         "value": true
+        }
+       ]
+      },
+      {
+       "text": "Камень красивый, спасибо.",
+       "goto": "c3",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.faris",
+          "stat": "trust",
+          "delta": 1
+         }
+        }
+       ]
+      },
+      {
+       "text": "Принесу камень лучше, чем у вас на витрине.",
+       "goto": "c4",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.faris",
+          "stat": "respect",
+          "delta": 2
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "c1"
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "Видно. Держи вот так. Нет. Вот так. Да! Вот так."
+    },
+    {
+     "op": "goto",
+     "label": "fin"
+    },
+    {
+     "op": "label",
+     "name": "c2"
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "Точно! …А почему ты спрашиваешь? Ты её видел{g:|а}?",
+     "emotion": "surprised"
+    },
+    {
+     "op": "goto",
+     "label": "fin"
+    },
+    {
+     "op": "label",
+     "name": "c3"
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "Он не красивый, он обычный. Красивым его делаю я. Но спасибо."
+    },
+    {
+     "op": "goto",
+     "label": "fin"
+    },
+    {
+     "op": "label",
+     "name": "c4"
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "Ха! Принеси. Если принесёшь — я обижусь и куплю.",
+     "emotion": "happy"
+    },
+    {
+     "op": "goto",
+     "label": "fin"
+    },
+    {
+     "op": "label",
+     "name": "fin"
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "guest.faris.came",
+       "value": true
+      },
+      {
+       "set": "npc.faris.met",
+       "value": true
+      },
+      {
+       "memory": {
+        "owner": "npc.faris",
+        "type": "first_impression",
+        "summary": "{player.name} обещал{g:|а} разбить пять камней и принести необычный.",
+        "importance": 0.5,
+        "valence": 0.3,
+        "tags": [
+         "guest",
+         "path.craft"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Новое задание — «Камень для Фариса»: разбить пять камней и найти кварц."
+    }
+   ]
+  },
+  {
+   "id": "dialogue.guest.faris.done",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "show",
+     "character": "npc.faris",
+     "slot": "right",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "Покажи! *(подносит к свету, щурится в лупу)* Проба — так себе. Характер — есть. Огранить можно. Не сегодня, но можно.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "Знаешь, что я вижу? Ты бил ровно. Не со злости, а по делу. Из тебя выйдет толк. Не ювелир, конечно, ювелир в долине один. Но толк выйдет."
+    },
+    {
+     "op": "say",
+     "character": "npc.faris",
+     "text": "Кстати, крыша у тебя держит. Кто-то её подбивал года три назад. Это Дамиан, его гвозди, квадратные. Он всем подбивает крыши, и никто его не просит. Странный. Хороший. Странный."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "path.craft.tier1",
+       "value": true
+      },
+      {
+       "relationship": {
+        "to": "npc.faris",
+        "stat": "trust",
+        "delta": 3
+       }
+      },
+      {
+       "set": "story.topic.damian_roof",
+       "value": true
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Открыта ветка пути «Ремесло», ярус I."
+    }
+   ]
+  },
+  {
+   "id": "dialogue.guest.olden",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "narrate",
+     "text": "Утро. У калитки стоит Ольден с книгой под мышкой и не заходит."
+    },
+    {
+     "op": "show",
+     "character": "npc.village_head",
+     "slot": "right",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Новосёл. Не помешаю. Я по делу."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт первый: в городе есть площадь. Пункт второй: её надо обойти. Пункт третий: обойти не одному, а со мной. Я покажу, кто где живёт и что кому нужно."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт четвёртый я ещё не придумал. Придумаю по дороге."
+    },
+    {
+     "op": "choice",
+     "options": [
+      {
+       "text": "Я ещё никого здесь не знаю.",
+       "goto": "c1",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "trust",
+          "delta": 2
+         }
+        }
+       ]
+      },
+      {
+       "text": "А пункт пятый будет?",
+       "goto": "c2",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "affection",
+          "delta": 1
+         }
+        }
+       ]
+      },
+      {
+       "text": "Хотите чаю перед дорогой?",
+       "goto": "c3",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "affection",
+          "delta": 2
+         }
+        }
+       ]
+      },
+      {
+       "text": "Я и сам найду, кто где живёт.",
+       "goto": "c4",
+       "effects": [
+        {
+         "relationship": {
+          "to": "npc.village_head",
+          "stat": "respect",
+          "delta": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "label",
+     "name": "c1"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Знаю. Поэтому и пришёл."
+    },
+    {
+     "op": "goto",
+     "label": "fin"
+    },
+    {
+     "op": "label",
+     "name": "c2"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Будет. Пункт пятый: не спрашивать про пункт пятый. Хм. Записываю."
+    },
+    {
+     "op": "goto",
+     "label": "fin"
+    },
+    {
+     "op": "label",
+     "name": "c3"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Ягодный? Нет? Тогда потом. Запомню, что предлагали."
+    },
+    {
+     "op": "goto",
+     "label": "fin"
+    },
+    {
+     "op": "label",
+     "name": "c4"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Найдёте. За месяц. Со мной — за час."
+    },
+    {
+     "op": "goto",
+     "label": "fin"
+    },
+    {
+     "op": "label",
+     "name": "fin"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Жду на площади, у фонтана. Не спешите, но и не задерживайтесь. Книга не любит, когда опаздывают."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "guest.olden.came",
+       "value": true
+      },
+      {
+       "memory": {
+        "owner": "npc.village_head",
+        "type": "first_impression",
+        "summary": "{player.name} согласил{g:ся|ась} на обход площади.",
+        "importance": 0.5,
+        "valence": 0.3,
+        "tags": [
+         "guest",
+         "path.people"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Новое задание — «Обход со старостой»: пройти с Ольденом по площади и расписаться в книге."
+    }
+   ]
+  },
+  {
+   "id": "dialogue.guest.olden.done",
+   "mode": "dialogue",
+   "steps": [
+    {
+     "op": "show",
+     "character": "npc.village_head",
+     "slot": "right",
+     "emotion": "neutral"
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Пункт последний. Запись. Обход совершён. Участники: Ольден и {player.name}. Вот карандаш. Распишитесь вот здесь. Строка ваша."
+    },
+    {
+     "op": "narrate",
+     "text": "Ты расписываешься. Ольден смотрит на подпись дольше, чем надо."
+    },
+    {
+     "op": "say",
+     "character": "npc.village_head",
+     "text": "Почерк ровный. Хорошо. Теперь вы не только в книге. Вы в ней пишете. Это разное.",
+     "emotion": "thoughtful"
+    },
+    {
+     "op": "say",
+     "character": "hero.thought",
+     "text": "Он знает про каждый дом всё. И про каждого человека. И ни про кого не сказал ни одного плохого слова. Только про себя — сухо. Как будто про себя ему не положено."
+    },
+    {
+     "op": "effects",
+     "effects": [
+      {
+       "set": "path.people.tier1",
+       "value": true
+      },
+      {
+       "relationship": {
+        "to": "npc.village_head",
+        "stat": "trust",
+        "delta": 3
+       }
+      }
+     ]
+    },
+    {
+     "op": "narrate",
+     "text": "Открыта ветка пути «Люди», ярус I."
+    }
+   ]
+  }
+ ]
+}
