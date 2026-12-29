@@ -19,6 +19,8 @@ export type InputAction =
   | 'rotate'
   | 'debug'
   | 'debugMode'
+  | 'hotbarNext'
+  | 'hotbarPrev'
   | `hotbar${number}`;
 
 export const DEFAULT_BINDINGS: Record<string, InputAction> = {
@@ -63,9 +65,12 @@ export class InputManager {
   private readonly held = new Set<InputAction>();
   private readonly fresh = new Set<InputAction>();
   private virtual = { x: 0, y: 0 };
+  /** 0.7.15: геймпад — свой вектор и свои зажатые действия, чтобы не мешать клавиатуре. */
+  private pad = { x: 0, y: 0 };
+  private readonly padHeld = new Set<InputAction>();
   bindings: Record<string, InputAction> = { ...DEFAULT_BINDINGS };
   /** Последнее использованное устройство — для подсказок «E» или «кнопка». */
-  lastDevice: 'keyboard' | 'touch' = 'keyboard';
+  lastDevice: 'keyboard' | 'touch' | 'gamepad' = 'keyboard';
 
   private readonly onKeyDown = (e: KeyboardEvent) => {
     if (isTypingTarget(e.target)) return;
@@ -85,7 +90,9 @@ export class InputManager {
 
   private readonly onBlur = () => {
     this.held.clear();
+    this.padHeld.clear();
     this.virtual = { x: 0, y: 0 };
+    this.pad = { x: 0, y: 0 };
   };
 
   constructor(private readonly target: Window = window) {
@@ -95,7 +102,21 @@ export class InputManager {
   }
 
   isHeld(action: InputAction): boolean {
-    return this.held.has(action);
+    return this.held.has(action) || this.padHeld.has(action);
+  }
+
+  /** Геймпад: стик/крестовина и кнопки (GamepadController). */
+  setPadMove(x: number, y: number): void {
+    this.pad = { x, y };
+    if (x !== 0 || y !== 0) this.lastDevice = 'gamepad';
+  }
+
+  setPadButton(action: InputAction, down: boolean): void {
+    if (down) {
+      if (!this.padHeld.has(action)) this.fresh.add(action);
+      this.padHeld.add(action);
+      this.lastDevice = 'gamepad';
+    } else this.padHeld.delete(action);
   }
 
   /** Было ли действие нажато в этом кадре; повторный вызов вернёт false. */
@@ -107,8 +128,8 @@ export class InputManager {
 
   /** Вектор движения длиной не больше 1. */
   moveVector(): { x: number; y: number } {
-    let x = (this.held.has('right') ? 1 : 0) - (this.held.has('left') ? 1 : 0) + this.virtual.x;
-    let y = (this.held.has('down') ? 1 : 0) - (this.held.has('up') ? 1 : 0) + this.virtual.y;
+    let x = (this.held.has('right') ? 1 : 0) - (this.held.has('left') ? 1 : 0) + this.virtual.x + this.pad.x;
+    let y = (this.held.has('down') ? 1 : 0) - (this.held.has('up') ? 1 : 0) + this.virtual.y + this.pad.y;
     const len = Math.hypot(x, y);
     if (len > 1) {
       x /= len;
@@ -136,7 +157,9 @@ export class InputManager {
   reset(): void {
     this.held.clear();
     this.fresh.clear();
+    this.padHeld.clear();
     this.virtual = { x: 0, y: 0 };
+    this.pad = { x: 0, y: 0 };
   }
 
   destroy(): void {

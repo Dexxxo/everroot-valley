@@ -1139,6 +1139,9 @@ export class WorldScene implements Scene {
 
     s.playTimeMs += dt * 1000;
     for (let i = 1; i <= 12; i++) if (input.consume(`hotbar${i}`)) this.selectSlot(i - 1);
+    // 0.7.15: геймпад LB/RB — соседняя ячейка панели.
+    if (input.consume('hotbarNext')) this.selectSlot((this.session.inventory.selected + 1) % 12);
+    if (input.consume('hotbarPrev')) this.selectSlot((this.session.inventory.selected + 11) % 12);
 
     // Движение: ручное управление всегда главнее автоматического маршрута.
     const manual = input.moveVector();

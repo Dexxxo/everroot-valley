@@ -1,3 +1,4 @@
+import { GamepadController } from './core/GamepadController';
 import { ArtGaps } from './systems/SceneDirection';
 import { Application, Container, TextureStyle } from 'pixi.js';
 import { AssetManager } from './core/AssetManager';
@@ -40,6 +41,8 @@ export class Game {
   /** Распакованные модули портретов: только то, что сейчас на экране. */
   readonly portraits = new PortraitModuleCache(this.assets);
   readonly input = new InputManager(window);
+  /** 0.7.15: геймпад — в мире и в окнах. */
+  readonly gamepad = new GamepadController(this.input);
   settings: Settings = { ...DEFAULT_SETTINGS };
   session: GameSession | null = null;
 

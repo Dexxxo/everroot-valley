@@ -115,7 +115,19 @@ export class CharacterCreationScene implements Scene {
         h(
           'div',
           { class: 'create-fields' },
-          h('div', { class: 'field' }, h('label', { for: 'hero-name', text: t('create.name') }), name, h('div', { class: 'hint', text: t('create.nameHint') }), nameErr),
+          h(
+            'div',
+            { class: 'field' },
+            h('label', { for: 'hero-name', text: t('create.name') }),
+            // 0.7.15: имя без клавиатуры (геймпад, телевизор) — кнопкой «Случайное».
+            h('div', { class: 'name-row' }, name, h('button', { class: 'btn tiny', type: 'button', text: 'Случайное', title: 'Подобрать имя', onclick: () => {
+              const pool = this.hero === 'hero.female' ? ['Алина', 'Мира', 'Леся', 'Ника', 'Вера', 'Злата', 'Ада', 'Ирма'] : ['Мирон', 'Лев', 'Тимур', 'Ярослав', 'Ян', 'Глеб', 'Арсений', 'Макар'];
+              name.value = pool[Math.floor(Math.random() * pool.length)];
+              nameErr.textContent = '';
+            } })),
+            h('div', { class: 'hint', text: t('create.nameHint') }),
+            nameErr,
+          ),
           h('div', { class: 'field' }, h('label', { for: 'farm-name', text: t('create.farmName') }), farm, h('div', { class: 'hint', text: t('create.farmHint') }), farmErr),
           h('div', { class: 'field' }, h('label', { for: 'activity', text: t('create.activity') }), activity, activityHint),
         ),

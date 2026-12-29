@@ -318,6 +318,11 @@ export class Hud {
     this.promptEl.hidden = !text;
     if (!text) return;
     const assets = this.game.assets;
+    // 0.7.15: с геймпада действие — кнопка A.
+    if (key && this.game.input.lastDevice === 'gamepad') {
+      this.promptEl.replaceChildren(h('span', { class: 'padcap', 'aria-label': 'Кнопка A', text: 'A' }), h('span', { text }));
+      return;
+    }
     const idx = key ? HUD_KEYS.indexOf(key) : -1;
     if (idx < 0 || !assets.has('ui.keys') || !assets.isFinal('ui.keys')) {
       this.promptEl.textContent = key ? `${key} — ${text}` : text;
