@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Генеральный план деревни Эвервуд по лору (map.town_plan, 96×72 клетки).
+"""Деревня Эвервуд по генплану (map.settlement, 96×72 клетки) — с 0.7.11 это рабочая карта города.
 
 Источник мест — сюжетные тексты (docs/maps/TOWN_PLAN.md, там же ссылки на документы жителей).
 Правила расстановки — docs/maps/TOWN_SAMPLE.md: у каждой вещи есть причина, скамейки смотрят
@@ -7,7 +7,10 @@
 
 Здания, у которых уже есть утверждённый рисунок, стоят спрайтами. Для остальных — участок
 (расчищенная земля под размер здания), его имя и хозяин — в LOTS и на схеме.
-Повторяемо: python3 tools/maps/build_town_plan.py  (пишет карту и docs/maps/town_plan_lots.json)
+Постоянные ID объектов и зон сохранены (сохранения, сцены, свет, участки ссылаются на них):
+settlement:shop, :house_thomas, :jeweler, :townhall, :house_a, :house_b, :fountain, :easel,
+:route_north, :route_south, :route_east_sign; spawn.from_farm, spawn.shop_door, spawn.arden_door, exit.farm.
+Повторяемо: python3 tools/maps/build_town_plan.py  (пишет public/data/maps/settlement.tmj и docs/maps/town_plan_lots.json)
 """
 import json
 import math
@@ -42,8 +45,13 @@ objects, zones, LOTS = [], [], []
 blocked = set()
 
 
+RENAME = {'ardens': 'jeweler', 'house_12a': 'house_a', 'house_12b': 'house_b', 'notice': 'notice_board',
+          'gate_mill': 'route_north', 'barrier_south_bridge': 'route_south'}
+
+
 def ent(name, entity, x, y):
-    objects.append({'name': f'town:{name}', 'type': entity, 'x': round(x * TS), 'y': round(y * TS), 'width': 0, 'height': 0, 'point': True,
+    name = RENAME.get(name, name)
+    objects.append({'name': f'settlement:{name}', 'type': entity, 'x': round(x * TS), 'y': round(y * TS), 'width': 0, 'height': 0, 'point': True,
                     'properties': [{'name': 'entity', 'type': 'string', 'value': entity}]})
 
 
@@ -179,15 +187,15 @@ for i, fx in enumerate((19.0, 21.0, 25.0, 30.0, 34.0, 36.0)):
     ent(f'fence_12_{i}', 'entity.yard_fence_panel', fx, 49.8)
 
 # --- участки под здания, которых ещё нет на рисунке
-lot('forge', 'Кузня Дамиана (+ комната за кузней)', 'npc.damian', 16, 26, 22, 32,
-    'на развилке: из окна комнаты видно трубу фермы на западе; старый механизм у стены — вход в подземелье', 'ГПТ: здание 112×112')
+lot('forge', 'Кузня Дамиана', 'npc.damian', 16, 26, 22, 32,
+    'на развилке, у дороги с фермы; старый механизм у стены — вход в подземелье', 'ГПТ: здание 112×112')
 lot('olden_house', 'Дом Ольдена', 'npc.village_head', 4, 37, 10, 43,
     'одна комната, окно на западную дорогу, фонарь у двери: он ходит этой дорогой без фонаря', 'ГПТ: здание 112×112')
 lot('viola_house', 'Домик Виолы', 'npc.viola', 48, 10, 55, 16,
     'за ратушей: переписывает книгу общины двенадцать лет', 'ГПТ: здание 112×112')
-lot('cafe', 'Кофейня Сандры (живёт наверху)', 'npc.sandra', 61, 25, 68, 32,
+lot('cafe', 'Кофейня Сандры', 'npc.sandra', 61, 25, 68, 32,
     'у площади, на восточной стороне — утром первая на пути к станции; синяя вывеска', 'ГПТ: здание 128×112 + столики')
-lot('salon', 'Салон Тианы (комната за салоном)', 'npc.tiana', 39, 43, 45, 49,
+lot('salon', 'Салон Тианы', 'npc.tiana', 39, 43, 45, 49,
     'у площади, на тихой южной стороне: Тиана избегает толпы, видит всех в зеркале', 'ГПТ: здание 112×112')
 lot('bar', 'Бар «Колокольчик» Лекса (над баром — комната Ирвина)', 'npc.lex', 63, 39, 70, 46,
     'на улице к главному мосту: музыка слышна через реку у Тильды', 'ГПТ: здание 128×112')
@@ -201,14 +209,39 @@ lot('tilda_house', 'Дом Тильды (огород по линейке, ко�
     'маленький дом у дороги рядом с двором Ренара; спит под музыку бара', 'ГПТ: здание 96×96 + коза')
 lot('cemetery', 'Кладбище', 'world', 20, 11, 31, 19,
     'тихое место у северной опушки, за домом Томаса; камень кузнеца без имени', 'ГПТ: надгробия, ограда, калитка')
+# --- свои дома: никто не живёт на работе (решение автора 29.12)
+lot('damian_house', 'Дом Дамиана', 'npc.damian', 4, 24, 10, 30,
+    'на опушке западного леса, ближе всех к ферме: из окна видно трубу дома героя; кровать всегда идеально заправлена', 'ГПТ: здание 112×112')
+fill(7, 31, 8, 33, D)
+lot('sandra_house', 'Дом Сандры', 'npc.sandra', 79, 45, 85, 51,
+    'Заречная улица, тихо после шумной кофейни; соседка — Тиана, её «бро»', 'ГПТ: здание 112×112')
+lot('tiana_house', 'Дом Тианы', 'npc.tiana', 88, 45, 94, 51,
+    'Заречная улица, рядом с Сандрой: за неё можно спрятаться', 'ГПТ: здание 112×112')
+fill(86, 36, 87, 53, D)          # Заречная улица от восточной дороги
+fill(79, 52, 95, 53, D)
+lot('lex_house', 'Дом Лекса', 'npc.lex', 66, 47, 72, 52,
+    'у реки, в двух шагах от бара: домой он приходит, только чтобы не было тихо одному', 'ГПТ: здание 96×96')
+fill(65, 47, 65, 53, D)
+
 ent('renar_bunting', 'entity.festival_bunting', 91.0, 33.2)   # стадия 0: «Скоро здесь — всё!» — верёвка с флажками
 ent('renar_cart', 'entity.farm_wheelbarrow', 88.0, 33.4)
+
+# --- места дел жителей (распорядки из docs/game_text/residents/*.md, см. TOWN_PLAN.md §6)
+ent('lex_box', 'entity.supply_crate', 44.8, 33.2)          # Лекс в 9:00 объявляет день с ящика у фонтана
+for y in (14, 15):                                          # Виола в 6:30 — грядки у своего домика
+    for x in range(44, 47):
+        ground[y][x] = FT['tilled_soil']
+block(43, 13, 47, 16)
+fill(55, 51, 56, 53, D)                                     # от двери Арденов к дороге южного моста
+fill(54, 52, 56, 53, D)
 
 # --- закрытые пути (уже есть в игре): северная тропа к мельнице, южный мост, восточная дорога
 ent('gate_mill', 'entity.route_gate_forest', 14.9, 20.4)
 ent('barrier_south_bridge', 'entity.route_barrier_road', 52.9, 53.6)
-ent('barrier_east', 'entity.route_barrier_road', 94.4, 36.0)
-ent('wayfinder', 'entity.town_wayfinder', 16.6, 37.2)        # указатель на развилке: город / мельница / ферма
+ent('route_east_sign', 'entity.route_sign_east', 93.0, 33.4)       # «ремонт дороги»: ID из everwood.json
+ent('route_east', 'entity.route_barrier_road', 94.4, 36.0)
+ent('route_south_sign', 'entity.route_sign_south', 54.6, 52.8)
+ent('wayfinder', 'entity.town_wayfinder', 13.0, 37.0)        # указатель на развилке: город / мельница / ферма
 ent('sign_farm', 'entity.signpost_farm', 2.4, 33.4)
 
 # --- набережная: скамейки над водой смотрят на реку, между ними аллея для тени
@@ -258,7 +291,7 @@ EXPANSION = [
     ('south_west', 'Лес за садом', (0, 61, 18, 71), 'тихий лес за общинным садом'),
 ]
 forest(0.6, 0.6, 72.5, 8.0, ['tree_oak', 'tree_oak_broad', 'tree_pine', 'tree_spruce'], 301, holes=((12.5, 0, 17, 9),))
-forest(0.6, 9.5, 11.5, 31.0, ['tree_oak', 'tree_pine', 'tree_oak_broad'], 302, holes=((12.5, 0, 17, 40),))
+forest(0.6, 9.5, 11.5, 31.0, ['tree_oak', 'tree_pine', 'tree_oak_broad'], 302, holes=((12.5, 0, 17, 40), (2.5, 22.0, 12.0, 34.0)))
 forest(16.5, 9.5, 19.0, 24.0, ['tree_pine', 'tree_spruce'], 303)
 forest(79.5, 0.6, 95.5, 19.5, ['tree_spruce', 'tree_pine'], 304)
 forest(24.5, 59.5, 95.5, 71.0, ['tree_oak', 'tree_oak_broad', 'tree_spruce', 'tree_pine'], 305, holes=((50, 58, 56, 64),))
@@ -296,11 +329,13 @@ for (x, y) in river:
         elif r < 0.22:
             deco[y][x] = FT['lily_pads']
 
+fz = lambda v: [{'name': 'facing', 'type': 'string', 'value': v}]
 zones += [
-    {'name': 'spawn.entry', 'type': 'spawn', 'x': 2 * TS, 'y': 34 * TS, 'width': 16, 'height': 16, 'properties': [{'name': 'facing', 'type': 'string', 'value': 'right'}]},
-    {'name': 'spawn.shop_door', 'type': 'spawn', 'x': 39 * TS + 3, 'y': 33 * TS, 'width': 16, 'height': 12, 'properties': [{'name': 'facing', 'type': 'string', 'value': 'down'}]},
-    {'name': 'exit.west', 'type': 'exit', 'x': 0, 'y': 32 * TS, 'width': 16, 'height': 5 * TS,
-     'properties': [{'name': 'target', 'type': 'string', 'value': 'map.settlement'}, {'name': 'spawn', 'type': 'string', 'value': 'spawn.from_farm'}]},
+    {'name': 'spawn.from_farm', 'type': 'spawn', 'x': 3 * TS, 'y': 34 * TS + 4, 'width': 16, 'height': 16, 'properties': fz('right')},
+    {'name': 'spawn.shop_door', 'type': 'spawn', 'x': round(38.5 * TS) + 3, 'y': round(32.6 * TS) + 6, 'width': 16, 'height': 12, 'properties': fz('down')},
+    {'name': 'spawn.arden_door', 'type': 'spawn', 'x': round(59.0 * TS) - 43, 'y': round(51.4 * TS) + 6, 'width': 16, 'height': 12, 'properties': fz('down')},
+    {'name': 'exit.farm', 'type': 'exit', 'x': 0, 'y': 32 * TS, 'width': 16, 'height': 5 * TS,
+     'properties': [{'name': 'target', 'type': 'string', 'value': 'map.farm'}, {'name': 'spawn', 'type': 'string', 'value': 'spawn.from_settlement'}, {'name': 'facing', 'type': 'string', 'value': 'left'}]},
 ]
 oid = 1
 for o in objects + zones:
@@ -317,10 +352,10 @@ for i, l in enumerate(layers):
     l['id'] = i + 1
 m = {'type': 'map', 'version': '1.10', 'tiledversion': '1.10.2', 'orientation': 'orthogonal', 'renderorder': 'right-down',
      'width': W, 'height': H, 'tilewidth': TS, 'tileheight': TS, 'infinite': False, 'nextlayerid': len(layers) + 1, 'nextobjectid': oid,
-     'properties': [{'name': 'id', 'type': 'string', 'value': 'map.town_plan'}, {'name': 'name', 'type': 'string', 'value': 'Эвервуд — генплан'},
+     'properties': [{'name': 'id', 'type': 'string', 'value': 'map.settlement'}, {'name': 'name', 'type': 'string', 'value': 'Эвервуд'},
                     {'name': 'generatedBy', 'type': 'string', 'value': 'tools/maps/build_town_plan.py'}],
      'tilesets': [{'firstgid': 1, 'source': '../tilesets/farm_tileset.tsj'}], 'layers': layers}
-json.dump(m, open(os.path.join(ROOT, 'public/data/maps/town_plan.tmj'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+json.dump(m, open(os.path.join(ROOT, 'public/data/maps/settlement.tmj'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'lots': LOTS, 'expansion': [{'id': e[0], 'title': e[1], 'rect': e[2], 'opens': e[3]} for e in EXPANSION]},
           open(os.path.join(ROOT, 'docs/maps/town_plan_lots.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('town_plan.tmj', W, 'x', H, 'объектов', len(objects), 'участков', len(LOTS))
+print('settlement.tmj', W, 'x', H, 'объектов', len(objects), 'участков', len(LOTS))

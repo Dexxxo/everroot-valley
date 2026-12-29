@@ -25,66 +25,66 @@
       "decorations": [
         {
           "entity": "entity.festival_banner",
-          "x": 372,
-          "y": 470,
-          "phase": "prep"
-        },
-        {
-          "entity": "entity.festival_banner",
-          "x": 372,
+          "x": 668,
           "y": 540,
           "phase": "prep"
         },
         {
+          "entity": "entity.festival_banner",
+          "x": 668,
+          "y": 610,
+          "phase": "prep"
+        },
+        {
           "entity": "entity.festival_flower_arch",
-          "x": 392,
-          "y": 412
+          "x": 688,
+          "y": 482
         },
         {
           "entity": "entity.festival_bunting",
-          "x": 468,
-          "y": 404,
+          "x": 764,
+          "y": 474,
           "phase": "prep"
         },
         {
           "entity": "entity.festival_registration",
-          "x": 600,
-          "y": 412
+          "x": 896,
+          "y": 482
         },
         {
           "entity": "entity.festival_prize_display",
-          "x": 648,
-          "y": 412
+          "x": 944,
+          "y": 482
         },
         {
           "entity": "entity.festival_contest_table",
-          "x": 504,
-          "y": 574
+          "x": 800,
+          "y": 644
         },
         {
           "entity": "entity.festival_stall_jewelry",
-          "x": 584,
-          "y": 574
+          "x": 880,
+          "y": 644
         },
         {
           "entity": "entity.festival_art_display",
-          "x": 652,
-          "y": 574
+          "x": 948,
+          "y": 644
         },
         {
           "entity": "entity.festival_art_easel",
-          "x": 670,
-          "y": 500
+          "x": 966,
+          "y": 570
         },
         {
           "entity": "entity.garden_flowerbed",
-          "x": 664,
-          "y": 456
+          "x": 960,
+          "y": 526
         },
         {
           "entity": "entity.festival_produce",
-          "x": 432,
-          "y": 574
+          "x": 728,
+          "y": 644
         },
         {
           "entity": "entity.festival_bunting",
@@ -101,14 +101,14 @@
           "nodes": {
             "fest_judge": {
               "map": "map.settlement",
-              "x": 536,
-              "y": 592,
+              "x": 832,
+              "y": 662,
               "facing": "left"
             },
             "fest_square": {
               "map": "map.settlement",
-              "x": 440,
-              "y": 500,
+              "x": 736,
+              "y": 570,
               "facing": "down"
             }
           },
@@ -166,8 +166,8 @@
           "nodes": {
             "fest_stall": {
               "map": "map.settlement",
-              "x": 612,
-              "y": 592,
+              "x": 908,
+              "y": 662,
               "facing": "left"
             }
           },
@@ -225,14 +225,14 @@
           "nodes": {
             "fest_art": {
               "map": "map.settlement",
-              "x": 684,
-              "y": 592,
+              "x": 980,
+              "y": 662,
               "facing": "left"
             },
             "fest_square": {
               "map": "map.settlement",
-              "x": 520,
-              "y": 430,
+              "x": 816,
+              "y": 500,
               "facing": "down"
             }
           },
@@ -306,14 +306,14 @@
           "nodes": {
             "fest_review": {
               "map": "map.settlement",
-              "x": 650,
-              "y": 604,
+              "x": 946,
+              "y": 674,
               "facing": "up"
             },
             "fest_rest": {
               "map": "map.settlement",
-              "x": 480,
-              "y": 430,
+              "x": 776,
+              "y": 500,
               "facing": "down"
             }
           },
@@ -364,8 +364,8 @@
           "nodes": {
             "fest_post": {
               "map": "map.settlement",
-              "x": 584,
-              "y": 430,
+              "x": 880,
+              "y": 500,
               "facing": "right"
             }
           },
@@ -766,23 +766,23 @@
       "decorations": [
         {
           "entity": "entity.festival_art_display",
-          "x": 652,
-          "y": 574
+          "x": 948,
+          "y": 644
         },
         {
           "entity": "entity.festival_art_easel",
-          "x": 670,
-          "y": 500
+          "x": 966,
+          "y": 570
         },
         {
           "entity": "entity.festival_bunting",
-          "x": 468,
-          "y": 404
+          "x": 764,
+          "y": 474
         },
         {
           "entity": "entity.festival_banner",
-          "x": 372,
-          "y": 470
+          "x": 668,
+          "y": 540
         }
       ],
       "npcs": {
@@ -790,8 +790,8 @@
           "nodes": {
             "fest_art": {
               "map": "map.settlement",
-              "x": 684,
-              "y": 592,
+              "x": 980,
+              "y": 662,
               "facing": "left"
             }
           },
@@ -829,14 +829,14 @@
           "nodes": {
             "fest_review": {
               "map": "map.settlement",
-              "x": 650,
-              "y": 604,
+              "x": 946,
+              "y": 674,
               "facing": "up"
             },
             "fest_rest": {
               "map": "map.settlement",
-              "x": 480,
-              "y": 430,
+              "x": 776,
+              "y": 500,
               "facing": "down"
             }
           },
@@ -907,37 +907,37 @@
       "decorations": [
         {
           "entity": "entity.festival_bunting",
-          "x": 468,
-          "y": 404,
+          "x": 764,
+          "y": 474,
           "phase": "prep"
         },
         {
           "entity": "entity.festival_lantern_stall",
-          "x": 584,
-          "y": 574
+          "x": 880,
+          "y": 644
         },
         {
           "entity": "entity.garden_lantern",
-          "x": 470,
-          "y": 596,
+          "x": 766,
+          "y": 666,
           "phase": "prep"
         },
         {
           "entity": "entity.garden_lantern",
-          "x": 648,
-          "y": 596,
+          "x": 944,
+          "y": 666,
           "phase": "prep"
         },
         {
           "entity": "entity.garden_lantern",
-          "x": 690,
-          "y": 456,
+          "x": 986,
+          "y": 526,
           "phase": "prep"
         },
         {
           "entity": "entity.festival_banner",
-          "x": 372,
-          "y": 470
+          "x": 668,
+          "y": 540
         },
         {
           "entity": "entity.festival_bunting",
@@ -954,8 +954,8 @@
           "nodes": {
             "fest_square": {
               "map": "map.settlement",
-              "x": 440,
-              "y": 500,
+              "x": 736,
+              "y": 570,
               "facing": "down"
             }
           },
@@ -993,8 +993,8 @@
           "nodes": {
             "fest_lantern": {
               "map": "map.settlement",
-              "x": 612,
-              "y": 592,
+              "x": 908,
+              "y": 662,
               "facing": "left"
             }
           },
@@ -1044,8 +1044,8 @@
           "nodes": {
             "fest_square": {
               "map": "map.settlement",
-              "x": 520,
-              "y": 430,
+              "x": 816,
+              "y": 500,
               "facing": "down"
             }
           },

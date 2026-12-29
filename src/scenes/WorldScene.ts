@@ -1044,11 +1044,12 @@ export class WorldScene implements Scene {
 
   private placePlayer(): void {
     const s = this.session;
-    // 07.0: город перестроен (64×44). Сохранение, сделанное в старом городе, один раз ставит
-    // героя у въезда с фермы, а не в случайной точке новой карты. Прогресс не трогаем.
-    if (this.map.id === 'map.settlement' && !s.world.getFlag('layout.settlement.v2')) {
+    // 07.0 и 0.7.11: город перестроен (сейчас генплан 96×72). Сохранение, сделанное в старом городе,
+    // один раз ставит героя у въезда с фермы, а не в случайной точке новой карты. Прогресс не трогаем.
+    if (this.map.id === 'map.settlement' && !s.world.getFlag('layout.settlement.v3')) {
       if (!s.pendingSpawn && s.world.getFlag('area.visited.map.settlement')) s.pendingSpawn = 'spawn.from_farm';
       s.world.setFlag('layout.settlement.v2', true);
+      s.world.setFlag('layout.settlement.v3', true);
     }
     if (s.pendingSpawn) {
       const special = s.pendingSpawn === 'bed' ? this.bedWakePoint() : null;
@@ -2294,7 +2295,6 @@ export class WorldScene implements Scene {
       { label: 'Перейти в дом', run: () => (setTimeout(() => void this.transition(HOME_MAP, 'spawn.entry'), 50), 'переход') },
       { label: 'Перейти на ферму', run: () => (setTimeout(() => void this.transition('map.farm', 'spawn.house_door'), 50), 'переход') },
       { label: 'Образец квартала (новая деревня)', run: () => (setTimeout(() => void this.transition('map.town_sample', 'spawn.entry'), 50), 'переход') },
-      { label: 'Генплан деревни 96×72', run: () => (setTimeout(() => void this.transition('map.town_plan', 'spawn.entry'), 50), 'переход') },
       { label: 'Пилот режиссуры: Сандра в кофейне', run: () => (setTimeout(() => void this.runDialogue('dialogue.pilot.sandra_cafe'), 50), 'сцена') },
       { label: 'Портреты: проверка Сандры (эмоции × позы)', run: () => (setTimeout(() => void this.runDialogue('dialogue.qa.portraits_sandra'), 50), 'сцена') },
       {

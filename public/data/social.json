@@ -3052,8 +3052,8 @@
       "channel": "meet",
       "meetAt": {
         "map": "map.settlement",
-        "x": 520,
-        "y": 470,
+        "x": 816,
+        "y": 560,
         "radius": 120
       },
       "chance": 0.4,

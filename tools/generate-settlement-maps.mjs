@@ -240,8 +240,9 @@ const group = (name, objects) => ({ name, type: 'objectgroup', draworder: 'topdo
   });
   map.nextobjectid = oid;
   placeUnderstory(map, PLANS['settlement.tmj']);
-  writeFileSync(resolve(root, 'public/data/maps/settlement.tmj'), JSON.stringify(map));
-  console.log(`settlement.tmj: ${W}×${H}, объектов ${objects.length}`);
+  // 0.7.11: город строит tools/maps/build_town_plan.py (генплан 96×72). Этот блок больше не пишет settlement.tmj.
+  void map;
+  console.log('settlement.tmj: пропущен — см. tools/maps/build_town_plan.py');
 }
 
 // ---------------- Семенная лавка ----------------
