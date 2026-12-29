@@ -1976,6 +1976,14 @@ body.touch .touch-controls {
   padding-top: 6px;
 }
 
+.summary { max-width: 520px; max-height: 86vh; overflow-y: auto; }
+.summary-section { margin: 0 0 12px; }
+.summary-section h3 { margin: 0 0 4px; font-size: 1.02rem; letter-spacing: 0.02em; opacity: 0.9; }
+.summary-section ul { margin: 0; padding-left: 1.1em; }
+.summary-section li { margin: 2px 0; line-height: 1.35; }
+.summary-wline { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+.summary-wicon { width: 24px; height: 24px; flex: none; image-rendering: pixelated; background-repeat: no-repeat; }
+
 .letter { max-width: 520px; }
 .letter-from { font-style: italic; opacity: 0.8; margin: -4px 0 8px; }
 .letter-body p { margin: 0 0 8px; line-height: 1.45; }

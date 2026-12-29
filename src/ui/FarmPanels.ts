@@ -249,6 +249,79 @@ export function showShippingReport(game: Game, record: ShippingRecord): Promise<
   });
 }
 
+/** 0.7.13: утренняя сводка — всё, что случилось за ночь и что ждёт сегодня, одним окном. */
+export interface MorningSummary {
+  title: string;
+  sales: ShippingRecord | null;
+  weather: { icon: number; text: string }[];
+  farm: string[];
+  village: string[];
+  todo: string[];
+}
+
+export function showMorningSummary(game: Game, m: MorningSummary): Promise<void> {
+  return new Promise((resolve) => {
+    openModal(
+      game,
+      (close) => {
+        const section = (title: string, lines: string[]) =>
+          lines.length ? h('div', { class: 'summary-section' }, h('h3', { text: title }), h('ul', {}, ...lines.map((l) => h('li', { text: l })))) : null;
+        const sales = m.sales && m.sales.total > 0
+          ? h(
+              'div',
+              { class: 'summary-section' },
+              h('h3', { text: 'Выручка' }),
+              h('p', { class: 'report-lead', text: 'Староста забрал ящик вечером и оставил записку с расчётом:' }),
+              h(
+                'div',
+                { class: 'report-list' },
+                ...m.sales.items.map((l) => {
+                  const item = game.content.item(l.itemId);
+                  return h(
+                    'div',
+                    { class: 'report-row' },
+                    item && game.assets.has(item.icon) ? h('img', { src: game.assets.url(item.icon), alt: '' }) : h('span'),
+                    h('span', { class: 'report-name', text: `${item?.name ?? l.itemId}${l.quality ? ` (${QUALITY[l.quality]})` : ''}` }),
+                    h('span', { class: 'report-qty', text: `${l.quantity} × ${l.unitPrice}` }),
+                    h('b', { class: 'report-sum', text: `${l.total}` }),
+                  );
+                }),
+              ),
+              h('div', { class: 'report-total' }, h('span', { text: 'Итого' }), h('b', { text: `${m.sales.total} мон.` })),
+            )
+          : null;
+        const icons = game.assets.has('ui.icon.weather') ? game.assets.entry('ui.icon.weather') : null;
+        const weather = h(
+          'div',
+          { class: 'summary-section summary-weather' },
+          h('h3', { text: 'Погода' }),
+          ...m.weather.map((w) => {
+            const icon = h('span', { class: 'summary-wicon' });
+            if (icons) {
+              icon.style.backgroundImage = `url(${game.assets.url('ui.icon.weather')})`;
+              icon.style.backgroundSize = `${icons.frames * 100}% 100%`;
+              icon.style.backgroundPosition = `${(w.icon / Math.max(1, icons.frames - 1)) * 100}% 0`;
+            }
+            return h('div', { class: 'summary-wline' }, icon, h('span', { text: w.text }));
+          }),
+        );
+        return h(
+          'div',
+          { class: 'panel ornate modal report summary', role: 'dialog', 'aria-label': m.title },
+          h('h2', { text: m.title }),
+          sales,
+          weather,
+          section('На ферме', m.farm),
+          section('В долине', m.village),
+          section('Сегодня можно', m.todo),
+          h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', text: 'За дело', onclick: close })),
+        );
+      },
+      resolve,
+    );
+  });
+}
+
 /** Письмо из почтового ящика. */
 export function openLetter(game: Game, letter: LetterDefinition, onClose: () => void): () => void {
   return openModal(

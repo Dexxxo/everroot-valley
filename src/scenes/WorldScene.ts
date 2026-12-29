@@ -18,7 +18,7 @@ import { Hud, type HudButton } from '../ui/Hud';
 import { TouchControls } from '../ui/TouchControls';
 import { VNPresenter } from '../ui/VNPresenter';
 import { openChest, openDebug, openInventory, openJournal, type DebugAction } from '../ui/WorldPanels';
-import { openLetter, openShipping, openShop, showShippingReport } from '../ui/FarmPanels';
+import { openLetter, openShipping, openShop, showMorningSummary } from '../ui/FarmPanels';
 import { FarmLayer } from '../world/FarmLayer';
 import { NpcController } from '../world/NpcController';
 import { FarmActionController } from '../world/FarmActions';
@@ -2135,20 +2135,50 @@ export class WorldScene implements Scene {
   /** Утро: отчёт о продажах, погода, письма — коротко и без лишних окон. */
   private async morningNotes(report: DayReport | null): Promise<void> {
     if (!report) return;
-    if (report.sales && report.sales.total > 0) {
-      void this.game.audio.playSfx('sfx.coins');
-      await showShippingReport(this.game, report.sales);
-      this.hud.updateStats();
+    const s = this.session;
+    const sys = this.sys;
+    const cal = s.calendar;
+    const W = (k: string) => sys.weather.definition(k as never);
+    const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    // Погода: сегодня, смена днём, прогноз на завтра (как ТВ в Stardew — только честный).
+    const SEASONS = ['spring', 'summer', 'autumn', 'winter'];
+    const day = sys.weather.day(cal.totalDays, cal.season);
+    const tomorrowSeason = cal.day >= 28 ? SEASONS[(SEASONS.indexOf(cal.season) + 1) % 4] : cal.season;
+    const tomorrow = sys.weather.forecast(cal.totalDays + 1, tomorrowSeason);
+    const weather = [{ icon: W(day.morning)?.icon ?? 0, text: `Сегодня: ${(W(day.morning)?.label ?? '').toLowerCase()}` }];
+    if (day.later && day.at !== undefined) weather.push({ icon: W(day.later)?.icon ?? 0, text: `Около ${hhmm(day.at)} — ${(W(day.later)?.label ?? '').toLowerCase()}${W(day.later)?.watersCrops ? ': грядки польёт' : ''}` });
+    weather.push({ icon: W(tomorrow)?.icon ?? 0, text: `Завтра: ${(W(tomorrow)?.label ?? '').toLowerCase()}` });
+    const farm: string[] = [];
+    if (report.rained > 0) farm.push(`${W(report.weather)?.label ?? 'Дождь'} полил грядки: ${report.rained}`);
+    if (report.growth.ripened > 0) farm.push(`Созрело: ${report.growth.ripened}. Пора собирать`);
+    const dry = sys.farming.cellsOn('map.farm').filter((c) => c.cell.crop && !c.cell.watered && !sys.farming.isRipe(c.cell.crop)).length;
+    if (dry > 0) farm.push(`Ждут полива: ${dry}`);
+    if (report.withered > 0) farm.push(`Новый сезон: увяло растений — ${report.withered}`);
+    if (report.seasonChanged) farm.push('Новый сезон: в лавке Томаса другие семена');
+    // Только то, что герой может знать: объявления и события города. Ночную жизнь жителей он узнаёт слухами (02_PACING.md §2).
+    const village = [...(report.events ?? [])].slice(0, 5);
+    const todo: string[] = [];
+    if (report.letters.length) todo.push(report.letters.length === 1 ? 'В почтовом ящике письмо' : `В почтовом ящике писем: ${report.letters.length}`);
+    const req = sys.requests;
+    const active = req?.active();
+    if (active) {
+      const left = req!.daysLeft();
+      todo.push(`Просьба «${active.title}»: ${left > 0 ? `осталось дней — ${left}` : 'сегодня последний день'}`);
+    } else {
+      const offer = req?.offerToday();
+      if (offer) todo.push(`На доске на площади новая просьба: ${sys.social.resident(offer.giver)?.name ?? ''}`);
     }
-    const w = this.sys.weather.definition(report.weather);
-    if (report.rained > 0) this.game.toast(`${w?.label ?? 'Дождь'}: грядки политы`);
-    else if (w && report.weather !== 'sunny') this.game.toast(w.label);
-    if (report.letters.length) {
-      this.game.toast('В почтовом ящике письмо');
-      void this.game.audio.playSfx('sfx.letter_new');
-    }
-    for (const n of report.events ?? []) this.game.toast(n);
-    if (report.withered > 0) this.game.toast('Новый сезон: часть растений увяла');
+    if (report.sales && report.sales.total > 0) void this.game.audio.playSfx('sfx.coins');
+    if (report.letters.length) void this.game.audio.playSfx('sfx.letter_new');
+    await showMorningSummary(this.game, {
+      title: `${t(`season.${cal.season}`)}, ${cal.day}`,
+      sales: report.sales,
+      weather,
+      farm,
+      village,
+      todo,
+    });
+    this.hud.updateStats();
   }
 
   // ---------- Погода ----------

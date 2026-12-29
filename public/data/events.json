@@ -1386,17 +1386,61 @@
       "availableWhen": {
         "all": [
           {
-            "var": "calendar.totalDays",
-            "gte": 2
-          },
-          {
-            "flag": "path.main",
-            "equals": "earth"
-          },
-          {
             "not": {
               "flag": "guest.thomas.came"
             }
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "calendar.totalDays",
+                    "gte": 2
+                  },
+                  {
+                    "flag": "path.main",
+                    "equals": "earth"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "flag": "path.main",
+                      "equals": "earth"
+                    }
+                  },
+                  {
+                    "flag": "guest.olden.came"
+                  },
+                  {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "daysSince": {
+                              "flag": "guest.olden.day",
+                              "gte": 7
+                            }
+                          },
+                          {
+                            "flag": "path.people.tier1"
+                          }
+                        ]
+                      },
+                      {
+                        "daysSince": {
+                          "flag": "guest.olden.day",
+                          "gte": 14
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1412,17 +1456,61 @@
       "availableWhen": {
         "all": [
           {
-            "var": "calendar.totalDays",
-            "gte": 2
-          },
-          {
-            "flag": "path.main",
-            "equals": "forest"
-          },
-          {
             "not": {
               "flag": "guest.selin.came"
             }
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "calendar.totalDays",
+                    "gte": 2
+                  },
+                  {
+                    "flag": "path.main",
+                    "equals": "forest"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "flag": "path.main",
+                      "equals": "forest"
+                    }
+                  },
+                  {
+                    "flag": "guest.thomas.came"
+                  },
+                  {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "daysSince": {
+                              "flag": "guest.thomas.day",
+                              "gte": 7
+                            }
+                          },
+                          {
+                            "flag": "path.earth.tier1"
+                          }
+                        ]
+                      },
+                      {
+                        "daysSince": {
+                          "flag": "guest.thomas.day",
+                          "gte": 14
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1443,17 +1531,61 @@
       "availableWhen": {
         "all": [
           {
-            "var": "calendar.totalDays",
-            "gte": 2
-          },
-          {
-            "flag": "path.main",
-            "equals": "craft"
-          },
-          {
             "not": {
               "flag": "guest.faris.came"
             }
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "calendar.totalDays",
+                    "gte": 2
+                  },
+                  {
+                    "flag": "path.main",
+                    "equals": "craft"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "flag": "path.main",
+                      "equals": "craft"
+                    }
+                  },
+                  {
+                    "flag": "guest.selin.came"
+                  },
+                  {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "daysSince": {
+                              "flag": "guest.selin.day",
+                              "gte": 7
+                            }
+                          },
+                          {
+                            "flag": "path.forest.tier1"
+                          }
+                        ]
+                      },
+                      {
+                        "daysSince": {
+                          "flag": "guest.selin.day",
+                          "gte": 14
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -1474,17 +1606,61 @@
       "availableWhen": {
         "all": [
           {
-            "var": "calendar.totalDays",
-            "gte": 2
-          },
-          {
-            "flag": "path.main",
-            "equals": "people"
-          },
-          {
             "not": {
               "flag": "guest.olden.came"
             }
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "var": "calendar.totalDays",
+                    "gte": 2
+                  },
+                  {
+                    "flag": "path.main",
+                    "equals": "people"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "flag": "path.main",
+                      "equals": "people"
+                    }
+                  },
+                  {
+                    "flag": "guest.faris.came"
+                  },
+                  {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "daysSince": {
+                              "flag": "guest.faris.day",
+                              "gte": 7
+                            }
+                          },
+                          {
+                            "flag": "path.craft.tier1"
+                          }
+                        ]
+                      },
+                      {
+                        "daysSince": {
+                          "flag": "guest.faris.day",
+                          "gte": 14
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
       },

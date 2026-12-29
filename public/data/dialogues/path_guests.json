@@ -322,6 +322,9 @@
        "value": true
       },
       {
+       "setDay": "guest.thomas.day"
+      },
+      {
        "set": "npc.thomas.met",
        "value": true
       },
@@ -629,6 +632,9 @@
       {
        "set": "guest.selin.came",
        "value": true
+      },
+      {
+       "setDay": "guest.selin.day"
       },
       {
        "set": "npc.selin.met",
@@ -1205,6 +1211,9 @@
        "value": true
       },
       {
+       "setDay": "guest.faris.day"
+      },
+      {
        "set": "npc.faris.met",
        "value": true
       },
@@ -1434,6 +1443,9 @@
       {
        "set": "guest.olden.came",
        "value": true
+      },
+      {
+       "setDay": "guest.olden.day"
       },
       {
        "memory": {

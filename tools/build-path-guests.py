@@ -64,7 +64,7 @@ scripts.append({"id":"dialogue.guest.thomas","mode":"dialogue","steps":[
  label("g2"), say(T,"Не сейчас, не сезон. И не тот. Того гороха больше нет, сорт ушёл. Вместе с хозяйкой."), goto("fin"),
  label("g3"), say(T,"Молчишь. Правильно. Земля любит, когда молчат."), goto("fin"),
  label("fin"),
- eff({"giveItem":{"item":"item.seeds_turnip","qty":5}},{"giveItem":{"item":"item.seeds_radish","qty":5}},{"giveItem":{"item":"item.parsnip_seeds","qty":5}},setf("guest.thomas.came"),setf("npc.thomas.met"),setf("story.topic.white_peas"),memory(T,"{player.name} принял{g:|а} ящик семян. Обещал{g:|а} принести первое, что вырастет.",["guest","path.earth"])),
+ eff({"giveItem":{"item":"item.seeds_turnip","qty":5}},{"giveItem":{"item":"item.seeds_radish","qty":5}},{"giveItem":{"item":"item.parsnip_seeds","qty":5}},setf("guest.thomas.came"),{"setDay":"guest.thomas.day"},setf("npc.thomas.met"),setf("story.topic.white_peas"),memory(T,"{player.name} принял{g:|а} ящик семян. Обещал{g:|а} принести первое, что вырастет.",["guest","path.earth"])),
  nar("В ящике три мешочка: репа, редис, пастернак. Новое задание — «Аванс Томаса»."),
 ]})
 scripts.append({"id":"dialogue.guest.thomas.done","mode":"dialogue","steps":[
@@ -109,7 +109,7 @@ scripts.append({"id":"dialogue.guest.selin","mode":"dialogue","steps":[
  say(S,"Это мой муж. Он не ревнует. Он просто всегда рядом. Это разное. Он так думает."),
  say(F,"Мы ещё познакомимся. Как следует, а не из-за куста."),
  {"op":"hide","character":F},
- eff(setf("guest.selin.came"),setf("npc.selin.met"),memory(S,"{player.name} обещал{g:|а} принести три вещи из леса и назвать их цвет.",["guest","path.forest"])),
+ eff(setf("guest.selin.came"),{"setDay":"guest.selin.day"},setf("npc.selin.met"),memory(S,"{player.name} обещал{g:|а} принести три вещи из леса и назвать их цвет.",["guest","path.forest"])),
  nar("Новое задание — «Цвета долины»: три разные находки леса для Селин."),
 ]})
 def colors(n, item, opts):
@@ -157,7 +157,7 @@ scripts.append({"id":"dialogue.guest.faris","mode":"dialogue","steps":[
  label("c3"), say(F,"Он не красивый, он обычный. Красивым его делаю я. Но спасибо."), goto("fin"),
  label("c4"), say(F,"Ха! Принеси. Если принесёшь — я обижусь и куплю.","happy"), goto("fin"),
  label("fin"),
- eff(setf("guest.faris.came"),setf("npc.faris.met"),memory(F,"{player.name} обещал{g:|а} разбить пять камней и принести необычный.",["guest","path.craft"])),
+ eff(setf("guest.faris.came"),{"setDay":"guest.faris.day"},setf("npc.faris.met"),memory(F,"{player.name} обещал{g:|а} разбить пять камней и принести необычный.",["guest","path.craft"])),
  nar("Новое задание — «Камень для Фариса»: разбить пять камней и найти кварц."),
 ]})
 scripts.append({"id":"dialogue.guest.faris.done","mode":"dialogue","steps":[
@@ -187,7 +187,7 @@ scripts.append({"id":"dialogue.guest.olden","mode":"dialogue","steps":[
  label("c4"), say(O,"Найдёте. За месяц. Со мной — за час."), goto("fin"),
  label("fin"),
  say(O,"Жду на площади, у фонтана. Не спешите, но и не задерживайтесь. Книга не любит, когда опаздывают."),
- eff(setf("guest.olden.came"),memory(O,"{player.name} согласил{g:ся|ась} на обход площади.",["guest","path.people"])),
+ eff(setf("guest.olden.came"),{"setDay":"guest.olden.day"},memory(O,"{player.name} согласил{g:ся|ась} на обход площади.",["guest","path.people"])),
  nar("Новое задание — «Обход со старостой»: пройти с Ольденом по площади и расписаться в книге."),
 ]})
 scripts.append({"id":"dialogue.guest.olden.done","mode":"dialogue","steps":[

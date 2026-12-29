@@ -63,6 +63,25 @@ describe('гость пути на второй день (0.7.12)', () => {
     });
   }
 
+  it('круг гостей: после Томаса (Земля) Селин не раньше чем через 7 дней и только после порога, или через 14 в любом случае', async () => {
+    const s = GameSession.newGame(content, profile);
+    s.world.setFlag('path.main', 'earth');
+    s.calendar.advanceDay();
+    const at = () => s.systems.events.pendingScene('map.farm', 9 * 60, () => false, 'sunny')?.id ?? '';
+    const scene = s.systems.events.pendingScene('map.farm', 9 * 60, () => false, 'sunny')!;
+    s.systems.events.markScene(scene.id);
+    await new ScriptRunner(content.scripts).run(scene.script, presenter(), s.scriptContext());
+    expect(s.world.getFlag('guest.thomas.day')).toBe(2);
+    for (let d = 0; d < 7; d++) s.calendar.advanceDay();
+    expect(at()).not.toContain('guest_selin');
+    s.world.setFlag('path.earth.tier1', true);
+    expect(at()).toContain('guest_selin');
+    s.world.setFlag('path.earth.tier1', false);
+    for (let d = 0; d < 7; d++) s.calendar.advanceDay();
+    expect(at()).toContain('guest_selin');
+    expect(at()).not.toContain('guest_faris');
+  });
+
   it('Томас оставляет ящик: три сорта семян в сумке', async () => {
     const s = GameSession.newGame(content, profile);
     s.world.setFlag('path.main', 'earth');
