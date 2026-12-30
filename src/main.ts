@@ -7,6 +7,7 @@ import '@fontsource/alegreya-sans/latin-700.css';
 import './ui/styles.css';
 import { Game } from './Game';
 import { MainMenuScene } from './scenes/MainMenuScene';
+import { ArenaScene } from './scenes/ArenaScene';
 import { applyUiArt } from './ui/uiArt';
 
 const mount = document.getElementById('app')!;
@@ -19,6 +20,8 @@ game
   .then(async () => {
     await applyUiArt(game.assets);
     document.getElementById('boot-loader')?.remove();
-    await game.setScene(new MainMenuScene(game), { fade: false });
+    // ?arena — тестовая комната боя для автора (не часть игры).
+    const arena = new URLSearchParams(location.search).has('arena');
+    await game.setScene(arena ? new ArenaScene(game) : new MainMenuScene(game), { fade: false });
   })
   .catch((err) => game.fatal(err));

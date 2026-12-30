@@ -2399,3 +2399,14 @@ body.gamepad [tabindex='0']:focus {
 .name-row { display: flex; gap: 6px; align-items: center; min-width: 0; }
 .name-row input { flex: 1 1 auto; min-width: 0; width: 100%; }
 .name-row .btn { flex: 0 0 auto; padding-inline: 10px; }
+
+/* 0.7.16: тестовая комната боя (?arena) */
+.arena-hud { position: absolute; left: 10px; top: 10px; max-width: min(440px, 92vw); padding: 10px 12px; border-radius: 10px;
+  background: rgba(42, 26, 16, 0.82); color: #fff6e1; font: 500 14px/1.35 'Alegreya Sans', sans-serif; pointer-events: none; }
+.arena-hud b { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: #f2c14e; }
+.arena-stats { margin: 6px 0; display: grid; gap: 2px; }
+.arena-stats small { opacity: 0.8; }
+.arena-help { font-size: 12px; opacity: 0.75; }
+body.touch .arena-hud { max-width: 260px; padding: 6px 8px; font-size: 12px; }
+body.touch .arena-hud b { font-size: 13px; }
+body.touch .arena-help, body.touch .arena-stats small { display: none; }
