@@ -44,6 +44,8 @@ describe('0.7.13: улучшения путей, ярус I', () => {
   it('«Глаз на семена» снижает цену семян у Томаса, но не саженцев', () => {
     const s = GameSession.newGame(content, profile);
     const sys = s.systems;
+    // Скидка дня (0.7.15) случайна по семени мира — здесь проверяем только улучшение.
+    sys.seedDeal = () => null;
     const all = () => sys.shops.stock('shop.seeds', () => true);
     const before = new Map(all().map((e) => [e.item, e.price]));
     s.world.setFlag('path.earth.perk1', 'seed_eye');
