@@ -9253,6 +9253,686 @@
       "purpose": "Сезонный тайлсет Эвервуда (winter): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет).",
       "priority": "P0",
       "stage": 19
+    },
+    {
+      "id": "ui.kit.bar_energy",
+      "category": "ui",
+      "path": "assets/ui/kit/bar_energy.png",
+      "width": 64,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 8,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): bar_energy. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.bar_health",
+      "category": "ui",
+      "path": "assets/ui/kit/bar_health.png",
+      "width": 64,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 8,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): bar_health. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.bar_mana",
+      "category": "ui",
+      "path": "assets/ui/kit/bar_mana.png",
+      "width": 64,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 8,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): bar_mana. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.bar_xp",
+      "category": "ui",
+      "path": "assets/ui/kit/bar_xp.png",
+      "width": 64,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 8,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): bar_xp. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.button_disabled",
+      "category": "ui",
+      "path": "assets/ui/kit/button_disabled.png",
+      "width": 96,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): button_disabled. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.button_hover",
+      "category": "ui",
+      "path": "assets/ui/kit/button_hover.png",
+      "width": 96,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): button_hover. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.button_normal",
+      "category": "ui",
+      "path": "assets/ui/kit/button_normal.png",
+      "width": 96,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): button_normal. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.button_pressed",
+      "category": "ui",
+      "path": "assets/ui/kit/button_pressed.png",
+      "width": 96,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): button_pressed. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.button_round_disabled",
+      "category": "ui",
+      "path": "assets/ui/kit/button_round_disabled.png",
+      "width": 24,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): button_round_disabled. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.button_round_hover",
+      "category": "ui",
+      "path": "assets/ui/kit/button_round_hover.png",
+      "width": 24,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): button_round_hover. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.button_round_normal",
+      "category": "ui",
+      "path": "assets/ui/kit/button_round_normal.png",
+      "width": 24,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): button_round_normal. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.button_round_pressed",
+      "category": "ui",
+      "path": "assets/ui/kit/button_round_pressed.png",
+      "width": 24,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): button_round_pressed. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.checkbox_checked",
+      "category": "ui",
+      "path": "assets/ui/kit/checkbox_checked.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): checkbox_checked. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.checkbox_disabled",
+      "category": "ui",
+      "path": "assets/ui/kit/checkbox_disabled.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): checkbox_disabled. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.checkbox_empty",
+      "category": "ui",
+      "path": "assets/ui/kit/checkbox_empty.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): checkbox_empty. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.checkbox_hover",
+      "category": "ui",
+      "path": "assets/ui/kit/checkbox_hover.png",
+      "width": 16,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): checkbox_hover. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.price_tag",
+      "category": "ui",
+      "path": "assets/ui/kit/price_tag.png",
+      "width": 32,
+      "height": 12,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 12,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): price_tag. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.scroll_thumb",
+      "category": "ui",
+      "path": "assets/ui/kit/scroll_thumb.png",
+      "width": 8,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 8,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): scroll_thumb. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.scroll_track",
+      "category": "ui",
+      "path": "assets/ui/kit/scroll_track.png",
+      "width": 8,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 8,
+      "frameHeight": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): scroll_track. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.slider_thumb",
+      "category": "ui",
+      "path": "assets/ui/kit/slider_thumb.png",
+      "width": 12,
+      "height": 12,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 12,
+      "frameHeight": 12,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): slider_thumb. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.slider_thumb_active",
+      "category": "ui",
+      "path": "assets/ui/kit/slider_thumb_active.png",
+      "width": 12,
+      "height": 12,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 12,
+      "frameHeight": 12,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): slider_thumb_active. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.slider_track",
+      "category": "ui",
+      "path": "assets/ui/kit/slider_track.png",
+      "width": 64,
+      "height": 8,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 8,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): slider_track. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.slot_empty",
+      "category": "ui",
+      "path": "assets/ui/kit/slot_empty.png",
+      "width": 24,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): slot_empty. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.slot_hover",
+      "category": "ui",
+      "path": "assets/ui/kit/slot_hover.png",
+      "width": 24,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): slot_hover. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.slot_locked",
+      "category": "ui",
+      "path": "assets/ui/kit/slot_locked.png",
+      "width": 24,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): slot_locked. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.slot_quest",
+      "category": "ui",
+      "path": "assets/ui/kit/slot_quest.png",
+      "width": 24,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): slot_quest. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.slot_selected",
+      "category": "ui",
+      "path": "assets/ui/kit/slot_selected.png",
+      "width": 24,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): slot_selected. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.tab_hover",
+      "category": "ui",
+      "path": "assets/ui/kit/tab_hover.png",
+      "width": 64,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): tab_hover. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.tab_normal",
+      "category": "ui",
+      "path": "assets/ui/kit/tab_normal.png",
+      "width": 64,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): tab_normal. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.tab_selected",
+      "category": "ui",
+      "path": "assets/ui/kit/tab_selected.png",
+      "width": 64,
+      "height": 24,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 24,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): tab_selected. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.thought",
+      "category": "ui",
+      "path": "assets/ui/kit/thought.png",
+      "width": 64,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 64,
+      "frameHeight": 48,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): thought. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.tooltip",
+      "category": "ui",
+      "path": "assets/ui/kit/tooltip.png",
+      "width": 48,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): tooltip. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.window",
+      "category": "ui",
+      "path": "assets/ui/kit/window.png",
+      "width": 96,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): window. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
+    },
+    {
+      "id": "ui.kit.window_header",
+      "category": "ui",
+      "path": "assets/ui/kit/window_header.png",
+      "width": 96,
+      "height": 40,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 40,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Интерфейсный набор ГПТ Q37 (r2): window_header. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
+      "priority": "P1",
+      "stage": 20
     }
   ]
 }

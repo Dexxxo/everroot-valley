@@ -220,12 +220,27 @@ DECO = {
     FT.get('tall_grass'): e1(1, 6),
 }
 # Старые кувшинки и камыш фермы нарисованы на непрозрачной воде прошлой палитры — меняем на декор Q6.
+# Декор воды — свой слой над водой и под героем (pass aboveRoom), иначе вода его закрывает.
 LILY, REEDS = FT.get('lily_pads'), FT.get('reeds')
+wdeco = [-1] * (W * H)
+WATER = {FT['water_deep'], FT['water_shallow']}
 for i, t in enumerate(deco):
     if t == LILY:
-        deco[i] = wd(0, 6)
+        wdeco[i] = wd(0, 6)
+        deco[i] = -1
     elif t == REEDS:
-        deco[i] = wd(0, 4 + int(hsh(i, 2, 8) * 2))
+        wdeco[i] = wd(0, 4 + int(hsh(i, 2, 8) * 2))
+        deco[i] = -1
+# Камни на песке у воды — редко, чтобы берег не стал цепочкой одинаковых валунов (README Q6).
+for y in range(H):
+    for x in range(W):
+        i = y * W + x
+        if ground[i] < e1(6, 0) or ground[i] > e1(6, 3) or wdeco[i] >= 0:
+            continue
+        near_water = any(0 <= x + dx < W and 0 <= y + dy < H and layers['Ground']['data'][(y + dy) * W + x + dx] - 1 in WATER for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)))
+        h = hsh(x, y, 21)
+        if near_water and h < 0.09:
+            wdeco[i] = wd(0, 0 if h < 0.02 else 1 if h < 0.05 else 2)
 for i, t in enumerate(deco):
     if t in DECO and kind[i] == 'grass':
         deco[i] = DECO[t] if t != FT.get('tall_grass') else e1(1, 6 + int(hsh(i, 1, 7) * 2))
@@ -235,6 +250,14 @@ for i, t in enumerate(deco):
 layers['Ground']['data'] = [t + 1 if t >= 0 else 0 for t in ground]
 layers['Paths']['data'] = [t + 1 if t >= 0 else 0 for t in paths]
 layers['Decorations']['data'] = [t + 1 if t >= 0 else 0 for t in deco]
+wl = {'name': 'WaterDecor', 'type': 'tilelayer', 'x': 0, 'y': 0, 'width': W, 'height': H, 'opacity': 1, 'visible': True,
+      'properties': [{'name': 'pass', 'type': 'string', 'value': 'aboveRoom'}], 'data': [t + 1 if t >= 0 else 0 for t in wdeco]}
+idx = next(n for n, l in enumerate(m['layers']) if l['name'] == 'Decorations')
+m['layers'] = [l for l in m['layers'] if l['name'] != 'WaterDecor']
+m['layers'].insert(idx + 1, wl)
+for n, l in enumerate(m['layers']):
+    l['id'] = n + 1
+m['nextlayerid'] = len(m['layers']) + 1
 m['tilesets'][0]['source'] = '../tilesets/town_tileset.tsj'
 m['properties'] = [p for p in m['properties'] if p['name'] != 'terrain'] + [{'name': 'terrain', 'type': 'string', 'value': 'e1 (tools/maps/apply_e1_terrain.py)'}]
 json.dump(m, open(MAP, 'w'), ensure_ascii=False)

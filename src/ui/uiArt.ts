@@ -31,4 +31,12 @@ export async function applyUiArt(assets: AssetManager): Promise<void> {
     root.style.setProperty(`${cssVar}-slice`, String(slice));
     root.classList.add(`has${cssVar}`);
   }
+  // 0.7.20: интерфейсный набор Q37 — кнопки, вкладки, флажки, ползунки, прокрутка, слоты, полоски.
+  // Каждое состояние — свой файл ui.kit.<имя>; CSS берёт его из --kit-<имя>. Набор включается целиком.
+  const kit = assets.idsWhere((e) => e.id.startsWith('ui.kit.'));
+  await assets.load(kit);
+  if (kit.length && kit.every((id) => assets.isFinal(id))) {
+    for (const id of kit) root.style.setProperty(`--kit-${id.slice(7)}`, `url("${assets.url(id)}")`);
+    root.classList.add('has-kit');
+  }
 }

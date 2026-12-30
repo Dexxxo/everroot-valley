@@ -2479,3 +2479,90 @@ body.touch .arena-help, body.touch .arena-stats small { display: none; }
 .has--art-compass-dial .hud-compass-face { background: var(--art-compass-dial) center / contain no-repeat; }
 .has--art-compass-dial .hud-compass-face::after { display: none; }
 .has--art-compass-needle .hud-compass-needle { width: 100%; height: 100%; margin: -50% 0 0 -50%; clip-path: none; filter: none; background: var(--art-compass-needle) center / contain no-repeat; }
+
+/* ---------- 0.7.20: интерфейсный набор ГПТ Q37 (r2). Включается классом has-kit (uiArt.ts). ---------- */
+/* Кнопки: деревянная лента с торцами, 9-slice поля 12, на экране ×2 (×1.5 у малых). */
+.has-kit .btn:not(.light) {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  border: 0 solid transparent;
+  border-image: var(--kit-button_normal) 12 fill / 24px / 0 round stretch;
+  image-rendering: pixelated;
+  min-height: 48px;
+  padding: 10px 30px 12px;
+  filter: none;
+}
+.has-kit .btn:not(.light):hover:not(:disabled),
+.has-kit .btn:not(.light):focus-visible { border-image-source: var(--kit-button_hover); box-shadow: none; filter: none; }
+.has-kit .btn:not(.light):active:not(:disabled) { border-image-source: var(--kit-button_pressed); transform: translateY(1px); }
+.has-kit .btn:not(.light):disabled { border-image-source: var(--kit-button_disabled); filter: none; color: #d9c9b0; }
+.has-kit .btn.small:not(.light) { border-image-width: 18px; min-height: 36px; padding: 6px 20px 8px; }
+.has-kit .btn.tiny:not(.light) { border-image-width: 12px; min-height: 26px; padding: 2px 10px 4px; }
+
+/* Вкладки дневника и другие переключатели: деревянная вкладка, выбранная — пергамент. */
+.has-kit .segmented button {
+  clip-path: none;
+  border-radius: 0;
+  background: none;
+  border: 0 solid transparent;
+  border-image: var(--kit-tab_normal) 10 fill / 15px / 0 round stretch;
+  image-rendering: pixelated;
+  color: var(--cream);
+  text-shadow: 0 1px 0 var(--wood-deep);
+  padding: 7px 14px 8px;
+  min-height: 36px;
+  box-shadow: none;
+}
+.has-kit .segmented button:hover { border-image-source: var(--kit-tab_hover); }
+.has-kit .segmented button[aria-pressed='true'] { border-image-source: var(--kit-tab_selected); color: var(--ink); text-shadow: none; }
+
+/* Флажки и ползунки настроек. */
+.has-kit input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  flex: 0 0 auto;
+  cursor: pointer;
+  background: var(--kit-checkbox_empty) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+.has-kit input[type='checkbox']:hover { background-image: var(--kit-checkbox_hover); }
+.has-kit input[type='checkbox']:checked { background-image: var(--kit-checkbox_checked); }
+.has-kit input[type='checkbox']:disabled { background-image: var(--kit-checkbox_disabled); cursor: default; }
+.has-kit input[type='range'] { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; accent-color: unset; }
+.has-kit input[type='range']::-webkit-slider-runnable-track { height: 16px; border: 0 solid transparent; border-image: var(--kit-slider_track) 4 fill / 8px / 0 stretch; image-rendering: pixelated; }
+.has-kit input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -4px; border: 0; background: var(--kit-slider_thumb) center / 100% 100% no-repeat; image-rendering: pixelated; cursor: grab; }
+.has-kit input[type='range']:active::-webkit-slider-thumb { background-image: var(--kit-slider_thumb_active); }
+.has-kit input[type='range']::-moz-range-track { height: 16px; border: 0 solid transparent; border-image: var(--kit-slider_track) 4 fill / 8px / 0 stretch; }
+.has-kit input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 0; background: var(--kit-slider_thumb) center / 100% 100% no-repeat; image-rendering: pixelated; }
+
+/* Прокрутка в окнах. */
+.has-kit .modal ::-webkit-scrollbar, .has-kit .modal::-webkit-scrollbar { width: 16px; height: 16px; }
+.has-kit .modal ::-webkit-scrollbar-track, .has-kit .modal::-webkit-scrollbar-track { background: var(--kit-scroll_track) center / 100% 100% no-repeat; image-rendering: pixelated; }
+.has-kit .modal ::-webkit-scrollbar-thumb, .has-kit .modal::-webkit-scrollbar-thumb { background: var(--kit-scroll_thumb) center / 100% 100% no-repeat; image-rendering: pixelated; min-height: 32px; }
+
+/* Ячейки панели быстрого доступа и сумки: рамка 24×24 на весь размер ячейки. */
+.has-kit .hud-slot {
+  background: var(--kit-slot_empty) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  box-shadow: none;
+  border-radius: 0;
+}
+.has-kit .hud-slot img { image-rendering: pixelated; }
+.has-kit .hud-slot:hover { background-image: var(--kit-slot_hover); }
+.has-kit .hud-slot[aria-pressed='true'] { background-image: var(--kit-slot_selected); box-shadow: 0 0 10px 2px rgba(255, 170, 60, 0.55); }
+.has-kit .inv-grid .hud-slot.marked { background-image: var(--kit-slot_quest); }
+.has-kit .hud-slot:disabled { background-image: var(--kit-slot_locked); }
+.has-kit .inv-grid .hud-slot.hotbar { box-shadow: none; }
+
+/* Полоски здоровья, сил и магии: ложе из дорожки ползунка, заливка — свои цвета набора. */
+.has-kit .hud-bar .track { background: none; box-shadow: none; border-radius: 0; border: 0 solid transparent; border-image: var(--kit-slider_track) 4 fill / 10px / 0 stretch; image-rendering: pixelated; }
+.has-kit .hud-bar .fill { border-radius: 0; background: none; inset: 2px auto 2px 2px; border: 0 solid transparent; border-image: var(--kit-bar_health) 4 fill / 8px / 0 stretch; image-rendering: pixelated; }
+.has-kit .hud-bar-energy .fill { border-image-source: var(--kit-bar_energy); }
+.has-kit .hud-bar-mana .fill { border-image-source: var(--kit-bar_mana); }
+.has-kit .skill-bar { height: 16px; border-radius: 0; background: none; box-shadow: none; border: 0 solid transparent; border-image: var(--kit-slider_track) 4 fill / 8px / 0 stretch; image-rendering: pixelated; }
+.has-kit .skill-bar i { margin: 2px; height: 12px; background: none; border: 0 solid transparent; border-image: var(--kit-bar_xp) 4 fill / 6px / 0 stretch; image-rendering: pixelated; }
