@@ -14,6 +14,10 @@ const UI_ART: Record<string, { cssVar: string; slice: number }> = {
   // 0.7.13: ChatGPT Q37a.
   'ui.toast': { cssVar: '--art-toast', slice: 12 },
   'ui.letter': { cssVar: '--art-letter', slice: 32 },
+  // 0.7.17: компас Дамиана (ГПТ Q49): кольцо, стрелка, метка над целью.
+  'ui.compass.dial': { cssVar: '--art-compass-dial', slice: 0 },
+  'ui.compass.needle': { cssVar: '--art-compass-needle', slice: 0 },
+  'ui.compass.pin': { cssVar: '--art-compass-pin', slice: 0 },
 };
 
 export async function applyUiArt(assets: AssetManager): Promise<void> {

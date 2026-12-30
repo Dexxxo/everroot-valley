@@ -2410,3 +2410,72 @@ body.gamepad [tabindex='0']:focus {
 body.touch .arena-hud { max-width: 260px; padding: 6px 8px; font-size: 12px; }
 body.touch .arena-hud b { font-size: 13px; }
 body.touch .arena-help, body.touch .arena-stats small { display: none; }
+
+/* 0.7.17: компас задания (подарок Дамиана). CSS-приближение до файлов ГПТ (Q49). */
+.compass-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.compass-arrow, .compass-pin { position: absolute; left: 0; top: 0; will-change: transform; }
+.compass-ring {
+  position: absolute; left: -21px; top: -21px; width: 42px; height: 42px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--wood-mid), var(--wood));
+  box-shadow: 0 0 0 3px var(--bronze), 0 0 0 5px var(--wood-deep), 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.compass-needle {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -15px 0 0 -7px;
+  border-left: 7px solid transparent; border-right: 7px solid transparent;
+  border-bottom: 26px solid #3b2a26; transform-origin: 7px 15px;
+  filter: drop-shadow(0 0 2px rgba(242, 171, 90, 0.7));
+}
+.compass-needle::after {
+  content: ''; position: absolute; left: -4px; top: 2px; border-left: 4px solid transparent; border-right: 4px solid transparent;
+  border-bottom: 9px solid var(--gold);
+}
+.compass-label {
+  position: absolute; white-space: nowrap; padding: 2px 8px; border-radius: 8px; font: 700 13px/1.2 'Alegreya Sans', sans-serif;
+  color: var(--cream); background: rgba(58, 34, 26, 0.82); box-shadow: 0 0 0 1.5px var(--bronze);
+}
+.compass-arrow .compass-label { top: 26px; left: 0; transform: translateX(-50%); }
+.compass-arrow[data-side='bottom'] .compass-label { top: auto; bottom: 26px; }
+.compass-arrow[data-side='left'] .compass-label { top: -10px; left: 28px; transform: none; }
+.compass-arrow[data-side='right'] .compass-label { top: -10px; left: auto; right: 28px; transform: none; }
+.compass-pin i {
+  position: absolute; left: -9px; top: -52px; width: 18px; height: 18px; transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--gold), var(--bronze)); box-shadow: 0 0 0 2px var(--wood-deep), 0 0 10px rgba(242, 171, 90, 0.8);
+  animation: compass-bob 1.4s ease-in-out infinite;
+}
+.compass-pin .compass-label { top: -84px; left: 0; transform: translateX(-50%); font-size: 12px; }
+@keyframes compass-bob { 0%, 100% { margin-top: 0; } 50% { margin-top: -6px; } }
+.has--art-compass-dial .compass-ring { background: var(--art-compass-dial) center / contain no-repeat; }
+.has--art-compass-needle .compass-needle { border: 0; width: 42px; height: 42px; margin: -21px 0 0 -21px; transform-origin: 21px 21px; background: var(--art-compass-needle) center / contain no-repeat; filter: none; }
+.has--art-compass-needle .compass-needle::after { display: none; }
+.has--art-compass-pin .compass-pin i { transform: none; background: var(--art-compass-pin) center / contain no-repeat; box-shadow: none; width: 24px; height: 32px; left: -12px; top: -58px; }
+.hud-goal-note {
+  display: block; width: fit-content; max-width: min(360px, 70vw); margin: -2px 0 6px 6px; padding: 3px 10px 4px; border-radius: 6px;
+  font: 500 13px/1.3 'Alegreya Sans', sans-serif; color: var(--cream); background: rgba(58, 34, 26, 0.86); box-shadow: 0 0 0 1.5px var(--bronze);
+}
+.hud-goal-note::before { content: '➤ '; color: var(--gold); }
+.compass-track { margin-left: auto; }
+.quest-track-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(74, 42, 32, 0.15); }
+.quest-track-row > span { grid-column: 1; font-size: 14px; color: var(--ink-soft); }
+.quest-track-row > button { grid-column: 2; grid-row: 1 / 3; }
+.quest-track-row.on strong::before { content: '➤ '; color: var(--bronze); }
+
+/* 0.7.17: компас Дамиана в HUD — на месте бывшей аватарки (просьба автора). CSS до файлов ГПТ Q49. */
+.hud-compass { position: relative; padding: 0; border: 0; cursor: pointer; pointer-events: auto; }
+.hud-compass-face {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    repeating-conic-gradient(from -3deg, rgba(74, 42, 32, 0.55) 0 6deg, transparent 6deg 60deg),
+    radial-gradient(circle, #f6e2bb 0 52%, #e9c98f 53% 64%, #c79a5e 65% 100%);
+}
+.hud-compass-face::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--bronze); box-shadow: 0 0 0 2px var(--wood-deep); z-index: 2; }
+.hud-compass-needle {
+  position: absolute; left: 50%; top: 50%; width: 12%; height: 76%; margin: -38% 0 0 -6%; transform-origin: 50% 50%;
+  background: linear-gradient(180deg, #ff9a4a 0 14%, #3b2a26 15% 50%, #8a6a52 51% 100%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  filter: drop-shadow(0 0 3px rgba(242, 171, 90, 0.55));
+}
+.hud-compass.idle .hud-compass-needle { opacity: 0.8; }
+.hud-compass:hover { filter: brightness(1.08); }
+.has--art-compass-dial .hud-compass-face { background: var(--art-compass-dial) center / contain no-repeat; }
+.has--art-compass-dial .hud-compass-face::after { display: none; }
+.has--art-compass-needle .hud-compass-needle { width: 100%; height: 100%; margin: -50% 0 0 -50%; clip-path: none; filter: none; background: var(--art-compass-needle) center / contain no-repeat; }

@@ -51,6 +51,8 @@ export interface QuestObjectiveData {
   progress?: { flag: string; target: number };
   /** Любое условие языка открытий (предмет в сумке, навык, день…). */
   check?: unknown;
+  /** 0.7.17: где выполнить цель — для компаса (src/systems/QuestCompass.ts). */
+  where?: import('./QuestCompass').GoalWhere;
 }
 
 export interface QuestDataDefinition {

@@ -6,6 +6,8 @@
  * и сон; дальше — уход за посевами, урожай, продажа, знакомство с городом, дела жителей.
  */
 
+import type { GoalWhere } from './QuestCompass';
+
 export const GOAL_ORDER = [
   'quest.first_field',
   'quest.first_harvest',
@@ -25,7 +27,9 @@ export interface GoalWorld<Q extends QuestLike = QuestLike> {
   /** Активные задания в любом порядке. */
   active: Q[];
   /** Первая невыполненная цель задания (текст и счётчик). */
-  openObjective(q: Q): { text: string; count?: [number, number] } | undefined;
+  openObjective(q: Q): { id?: string; text: string; count?: [number, number] } | undefined;
+  /** 0.7.17: где выполнить цель задания (для компаса). */
+  whereOf?(q: Q, objectiveId: string): GoalWhere | null;
   /** Первый игровой день новой игры. */
   firstDay: boolean;
   minute: number;
@@ -38,27 +42,40 @@ export interface GoalWorld<Q extends QuestLike = QuestLike> {
 }
 
 export function currentGoal<Q extends QuestLike>(w: GoalWorld<Q>): string | null {
+  return currentGoalInfo(w)?.text ?? null;
+}
+
+/** 0.7.17: цель и куда идти (компас). */
+export interface GoalInfo {
+  text: string;
+  where?: GoalWhere | null;
+}
+
+export function currentGoalInfo<Q extends QuestLike>(w: GoalWorld<Q>): GoalInfo | null {
+  const at = (text: string, where?: GoalWhere | null): GoalInfo => ({ text, where });
+  const fromQuest = (q: Q, o: { id?: string }, text: string): GoalInfo => at(text, o.id && w.whereOf ? w.whereOf(q, o.id) : null);
+  const HOUSE: GoalWhere = { entity: 'entity.house_old', map: 'map.farm', label: 'дом' };
   // 0.7.7: первый вечер после пролога.
   if (w.flag('prologue.eve')) {
-    if (!w.flag('prologue.key_found')) return 'найди ключ под серым камнем у крыльца';
-    if (!w.flag('prologue.eve.house_seen')) return 'открой дом';
-    if (w.flag('sandra.basket_arrived') && !w.flag('sandra.basket_given')) return 'на крыльце корзина — забери её';
-    return 'осмотрись в доме и ложись спать';
+    if (!w.flag('prologue.key_found')) return at('найди ключ под серым камнем у крыльца', { zone: 'inspect.eve_key', map: 'map.farm', label: 'серый камень' });
+    if (!w.flag('prologue.eve.house_seen')) return at('открой дом', HOUSE);
+    if (w.flag('sandra.basket_arrived') && !w.flag('sandra.basket_given')) return at('на крыльце корзина — забери её', { zone: 'inspect.eve_basket', map: 'map.farm', label: 'корзина' });
+    return at('осмотрись в доме и ложись спать', HOUSE);
   }
-  if (w.flag('sandra.basket_arrived') && !w.flag('sandra.basket_given')) return 'на крыльце корзина Сандры — забери её';
-  if (w.flag('supply.crate.pending')) return 'открой ящик с припасами у двери дома';
-  if (!w.flag('house.entered')) return 'загляни в свой дом';
+  if (w.flag('sandra.basket_arrived') && !w.flag('sandra.basket_given')) return at('на крыльце корзина Сандры — забери её', { zone: 'inspect.eve_basket', map: 'map.farm', label: 'корзина' });
+  if (w.flag('supply.crate.pending')) return at('открой ящик с припасами у двери дома', HOUSE);
+  if (!w.flag('house.entered')) return at('загляни в свой дом', HOUSE);
   const byId = new Map(w.active.map((q) => [q.id, q]));
   const field = byId.get('quest.first_field');
   if (field) {
     const o = w.openObjective(field);
-    if (o) return fmt(o);
+    if (o) return fromQuest(field, o, fmt(o));
   }
   // Первые посевы есть, до урожая — уход и отдых, без «пустой» цели.
   if (byId.has('quest.first_harvest') && !w.flag('farm.harvested_any')) {
-    if (w.ripeCrops > 0) return 'урожай созрел — собери его';
-    if (w.unwateredCrops > 0) return `полей посевы (${w.unwateredCrops} без воды)`;
-    if (w.firstDay) return w.minute >= 17 * 60 ? 'день прожит — ляг спать, за ночь посевы подрастут' : 'посевы политы — свободное время до вечера, потом спать';
+    if (w.ripeCrops > 0) return at('урожай созрел — собери его', { farm: 'harvest' });
+    if (w.unwateredCrops > 0) return at(`полей посевы (${w.unwateredCrops} без воды)`, { farm: 'water' });
+    if (w.firstDay) return at(w.minute >= 17 * 60 ? 'день прожит — ляг спать, за ночь посевы подрастут' : 'посевы политы — свободное время до вечера, потом спать', w.minute >= 17 * 60 ? HOUSE : null);
   }
   const sorted = [...w.active].sort((a, b) => rank(a.id) - rank(b.id));
   for (const q of sorted) {
@@ -66,13 +83,13 @@ export function currentGoal<Q extends QuestLike>(w: GoalWorld<Q>): string | null
     // Урожай уже в ящике продажи — не просить «продать» ещё раз, выручка придёт утром.
     if (q.id === 'quest.first_sale' && (w.shippingPending ?? 0) > 0) continue;
     // 0.7.15: мебель сначала нужно разобрать из кучи у стены, потом расставлять.
-    if (q.id === 'quest.settle_in' && w.flag('house.pile.pending') && !w.flag('house.pile.taken')) return 'по желанию: разбери мебель у стены в доме';
+    if (q.id === 'quest.settle_in' && w.flag('house.pile.pending') && !w.flag('house.pile.taken')) return at('по желанию: разбери мебель у стены в доме', { zone: 'inspect.eve_pile', map: 'map.farmhouse', label: 'мебель у стены' });
     const o = w.openObjective(q);
     // Обустройство дома — не срочное дело: подсказка мягкая.
-    if (o) return q.id === 'quest.settle_in' ? `по желанию: ${fmt(o).toLowerCase()}` : fmt(o);
+    if (o) return fromQuest(q, o, q.id === 'quest.settle_in' ? `по желанию: ${fmt(o).toLowerCase()}` : fmt(o));
   }
-  if (byId.has('quest.first_harvest') && !w.flag('farm.harvested_any')) return 'посевы политы — загляни в Эвервуд или займись фермой';
-  return sorted[0] ? sorted[0].title : 'свободный день: ферма, лес или город — как захочется';
+  if (byId.has('quest.first_harvest') && !w.flag('farm.harvested_any')) return at('посевы политы — загляни в Эвервуд или займись фермой');
+  return sorted[0] ? at(sorted[0].title) : at('свободный день: ферма, лес или город — как захочется');
 }
 
 const rank = (id: string) => {

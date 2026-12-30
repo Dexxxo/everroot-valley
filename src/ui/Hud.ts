@@ -4,7 +4,8 @@ import { t } from '../core/i18n';
 import type { LightingPhase } from '../data/types';
 import type { StatId } from '../systems/CharacterStats';
 import { evaluateQuest } from '../systems/QuestSystem';
-import { GOAL_ORDER, currentGoal } from '../systems/CurrentGoal';
+import { GOAL_ORDER, currentGoalInfo } from '../systems/CurrentGoal';
+import { objectiveWhere, type GoalWhere } from '../systems/QuestCompass';
 import { itemIcon } from './ItemGrid';
 import { h } from './dom';
 
@@ -61,9 +62,18 @@ export class Hud {
     this.effectsEl = h('div', { class: 'hud-effects' });
 
     // 0.7.14 (автор): аватарка героя в HUD не нужна — место отдаём игре, остаются полоски.
+    // 0.7.17 (автор): на месте аватарки — компас Дамиана. Стрелка всегда к цели, нажатие — выбор задания.
+    this.dialNeedle = h('i', { class: 'hud-compass-needle' });
+    this.dial = h(
+      'button',
+      { class: 'hud-portrait hud-compass', type: 'button', hidden: true, title: 'Компас: выбрать задание', 'aria-label': 'Компас: выбрать задание', onclick: () => this.onButton('journal') },
+      h('b', { class: 'hud-compass-face' }),
+      this.dialNeedle,
+    );
     const statsBlock = h(
       'div',
-      { class: 'hud-stats no-portrait' },
+      { class: 'hud-stats' },
+      this.dial,
       h('div', { class: 'hud-bars' }, ...(['health', 'energy', 'mana'] as StatId[]).map((id) => this.bar(id)), this.effectsEl),
     );
 
@@ -205,6 +215,7 @@ export class Hud {
     const world = this.game.session!.world;
     const quests = this.game.content.quests.filter((q) => sys.activeQuests.includes(q.id));
     if (!quests.length) {
+      this.goalWhere = null;
       this.questEl.hidden = true;
       return;
     }
@@ -214,8 +225,8 @@ export class Hud {
     const session = this.game.session!;
     const cells = sys.farming.cellsOn('map.farm').filter((c) => c.cell.crop);
     const evalQ = (q: (typeof quests)[number]) => evaluateQuest(q, (k) => world.getFlag(k), sys.check).objectives.find((x) => !x.done);
-    const firstOpen =
-      currentGoal({
+    const info = currentGoalInfo({
+        whereOf: (q, oid) => objectiveWhere(q, oid),
         flag: (k) => world.getFlag(k),
         active: quests,
         openObjective: (q) => evalQ(q),
@@ -224,7 +235,15 @@ export class Hud {
         unwateredCrops: cells.filter((c) => !c.cell.watered && !sys.farming.isRipe(c.cell.crop!)).length,
         ripeCrops: cells.filter((c) => sys.farming.isRipe(c.cell.crop!)).length,
         shippingPending: sys.shipping.lines().length,
-      }) ?? quests[0].title;
+      });
+    // 0.7.17: задание, выбранное для компаса в дневнике, важнее автоматической цели.
+    const trackedId = String(world.getFlag('compass.track') ?? '');
+    const tracked = quests.find((q) => q.id === trackedId);
+    const tOpen = tracked ? evalQ(tracked) : undefined;
+    const goal = tracked && tOpen ? { text: tOpen.count ? `${tOpen.text} (${tOpen.count[0]}/${tOpen.count[1]})` : tOpen.text, where: objectiveWhere(tracked, tOpen.id) } : info;
+    const firstOpen = goal?.text ?? quests[0].title;
+    // Компас берёт «где» отсюда — одна цель на строку и стрелку.
+    this.goalWhere = goal?.where ?? null;
     const rank = (id: string) => (GOAL_ORDER.includes(id) ? GOAL_ORDER.indexOf(id) : 99);
     quests.sort((a, b) => rank(a.id) - rank(b.id));
     const toggle = h('button', {
@@ -272,7 +291,36 @@ export class Hud {
           );
         });
     if (!this.questCollapsed && quests.length > MAX) items.push(h('div', { class: 'hud-quest-more', text: `Ещё ${quests.length - MAX} — в дневнике (J)` }));
-    this.questEl.replaceChildren(toggle, ...items);
+    const note = this.goalNote ? h('div', { class: 'hud-goal-note', text: this.goalNote }) : null;
+    this.questEl.replaceChildren(toggle, ...(note ? [note] : []), ...items);
+  }
+
+  private dial!: HTMLElement;
+  private dialNeedle!: HTMLElement;
+  private dialAngle = 0;
+  /** Компас в HUD: угол стрелки на экране (рад, 0 — вверх) или null — цели нет, стрелка «ищет». */
+  setCompass(owned: boolean, angle: number | null, dt: number): void {
+    this.dial.hidden = !owned;
+    if (!owned) return;
+    const target = angle ?? this.dialAngle + Math.sin(performance.now() / 700) * 0.6 * dt;
+    // Плавный поворот по кратчайшей дуге, как у настоящей стрелки.
+    let d = target - this.dialAngle;
+    d = Math.atan2(Math.sin(d), Math.cos(d));
+    this.dialAngle += d * Math.min(1, dt * 8);
+    this.dialNeedle.style.transform = `rotate(${this.dialAngle}rad)`;
+    this.dial.classList.toggle('idle', angle === null);
+  }
+
+  /** 0.7.17: куда идти по текущей цели (читает компас в WorldScene). */
+  goalWhere: GoalWhere | null = null;
+  private goalNote = '';
+  /** Пояснение под строкой цели: где житель, чем добыть ресурс. */
+  setGoalNote(text: string): void {
+    if (text === this.goalNote) return;
+    this.goalNote = text;
+    const el = this.questEl.querySelector('.hud-goal-note');
+    if (el && text) el.textContent = text;
+    else this.refreshQuests();
   }
 
   renderToolbar(): void {

@@ -1,3 +1,4 @@
+import { evaluateQuest } from '../systems/QuestSystem';
 import type { Game } from '../Game';
 import { qualityOf, type InventorySlot } from '../systems/InventorySystem';
 import { ItemTransfer, itemIcon } from './ItemGrid';
@@ -79,6 +80,40 @@ export function openChest(
 }
 
 /** Дневник: задания, навыки, временные эффекты, магия. */
+/** 0.7.17: задания и выбор, куда вести компас (подарок Дамиана). */
+function questsTab(game: Game, close: () => void): HTMLElement[] {
+  const s = game.session!;
+  const sys = s.systems;
+  const world = s.world;
+  const quests = game.content.quests.filter((q) => sys.activeQuests.includes(q.id));
+  if (!quests.length) return [h('p', { class: 'hint', text: 'Сейчас заданий нет. Загляни к жителям: у кого-нибудь обязательно найдётся дело.' })];
+  const owned = !!world.getFlag('compass.owned');
+  const tracked = String(world.getFlag('compass.track') ?? '');
+  const set = (id: string) => {
+    world.setFlag('compass.track', id);
+    game.toast(id ? 'Стрелка компаса повернулась к новому делу' : 'Компас снова сам выбирает, что важнее');
+    close();
+  };
+  const head = owned
+    ? h('div', { class: 'quest-track-row' + (tracked ? '' : ' on') }, h('strong', { text: 'Само подскажет' }), h('span', { class: 'hint', text: 'компас ведёт к тому, что сейчас важнее' }), tracked ? h('button', { class: 'btn small compass-track', type: 'button', text: 'Выбрать', onclick: () => set('') }) : null)
+    : h('p', { class: 'hint', text: 'Компаса пока нет. Загляни в почтовый ящик у дома.' });
+  return [
+    head,
+    ...quests.map((q) => {
+      const v = evaluateQuest(q, (k) => world.getFlag(k), sys.check);
+      const open = v.objectives.filter((o) => !o.done);
+      const on = tracked === q.id;
+      return h(
+        'div',
+        { class: 'quest-track-row' + (on ? ' on' : '') },
+        h('strong', { text: q.title }),
+        h('span', { text: open.map((o) => (o.count ? `${o.text} (${o.count[0]}/${o.count[1]})` : o.text)).join(' · ') || 'всё готово' }),
+        owned && !on ? h('button', { class: 'btn small compass-track', type: 'button', text: 'Вести компасом', onclick: () => set(q.id) }) : null,
+      );
+    }),
+  ];
+}
+
 export function openJournal(game: Game, onClose: () => void, onCast: (spellId: string) => void): () => void {
   const sys = game.session!.systems;
   return openModal(
@@ -86,6 +121,7 @@ export function openJournal(game: Game, onClose: () => void, onCast: (spellId: s
     (close) => {
       const body = h('div');
       const tabs: [string, () => HTMLElement[]][] = [
+        ['Задания', () => questsTab(game, close)],
         ['Жители', () => residentsTab(game)],
         ['Календарь', () => calendarTab(game)],
         [

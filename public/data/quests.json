@@ -11,6 +11,11 @@
           "text": "Войти в дом",
           "condition": {
             "flag": "house.entered"
+          },
+          "where": {
+            "entity": "entity.house_old",
+            "map": "map.farm",
+            "label": "дом"
           }
         },
         {
@@ -18,6 +23,10 @@
           "text": "Расставить мебель",
           "condition": {
             "flag": "build.placed_any"
+          },
+          "where": {
+            "map": "map.farmhouse",
+            "label": "дом"
           }
         },
         {
@@ -25,6 +34,10 @@
           "text": "Открыть сундук",
           "condition": {
             "flag": "furniture.storage_opened"
+          },
+          "where": {
+            "map": "map.farmhouse",
+            "label": "дом"
           }
         },
         {
@@ -32,6 +45,10 @@
           "text": "Включить светильник",
           "condition": {
             "flag": "furniture.light_toggled"
+          },
+          "where": {
+            "map": "map.farmhouse",
+            "label": "дом"
           }
         },
         {
@@ -40,6 +57,16 @@
           "progress": {
             "flag": "debris.cleared",
             "target": 3
+          },
+          "where": {
+            "entity": [
+              "entity.twig",
+              "entity.weeds",
+              "entity.rock_small",
+              "entity.stump"
+            ],
+            "map": "map.farm",
+            "label": "мусор на участке"
           }
         }
       ]
@@ -55,6 +82,9 @@
           "progress": {
             "flag": "farm.tilled",
             "target": 3
+          },
+          "where": {
+            "farm": "till"
           }
         },
         {
@@ -63,6 +93,9 @@
           "progress": {
             "flag": "farm.planted",
             "target": 3
+          },
+          "where": {
+            "farm": "plant"
           }
         },
         {
@@ -71,6 +104,9 @@
           "progress": {
             "flag": "farm.watered",
             "target": 3
+          },
+          "where": {
+            "farm": "water"
           }
         }
       ],
@@ -97,6 +133,9 @@
           "progress": {
             "flag": "farm.harvested",
             "target": 1
+          },
+          "where": {
+            "farm": "harvest"
           }
         }
       ],
@@ -122,6 +161,11 @@
           "text": "Продать продукцию",
           "condition": {
             "flag": "economy.sold_any"
+          },
+          "where": {
+            "entity": "entity.shipping_bin",
+            "map": "map.farm",
+            "label": "ящик продажи"
           }
         }
       ],
@@ -149,6 +193,11 @@
           "text": "Зайти в семенную лавку",
           "condition": {
             "flag": "area.visited.map.shop"
+          },
+          "where": {
+            "entity": "entity.shop_seeds",
+            "map": "map.settlement",
+            "label": "семенная лавка"
           }
         },
         {
@@ -156,6 +205,9 @@
           "text": "Познакомиться с Томасом",
           "condition": {
             "flag": "npc.thomas.met"
+          },
+          "where": {
+            "npc": "npc.thomas"
           }
         }
       ],
@@ -239,6 +291,9 @@
           "text": "Купить семена гороха",
           "condition": {
             "flag": "shop.bought.item.seeds_peas"
+          },
+          "where": {
+            "npc": "npc.thomas"
           }
         },
         {
@@ -246,6 +301,9 @@
           "text": "Посадить горох",
           "condition": {
             "flag": "farm.planted.crop.peas"
+          },
+          "where": {
+            "farm": "plant"
           }
         }
       ],
@@ -357,6 +415,9 @@
           "text": "Отдать Томасу 5 репы на ярмарке",
           "check": {
             "flag": "festival.spring_harvest.soup_done"
+          },
+          "where": {
+            "npc": "npc.thomas"
           }
         }
       ],
@@ -384,6 +445,11 @@
           "text": "Осмотреть фонтан",
           "check": {
             "flag": "olden.walk.fountain"
+          },
+          "where": {
+            "entity": "entity.garden_fountain",
+            "map": "map.settlement",
+            "label": "фонтан"
           }
         },
         {
@@ -391,6 +457,11 @@
           "text": "Осмотреть указатель у дороги",
           "check": {
             "flag": "olden.walk.sign"
+          },
+          "where": {
+            "entity": "entity.signpost_farm",
+            "map": "map.settlement",
+            "label": "указатель"
           }
         },
         {
@@ -398,6 +469,11 @@
           "text": "Осмотреть скамейку",
           "check": {
             "flag": "olden.walk.bench"
+          },
+          "where": {
+            "entity": "entity.garden_bench",
+            "map": "map.settlement",
+            "label": "скамейка"
           }
         },
         {
@@ -433,6 +509,9 @@
           "text": "Принести Ольдену цветы для клумб",
           "check": {
             "flag": "olden.flowerbeds.done"
+          },
+          "where": {
+            "npc": "npc.village_head"
           }
         }
       ],
@@ -461,6 +540,9 @@
           "text": "Выслушать Ольдена",
           "check": {
             "flag": "olden.registry.heard"
+          },
+          "where": {
+            "npc": "npc.village_head"
           }
         }
       ]
@@ -479,6 +561,11 @@
           "text": "Осмотреть западную часть леса",
           "check": {
             "flag": "story.w2.survey.west"
+          },
+          "where": {
+            "zone": "inspect.survey_west",
+            "map": "map.south_forest",
+            "label": "запад леса"
           }
         },
         {
@@ -486,6 +573,11 @@
           "text": "Осмотреть восточную часть леса",
           "check": {
             "flag": "story.w2.survey.east"
+          },
+          "where": {
+            "zone": "inspect.survey_east",
+            "map": "map.south_forest",
+            "label": "восток леса"
           }
         },
         {
@@ -514,6 +606,11 @@
           "text": "Осмотреть метку первого пустующего дома",
           "condition": {
             "flag": "story.w1.registry.house_a"
+          },
+          "where": {
+            "entity": "entity.house_village_a",
+            "map": "map.settlement",
+            "label": "первый пустой дом"
           }
         },
         {
@@ -521,6 +618,11 @@
           "text": "Осмотреть метку второго пустующего дома",
           "condition": {
             "flag": "story.w1.registry.house_b"
+          },
+          "where": {
+            "entity": "entity.house_village_b",
+            "map": "map.settlement",
+            "label": "второй пустой дом"
           }
         },
         {
@@ -553,6 +655,9 @@
                 "flag": "path.earth.delivered"
               }
             ]
+          },
+          "where": {
+            "farm": "water"
           }
         },
         {
@@ -702,6 +807,9 @@
           "progress": {
             "flag": "stats.rocks_broken",
             "target": 5
+          },
+          "where": {
+            "find": "item.stone"
           }
         },
         {
@@ -774,6 +882,10 @@
                 "flag": "path.people.signed"
               }
             ]
+          },
+          "where": {
+            "entity": "entity.shop_seeds",
+            "map": "map.settlement"
           }
         },
         {
@@ -781,6 +893,9 @@
           "text": "Расписаться в книге у Ольдена",
           "condition": {
             "flag": "path.people.signed"
+          },
+          "where": {
+            "npc": "npc.village_head"
           }
         }
       ],
@@ -834,6 +949,11 @@
           "text": "Сложить древесину у калитки северной тропы",
           "condition": {
             "flag": "trail.wood_given"
+          },
+          "where": {
+            "entity": "entity.route_gate_forest",
+            "map": "map.settlement",
+            "label": "калитка северной тропы"
           }
         },
         {
@@ -842,6 +962,11 @@
           "progress": {
             "flag": "trail.days",
             "target": 3
+          },
+          "where": {
+            "entity": "entity.route_gate_forest",
+            "map": "map.settlement",
+            "label": "северная тропа"
           }
         }
       ],

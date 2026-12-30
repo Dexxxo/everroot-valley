@@ -3,6 +3,8 @@ import { PLAYER_ID } from '../systems/RelationshipSystem';
 import { WaterLayer } from '../world/WaterLayer';
 import { qualityOf } from '../systems/InventorySystem';
 import { evaluateQuest } from '../systems/QuestSystem';
+import { compassPoint, indexMap, type CompassWorld, type MapIndexEntry, type TiledLike } from '../systems/QuestCompass';
+import { CompassView } from '../ui/CompassView';
 import { Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js';
 import type { Game, Scene } from '../Game';
 import { EntityManager, worldCollider, type Entity } from '../core/EntityManager';
@@ -72,6 +74,36 @@ interface Interactable {
 
 type Modal = 'none' | 'dialogue' | 'menu' | 'transition' | 'build';
 
+/** 0.7.17: указатель карт для компаса — грузится один раз за запуск. */
+let MAP_INDEX: Promise<Map<string, MapIndexEntry>> | null = null;
+function loadMapIndex(game: Game): Promise<Map<string, MapIndexEntry>> {
+  if (MAP_INDEX) return MAP_INDEX;
+  const transitions: Record<string, string> = {};
+  for (const e of game.content.entities) {
+    const t = (e.interaction as { transition?: { map?: string } } | undefined)?.transition?.map;
+    if (t) transitions[e.id] = t;
+  }
+  MAP_INDEX = Promise.all(
+    Object.keys(game.content.index.maps).map(async (id) => {
+      try {
+        const json = (await (await fetch(game.base + game.content.mapPath(id))).json()) as TiledLike;
+        return indexMap(json, transitions);
+      } catch {
+        return null;
+      }
+    }),
+  ).then((list) => new Map(list.filter((m): m is MapIndexEntry => !!m).map((m) => [m.id, m])));
+  return MAP_INDEX;
+}
+
+/** Чем добывают: имя инструмента в творительном падеже. */
+const TOOL_WITH: [string, string][] = [
+  ['pickaxe', 'киркой'],
+  ['axe', 'топором'],
+  ['scythe', 'косой'],
+  ['hoe', 'мотыгой'],
+];
+
 /**
  * Игровой мир: любая карта из content.json (ферма, дом, дальше — поселение, лес, пещеры).
  * Симуляция — фиксированные шаги 1/60 с; отрисовка — с интерполяцией.
@@ -124,6 +156,12 @@ export class WorldScene implements Scene {
   private auto: { follower: PathFollower; onArrive?: () => void; retried?: boolean } | null = null;
   private scale = 1;
   private modal: Modal = 'none';
+  /** 0.7.17: компас задания. */
+  private compass = new CompassView();
+  private compassMaps: Map<string, MapIndexEntry> | null = null;
+  private compassTimer = 0;
+  private compassPt: ReturnType<typeof compassPoint> = null;
+  private compassWarmShown = false;
   private dayEnding = false;
   private pendingSleep = false;
   private lastSafe = { x: 0, y: 0 };
@@ -265,6 +303,8 @@ export class WorldScene implements Scene {
     };
 
     await this.loadMap(s.mapId);
+    game.ui.appendChild(this.compass.el);
+    void loadMapIndex(game).then((m) => (this.compassMaps = m));
     this.placePlayer();
     this.camera.centerOn(this.player.motor.x, this.player.motor.y);
     this.sys.evaluateUnlocks();
@@ -396,6 +436,7 @@ export class WorldScene implements Scene {
     this.closeModal?.();
     this.build?.exit();
     this.hud.el.remove();
+    this.compass.el.remove();
     this.touch.destroy();
     this.furniture.destroy(this.collisions);
     this.tileRenderer.destroy();
@@ -2959,6 +3000,109 @@ export class WorldScene implements Scene {
     if (this.player && this.camera) this.camera.centerOn(this.player.motor.x, this.player.motor.y);
   }
 
+  /** 0.7.17: компас Дамиана — куда идти по текущей или выбранной цели. */
+  private updateCompass(dt: number, p: { x: number; y: number }): void {
+    const s = this.session;
+    const on = !!s.world.getFlag('compass.owned') && this.modal === 'none' && !!this.compassMaps && !this.hud.el.hidden;
+    if (!on) {
+      this.hud.setCompass(!!s.world.getFlag('compass.owned') && this.modal !== 'build', null, dt);
+      this.compass.hide();
+      if (this.hud.goalWhere === null) this.hud.setGoalNote('');
+      return;
+    }
+    this.compassTimer -= dt;
+    if (this.compassTimer <= 0) {
+      this.compassTimer = 0.25;
+      this.compassPt = compassPoint(this.hud.goalWhere, this.compassWorld(p));
+      const pt = this.compassPt;
+      this.hud.setGoalNote(pt?.note ?? '');
+      // Один раз — мысль героя: тонкая подсказка о том, чья это вещь (LORE_BIBLE §11).
+      if (pt && !this.compassWarmShown && !s.world.getFlag('compass.warm_noted')) {
+        this.compassWarmShown = true;
+        s.world.setFlag('compass.warm_noted', true);
+        this.game.toast('Компас тёплый, будто весь день пролежал на солнце. Стрелка дрогнула и показала куда-то.', 4200);
+      }
+    }
+    const pt = this.compassPt;
+    if (!pt || !Number.isFinite(pt.x)) {
+      this.hud.setCompass(true, null, dt);
+      this.compass.hide();
+      return;
+    }
+    const dpr = this.game.dpr;
+    const sx = (pt.x * this.scale + this.worldLayer.x) / dpr;
+    const sy = ((pt.y - 12) * this.scale + this.worldLayer.y) / dpr;
+    const hx = (p.x * this.scale + this.worldLayer.x) / dpr;
+    const hy = ((p.y - 12) * this.scale + this.worldLayer.y) / dpr;
+    this.hud.setCompass(true, Math.atan2(sx - hx, -(sy - hy)), dt);
+    const w = this.game.deviceWidth / dpr;
+    const hgt = this.game.deviceHeight / dpr;
+    const label = `${pt.label}${pt.tiles > 3 ? ` · ${pt.tiles} ш.` : ''}`;
+    // Свободная от интерфейса область: сверху цель и часы, справа кнопки, снизу панель.
+    const touch = document.body.classList.contains('touch');
+    this.compass.show(sx, sy, w, hgt, label, pt.direct && pt.tiles <= 1, { top: 96, right: touch ? 24 : 84, bottom: touch ? 150 : 96, left: touch ? 170 : 24 });
+  }
+
+  private compassWorld(p: { x: number; y: number }): CompassWorld {
+    const s = this.session;
+    const sys = this.sys;
+    const content = this.game.content;
+    const minute = s.clock.displayMinute;
+    const map = this.map;
+    return {
+      maps: this.compassMaps!,
+      playerMap: map.id,
+      player: p,
+      minute,
+      npc: (id) => {
+        const st = sys.npcs.state(id);
+        const def = sys.npcs.definition(id);
+        if (!st || !def) return undefined;
+        let nextOut: number | undefined;
+        if (st.hidden) {
+          for (let t = minute + 10; t < minute + 24 * 60; t += 10) {
+            const g = sys.npcs.goalAt(id, t % (24 * 60));
+            if (!def.nodes[g.node]?.hidden) {
+              nextOut = t % (24 * 60);
+              break;
+            }
+          }
+        }
+        return { name: def.name, map: st.map, x: st.x, y: st.y, hidden: st.hidden, activity: sys.npcs.activityDef(id)?.label, nextOut };
+      },
+      liveEntities: () =>
+        this.entities
+          .byMap(map.id)
+          .filter((e) => !s.world.getEntityOverride(e.id)?.removed)
+          .map((e) => ({ entity: e.def.id, x: e.x, y: e.y })),
+      sources: (itemId) => {
+        const out: { entity: string; tool?: string; chance?: number }[] = [];
+        for (const it of content.items) {
+          const u = it.use as { yield?: Record<string, [string, number]>; bonusYield?: Record<string, [string, number, number]> } | undefined;
+          if (!u) continue;
+          const tool = TOOL_WITH.find(([k]) => it.id.includes(k))?.[1];
+          for (const [ent, y] of Object.entries(u.yield ?? {})) if (y[0] === itemId && !out.some((o) => o.entity === ent)) out.push({ entity: ent, tool });
+          for (const [ent, y] of Object.entries(u.bonusYield ?? {})) if (y[0] === itemId && !out.some((o) => o.entity === ent)) out.push({ entity: ent, tool, chance: y[2] });
+        }
+        const wo = content.farming.worldObjects;
+        if (wo && wo.rewardItem === itemId) for (const id of Object.keys(wo.species)) if (!out.some((o) => o.entity === id)) out.push({ entity: id, tool: 'топором' });
+        return out;
+      },
+      item: (id) => {
+        const it = content.item(id);
+        if (!it) return undefined;
+        const tags = it.tags ?? [];
+        return { name: it.name, tags, crop: content.farming.crops.some((c) => c.harvestItem === id), forage: id.startsWith('item.forage') };
+      },
+      entityName: (id) => content.entities.find((e) => e.id === id)?.name ?? id,
+      farmCells: () =>
+        map.id !== 'map.farm'
+          ? []
+          : sys.farming.cellsOn(map.id).map(({ x, y, cell }) => ({ x: x * 16 + 8, y: y * 16 + 12, tilled: true, crop: !!cell.crop, watered: !!cell.watered, ripe: !!cell.crop && sys.farming.isRipe(cell.crop) })),
+      fieldSpot: { map: 'map.farm', x: 256, y: 248 },
+    };
+  }
+
   render(alpha: number, frameDt: number): void {
     if (!this.camera) return;
     const s = this.session;
@@ -2981,6 +3125,7 @@ export class WorldScene implements Scene {
       const bar = document.querySelector('.build-bar') as HTMLElement | null;
       if (bar) this.worldLayer.y -= Math.round((bar.getBoundingClientRect().height / 2) * this.game.dpr);
     }
+    this.updateCompass(frameDt, p);
 
     // Освещение по времени суток (интерьер днём немного темнее улицы).
     const c = this.lighting.colorAt(s.clock.exactMinute);

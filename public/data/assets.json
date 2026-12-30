@@ -9053,6 +9053,66 @@
       "placeholder": {
         "color": "#e9d8b8"
       }
+    },
+    {
+      "id": "ui.compass.dial",
+      "category": "ui",
+      "path": "assets/ui/ui_compass_dial.png",
+      "width": 128,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Компас Дамиана (ГПТ Q49): корпус и циферблат без стрелки; в HUD на месте аватарки и у края экрана.",
+      "priority": "P1",
+      "stage": 17
+    },
+    {
+      "id": "ui.compass.needle",
+      "category": "ui",
+      "path": "assets/ui/ui_compass_needle.png",
+      "width": 128,
+      "height": 128,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Компас Дамиана (ГПТ Q49): стрелка остриём вверх, центр вращения — центр холста.",
+      "priority": "P1",
+      "stage": 17
+    },
+    {
+      "id": "ui.compass.pin",
+      "category": "ui",
+      "path": "assets/ui/ui_compass_pin.png",
+      "width": 24,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Компас Дамиана (ГПТ Q49): метка над целью на экране.",
+      "priority": "P1",
+      "stage": 17
     }
   ]
 }
