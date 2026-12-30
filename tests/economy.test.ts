@@ -43,6 +43,21 @@ describe('0.7.15: живая экономика', () => {
     expect(m.line()).toContain('Скупщики');
   });
 
+  it('скидка дня у Томаса: одни семена сезона −25%, меняется по дням', () => {
+    const s = GameSession.newGame(content, profile);
+    const seen = new Set<string>();
+    for (let d = 1; d <= 14; d++) {
+      const deal = s.systems.seedDeal(d)!;
+      expect(content.item(deal)?.category).toBe('seed');
+      seen.add(deal);
+    }
+    expect(seen.size).toBeGreaterThan(1);
+    const deal = s.systems.seedDeal()!;
+    const row = s.systems.shops.stock('shop.seeds', () => true).find((e) => e.item === deal)!;
+    const base = content.economy.shops.find((x) => x.id === 'shop.seeds')!.stock.find((e) => e.item === deal)!.price;
+    expect(row.price).toBe(Math.max(1, Math.round(base * 0.75)));
+  });
+
   it('ярмарка у починенного фонтана: в субботу урожай +10%', () => {
     const s = GameSession.newGame(content, profile);
     s.systems.prices.dynamic = ((orig) => (d: number) => orig(d).filter((x) => x.reason !== 'спрос недели' && x.reason !== 'переизбыток'))(s.systems.prices.dynamic);

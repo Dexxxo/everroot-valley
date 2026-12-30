@@ -2270,6 +2270,7 @@ export class WorldScene implements Scene {
       const offer = req?.offerToday();
       if (offer) todo.push(`На доске на площади новая просьба: ${sys.social.resident(offer.giver)?.name ?? ''}`);
     }
+    todo.push(...this.dayPlan(day.morning));
     if (report.sales && report.sales.total > 0) void this.game.audio.playSfx('sfx.coins');
     if (report.letters.length) void this.game.audio.playSfx('sfx.letter_new');
     await showMorningSummary(this.game, {
@@ -2281,6 +2282,51 @@ export class WorldScene implements Scene {
       todo,
     });
     this.hud.updateStats();
+  }
+
+  /**
+   * 0.7.15: «Чем заняться сегодня» — 2–5 конкретных дел из того, что есть в мире прямо сейчас.
+   * Каждое — с местом и причиной, чтобы день сразу был понятен (автор: «чтобы каждый день было чем заняться»).
+   */
+  private dayPlan(weatherKind: string): string[] {
+    const s = this.session;
+    const sys = this.sys;
+    const w = s.world;
+    const name = (id: string) => this.game.content.item(id)?.name ?? id;
+    const out: string[] = [];
+    // Дни рождения знакомых жителей.
+    for (const r of sys.social.residents) {
+      if (w.getFlag(`${r.id}.met`) && sys.social.isBirthday(r.id)) out.push(`Сегодня день рождения у ${r.name}: подарок принесёт вчетверо больше симпатии`);
+    }
+    // Тропа с Ольденом.
+    if (w.getFlag('trail.started') && !w.getFlag('trail.cleared')) {
+      if (!w.getFlag('trail.wood_given')) out.push(`Тропа к мельнице: сложить 30 древесины у калитки северной тропы (в сумке ${s.inventory.count('item.wood')})`);
+      else out.push(`До 14:00 — расчистка тропы с Ольденом у калитки (${Number(w.getFlag('trail.days') ?? 0)} из 3)`);
+    }
+    // Книга общины: ближайший к сдаче набор.
+    const c = sys.community;
+    if (c?.open) {
+      let best: { title: string; give: string[]; left: number } | null = null;
+      for (const p of c.data.places) {
+        if (!c.placeOpen(p)) continue;
+        for (const b of p.bundles) {
+          if (c.isDone(b.id) || b.gold) continue;
+          const give = (b.slots ?? []).filter((sl, i) => c.given(b.id, i) < sl.qty && c.fits(sl).length).map((sl) => (sl.item ? name(sl.item).toLowerCase() : (sl.label ?? '').toLowerCase()));
+          const [have, need] = c.progress(b.id);
+          if (give.length && (!best || need - have < best.left)) best = { title: b.title, give, left: need - have };
+        }
+      }
+      if (best) out.push(`Книга общины у ратуши: в «${best.title}» можно сдать ${best.give.slice(0, 3).join(', ')}`);
+    }
+    // Что в сумке сейчас продаётся дороже.
+    const boosted = [...new Set(s.inventory.slots.filter((x) => x && (sys.market?.multiplier(x.itemId) ?? 1) > 1).map((x) => x!.itemId))];
+    if (boosted.length) out.push(`Продать дороже: ${boosted.map((id) => name(id).toLowerCase()).join(', ')} — скупщики дают +50% до конца недели`);
+    // Скидка дня у Томаса.
+    const deal = sys.seedDeal();
+    if (deal && w.getFlag('npc.thomas.met')) out.push(`У Томаса скидка дня: ${name(deal).toLowerCase()} на 25% дешевле`);
+    // Дождь — свободное утро.
+    if (sys.weather.definition(weatherKind as never)?.watersCrops) out.push('Дождь польёт грядки сам: свободное утро для города, леса или Книги общины');
+    return out.slice(0, 5);
   }
 
   // ---------- Погода ----------

@@ -161,6 +161,7 @@ export function openShop(game: Game, shopId: string, keeperPresent: () => boolea
               else if (days > avail) warn = `Осталось ${left} дн. сезона — при ежедневном поливе не успеет созреть.`;
               else note += ` · осталось ${left} дн. сезона${avail > left ? ', переживёт смену сезона' : ''}`;
               // 0.7.15: спрос недели — подсказка, что сажать.
+              if (entry.item === sys.seedDeal()) note += ' · скидка дня −25%';
               // Подсказываем, только если урожай успеет созреть до конца недели спроса.
               const dm = sys.market?.multiplier(crop.harvestItem) ?? 1;
               const weekLeft = sys.market ? sys.market.week().untilDay - s.calendar.totalDays : 0;
@@ -321,7 +322,7 @@ export function showMorningSummary(game: Game, m: MorningSummary): Promise<void>
           weather,
           section('На ферме', m.farm),
           section('В долине', m.village),
-          section('Сегодня можно', m.todo),
+          section('Чем заняться сегодня', m.todo),
           h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', text: 'За дело', onclick: close })),
         );
       },

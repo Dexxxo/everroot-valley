@@ -100,6 +100,8 @@ export class SessionSystems {
       if (this.perk('earth', 'seed_eye') && shopId === 'shop.seeds' && it?.category === 'seed') m *= 0.9;
       // Книга общины: «Лавка Томаса» — поставщики снова возят семена.
       if (session.world.getFlag('shop.seeds.extended') && shopId === 'shop.seeds') m *= 0.9;
+      // 0.7.15: скидка дня у Томаса — повод зайти в лавку.
+      if (shopId === 'shop.seeds' && itemId === this.seedDeal()) m *= 0.75;
       return m;
     };
     this.toolUpgrades = new ToolUpgradeSystem(content.economy.toolUpgrades, session.world);
@@ -437,6 +439,20 @@ export class SessionSystems {
   /** Совместимость с интерфейсом этапа 02. */
   get activeQuests(): string[] {
     return this.quests.active;
+  }
+
+  /** 0.7.15: семена со скидкой −25% у Томаса сегодня (одни из семян сезона, по семени мира и дню). */
+  seedDeal(day = this.session.calendar.totalDays): string | null {
+    const season = this.session.calendar.season;
+    const shop = this.content.economy.shops.find((x) => x.id === 'shop.seeds');
+    const pool = (shop?.stock ?? [])
+      .filter((e) => (!e.seasons || e.seasons.includes(season)) && !e.requires && !e.requiresFlag && this.content.item(e.item)?.category === 'seed')
+      .map((e) => e.item)
+      .sort();
+    if (!pool.length) return null;
+    let h = (this.weather.seed ^ Math.imul(day + 101, 2654435761)) >>> 0;
+    h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0;
+    return pool[(h >>> 0) % pool.length];
   }
 
   /** 0.7.13: выбранное улучшение пути, ярус I: `path.<путь>.perk1` = id улучшения. */
