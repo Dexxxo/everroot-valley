@@ -16,8 +16,8 @@ export type GroundKind = 'grass' | 'soft' | 'water' | 'overlay' | 'other';
 
 /** Классификация тайла по имени из тайлсета. */
 export function groundKind(name: string): GroundKind {
-  if (/^grass_(a|b|c|overgrown|shadow)$/.test(name)) return 'grass';
-  if (/^(dirt|dirt_road|stone_path_[ab]|shore_sand|path_edge_grass)$/.test(name)) return 'soft';
+  if (/^grass_(a|b|c|overgrown|shadow)$/.test(name) || /^e1_grass_\d$/.test(name)) return 'grass';
+  if (/^(dirt|dirt_road|stone_path_[ab]|shore_sand|path_edge_grass)$/.test(name) || /^e1_sand_\d$/.test(name)) return 'soft';
   if (/^water_/.test(name)) return 'water';
   if (/^(flowers_\w+|clover|pebbles|tall_grass|lily_pads|reeds)$/.test(name)) return 'overlay';
   return 'other';

@@ -2,7 +2,7 @@ import { Container, RenderTexture, Sprite, type Renderer } from 'pixi.js';
 import type { AssetManager } from '../core/AssetManager';
 import { paintTilesetPlaceholder } from '../core/PlaceholderFactory';
 import type { TileMapData } from './TileMap';
-import { FringeCache, groundKind, polishedCell, type PolishInput } from './GroundPolish';
+import { cellHash, FringeCache, groundKind, polishedCell, type PolishInput } from './GroundPolish';
 
 const CHUNK = 1024;
 
@@ -11,6 +11,9 @@ const CHUNK = 1024;
  * тысячи тайлов превращаются в несколько спрайтов, что держит 60 FPS даже на телефонах.
  * Слои с drawAbovePlayer рисуются поверх персонажей.
  */
+/** Мелкие накладки, которые рисуются вразброс, а не по центру клетки. */
+const SCATTER = /^(e1_(flowers_\w+|clover|tuft|grass_tuft_[ab]|pebble)|wd_(stone_\w+|stones_small))$/;
+
 export class TileMapRenderer {
   readonly below = new Container();
   /** Окна и двери — поверх пола и обоев комнаты. */
@@ -75,7 +78,7 @@ export class TileMapRenderer {
     for (const [li, layer] of map.layers.entries()) {
       const input: PolishInput | null =
         polish && li === groundIndex
-          ? { width: map.width, height: map.height, tileSize: ts, data: layer.data, frames, kindOf: (t) => kinds.get(t) ?? 'other', underlay, pathFamily, isShore: (t) => names.get(t) === 'shore_sand', isDeep: (t) => names.get(t) === 'water_deep' }
+          ? { width: map.width, height: map.height, tileSize: ts, data: layer.data, frames, kindOf: (t) => kinds.get(t) ?? 'other', underlay, pathFamily, isShore: (t) => /^(shore_sand|e1_sand_\d)$/.test(names.get(t) ?? ''), isDeep: (t) => names.get(t) === 'water_deep' }
           : null;
       if (layer.pass === 'hidden' || !layer.data.some((t) => t >= 0)) continue;
       const target = layer.pass === 'above' ? this.above : layer.pass === 'aboveRoom' ? this.aboveRoom : this.below;
@@ -96,6 +99,14 @@ export class TileMapRenderer {
               const s = new Sprite(frames[tile]);
               s.x = tx * ts - cx;
               s.y = ty * ts - cy;
+              // 0.7.21: цветы, пучки, клевер и камешки E1 — не по сетке: сдвиг в пределах клетки
+              // и зеркало, детерминированно от координат (иначе куртина читается рядами).
+              if (SCATTER.test(names.get(tile) ?? '')) {
+                const flip = cellHash(tx, ty, 61) > 0.5;
+                s.x += Math.round((cellHash(tx, ty, 62) - 0.5) * 8) + (flip ? ts : 0);
+                s.y += Math.round((cellHash(tx, ty, 63) - 0.5) * 6);
+                if (flip) s.scale.x = -1;
+              }
               batch.addChild(s);
               any = true;
             }

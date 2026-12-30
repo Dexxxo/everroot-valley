@@ -187,6 +187,22 @@ def surface_tile(x, y, row, inner_row, same):
     return e1(inner_row, 7) if h < 0.7 else e1(inner_row, 4 + int(h * 10) % 3)
 
 
+# Тень у деревьев и вдоль зданий: тёмная трава E1 — так на E1 читается объём.
+SHADE = set()
+for l in m['layers']:
+    if l['type'] != 'objectgroup' or l['name'].lower() not in ('entities', 'objects', 'vegetation'):
+        continue
+    for o in l['objects']:
+        ent = next((p['value'] for p in o.get('properties', []) if p['name'] == 'entity'), o.get('type', ''))
+        cx, cy = int(o['x'] // 16), int((o['y'] - 1) // 16)
+        if 'tree' in ent:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0):
+                    SHADE.add((cx + dx, cy + dy))
+        elif any(k in ent for k in ('house', 'shop', 'townhall', 'jeweler', 'building')):
+            for dx in range(-3, 4):
+                SHADE.add((cx + dx, cy + 1))
+
 tilled_n = 0
 for y in range(H):
     for x in range(W):
@@ -202,7 +218,7 @@ for y in range(H):
             ground[i] = e1(3, 7) if near_path else grass_tile(x, y)
             paths[i] = surface_tile(x, y, 4, 5, {'plaza'})
         elif t in GRASS:
-            ground[i] = grass_tile(x, y)
+            ground[i] = grass_tile(x, y, shadow=(x, y) in SHADE)
         elif t == SHADOW:
             ground[i] = grass_tile(x, y, shadow=True)
         elif t == SAND:
@@ -246,6 +262,29 @@ for i, t in enumerate(deco):
         deco[i] = DECO[t] if t != FT.get('tall_grass') else e1(1, 6 + int(hsh(i, 1, 7) * 2))
     elif t in DECO and kind[i] != 'grass':
         deco[i] = -1
+
+# Живая трава как на E1: цветы растут куртинами одного цвета, пучки — у дорожек и в тени,
+# клевер и камешки — редко. Всё по шуму от координат: каждый раз одинаково.
+for y in range(H):
+    for x in range(W):
+        i = y * W + x
+        if kind[i] != 'grass' or deco[i] >= 0 or not (e1(0, 0) <= ground[i] <= e1(0, 7)):
+            continue
+        near_path = any(k(x + dx, y + dy) in ('path', 'plaza') for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)))
+        bloom = noise(x, y, 5, 31)
+        h = hsh(x, y, 41)
+        if bloom > 0.72 and h < 0.45:
+            deco[i] = e1(1, int(noise(x, y, 9, 37) * 3) % 3)
+        elif near_path and h < 0.16:
+            deco[i] = e1(1, 6 + int(hsh(x, y, 43) * 2))
+        elif (x, y) in SHADE and h < 0.22:
+            deco[i] = e1(1, 3 if h < 0.08 else 6 + int(hsh(x, y, 44) * 2))
+        elif h < 0.035:
+            deco[i] = e1(1, 4)
+        elif h < 0.05:
+            deco[i] = e1(1, 6 + int(hsh(x, y, 45) * 2))
+        elif h < 0.056:
+            deco[i] = e1(1, 5)
 
 layers['Ground']['data'] = [t + 1 if t >= 0 else 0 for t in ground]
 layers['Paths']['data'] = [t + 1 if t >= 0 else 0 for t in paths]
