@@ -1,13 +1,14 @@
 /**
  * 0.7.16: тестовая комната боя — только по ссылке `?arena` (решение автора 30.12:
  * «можем, только ссылку кинь»). Не часть игры: враги и герой нарисованы простыми
- * фигурами, пока ГПТ не сдаст графику (GPT_FINAL_DAYS.md D1–D6). Этажи — настоящий
+ * 0.7.18: пол, стены, камни и враги — графика ГПТ (D1, D2), герой — его лист ходьбы.
+ * Удары и перекат героя пока без своих кадров (D3), замахи врагов — красные зоны. Этажи — настоящий
  * генератор Корней, бой — настоящая логика (src/combat), числа — public/data/combat.json.
  *
  * Управление: ходить — WASD/стрелки/стик; удар — Пробел, ЛКМ, X; перекат — Shift, ПКМ, B;
  * оружие — 1–4, Q/E, LB/RB; новая волна — R; выход — Esc.
  */
-import { Container, Graphics, Text } from 'pixi.js';
+import { Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
 import type { Game, Scene } from '../Game';
 import { AttackController, DodgeController, Fighter, Rng, shapeHits, type HitShape, type WeaponDef } from '../combat/CombatCore';
 import { EnemyBrain, type EnemyFamily } from '../combat/EnemyBrain';
@@ -76,6 +77,12 @@ export class ArenaScene implements Scene {
   readonly root = new Container();
   private world = new Container();
   private floorG = new Graphics();
+  private floorL = new Container();
+  private mobL = new Container();
+  private mobSprites: Sprite[] = [];
+  private heroSprite = new Sprite();
+  private art = false;
+  private animT = 0;
   private fx = new Graphics();
   private actors = new Graphics();
   private dom!: HTMLElement;
@@ -111,7 +118,11 @@ export class ArenaScene implements Scene {
     this.data = (await res.json()) as CombatData;
     this.dodge = new DodgeController(this.data.dodge);
     this.attack = new AttackController(this.data.weapons[0]);
-    this.world.addChild(this.floorG, this.fx, this.actors);
+    const ids = ['dungeon.roots_I.tiles', 'dungeon.roots_I.mobs', 'hero.male.base'];
+    await this.game.assets.load(ids);
+    this.art = ids.every((id) => this.game.assets.isFinal(id));
+    this.heroSprite.anchor.set(0.5, 44 / 48);
+    this.world.addChild(this.floorG, this.floorL, this.fx, this.mobL, this.heroSprite, this.actors);
     this.root.addChild(this.world);
     this.dom = h(
       'div',
@@ -120,7 +131,7 @@ export class ArenaScene implements Scene {
       (this.hudText = h('div', { class: 'arena-stats' })),
       h('div', {
         class: 'arena-help',
-        text: 'Ходить: WASD или стик · Удар: Пробел, ЛКМ или X · Перекат: Shift, ПКМ или B · Оружие: 1–4, Q/E, LB/RB · Новая волна: R · Выход: Esc. Враги и герой — временные фигуры: графику рисует ГПТ.',
+        text: 'Ходить: WASD или стик · Удар: Пробел, ЛКМ или X · Перекат: Shift, ПКМ или B · Оружие: 1–4, Q/E, LB/RB · Новая волна: R · Выход: Esc. Погреба и враги — графика ГПТ; кадров удара и переката у героя пока нет.',
       }),
     );
     this.game.ui.appendChild(this.dom);
@@ -214,6 +225,13 @@ export class ArenaScene implements Scene {
       return { brain, motor, tele: 0, teleShape: null, strikeShow: 0, strikeShape: null, hitThisStrike: false };
     });
     this.shots = [];
+    this.mobL.removeChildren();
+    this.mobSprites = this.mobs.map(() => {
+      const sp = new Sprite();
+      sp.anchor.set(0.5, 0.875);
+      this.mobL.addChild(sp);
+      return sp;
+    });
     this.drawFloor();
     this.say(`Этаж ${no}: ${{ crawl: 'лаз', cave: 'пещера', hall: 'зал', special: `особый (${this.plan.special})`, memory: 'камень-памятка', guardian: 'этаж стража' }[this.plan.kind]}, ${this.plan.w}×${this.plan.h}`);
   }
@@ -223,23 +241,65 @@ export class ArenaScene implements Scene {
     this.log = this.log.slice(0, 4);
   }
 
+  private tile(col: number, row: number): Texture {
+    return this.game.assets.frameAt('dungeon.roots_I.tiles', col, row);
+  }
+
   private drawFloor(): void {
     const g = this.floorG.clear();
     const p = this.plan;
-    for (let y = 0; y < p.h; y++)
-      for (let x = 0; x < p.w; x++) {
-        const v = p.cells[y * p.w + x];
-        g.rect(x * T, y * T, T, T).fill(v ? ((x + y) % 2 ? 0x8a6a4a : 0x83633f) : 0x3a2a1e);
+    if (!this.art) {
+      for (let y = 0; y < p.h; y++)
+        for (let x = 0; x < p.w; x++) g.rect(x * T, y * T, T, T).fill(p.cells[y * p.w + x] ? ((x + y) % 2 ? 0x8a6a4a : 0x83633f) : 0x3a2a1e);
+      for (const i of this.rocks) g.roundRect((i % p.w) * T + 2, Math.floor(i / p.w) * T + 3, 12, 11, 4).fill(0x9a9088);
+      if (this.ladder) g.rect(this.ladder.x * T + 3, this.ladder.y * T + 2, 10, 12).fill(0x2a1a10).stroke({ color: 0xf2c14e, width: 1 });
+      return;
+    }
+    // ГПТ D1: пол — спокойные варианты чаще, заметные пятнами; стены — по маске соседей-пола.
+    for (const c of this.floorL.removeChildren()) c.destroy();
+    g.rect(-T * 4, -T * 4, (p.w + 8) * T, (p.h + 8) * T).fill(0x2b1c16);
+    const dark = p.special === 'dark';
+    const fr = dark ? 5 : 0;
+    const wr = dark ? 6 : 1;
+    const floor = (x: number, y: number) => x >= 0 && y >= 0 && x < p.w && y < p.h && !!p.cells[y * p.w + x];
+    const hash = (x: number, y: number) => ((x * 73856093) ^ (y * 19349663) ^ (this.floorNo * 83492791)) >>> 0;
+    const put = (tex: Texture, x: number, y: number, alpha = 1) => {
+      const sp = new Sprite(tex);
+      sp.position.set(x * T, y * T);
+      sp.alpha = alpha;
+      this.floorL.addChild(sp);
+      return sp;
+    };
+    for (let y = -1; y <= p.h; y++)
+      for (let x = -1; x <= p.w; x++) {
+        if (floor(x, y)) {
+          const hv = hash(x, y) % 100;
+          const v = hv < 70 ? 5 + (hv % 3) : hv < 82 ? 0 : hv < 90 ? 1 : hv < 95 ? 2 : hv < 98 ? 3 : 4;
+          put(this.tile(v, fr), x, y);
+          continue;
+        }
+        const mask = (floor(x, y - 1) ? 1 : 0) | (floor(x + 1, y) ? 2 : 0) | (floor(x, y + 1) ? 4 : 0) | (floor(x - 1, y) ? 8 : 0);
+        if (mask) {
+          put(this.tile(mask, wr), x, y);
+          // Корни свисают со стен, обращённых к полу снизу (не на каждой клетке).
+          if (mask & 4 && hash(x, y) % 5 === 0) put(this.tile(8 + (hash(y, x) % 8), 2), x, y);
+          continue;
+        }
+        // Внутренние углы: пол только по диагонали.
+        const diag = floor(x - 1, y - 1) ? 0 : floor(x + 1, y - 1) ? 1 : floor(x - 1, y + 1) ? 2 : floor(x + 1, y + 1) ? 3 : -1;
+        if (diag >= 0) put(this.tile(diag, 2), x, y);
       }
     for (const i of this.rocks) {
       const x = i % p.w;
-      const y = (i / p.w) | 0;
+      const y = Math.floor(i / p.w);
       const ore = p.rocks.find((r) => r.x === x && r.y === y)?.ore;
-      g.roundRect(x * T + 2, y * T + 3, 12, 11, 4).fill(ore ? 0x4f8a6a : 0x9a9088);
+      put(this.tile(ore ? 4 + (hash(x, y) % 2) : hash(x, y) % 3, 4), x, y);
     }
-    if (this.ladder) g.rect(this.ladder.x * T + 3, this.ladder.y * T + 2, 10, 12).fill(0x2a1a10).stroke({ color: 0xf2c14e, width: 1 });
-    if (p.memoryStone) g.circle(p.memoryStone.x * T + 8, p.memoryStone.y * T + 8, 6).fill(0xc9a46a);
-    for (const c of p.chests) g.rect(c.x * T + 3, c.y * T + 5, 10, 8).fill(0xb07a3a);
+    if (this.ladder) put(this.tile(0, 3), this.ladder.x, this.ladder.y);
+    if (p.memoryStone) put(this.tile(4, 3), p.memoryStone.x, p.memoryStone.y);
+    for (const c of p.chests) put(this.tile(5, 3), c.x, c.y);
+    // Лестница наверх — у входа.
+    put(this.tile(1, 3), p.entry.x, p.entry.y - 1);
   }
 
   private tryDodge(): void {
@@ -386,6 +446,7 @@ export class ArenaScene implements Scene {
   }
 
   private swing: { shape: HitShape | null; t: number } = { shape: null, t: 0 };
+  private lastHero = { x: 0, y: 0 };
 
   private popText(x: number, y: number, text: string, color: number): void {
     const t = new Text({ text, style: { fontFamily: 'Alegreya Sans', fontSize: 24, fill: color, stroke: { color: 0x2a1a10, width: 4 }, fontWeight: '700' } });
@@ -431,9 +492,44 @@ export class ArenaScene implements Scene {
     for (const s of this.shots) fx.circle(s.x, s.y, 2.5).fill(0x8fd36a);
     // Враги: цвет по семье, вспышка при попадании, щит — дугой.
     const COLORS: Record<string, number> = { 'mob.rootgrub': 0xf1e4d0, 'mob.dustmouse': 0x8f8f96, 'mob.claywarden': 0xb0703e, 'mob.mouldling': 0x7fae5a };
+    this.animT += frameDt;
+    const FAM = ['mob.rootgrub', 'mob.dustmouse', 'mob.claywarden', 'mob.mouldling'];
+    for (const [i, m] of this.mobs.entries()) {
+      const sp = this.mobSprites[i];
+      const f = m.brain.fighter;
+      const row = FAM.indexOf(m.brain.family.id) * 2;
+      if (!this.art || !sp || row < 0) {
+        if (sp) sp.visible = false;
+        continue;
+      }
+      const p = m.motor.interpolated(alpha);
+      sp.position.set(p.x, p.y);
+      sp.zIndex = p.y;
+      const st = m.brain.state;
+      let col: number;
+      let r = row;
+      if (f.dead) {
+        const k = (m as Mob & { deadT?: number }).deadT = ((m as Mob & { deadT?: number }).deadT ?? 0) + frameDt;
+        if (k > 0.5) {
+          sp.visible = false;
+          continue;
+        }
+        r = row + 1;
+        col = 2 + Math.min(3, Math.floor(k / 0.12));
+      } else if (f.flash > 0) {
+        r = row + 1;
+        col = Math.floor(this.animT * 10) % 2;
+      } else if (st === 'windup' || st === 'strike') col = 4 + Math.min(3, Math.floor((1 - m.tele / Math.max(0.3, m.brain.family.telegraph)) * 3) + (st === 'strike' ? 1 : 0));
+      else col = st === 'sleep' ? 0 : Math.floor(this.animT * 8) % 4;
+      sp.visible = true;
+      sp.texture = this.game.assets.frameAt('dungeon.roots_I.mobs', col, r);
+      sp.scale.x = Math.cos(f.facing) < 0 ? -1 : 1;
+      sp.tint = f.flash > 0 ? 0xffd0c0 : 0xffffff;
+      if (!f.dead) a.rect(p.x - 8, p.y - 30, 16 * (f.hp / f.maxHp), 2).fill(0xe0603a);
+    }
     for (const m of this.mobs) {
       const f = m.brain.fighter;
-      if (f.dead) continue;
+      if (f.dead || this.art) continue;
       const p = m.motor.interpolated(alpha);
       a.ellipse(p.x, p.y, f.radius, f.radius * 0.45).fill({ color: 0x000000, alpha: 0.25 });
       const swell = m.brain.family.role === 'bomber' && m.tele > 0 ? 1 + 0.5 * (1 - m.tele / 0.9) : 1;
@@ -445,8 +541,24 @@ export class ArenaScene implements Scene {
     const hr = this.hero;
     const rolling = this.dodge.rolling;
     a.ellipse(hp.x, hp.y, 6, 2.6).fill({ color: 0x000000, alpha: 0.3 });
-    a.circle(hp.x, hp.y - 6, rolling ? 4.5 : 6).fill({ color: hr.flash > 0 ? 0xffffff : 0x4f7a32, alpha: hr.iframes > 0 ? 0.55 : 1 });
-    a.moveTo(hp.x, hp.y - 6).lineTo(hp.x + Math.cos(this.aim) * 10, hp.y - 6 + Math.sin(this.aim) * 10).stroke({ color: 0xfff6e1, width: 1.5 });
+    if (this.art) {
+      // Лист героя: ходьба/покой по направлению прицела. Кадров удара и переката ждём от ГПТ (D3).
+      const c = Math.cos(this.aim);
+      const sn = Math.sin(this.aim);
+      const dir = Math.abs(c) > Math.abs(sn) ? (c > 0 ? 2 : 1) : sn > 0 ? 0 : 3;
+      const moving = Math.hypot(this.motor.x - this.lastHero.x, this.motor.y - this.lastHero.y) > 0.05;
+      this.lastHero = { x: this.motor.x, y: this.motor.y };
+      const row = (moving ? 4 : 0) + dir;
+      const col = moving ? Math.floor(this.animT * 10) % 6 : Math.floor(this.animT * 4) % 4;
+      this.heroSprite.texture = this.game.assets.frameAt('hero.male.base', col, row);
+      this.heroSprite.position.set(hp.x, hp.y);
+      this.heroSprite.alpha = hr.iframes > 0 ? 0.6 : 1;
+      this.heroSprite.tint = hr.flash > 0 ? 0xffc0b0 : 0xffffff;
+      this.heroSprite.scale.set(rolling ? 1.12 : 1, rolling ? 0.8 : 1);
+    } else {
+      a.circle(hp.x, hp.y - 6, rolling ? 4.5 : 6).fill({ color: hr.flash > 0 ? 0xffffff : 0x4f7a32, alpha: hr.iframes > 0 ? 0.55 : 1 });
+      a.moveTo(hp.x, hp.y - 6).lineTo(hp.x + Math.cos(this.aim) * 10, hp.y - 6 + Math.sin(this.aim) * 10).stroke({ color: 0xfff6e1, width: 1.5 });
+    }
     for (const t of this.texts) {
       t.life -= frameDt;
       t.t.y += t.vy * frameDt;

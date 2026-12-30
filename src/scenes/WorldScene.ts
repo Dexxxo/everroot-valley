@@ -5,6 +5,7 @@ import { qualityOf } from '../systems/InventorySystem';
 import { evaluateQuest } from '../systems/QuestSystem';
 import { compassPoint, indexMap, type CompassWorld, type MapIndexEntry, type TiledLike } from '../systems/QuestCompass';
 import { CompassView } from '../ui/CompassView';
+import { mergeLayouts } from '../systems/AnimationSystem';
 import { Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js';
 import type { Game, Scene } from '../Game';
 import { EntityManager, worldCollider, type Entity } from '../core/EntityManager';
@@ -264,7 +265,12 @@ export class WorldScene implements Scene {
     this.overlayLayer.addChild(this.debugLayer);
 
     // Персонаж (общий класс с будущими NPC).
-    const layout = game.assets.layoutFor(hero.baseSprite)!;
+    // 0.7.18: посадка и сбор (ГПТ Q39) — дополнительный лист героя, если файл уже есть.
+    const farmSheet = `${s.profile.hero}.farm_actions`;
+    if (game.assets.has(farmSheet)) await game.assets.load([farmSheet]);
+    const farmLayout = game.assets.has(farmSheet) && game.assets.isFinal(farmSheet) ? game.assets.layoutFor(farmSheet) : undefined;
+    const baseLayout = game.assets.layoutFor(hero.baseSprite)!;
+    const layout = farmLayout ? mergeLayouts(baseLayout, [{ asset: farmSheet, layout: farmLayout }]) : baseLayout;
     const view = new CharacterView(game.assets, layers);
     this.player = new Character('player', layout, null, game.content.character.movement, view);
     this.player.anim.onEvent((ev) => {

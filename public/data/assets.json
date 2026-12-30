@@ -9113,6 +9113,46 @@
       "purpose": "Компас Дамиана (ГПТ Q49): метка над целью на экране.",
       "priority": "P1",
       "stage": 17
+    },
+    {
+      "id": "dungeon.roots_I.tiles",
+      "category": "dungeon",
+      "path": "assets/dungeon/roots_I_tiles.png",
+      "width": 256,
+      "height": 256,
+      "format": "png",
+      "transparent": true,
+      "frames": 256,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Погреба Четверых, ярус I (ГПТ D1): пол, стены по маскам N1/E2/S4/W8, углы, корни, люк, камни-памятки, сундуки, камни и руда, тёмные варианты (ряды 5–6).",
+      "priority": "P1",
+      "stage": 17
+    },
+    {
+      "id": "dungeon.roots_I.mobs",
+      "category": "dungeon",
+      "path": "assets/dungeon/roots_I_mobs.png",
+      "width": 256,
+      "height": 256,
+      "format": "png",
+      "transparent": true,
+      "frames": 64,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "filter": "nearest",
+      "purpose": "Обитатели Погребов (ГПТ D2), кадр 32×32 вправо: корнеед, пыльник, глиняный сторож, плесенник; по 2 ряда (движение+атака; ранен+гибель+отскок).",
+      "priority": "P1",
+      "stage": 17
     }
   ]
 }
