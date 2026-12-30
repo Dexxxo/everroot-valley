@@ -5,6 +5,7 @@ import { qualityOf } from '../systems/InventorySystem';
 import { evaluateQuest } from '../systems/QuestSystem';
 import { compassPoint, indexMap, type CompassWorld, type MapIndexEntry, type TiledLike } from '../systems/QuestCompass';
 import { CompassView } from '../ui/CompassView';
+import { ObjectShadows, type ShadowCaster } from '../world/ObjectShadows';
 import { mergeLayouts } from '../systems/AnimationSystem';
 import { Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js';
 import type { Game, Scene } from '../Game';
@@ -162,6 +163,8 @@ export class WorldScene implements Scene {
   private modal: Modal = 'none';
   /** 0.7.17: компас задания. */
   private compass = new CompassView();
+  /** 0.7.22: тени предметов и жителей. */
+  private objShadows = new ObjectShadows();
   private compassMaps: Map<string, MapIndexEntry> | null = null;
   private compassTimer = 0;
   private compassPt: ReturnType<typeof compassPoint> = null;
@@ -510,7 +513,8 @@ export class WorldScene implements Scene {
     this.rooms.rebuild(map);
 
     this.tinted.removeChildren();
-    this.tinted.addChild(this.tileRenderer.below, this.water.root, this.farmLayer.soilRoot, this.rooms.root, this.tileRenderer.aboveRoom, this.objectLayer, this.fx.root, this.tileRenderer.above);
+    this.objShadows.invalidate();
+    this.tinted.addChild(this.tileRenderer.below, this.water.root, this.farmLayer.soilRoot, this.rooms.root, this.tileRenderer.aboveRoom, this.objShadows.root, this.objectLayer, this.fx.root, this.tileRenderer.above);
     this.objectLayer.removeChildren();
     this.zoneDecor = [];
     this.objectLayer.addChild(this.player.view!, this.shadow);
@@ -3009,6 +3013,25 @@ export class WorldScene implements Scene {
     if (this.player && this.camera) this.camera.centerOn(this.player.motor.x, this.player.motor.y);
   }
 
+  /** 0.7.22: тени предметов (по видимым спрайтам) и жителей. */
+  private updateObjectShadows(): void {
+    const casters: ShadowCaster[] = [];
+    for (const [id, view] of this.entityViews) {
+      if (!view.visible || view.alpha < 0.05 || view.destroyed) continue;
+      const e = this.entities.get(id);
+      if (!e) continue;
+      const w = Math.abs(view.width);
+      const h = Math.abs(view.height);
+      casters.push({ id: e.def.id, tags: e.def.tags ?? [], w, h, x: view.x + (0.5 - view.anchor.x) * w, y: view.y + (1 - view.anchor.y) * h });
+    }
+    const indoor = !!this.map?.indoor;
+    this.objShadows.sync(casters, indoor);
+    this.objShadows.actorsAt(
+      this.npcs.list.filter(({ character }) => character.view?.visible !== false).map(({ character }) => ({ x: character.motor.x, y: character.motor.y })),
+      indoor,
+    );
+  }
+
   /** 0.7.17: компас Дамиана — куда идти по текущей или выбранной цели. */
   private updateCompass(dt: number, p: { x: number; y: number }): void {
     const s = this.session;
@@ -3123,6 +3146,7 @@ export class WorldScene implements Scene {
     this.updateWeather(frameDt);
     this.water.update(frameDt);
     this.shadow.position.set(Math.round(p.x), Math.round(p.y));
+    this.updateObjectShadows();
     this.shadow.zIndex = p.y - 0.2;
 
     if (this.scale !== this.game.pixelScale) this.resize(this.game.deviceWidth, this.game.deviceHeight);
