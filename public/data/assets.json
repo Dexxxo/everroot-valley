@@ -9153,6 +9153,106 @@
       "purpose": "Обитатели Погребов (ГПТ D2), кадр 32×32 вправо: корнеед, пыльник, глиняный сторож, плесенник; по 2 ряда (движение+атака; ранен+гибель+отскок).",
       "priority": "P1",
       "stage": 17
+    },
+    {
+      "id": "tiles.town",
+      "category": "tiles",
+      "path": "assets/tiles/town_tileset.png",
+      "width": 256,
+      "height": 272,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Тайлсет Эвервуда: индексы 0–127 = тайлсет фермы, 128–239 = земля E1 (ГПТ Q44), 240–271 = декор воды (ГПТ Q6). Собирается tools/maps/apply_e1_terrain.py.",
+      "priority": "P0",
+      "stage": 19
+    },
+    {
+      "id": "tiles.town.spring",
+      "category": "tiles",
+      "path": "assets/tiles/seasons/town_spring.png",
+      "width": 256,
+      "height": 272,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Сезонный тайлсет Эвервуда (spring): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет).",
+      "priority": "P0",
+      "stage": 19
+    },
+    {
+      "id": "tiles.town.summer",
+      "category": "tiles",
+      "path": "assets/tiles/seasons/town_summer.png",
+      "width": 256,
+      "height": 272,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Сезонный тайлсет Эвервуда (summer): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет).",
+      "priority": "P0",
+      "stage": 19
+    },
+    {
+      "id": "tiles.town.autumn",
+      "category": "tiles",
+      "path": "assets/tiles/seasons/town_autumn.png",
+      "width": 256,
+      "height": 272,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Сезонный тайлсет Эвервуда (autumn): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет).",
+      "priority": "P0",
+      "stage": 19
+    },
+    {
+      "id": "tiles.town.winter",
+      "category": "tiles",
+      "path": "assets/tiles/seasons/town_winter.png",
+      "width": 256,
+      "height": 272,
+      "format": "png",
+      "transparent": true,
+      "frames": 272,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Сезонный тайлсет Эвервуда (winter): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет).",
+      "priority": "P0",
+      "stage": 19
     }
   ]
 }

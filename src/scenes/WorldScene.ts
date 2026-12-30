@@ -97,6 +97,9 @@ function loadMapIndex(game: Game): Promise<Map<string, MapIndexEntry>> {
   return MAP_INDEX;
 }
 
+/** Тайлсеты улицы с сезонными листами (0.7.19: и город на земле E1). */
+const SEASONAL_TILESETS = ['tiles.farm', 'tiles.town'];
+
 /** Чем добывают: имя инструмента в творительном падеже. */
 const TOOL_WITH: [string, string][] = [
   ['pickaxe', 'киркой'],
@@ -224,7 +227,7 @@ export class WorldScene implements Scene {
     // Сезонные тайлсеты: та же карта и те же индексы, другой рисунок (только улица).
     this.tileRenderer.resolveAsset = (id) => {
       const seasonal = `${id}.${this.session.calendar.season}`;
-      return id === 'tiles.farm' && !this.map?.indoor && game.assets.has(seasonal) && game.assets.isFinal(seasonal) ? seasonal : id;
+      return SEASONAL_TILESETS.includes(id) && !this.map?.indoor && game.assets.has(seasonal) && game.assets.isFinal(seasonal) ? seasonal : id;
     };
     this.rooms = new RoomRenderer(game.assets, this.sys.building);
     this.furniture = new FurnitureLayer(game.assets, this.sys.building, this.objectLayer);
@@ -459,7 +462,7 @@ export class WorldScene implements Scene {
     this.map = map;
     TileMapRenderer.registerTilesetPlaceholder(game.assets, map);
     const spriteIds = new Set<string>([map.tileset.assetId]);
-    if (map.tileset.assetId === 'tiles.farm' && !map.indoor) spriteIds.add(`tiles.farm.${this.session.calendar.season}`);
+    if (SEASONAL_TILESETS.includes(map.tileset.assetId) && !map.indoor) spriteIds.add(`${map.tileset.assetId}.${this.session.calendar.season}`);
     // Праздник (этап 05): декор появляется на карте на весь день события.
     const crate = game.content.index.newGame.supplyCrate;
     const supply = crate && crate.map === mapId && this.session.world.getFlag(SUPPLY_PENDING) ? [{ id: SUPPLY_CRATE_ID, entity: 'entity.supply_crate', x: crate.x, y: crate.y }] : [];
@@ -1977,8 +1980,8 @@ export class WorldScene implements Scene {
     const season = this.session.calendar.season;
     this.tileSeason = season;
     this.refreshSeasonEntities();
-    if (this.map.tileset.assetId !== 'tiles.farm' || this.map.indoor) return;
-    await this.game.assets.load([`tiles.farm.${season}`]);
+    if (!SEASONAL_TILESETS.includes(this.map.tileset.assetId) || this.map.indoor) return;
+    await this.game.assets.load([`${this.map.tileset.assetId}.${season}`]);
     if (this.session.calendar.season === season) {
       this.tileRenderer.build(this.map);
       this.buildWater(this.map);
@@ -2820,7 +2823,7 @@ export class WorldScene implements Scene {
     const today = this.session.calendar.totalDays;
     const cut = !!this.sys.lifecycle?.stubble(this.map.id, today).some((s) => Math.floor(s.x / this.map.tileSize) === tx && Math.floor((s.y - 2) / this.map.tileSize) === ty);
     const season = this.session.calendar.season;
-    const snowVisible = season === 'winter' && !this.map.indoor && this.map.tileset.assetId === 'tiles.farm' && this.game.assets.isFinal('tiles.farm.winter');
+    const snowVisible = season === 'winter' && !this.map.indoor && SEASONAL_TILESETS.includes(this.map.tileset.assetId) && this.game.assets.isFinal(`${this.map.tileset.assetId}.winter`);
     return resolveSurface({ base: surfaceAt(this.map, x, y), soil: cell?.tilled ? { watered: !!cell.watered } : null, cut, snowVisible });
   }
 

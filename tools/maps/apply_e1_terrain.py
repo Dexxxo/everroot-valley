@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""0.7.19: Эвервуд на земле E1 (ГПТ Q44, public/assets/tiles/terrain_e1_summer.png).
+
+Шаг после tools/maps/build_town_plan.py: карта собирается старым тайлсетом фермы, а этот
+скрипт переводит землю города на атлас E1.
+
+* Тайлсет города = тайлсет фермы (индексы 0–127, вода, мост, сезоны фермы) + атлас E1
+  (индексы 128–239). Картинка складывается для каждого сезона из листа фермы этого сезона
+  и летнего E1 (других сезонов E1 у ГПТ пока нет — см. docs/GAME_STATUS.md).
+* Трава → 8 вариантов E1 пятнами (светлые и тёмные группы по шуму, не шахматкой);
+  тень у леса → тёмная трава E1.
+* Дорога и тропинки → песчаная дорожка по маске N1/E2/S4/W8 поверх травы (слой Paths),
+  внутренние углы и варианты середины. Площадь → каменная мостовая по той же маске.
+  Дорожка «видит» площадь как свою, чтобы входить в неё без травяной кромки.
+* Песок у воды → сухой песок E1. Грядки Томаса → рассада E1.
+* Цветы и клевер в слое Decorations → накладки E1.
+
+Повторяемо: python3 tools/maps/build_town_plan.py && python3 tools/maps/apply_e1_terrain.py
+"""
+import json
+import math
+import os
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+P = lambda *a: os.path.join(ROOT, *a)
+MAP = P('public/data/maps/settlement.tmj')
+FARM_TSJ = P('public/data/tilesets/farm_tileset.tsj')
+TOWN_TSJ = P('public/data/tilesets/town_tileset.tsj')
+E1 = P('public/assets/tiles/terrain_e1_summer.png')
+WATER_DECOR = P('public/assets/tiles/water_decor.png')  # ГПТ Q6: камни, камыш, кувшинки, пена
+BASE = 128  # первый индекс E1 в тайлсете города
+COLS = 16
+
+
+def e1(row, col):
+    return BASE + row * COLS + col
+
+
+def hsh(x, y, salt=0):
+    h = (x * 374761393 + y * 668265263 + salt * 2246822519) & 0xFFFFFFFF
+    h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
+    h ^= h >> 16
+    return h / 4294967296
+
+
+def noise(x, y, cell, salt):
+    gx, gy = math.floor(x / cell), math.floor(y / cell)
+    fx, fy = (x - gx * cell) / cell, (y - gy * cell) / cell
+    sm = lambda t: t * t * (3 - 2 * t)
+    a, b, c, d = hsh(gx, gy, salt), hsh(gx + 1, gy, salt), hsh(gx, gy + 1, salt), hsh(gx + 1, gy + 1, salt)
+    top, bot = a + (b - a) * sm(fx), c + (d - c) * sm(fx)
+    return top + (bot - top) * sm(fy)
+
+
+# ---------- тайлсет города ----------
+farm = json.load(open(FARM_TSJ))
+names = {}
+props = {}
+
+
+def tile(i, name, surface, collides=False, color='#799a36'):
+    names[i] = name
+    props[i] = [
+        {'name': 'name', 'type': 'string', 'value': name},
+        {'name': 'collides', 'type': 'bool', 'value': collides},
+        {'name': 'stubColor', 'type': 'string', 'value': color},
+        {'name': 'surface', 'type': 'string', 'value': surface},
+    ]
+
+
+for c in range(8):
+    tile(e1(0, c), f'e1_grass_{c}', 'grass')
+for c, n in enumerate(['flowers_white', 'flowers_yellow', 'flowers_lilac', 'tuft', 'clover', 'pebble', 'grass_tuft_a', 'grass_tuft_b']):
+    tile(e1(1, c), f'e1_{n}', 'grass')
+for m in range(16):
+    tile(e1(2, m), f'e1_path_{m}', 'dirt', color='#d6a66c')
+    tile(e1(4, m), f'e1_plaza_{m}', 'stone', color='#a79a8a')
+for c, n in enumerate(['nw', 'ne', 'sw', 'se']):
+    tile(e1(3, c), f'e1_path_inner_{n}', 'dirt', color='#d6a66c')
+    tile(e1(5, c), f'e1_plaza_inner_{n}', 'stone', color='#a79a8a')
+for c in range(4):
+    tile(e1(3, 4 + c), f'e1_path_mid_{c}', 'dirt', color='#d6a66c')
+    tile(e1(5, 4 + c), f'e1_plaza_mid_{c}', 'stone', color='#a79a8a')
+for c in range(8):
+    tile(e1(6, c), f'e1_sand_{c}', 'sand', color='#d9b67c')
+tile(e1(6, 8), 'e1_seedlings_a', 'dirt', color='#6b4a2e')
+tile(e1(6, 9), 'e1_seedlings_b', 'dirt', color='#6b4a2e')
+
+e1img = Image.open(E1).convert('RGBA')
+assert e1img.size == (256, 112), e1img.size
+wdec = Image.open(WATER_DECOR).convert('RGBA')
+assert wdec.size == (128, 32), wdec.size
+WD = 240  # первый индекс декора воды (ряды 15–16 тайлсета, по 8 в ряду из 16)
+
+
+def wd(row, col):
+    return WD + row * COLS + col
+
+
+for c, n in enumerate(['stone_big', 'stone_mid', 'stones_small', 'pebbles_under', 'reeds_small', 'reeds_dense', 'lily_pads', 'bridge_shadow']):
+    tile(wd(0, c), f'wd_{n}', 'water' if n in ('pebbles_under', 'lily_pads', 'reeds_small', 'reeds_dense', 'bridge_shadow') else 'sand', color='#377775')
+
+
+def combined(farm_png, out_png):
+    f = Image.open(farm_png).convert('RGBA')
+    assert f.size == (256, 128)
+    out = Image.new('RGBA', (256, 272), (0, 0, 0, 0))
+    out.paste(f, (0, 0))
+    out.paste(e1img, (0, 128))
+    out.paste(wdec, (0, 240))
+    out.save(out_png)
+
+
+combined(P('public/assets/tiles/farm_tileset.png'), P('public/assets/tiles/town_tileset.png'))
+os.makedirs(P('public/assets/tiles/seasons'), exist_ok=True)
+for season in ['spring', 'summer', 'autumn', 'winter']:
+    src = P(f'public/assets/tiles/seasons/farm_{season}.png')
+    if os.path.exists(src):
+        combined(src, P(f'public/assets/tiles/seasons/town_{season}.png'))
+
+town = {k: v for k, v in farm.items() if k != 'tiles'}
+town.update({
+    'name': 'town_tileset', 'image': '../../assets/tiles/town_tileset.png', 'imageheight': 272, 'tilecount': 272,
+    'properties': [{'name': 'assetId', 'type': 'string', 'value': 'tiles.town'}],
+})
+town['tiles'] = list(farm['tiles']) + [{'id': i, 'type': names[i], 'properties': props[i]} for i in sorted(names)]
+json.dump(town, open(TOWN_TSJ, 'w'), ensure_ascii=False, indent=1)
+
+# ---------- карта ----------
+m = json.load(open(MAP))
+src = m['tilesets'][0]['source']
+if 'town_tileset' in src:
+    raise SystemExit('settlement.tmj уже на земле E1 — сначала пересоберите её build_town_plan.py')
+W, H = m['width'], m['height']
+FT = {t['type']: t['id'] for t in farm['tiles']}
+layers = {l['name']: l for l in m['layers'] if l['type'] == 'tilelayer'}
+ground = [g - 1 for g in layers['Ground']['data']]
+deco = [g - 1 for g in layers['Decorations']['data']]
+paths = [-1] * (W * H)
+
+GRASS = {FT['grass_a'], FT['grass_b'], FT['grass_c'], FT['grass_overgrown']}
+SHADOW = FT['grass_shadow']
+PATH = {FT['dirt_road'], FT['dirt']}
+PLAZA = {FT['stone_path_a'], FT['stone_path_b']}
+SAND = FT['shore_sand']
+TILLED = {FT['tilled_soil'], FT['tilled_watered']}
+
+kind = ['grass'] * (W * H)
+for i, t in enumerate(ground):
+    if t in PATH:
+        kind[i] = 'path'
+    elif t in PLAZA:
+        kind[i] = 'plaza'
+    elif t not in GRASS and t != SHADOW:
+        kind[i] = 'other'
+
+
+def k(x, y):
+    return kind[y * W + x] if 0 <= x < W and 0 <= y < H else 'edge'
+
+
+def grass_tile(x, y, shadow=False):
+    if shadow:
+        return e1(0, 6 + int(hsh(x, y, 5) * 2))
+    n = noise(x, y, 7, 11)
+    if n > 0.68:
+        return e1(0, 4 + int(hsh(x, y, 3) * 2))
+    if n < 0.26:
+        return e1(0, 6 + int(hsh(x, y, 4) * 2))
+    return e1(0, int(hsh(x, y, 2) * 4))
+
+
+def mask(x, y, same):
+    return (1 if k(x, y - 1) in same else 0) | (2 if k(x + 1, y) in same else 0) | (4 if k(x, y + 1) in same else 0) | (8 if k(x - 1, y) in same else 0)
+
+
+def surface_tile(x, y, row, inner_row, same):
+    mk = mask(x, y, same)
+    if mk != 15:
+        return e1(row, mk)
+    # Середина: внутренний угол, если по диагонали не своё; иначе — вариант середины.
+    for c, (dx, dy) in enumerate([(-1, -1), (1, -1), (-1, 1), (1, 1)]):
+        if k(x + dx, y + dy) not in same and k(x + dx, y + dy) != 'edge':
+            return e1(inner_row, c)
+    h = hsh(x, y, 9)
+    return e1(inner_row, 7) if h < 0.7 else e1(inner_row, 4 + int(h * 10) % 3)
+
+
+tilled_n = 0
+for y in range(H):
+    for x in range(W):
+        i = y * W + x
+        t = ground[i]
+        kd = kind[i]
+        if kd == 'path':
+            ground[i] = grass_tile(x, y)
+            paths[i] = surface_tile(x, y, 2, 3, {'path', 'plaza'})
+        elif kd == 'plaza':
+            # Кромка мостовой прозрачная: под ней трава, а где к площади подходит дорожка — песок.
+            near_path = any(k(x + dx, y + dy) == 'path' for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)))
+            ground[i] = e1(3, 7) if near_path else grass_tile(x, y)
+            paths[i] = surface_tile(x, y, 4, 5, {'plaza'})
+        elif t in GRASS:
+            ground[i] = grass_tile(x, y)
+        elif t == SHADOW:
+            ground[i] = grass_tile(x, y, shadow=True)
+        elif t == SAND:
+            ground[i] = e1(6, int(hsh(x, y, 6) * 4))
+        elif t in TILLED:
+            ground[i] = e1(6, 8 + (tilled_n % 2))
+            tilled_n += 1
+
+DECO = {
+    FT.get('flowers_white'): e1(1, 0),
+    FT.get('flowers_yellow'): e1(1, 1),
+    FT.get('flowers_blue'): e1(1, 2),
+    FT.get('flowers_pink'): e1(1, 2),
+    FT.get('clover'): e1(1, 4),
+    FT.get('tall_grass'): e1(1, 6),
+}
+# Старые кувшинки и камыш фермы нарисованы на непрозрачной воде прошлой палитры — меняем на декор Q6.
+LILY, REEDS = FT.get('lily_pads'), FT.get('reeds')
+for i, t in enumerate(deco):
+    if t == LILY:
+        deco[i] = wd(0, 6)
+    elif t == REEDS:
+        deco[i] = wd(0, 4 + int(hsh(i, 2, 8) * 2))
+for i, t in enumerate(deco):
+    if t in DECO and kind[i] == 'grass':
+        deco[i] = DECO[t] if t != FT.get('tall_grass') else e1(1, 6 + int(hsh(i, 1, 7) * 2))
+    elif t in DECO and kind[i] != 'grass':
+        deco[i] = -1
+
+layers['Ground']['data'] = [t + 1 if t >= 0 else 0 for t in ground]
+layers['Paths']['data'] = [t + 1 if t >= 0 else 0 for t in paths]
+layers['Decorations']['data'] = [t + 1 if t >= 0 else 0 for t in deco]
+m['tilesets'][0]['source'] = '../tilesets/town_tileset.tsj'
+m['properties'] = [p for p in m['properties'] if p['name'] != 'terrain'] + [{'name': 'terrain', 'type': 'string', 'value': 'e1 (tools/maps/apply_e1_terrain.py)'}]
+json.dump(m, open(MAP, 'w'), ensure_ascii=False)
+print('settlement: E1', sum(1 for p in paths if p >= 0), 'клеток дорожек и площади;', tilled_n, 'грядок рассады')
