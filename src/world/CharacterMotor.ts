@@ -47,6 +47,11 @@ export class CharacterMotor {
   speedMultiplier = 1;
   /** Включён ли альтернативный режим скорости (Shift). */
   altMode = false;
+  /**
+   * 0.7.16: вынужденное движение — перекат и отбрасывание. Пока оно идёт, управление
+   * не двигает персонажа; скорость затухает по `decay` (1 — ровно, меньше — тормозит).
+   */
+  forced: { vx: number; vy: number; t: number; decay: number } | null = null;
 
   constructor(
     public collisions: CollisionSystem | null,
@@ -105,6 +110,41 @@ export class CharacterMotor {
     }
     this.x = nx;
     this.y = ny;
+    const distance = Math.hypot(this.x - this.prevX, this.y - this.prevY);
+    return { distance, blocked, moving: distance > 0.001 };
+  }
+
+  /** Толкнуть: скорость px/с на `duration` секунд (перекат, отбрасывание). */
+  impulse(vx: number, vy: number, duration: number, decay = 1): void {
+    this.forced = { vx, vy, t: duration, decay };
+  }
+
+  /** Шаг вынужденного движения со столкновениями. Возвращает null, если толчка нет. */
+  stepForced(dt: number): MotorStepResult | null {
+    const f = this.forced;
+    if (!f) return null;
+    this.prevX = this.x;
+    this.prevY = this.y;
+    const step = Math.min(dt, f.t);
+    const dx = f.vx * step;
+    const dy = f.vy * step;
+    let blocked = false;
+    if (this.collisions) {
+      const box = this.colliderAt();
+      const r = this.collisions.move(box, dx, dy);
+      this.x = r.x + box.w / 2;
+      this.y = r.y + box.h;
+      blocked = r.blockedX || r.blockedY;
+    } else {
+      this.x += dx;
+      this.y += dy;
+    }
+    f.t -= dt;
+    // Затухание считаем на 60 кадров в секунду, чтобы не зависеть от шага.
+    const k = Math.pow(f.decay, dt * 60);
+    f.vx *= k;
+    f.vy *= k;
+    if (f.t <= 0 || blocked) this.forced = null;
     const distance = Math.hypot(this.x - this.prevX, this.y - this.prevY);
     return { distance, blocked, moving: distance > 0.001 };
   }

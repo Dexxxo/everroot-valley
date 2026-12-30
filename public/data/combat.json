@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "dodge": { "duration": 0.32, "distance": 40, "iframes": 0.24, "cooldown": 0.45, "energy": 2 },
+  "hero": { "hp": 100, "hpPerLevel": 15, "hpPerGuardian": 25, "hurtIframes": 0.6 },
+  "weapons": [
+    { "id": "weapon.elma_cleaver", "name": "Тесак Эльмы", "kind": "blade", "damage": 8, "speed": 1.1, "critChance": 0.06 },
+    { "id": "weapon.elma_pitchfork", "name": "Вилы-копьё Эльмы", "kind": "pole", "damage": 9, "knockback": 1.2 },
+    { "id": "weapon.copper_sword", "name": "Медный меч", "kind": "blade", "damage": 14 },
+    { "id": "weapon.copper_spear", "name": "Медная рогатина", "kind": "pole", "damage": 15 },
+    { "id": "weapon.forge_hammer", "name": "Кузнечный молот", "kind": "hammer", "damage": 20, "status": "stun" },
+    { "id": "weapon.hunting_bow", "name": "Охотничий лук", "kind": "bow", "damage": 7 },
+    { "id": "weapon.thomas_sling", "name": "Праща из верёвки Томаса", "kind": "sling", "damage": 6 },
+    { "id": "weapon.circle_branch", "name": "Ветвь Круга", "kind": "staff", "damage": 4, "magic": 1.5 }
+  ],
+  "families": [
+    {
+      "id": "mob.rootgrub", "name": "Корнеед", "role": "walker", "stratum": 1,
+      "hp": 18, "damage": 6, "speed": 34, "sight": 110, "reach": 14, "telegraph": 0.42, "strike": 0.22, "recover": 0.55,
+      "radius": 7, "drops": [["item.root_dust", 1, 0.6], ["item.grub_flesh", 1, 0.3]]
+    },
+    {
+      "id": "mob.dustmouse", "name": "Пыльник", "role": "swarm", "stratum": 1,
+      "hp": 8, "damage": 3, "speed": 58, "sight": 130, "reach": 10, "telegraph": 0.3, "strike": 0.15, "recover": 0.35,
+      "radius": 5, "weight": 1.4, "fearsLight": 36, "drops": [["item.fiber", 1, 0.4]]
+    },
+    {
+      "id": "mob.claywarden", "name": "Глиняный сторож", "role": "shield", "stratum": 1,
+      "hp": 40, "damage": 10, "speed": 22, "sight": 100, "reach": 16, "telegraph": 0.6, "strike": 0.25, "recover": 0.8,
+      "radius": 8, "weight": 0.4, "guard": { "half": 1.0, "mult": 0.2, "turn": 1.6 }, "drops": [["item.clay", 2, 0.8], ["item.copper_ore", 1, 0.4]]
+    },
+    {
+      "id": "mob.mouldling", "name": "Плесенник", "role": "bomber", "stratum": 1,
+      "hp": 12, "damage": 12, "speed": 26, "sight": 90, "reach": 18, "telegraph": 0.9, "strike": 0.1, "recover": 0,
+      "radius": 6, "blast": 26, "status": "poison", "drops": [["item.spores", 1, 0.7]]
+    }
+  ]
+}
