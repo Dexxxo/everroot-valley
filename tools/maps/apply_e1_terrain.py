@@ -102,12 +102,41 @@ for c, n in enumerate(['stone_big', 'stone_mid', 'stones_small', 'pebbles_under'
     tile(wd(0, c), f'wd_{n}', 'water' if n in ('pebbles_under', 'lily_pads', 'reeds_small', 'reeds_dense', 'bridge_shadow') else 'sand', color='#377775')
 
 
-def combined(farm_png, out_png):
+FT0 = {t['type']: t['id'] for t in farm['tiles']}
+
+
+def seasonal_e1(farm_img, season):
+    """Земля E1 для сезона. У ГПТ пока только лето (Q44): весной — лето E1 (на эскизе E1 весна
+    отличается в основном цветами), осенью и зимой трава E1 заменяется уже утверждённой сезонной
+    травой фермы того же сезона, цветы и зелёные накладки убираются (зимой — всё, кроме камешка),
+    песок у воды зимой — заснеженный песок фермы. Дорожки и площадь — E1: на эскизе зимы E1
+    протоптанные дорожки тоже бежевые. Когда ГПТ сдаст сезоны E1, эта подмена уйдёт."""
+    img = e1img.copy()
+    if season not in ('autumn', 'winter'):
+        return img
+    def farm_tile(name):
+        t = FT0[name]
+        return farm_img.crop(((t % 16) * 16, (t // 16) * 16, (t % 16) * 16 + 16, (t // 16) * 16 + 16))
+    grass = [farm_tile(n) for n in ('grass_a', 'grass_b', 'grass_c', 'grass_a', 'grass_b', 'grass_b', 'grass_shadow', 'grass_shadow')]
+    for c, tile in enumerate(grass):
+        img.paste(tile, (c * 16, 0))
+    clear = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for c in range(8):
+        if season == 'winter' and c == 5:
+            continue
+        img.paste(clear, (c * 16, 16))
+    if season == 'winter':
+        for c in range(4):
+            img.paste(farm_tile('shore_sand'), (c * 16, 96))
+    return img
+
+
+def combined(farm_png, out_png, season='summer'):
     f = Image.open(farm_png).convert('RGBA')
     assert f.size == (256, 128)
     out = Image.new('RGBA', (256, 272), (0, 0, 0, 0))
     out.paste(f, (0, 0))
-    out.paste(e1img, (0, 128))
+    out.paste(seasonal_e1(f, season), (0, 128))
     out.paste(wdec, (0, 240))
     out.save(out_png)
 
@@ -117,7 +146,7 @@ os.makedirs(P('public/assets/tiles/seasons'), exist_ok=True)
 for season in ['spring', 'summer', 'autumn', 'winter']:
     src = P(f'public/assets/tiles/seasons/farm_{season}.png')
     if os.path.exists(src):
-        combined(src, P(f'public/assets/tiles/seasons/town_{season}.png'))
+        combined(src, P(f'public/assets/tiles/seasons/town_{season}.png'), season)
 
 town = {k: v for k, v in farm.items() if k != 'tiles'}
 town.update({
@@ -154,6 +183,35 @@ for i, t in enumerate(ground):
         kind[i] = 'plaza'
     elif t not in GRASS and t != SHADOW:
         kind[i] = 'other'
+
+
+# Тропинка от двери к дороге — на эскизе E1 у каждого дома своя (иначе дом «стоит на траве»).
+ENTS = {e['id']: e for e in json.load(open(P('public/data/entities.json')))['entities']}
+yard_n = 0
+for l in m['layers']:
+    if l['type'] != 'objectgroup' or l['name'].lower() != 'entities':
+        continue
+    for o in l['objects']:
+        ent = next((p['value'] for p in o.get('properties', []) if p['name'] == 'entity'), o.get('type', ''))
+        e = ENTS.get(ent, {})
+        tr = (e.get('interaction') or {})
+        if not ('building' in e.get('tags', []) or any(w in ent for w in ('house', 'shop_seeds', 'townhall', 'jeweler'))):
+            continue
+        ox = (tr.get('offset') or [0, 0])[0]
+        door_x = o['x'] + ox
+        cx0 = int((door_x - 8) // 16)
+        y0 = int(o['y'] // 16)
+        cols = (cx0, cx0 + 1)
+        run = []
+        for yy in range(y0, min(H, y0 + 9)):
+            if any(0 <= c < W and kind[yy * W + c] in ('path', 'plaza') for c in cols):
+                for (c, r) in run:
+                    kind[r * W + c] = 'path'
+                yard_n += 1
+                break
+            if any(not (0 <= c < W) or kind[yy * W + c] == 'other' for c in cols):
+                break
+            run += [(c, yy) for c in cols]
 
 
 def k(x, y):
@@ -300,4 +358,4 @@ m['nextlayerid'] = len(m['layers']) + 1
 m['tilesets'][0]['source'] = '../tilesets/town_tileset.tsj'
 m['properties'] = [p for p in m['properties'] if p['name'] != 'terrain'] + [{'name': 'terrain', 'type': 'string', 'value': 'e1 (tools/maps/apply_e1_terrain.py)'}]
 json.dump(m, open(MAP, 'w'), ensure_ascii=False)
-print('settlement: E1', sum(1 for p in paths if p >= 0), 'клеток дорожек и площади;', tilled_n, 'грядок рассады')
+print('settlement: E1', sum(1 for p in paths if p >= 0), 'клеток дорожек и площади;', tilled_n, 'грядок рассады;', yard_n, 'тропинок от дверей')

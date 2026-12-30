@@ -85,11 +85,9 @@ export class ObjectShadows {
         const rx = Math.max(6, Math.min(20, w * 0.3));
         this.pxEllipse(g, x + 2, y - 1, rx, Math.max(2, rx * 0.3), col, A);
       } else if (kind === 'building') {
-        // Контактная тень: узкая полоса у фундамента и ступенька справа.
-        const l = Math.round(x - w / 2 + 6);
-        const r = Math.round(x + w / 2 - 4);
-        g.rect(l, Math.round(y) - 2, r - l, 3).fill({ color: col, alpha: A });
-        g.rect(r, Math.round(y) - 10, 3, 11).fill({ color: col, alpha: A * 0.8 });
+        // У зданий разный низ рисунка (крыльцо, ступени, пустые поля) — тень по габариту
+        // рисунка с ними не сходится (замечание автора 30.12). Тень дома рисует ГПТ (Q50).
+        continue;
       } else {
         const rx = Math.max(4, Math.min(16, w * 0.36));
         this.pxEllipse(g, x + 1, y - 1, rx, Math.max(1.5, rx * 0.28), col, A);
