@@ -9,8 +9,10 @@ import { Game } from './Game';
 import { MainMenuScene } from './scenes/MainMenuScene';
 import { ArenaScene } from './scenes/ArenaScene';
 import { applyUiArt } from './ui/uiArt';
+import { installKitTooltip } from './ui/KitTooltip';
 
 const mount = document.getElementById('app')!;
+installKitTooltip();
 const game = new Game(mount);
 // Для отладки из консоли браузера.
 (window as unknown as { everroot: Game }).everroot = game;
