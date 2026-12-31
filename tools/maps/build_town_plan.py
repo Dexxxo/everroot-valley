@@ -171,10 +171,36 @@ ent('shop_crates', 'entity.town_seed_crates', 33.2, 32.6)
 ent('shop_potting', 'entity.yard_thomas_potting_bench', 44.0, 31.6)
 ent('house_thomas', 'entity.house_thomas', 29.5, 32.6)   # дом Томаса рядом с лавкой
 block(25, 25, 33, 32)
-for y in (28, 30):
-    for x in range(20, 24):
-        ground[y][x] = FT['tilled_watered'] if (x + y) % 3 == 0 else FT['tilled_soil']   # его пробные грядки
-block(19, 27, 24, 31)
+# Пробные грядки Томаса — за его домом (0.7.24: раньше стояли на участке кузни).
+for y in (23, 25):
+    for x in range(27, 33):
+        ground[y][x] = FT['tilled_watered'] if (x + y) % 3 == 0 else FT['tilled_soil']
+block(26, 22, 33, 26)
+# 0.7.24 Visual Pass R2 (PR #45): первый квартал — дом Томаса, лавка, запад площади. Дом «сидит» на
+# своём месте: куст у стены, горшки у двери, вьюнок на углу; у лавки — осенний урожай; через дорогу —
+# маленький сквер: дерево с крупной кроной, скамья в тени, куст и цветы, тропинка от улицы.
+ent('thomas_shrub', 'entity.house_shrub_large', 25.3, 32.9)
+ent('thomas_pot_l', 'entity.house_flower_pot', 28.3, 33.1)
+ent('thomas_pot_r', 'entity.house_flower_pot', 31.7, 33.1)
+ent('shop_shrub', 'entity.house_shrub_small', 34.0, 32.4)
+ent('shop_pot', 'entity.house_flower_pot', 37.4, 33.0)
+ent('harvest_sack', 'entity.autumn_sack', 35.2, 33.6)
+ent('harvest_pumpkin_a', 'entity.autumn_pumpkin_a', 36.1, 33.8)
+ent('harvest_pumpkin_b', 'entity.autumn_pumpkin_b', 36.8, 34.0)
+ent('harvest_basket', 'entity.autumn_apple_basket', 41.4, 33.6)
+ent('harvest_sheaf', 'entity.autumn_sheaf', 42.3, 33.4)
+ent('harvest_pumpkin_c', 'entity.autumn_pumpkin_c', 41.9, 34.0)
+ent('square_oak', 'entity.tree_oak_broad', 36.0, 39.2)
+ent('square_bench', 'entity.garden_bench', 33.6, 38.4)
+ent('square_bush', 'entity.bush', 39.0, 38.8)
+ent('square_flowers_a', 'entity.farm_wildflowers', 31.6, 38.9)
+ent('square_flowers_b', 'entity.farm_wildflowers', 38.2, 40.0)
+ent('square_lantern', 'entity.garden_lantern', 31.0, 37.2)
+fill(33, 36, 34, 37, D)          # тропинка от улицы к скамье
+block(29, 36, 41, 41)
+ent('civic_blossom', 'entity.tree_blossom', 46.6, 26.6)   # у сада ратуши: цветущая крона над клумбой
+ent('civic_shrub', 'entity.house_shrub_small', 42.2, 26.8)
+ent('civic_flowers', 'entity.farm_wildflowers', 44.6, 29.2)
 ent('thomas_apple', 'entity.tree_apple', 24.0, 27.4)
 ent('thomas_mailbox', 'entity.mailbox', 26.6, 33.6)
 ent('ardens', 'entity.jeweler_workshop', 59.0, 51.4)     # мастерская Арденов у южного моста, окна на площадь
@@ -220,6 +246,15 @@ lot('tiana_house', 'Дом Тианы', 'npc.tiana', 88, 45, 94, 51,
     'Заречная улица, рядом с Сандрой: за неё можно спрятаться', 'ГПТ: здание 112×112')
 fill(86, 36, 87, 53, D)          # Заречная улица от восточной дороги
 fill(79, 52, 95, 53, D)
+# 0.7.24: первые здания E1 от ГПТ (летние кандидаты, примерка в игре) — по центру низа участка.
+ent('forge', 'entity.forge', 19.5, 33.0)
+ent('house_olden', 'entity.house_olden', 7.5, 44.0)
+ent('cafe', 'entity.cafe_sun', 65.0, 33.0)
+ent('cafe_table_1', 'entity.cafe_table', 69.7, 30.8)
+ent('cafe_table_2', 'entity.cafe_table', 69.7, 32.8)
+ent('salon', 'entity.salon', 42.5, 50.0)
+ent('bar', 'entity.bar_bell', 67.0, 47.0)
+ent('bell_stage', 'entity.bell_stage', 71.4, 50.2)
 lot('lex_house', 'Дом Лекса', 'npc.lex', 66, 47, 72, 52,
     'у реки, в двух шагах от бара: домой он приходит, только чтобы не было тихо одному', 'ГПТ: здание 112×96')
 fill(65, 47, 65, 53, D)

@@ -6,6 +6,7 @@ import { evaluateQuest } from '../systems/QuestSystem';
 import { compassPoint, indexMap, type CompassWorld, type MapIndexEntry, type TiledLike } from '../systems/QuestCompass';
 import { CompassView } from '../ui/CompassView';
 import { ObjectShadows, type ShadowCaster } from '../world/ObjectShadows';
+import { CHIMNEYS, TownFx } from '../world/TownFx';
 import { mergeLayouts } from '../systems/AnimationSystem';
 import { Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js';
 import type { Game, Scene } from '../Game';
@@ -165,6 +166,8 @@ export class WorldScene implements Scene {
   private compass = new CompassView();
   /** 0.7.22: тени предметов и жителей. */
   private objShadows = new ObjectShadows();
+  /** 0.7.24: свет фонарей на земле и дым из труб. */
+  private townFx = new TownFx();
   private compassMaps: Map<string, MapIndexEntry> | null = null;
   private compassTimer = 0;
   private compassPt: ReturnType<typeof compassPoint> = null;
@@ -267,7 +270,7 @@ export class WorldScene implements Scene {
     const toolOverlays = game.content.items.map((i) => i.use?.overlay).filter(Boolean) as string[];
     await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...(this.forest?.assetIds() ?? []), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', 'ui.keys', 'ui.hearts', ...(game.content.water ? [game.content.water.asset] : []), ...game.assets.idsWhere((e) => e.id.startsWith('weather.')), `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
 
-    this.worldLayer.addChild(this.tinted, this.emissive, this.lights.root, this.overlayLayer);
+    this.worldLayer.addChild(this.tinted, this.emissive, this.townFx.glowRoot, this.lights.root, this.overlayLayer);
     this.overlayLayer.addChild(this.debugLayer);
 
     // Персонаж (общий класс с будущими NPC).
@@ -470,7 +473,12 @@ export class WorldScene implements Scene {
     const crate = game.content.index.newGame.supplyCrate;
     const supply = crate && crate.map === mapId && this.session.world.getFlag(SUPPLY_PENDING) ? [{ id: SUPPLY_CRATE_ID, entity: 'entity.supply_crate', x: crate.x, y: crate.y }] : [];
     const objects = [...map.objects, ...supply, ...this.sys.events.decorationsFor(mapId, (id) => map.objects.find((o) => o.id === id)), ...(this.sys.lifecycle?.plantedTrees(mapId) ?? [])];
-    for (const o of objects) spriteIds.add(this.entities.getDefinition(o.entity).sprite);
+    if (!map.indoor) for (const id of ['fx.lantern_ground_light', 'fx.chimney_smoke', 'building.forge_cold']) spriteIds.add(id);
+    for (const o of objects) {
+      const sp = this.entities.getDefinition(o.entity).sprite;
+      spriteIds.add(sp);
+      if (game.assets.has(`${sp}.shadow`)) spriteIds.add(`${sp}.shadow`);
+    }
     for (const o of objects) {
       const f = game.content.lightGroups?.facades?.[o.entity];
       if (f) [f.unlit, ...f.patches.map((p) => p.asset)].forEach((id) => spriteIds.add(id));
@@ -514,7 +522,7 @@ export class WorldScene implements Scene {
 
     this.tinted.removeChildren();
     this.objShadows.invalidate();
-    this.tinted.addChild(this.tileRenderer.below, this.water.root, this.farmLayer.soilRoot, this.rooms.root, this.tileRenderer.aboveRoom, this.objShadows.root, this.objectLayer, this.fx.root, this.tileRenderer.above);
+    this.tinted.addChild(this.tileRenderer.below, this.water.root, this.farmLayer.soilRoot, this.rooms.root, this.tileRenderer.aboveRoom, this.objShadows.root, this.objectLayer, this.townFx.smokeRoot, this.fx.root, this.tileRenderer.above);
     this.objectLayer.removeChildren();
     this.zoneDecor = [];
     this.objectLayer.addChild(this.player.view!, this.shadow);
@@ -527,12 +535,13 @@ export class WorldScene implements Scene {
       // Открытый путь: преграды больше нет.
       const route = this.sys.settlement?.routeForBarrier(String(o.id));
       if (route && this.sys.settlement!.routeOpen(route.id)) continue;
-      const e = this.entities.spawn({ id: o.id, defId: o.entity, mapId, x: o.x, y: o.y });
+      const e = this.entities.spawn({ id: o.id, defId: o.entity, mapId, x: o.x, y: o.y, data: 'lift' in o && o.lift ? { lift: o.lift } : undefined });
       const box = worldCollider(e);
       if (box) this.collisions.addStatic(e.id, box);
       this.entityViews.set(e.id, this.createEntityView(e));
     }
     this.buildFacadePatches();
+    this.rebuildTownFx();
     this.groundCover.clear();
     for (const e of this.entities.byMap(mapId)) if (e.def.tags?.includes('understory')) this.groundCover.add(`${Math.floor(e.x / 16)},${Math.floor((e.y - 1) / 16)}`);
     this.spawnForage(mapId);
@@ -1104,7 +1113,8 @@ export class WorldScene implements Scene {
     sprite.anchor.set(entry.anchor[0], entry.anchor[1]);
     sprite.width = young ? (stage === 'seedling' ? 48 : 76) : entry.frameWidth;
     sprite.height = young ? sprite.width : entry.frameHeight;
-    sprite.position.set(Math.round(e.x), Math.round(e.y));
+    const lift = Number(e.data.lift ?? 0);
+    sprite.position.set(Math.round(e.x), Math.round(e.y - lift));
     sprite.zIndex = e.y;
     this.objectLayer.addChild(sprite);
     return sprite;
@@ -3013,6 +3023,25 @@ export class WorldScene implements Scene {
     if (this.player && this.camera) this.camera.centerOn(this.player.motor.x, this.player.motor.y);
   }
 
+  private rebuildTownFx(): void {
+    const assets = this.game.assets;
+    const ents = this.map.indoor ? [] : this.entities.byMap(this.map.id);
+    const chimneys: { x: number; y: number }[] = [];
+    for (const e of ents) {
+      const pts = CHIMNEYS[e.def.id];
+      if (!pts) continue;
+      const entry = assets.entry(this.spriteOf(e));
+      for (const [cx, cy] of pts) chimneys.push({ x: e.x - entry.frameWidth * entry.anchor[0] + cx, y: e.y - entry.frameHeight * entry.anchor[1] + cy });
+    }
+    const final = (id: string) => assets.has(id) && assets.isFinal(id);
+    this.townFx.rebuild({
+      lanterns: ents.filter((e) => e.def.id === 'entity.garden_lantern').map((e) => ({ x: e.x, y: e.y })),
+      lightFrames: final('fx.lantern_ground_light') ? assets.frames('fx.lantern_ground_light') : null,
+      chimneys,
+      smokeFrames: final('fx.chimney_smoke') ? assets.frames('fx.chimney_smoke') : null,
+    });
+  }
+
   /** 0.7.22: тени предметов (по видимым спрайтам) и жителей. */
   private updateObjectShadows(): void {
     const casters: ShadowCaster[] = [];
@@ -3022,7 +3051,10 @@ export class WorldScene implements Scene {
       if (!e) continue;
       const w = Math.abs(view.width);
       const h = Math.abs(view.height);
-      casters.push({ id: e.def.id, tags: e.def.tags ?? [], w, h, x: view.x + (0.5 - view.anchor.x) * w, y: view.y + (1 - view.anchor.y) * h });
+      const shadowId = `${this.spriteOf(e)}.shadow`;
+      const sh = this.game.assets.has(shadowId) && this.game.assets.isFinal(shadowId) ? this.game.assets.entry(shadowId) : null;
+      const painted = sh ? { texture: this.game.assets.frames(shadowId)[sh.frames === 4 ? this.session.calendar.seasonIndex : 0], anchor: sh.anchor as [number, number], offset: (sh.shadowOffset ?? [0, 0]) as [number, number] } : undefined;
+      casters.push({ id: e.def.id, tags: e.def.tags ?? [], w, h, x: view.x + (0.5 - view.anchor.x) * w, y: view.y + (1 - view.anchor.y) * h, painted });
     }
     const indoor = !!this.map?.indoor;
     this.objShadows.sync(casters, indoor);
@@ -3167,6 +3199,17 @@ export class WorldScene implements Scene {
     // Свет из окон и фонарей заметен только в сумерках и ночью.
     const darkness = Math.max(0, Math.min(1, (1 - (c.r + c.g + c.b) / (3 * 255)) * 2 - 0.5));
     this.lights.sync(this.lightSources(darkness), darkness);
+    const minute = s.clock.displayMinute;
+    const smoking = !this.map.indoor && (s.calendar.seasonIndex === 3 || (minute >= 360 && minute < 600) || (minute >= 1020 && minute < 1380));
+    this.townFx.update(frameDt, darkness, smoking);
+    // Кузня Дамиана: днём горн горит, вечером и ночью холодный (лор и PR #46).
+    const hot = minute >= 8 * 60 && minute < 19 * 60;
+    for (const e of this.entities.byMap(this.map.id)) {
+      if (e.def.id !== 'entity.forge') continue;
+      const v = this.entityViews.get(e.id);
+      const id = hot ? 'building.forge' : 'building.forge_cold';
+      if (v && !v.destroyed && this.game.assets.isFinal(id)) v.texture = this.game.assets.frames(id)[0];
+    }
 
     // Частичное скрытие крупных объектов, закрывающих героя.
     for (const [id, view] of this.entityViews) {

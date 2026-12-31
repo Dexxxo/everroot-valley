@@ -61,6 +61,8 @@ export interface AssetEntry {
   placeholder?: AssetPlaceholderHint;
   /** 07.0: 4 кадра по горизонтали — весна, лето, осень, зима; кадр выбирается по календарю. */
   seasonal?: boolean;
+  /** 0.7.24: смещение тени здания от его якоря (ГПТ Q52), px. */
+  shadowOffset?: [number, number];
 }
 
 export type FacingDirection = 'down' | 'left' | 'right' | 'up';

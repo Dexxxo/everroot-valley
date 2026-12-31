@@ -12,7 +12,7 @@ const CHUNK = 1024;
  * Слои с drawAbovePlayer рисуются поверх персонажей.
  */
 /** Мелкие накладки, которые рисуются вразброс, а не по центру клетки. */
-const SCATTER = /^(e1_(flowers_\w+|clover|tuft|grass_tuft_[ab]|pebble)|wd_(stone_\w+|stones_small))$/;
+const SCATTER = /^(e1_(flowers_\w+|clover|tuft|grass_tuft_[ab]|pebble|pathleaf_\d)|wd_(stone_\w+|stones_small))$/;
 
 export class TileMapRenderer {
   readonly below = new Container();

@@ -11,9 +11,11 @@
  * Мягкость — два слоя полупрозрачных фигур (без размытия, чтобы не ломать пиксельный вид).
  * Ничего не меняет в данных и коллизиях.
  */
-import { Container, Graphics } from 'pixi.js';
+import { Container, Graphics, Sprite, type Texture } from 'pixi.js';
 
 export interface ShadowCaster {
+  /** 0.7.24: нарисованная тень здания (ГПТ Q52): кадр, якорь и смещение света. */
+  painted?: { texture: Texture; anchor: [number, number]; offset: [number, number] };
   x: number;
   y: number;
   /** Размер рисунка на экране мира. */
@@ -26,7 +28,7 @@ export interface ShadowCaster {
 export type ShadowKind = 'tree' | 'building' | 'prop' | 'flat' | 'none';
 
 const NONE = /^(entity\.(light|marker|zone|lot|expansion|forage)|light\.)/;
-const FLAT = ['understory', 'debris', 'flat', 'ground', 'path'];
+const FLAT = ['understory', 'debris', 'flat', 'ground', 'path', 'facade'];
 
 export function shadowKind(c: ShadowCaster): ShadowKind {
   const id = c.id;
@@ -41,12 +43,13 @@ export function shadowKind(c: ShadowCaster): ShadowKind {
 export class ObjectShadows {
   readonly root = new Container();
   private readonly statics = new Graphics();
+  private readonly painted = new Container();
   private readonly actors = new Graphics();
   private key = '';
   color = 0x1b2612;
 
   constructor() {
-    this.root.addChild(this.statics, this.actors);
+    this.root.addChild(this.painted, this.statics, this.actors);
     this.root.eventMode = 'none';
   }
 
@@ -74,6 +77,7 @@ export class ObjectShadows {
     if (key === this.key) return;
     this.key = key;
     const g = this.statics.clear();
+    for (const c of this.painted.removeChildren()) c.destroy();
     const col = indoor ? 0x2a170e : this.color;
     const A = indoor ? 0.2 : 0.24;
     for (const c of casters) {
@@ -85,8 +89,15 @@ export class ObjectShadows {
         const rx = Math.max(6, Math.min(20, w * 0.3));
         this.pxEllipse(g, x + 2, y - 1, rx, Math.max(2, rx * 0.3), col, A);
       } else if (kind === 'building') {
-        // У зданий разный низ рисунка (крыльцо, ступени, пустые поля) — тень по габариту
-        // рисунка с ними не сходится (замечание автора 30.12). Тень дома рисует ГПТ (Q50).
+        // У зданий разный низ рисунка (крыльцо, ступени, пустые поля) — тень по габариту не сходится
+        // (замечание автора 30.12), поэтому только нарисованная ГПТ тень (Q52) со смещением света.
+        if (c.painted) {
+          const sp = new Sprite(c.painted.texture);
+          sp.anchor.set(c.painted.anchor[0], c.painted.anchor[1]);
+          sp.position.set(Math.round(c.x + c.painted.offset[0]), Math.round(c.y + c.painted.offset[1]));
+          sp.alpha = indoor ? 0.3 : 0.36;
+          this.painted.addChild(sp);
+        }
         continue;
       } else {
         const rx = Math.max(4, Math.min(16, w * 0.36));

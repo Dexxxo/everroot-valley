@@ -28,7 +28,8 @@ MAP = P('public/data/maps/settlement.tmj')
 FARM_TSJ = P('public/data/tilesets/farm_tileset.tsj')
 TOWN_TSJ = P('public/data/tilesets/town_tileset.tsj')
 E1 = P('public/assets/tiles/terrain_e1_summer.png')
-WATER_DECOR = P('public/assets/tiles/water_decor.png')  # ГПТ Q6: камни, камыш, кувшинки, пена
+WATER_DECOR = P('public/assets/tiles/water_decor.png')
+CONTACT = P('public/assets/tiles/ground_contact.png')  # ГПТ Q50: контакт зданий и предметов с землёй  # ГПТ Q6: камни, камыш, кувшинки, пена
 BASE = 128  # первый индекс E1 в тайлсете города
 COLS = 16
 
@@ -73,6 +74,8 @@ for c in range(8):
     tile(e1(0, c), f'e1_grass_{c}', 'grass')
 for c, n in enumerate(['flowers_white', 'flowers_yellow', 'flowers_lilac', 'tuft', 'clover', 'pebble', 'grass_tuft_a', 'grass_tuft_b']):
     tile(e1(1, c), f'e1_{n}', 'grass')
+for c in range(8):
+    tile(e1(1, 8 + c), f'e1_pathleaf_{c}', 'dirt', color='#d6a66c')
 for m in range(16):
     tile(e1(2, m), f'e1_path_{m}', 'dirt', color='#d6a66c')
     tile(e1(4, m), f'e1_plaza_{m}', 'stone', color='#a79a8a')
@@ -92,6 +95,23 @@ assert e1img.size == (256, 112), e1img.size
 wdec = Image.open(WATER_DECOR).convert('RGBA')
 assert wdec.size == (128, 32), wdec.size
 WD = 240  # первый индекс декора воды (ряды 15–16 тайлсета, по 8 в ряду из 16)
+contact_img = Image.open(CONTACT).convert('RGBA')
+assert contact_img.size == (256, 64), contact_img.size
+GC = 272  # первый индекс накладок контакта (ряды 17–20)
+
+
+def gc(row, col):
+    return GC + row * COLS + col
+
+
+for c in range(4):
+    tile(gc(0, c), f'gc_tuft_{c}', 'grass')
+    tile(gc(0, 4 + c), f'gc_moss_{c}', 'grass')
+    tile(gc(1, c), f'gc_threshold_{c}', 'dirt', color='#dcb182')
+    tile(gc(1, 4 + c), f'gc_steps_{c}', 'stone', color='#a79a8a')
+    tile(gc(2, c), f'gc_pebbles_{c}', 'grass')
+    tile(gc(2, 4 + c), f'gc_litter_{c}', 'grass')
+    tile(gc(3, c), f'gc_trodden_{c}', 'grass')
 
 
 def wd(row, col):
@@ -111,6 +131,12 @@ def seasonal_e1(farm_img, season):
     травой фермы того же сезона, цветы и зелёные накладки убираются (зимой — всё, кроме камешка),
     песок у воды зимой — заснеженный песок фермы. Дорожки и площадь — E1: на эскизе зимы E1
     протоптанные дорожки тоже бежевые. Когда ГПТ сдаст сезоны E1, эта подмена уйдёт."""
+    own = P(f'public/assets/tiles/terrain_e1_{season}.png')
+    if os.path.exists(own):
+        # 0.7.24: сезоны E1 от ГПТ (Q44 spring/autumn/winter) — та же раскладка, свои клетки.
+        img = Image.open(own).convert('RGBA')
+        assert img.size == (256, 112), (own, img.size)
+        return img
     img = e1img.copy()
     if season not in ('autumn', 'winter'):
         return img
@@ -134,10 +160,18 @@ def seasonal_e1(farm_img, season):
 def combined(farm_png, out_png, season='summer'):
     f = Image.open(farm_png).convert('RGBA')
     assert f.size == (256, 128)
-    out = Image.new('RGBA', (256, 272), (0, 0, 0, 0))
+    out = Image.new('RGBA', (256, 336), (0, 0, 0, 0))
     out.paste(f, (0, 0))
     out.paste(seasonal_e1(f, season), (0, 128))
     out.paste(wdec, (0, 240))
+    gcs = contact_img.copy()
+    if season == 'winter':
+        # README Q50: летние пучки зимой не использовать — зелень контакта под снегом прячем.
+        clear = Image.new('RGBA', (128, 16), (0, 0, 0, 0))
+        gcs.paste(clear, (0, 0))
+        gcs.paste(clear, (0, 48))
+        gcs.paste(Image.new('RGBA', (64, 16), (0, 0, 0, 0)), (64, 32))
+    out.paste(gcs, (0, 272))
     out.save(out_png)
 
 
@@ -150,7 +184,7 @@ for season in ['spring', 'summer', 'autumn', 'winter']:
 
 town = {k: v for k, v in farm.items() if k != 'tiles'}
 town.update({
-    'name': 'town_tileset', 'image': '../../assets/tiles/town_tileset.png', 'imageheight': 272, 'tilecount': 272,
+    'name': 'town_tileset', 'image': '../../assets/tiles/town_tileset.png', 'imageheight': 336, 'tilecount': 336,
     'properties': [{'name': 'assetId', 'type': 'string', 'value': 'tiles.town'}],
 })
 town['tiles'] = list(farm['tiles']) + [{'id': i, 'type': names[i], 'properties': props[i]} for i in sorted(names)]
@@ -344,14 +378,59 @@ for y in range(H):
         elif h < 0.056:
             deco[i] = e1(1, 5)
 
+# Осенние листья на дорожках и площади (ряд 1, клетки 8–15: в другие сезоны прозрачны).
+for y in range(H):
+    for x in range(W):
+        i = y * W + x
+        if kind[i] in ('path', 'plaza') and deco[i] < 0 and hsh(x, y, 51) < 0.11:
+            deco[i] = e1(1, 8 + int(hsh(x, y, 52) * 8))
+
 layers['Ground']['data'] = [t + 1 if t >= 0 else 0 for t in ground]
 layers['Paths']['data'] = [t + 1 if t >= 0 else 0 for t in paths]
 layers['Decorations']['data'] = [t + 1 if t >= 0 else 0 for t in deco]
+# Контакт с землёй (Q50): пучки и мох у фундамента, камешки на углах, вытоптанная трава под
+# скамейками, щепки у кузни. Только там, где есть предмет — не вразброс по газону.
+contact = [-1] * (W * H)
+def put_contact(cx, cy, t):
+    if 0 <= cx < W and 0 <= cy < H and kind[cy * W + cx] == 'grass' and contact[cy * W + cx] < 0:
+        contact[cy * W + cx] = t
+SPR = {a['id']: a for a in json.load(open(P('public/data/assets.json')))['assets']}
+for l in m['layers']:
+    if l['type'] != 'objectgroup' or l['name'].lower() != 'entities':
+        continue
+    for o in l['objects']:
+        ent = next((p['value'] for p in o.get('properties', []) if p['name'] == 'entity'), o.get('type', ''))
+        e = ENTS.get(ent, {})
+        a = SPR.get(e.get('sprite', ''), {})
+        fw = a.get('frameWidth', 16)
+        bx, by = o['x'], o['y']
+        if 'building' in e.get('tags', []) or any(w in ent for w in ('house', 'shop_seeds', 'townhall', 'jeweler')):
+            row = int((by - 6) // 16)
+            x0, x1 = int((bx - fw / 2 + 8) // 16), int((bx + fw / 2 - 8) // 16)
+            for cx in range(x0, x1 + 1):
+                h = hsh(cx, row, 71)
+                if h < 0.55:
+                    put_contact(cx, row + 1 if kind[row * W + cx] != 'grass' else row, gc(0, int(h * 7) % 4) if h < 0.4 else gc(0, 4 + int(h * 9) % 4))
+            put_contact(x0 - 1, row + 1, gc(2, int(hsh(x0, row, 72) * 4)))
+            put_contact(x1 + 1, row + 1, gc(2, int(hsh(x1, row, 73) * 4)))
+            if 'forge' in ent:
+                for dx in (1, 2):
+                    put_contact(x1 + dx, row, gc(2, 6 + dx % 2))
+        elif 'bench' in ent:
+            cy = int((by - 2) // 16)
+            for dx in (-1, 0, 1):
+                put_contact(int(bx // 16) + dx, cy, gc(3, int(hsh(int(bx), dx, 74) * 4)))
+        elif ent in ('entity.tree_oak_broad', 'entity.tree_apple') or 'lantern' in ent or 'well' in ent:
+            put_contact(int(bx // 16), int((by - 2) // 16), gc(0, 4 + int(hsh(int(bx), int(by), 75) * 4)))
+
+cl = {'name': 'Contact', 'type': 'tilelayer', 'x': 0, 'y': 0, 'width': W, 'height': H, 'opacity': 1, 'visible': True,
+      'data': [t + 1 if t >= 0 else 0 for t in contact]}
 wl = {'name': 'WaterDecor', 'type': 'tilelayer', 'x': 0, 'y': 0, 'width': W, 'height': H, 'opacity': 1, 'visible': True,
       'properties': [{'name': 'pass', 'type': 'string', 'value': 'aboveRoom'}], 'data': [t + 1 if t >= 0 else 0 for t in wdeco]}
 idx = next(n for n, l in enumerate(m['layers']) if l['name'] == 'Decorations')
-m['layers'] = [l for l in m['layers'] if l['name'] != 'WaterDecor']
-m['layers'].insert(idx + 1, wl)
+m['layers'] = [l for l in m['layers'] if l['name'] not in ('WaterDecor', 'Contact')]
+m['layers'].insert(idx + 1, cl)
+m['layers'].insert(idx + 2, wl)
 for n, l in enumerate(m['layers']):
     l['id'] = n + 1
 m['nextlayerid'] = len(m['layers']) + 1

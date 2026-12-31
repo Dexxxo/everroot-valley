@@ -420,7 +420,7 @@
     {
       "id": "entity.easel",
       "name": "Мольберт Селин",
-      "sprite": "decor.easel",
+      "sprite": "decor.easel.seasonal",
       "collider": {
         "x": -7,
         "y": -5,
@@ -548,7 +548,7 @@
     {
       "id": "entity.garden_fountain",
       "name": "Фонтан",
-      "sprite": "decor.garden_fountain",
+      "sprite": "decor.garden_fountain.seasonal",
       "collider": {
         "x": -28,
         "y": -18,
@@ -567,7 +567,7 @@
     {
       "id": "entity.garden_bench",
       "name": "Скамейка",
-      "sprite": "decor.garden_bench",
+      "sprite": "decor.garden_bench.seasonal",
       "collider": {
         "x": -20,
         "y": -10,
@@ -591,7 +591,7 @@
     {
       "id": "entity.garden_lantern",
       "name": "Фонарь",
-      "sprite": "decor.garden_lantern",
+      "sprite": "decor.garden_lantern.seasonal",
       "collider": {
         "x": -3,
         "y": -4,
@@ -605,7 +605,7 @@
     {
       "id": "entity.garden_flowerbed",
       "name": "Клумба",
-      "sprite": "decor.garden_flowerbed",
+      "sprite": "decor.garden_flowerbed.seasonal",
       "collider": {
         "x": -22,
         "y": -12,
@@ -895,7 +895,7 @@
     {
       "id": "entity.farm_wildflowers",
       "name": "Полевые цветы",
-      "sprite": "decor.farm_wildflowers",
+      "sprite": "decor.farm_wildflowers.seasonal",
       "tags": [
         "decor"
       ]
@@ -1043,7 +1043,7 @@
     {
       "id": "entity.town_seed_crates",
       "name": "Ящики с семенами",
-      "sprite": "decor.town_seed_crates",
+      "sprite": "decor.town_seed_crates.seasonal",
       "collider": {
         "x": -20,
         "y": -9,
@@ -1323,6 +1323,229 @@
         ],
         "script": "dialogue.route.south_forest"
       }
+    },
+    {
+      "id": "entity.autumn_pumpkin_a",
+      "name": "Тыква",
+      "sprite": "decor.autumn_pumpkin_a.seasonal",
+      "tags": [
+        "decor",
+        "flat",
+        "season.autumn"
+      ]
+    },
+    {
+      "id": "entity.autumn_pumpkin_b",
+      "name": "Тыква",
+      "sprite": "decor.autumn_pumpkin_b.seasonal",
+      "tags": [
+        "decor",
+        "flat",
+        "season.autumn"
+      ]
+    },
+    {
+      "id": "entity.autumn_pumpkin_c",
+      "name": "Тыква",
+      "sprite": "decor.autumn_pumpkin_c.seasonal",
+      "tags": [
+        "decor",
+        "flat",
+        "season.autumn"
+      ]
+    },
+    {
+      "id": "entity.autumn_apple_basket",
+      "name": "Корзина яблок",
+      "sprite": "decor.autumn_apple_basket.seasonal",
+      "tags": [
+        "decor",
+        "flat",
+        "season.autumn"
+      ]
+    },
+    {
+      "id": "entity.autumn_sheaf",
+      "name": "Сноп",
+      "sprite": "decor.autumn_sheaf.seasonal",
+      "tags": [
+        "decor",
+        "flat",
+        "season.autumn"
+      ]
+    },
+    {
+      "id": "entity.autumn_sack",
+      "name": "Мешок урожая",
+      "sprite": "decor.autumn_sack.seasonal",
+      "tags": [
+        "decor",
+        "flat",
+        "season.autumn"
+      ]
+    },
+    {
+      "id": "entity.house_shrub_small",
+      "name": "Куст у дома",
+      "sprite": "veg.house_shrub_small",
+      "tags": [
+        "bush",
+        "house_green"
+      ],
+      "collider": {
+        "x": -10,
+        "y": -8,
+        "w": 20,
+        "h": 7
+      }
+    },
+    {
+      "id": "entity.house_shrub_large",
+      "name": "Большой куст у дома",
+      "sprite": "veg.house_shrub_large",
+      "tags": [
+        "bush",
+        "house_green"
+      ],
+      "collider": {
+        "x": -16,
+        "y": -9,
+        "w": 32,
+        "h": 8
+      }
+    },
+    {
+      "id": "entity.house_flower_pot",
+      "name": "Горшок с цветами",
+      "sprite": "veg.house_flower_pot",
+      "tags": [
+        "decor",
+        "house_green"
+      ],
+      "collider": {
+        "x": -5,
+        "y": -5,
+        "w": 10,
+        "h": 4
+      }
+    },
+    {
+      "id": "entity.house_ivy",
+      "name": "Вьюнок на стене",
+      "sprite": "veg.house_ivy",
+      "tags": [
+        "facade",
+        "flat",
+        "house_green"
+      ]
+    },
+    {
+      "id": "entity.house_window_box",
+      "name": "Ящик с цветами под окном",
+      "sprite": "veg.house_window_box",
+      "tags": [
+        "facade",
+        "flat",
+        "house_green"
+      ]
+    },
+    {
+      "id": "entity.forge",
+      "name": "Кузня Дамиана",
+      "sprite": "building.forge",
+      "collider": {
+        "x": -48,
+        "y": -38,
+        "w": 96,
+        "h": 34
+      },
+      "tags": [
+        "building"
+      ]
+    },
+    {
+      "id": "entity.cafe_sun",
+      "name": "Кофейня Сандры «Солнце»",
+      "sprite": "building.cafe_sun",
+      "collider": {
+        "x": -56,
+        "y": -38,
+        "w": 112,
+        "h": 34
+      },
+      "tags": [
+        "building"
+      ]
+    },
+    {
+      "id": "entity.bar_bell",
+      "name": "Бар «Колокольчик»",
+      "sprite": "building.bar_bell",
+      "collider": {
+        "x": -56,
+        "y": -38,
+        "w": 112,
+        "h": 34
+      },
+      "tags": [
+        "building"
+      ]
+    },
+    {
+      "id": "entity.house_olden",
+      "name": "Дом Ольдена",
+      "sprite": "building.house_olden",
+      "collider": {
+        "x": -40,
+        "y": -38,
+        "w": 80,
+        "h": 34
+      },
+      "tags": [
+        "building"
+      ]
+    },
+    {
+      "id": "entity.salon",
+      "name": "Салон Тианы",
+      "sprite": "building.salon",
+      "collider": {
+        "x": -48,
+        "y": -38,
+        "w": 96,
+        "h": 34
+      },
+      "tags": [
+        "building"
+      ]
+    },
+    {
+      "id": "entity.bell_stage",
+      "name": "Сцена",
+      "sprite": "decor.bell_stage",
+      "collider": {
+        "x": -22,
+        "y": -14,
+        "w": 44,
+        "h": 12
+      },
+      "tags": [
+        "decor"
+      ]
+    },
+    {
+      "id": "entity.cafe_table",
+      "name": "Столик кофейни",
+      "sprite": "decor.cafe_table",
+      "collider": {
+        "x": -12,
+        "y": -8,
+        "w": 24,
+        "h": 6
+      },
+      "tags": [
+        "decor"
+      ]
     }
   ]
 }

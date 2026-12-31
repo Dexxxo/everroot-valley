@@ -9159,10 +9159,10 @@
       "category": "tiles",
       "path": "assets/tiles/town_tileset.png",
       "width": 256,
-      "height": 272,
+      "height": 336,
       "format": "png",
       "transparent": true,
-      "frames": 272,
+      "frames": 336,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9170,7 +9170,7 @@
         0
       ],
       "filter": "nearest",
-      "purpose": "Тайлсет Эвервуда: индексы 0–127 = тайлсет фермы, 128–239 = земля E1 (ГПТ Q44), 240–271 = декор воды (ГПТ Q6). Собирается tools/maps/apply_e1_terrain.py.",
+      "purpose": "Тайлсет Эвервуда: индексы 0–127 = тайлсет фермы, 128–239 = земля E1 (ГПТ Q44), 240–271 = декор воды (ГПТ Q6). Собирается tools/maps/apply_e1_terrain.py. 272–335 = контакт с землёй (ГПТ Q50).",
       "priority": "P0",
       "stage": 19
     },
@@ -9179,10 +9179,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_spring.png",
       "width": 256,
-      "height": 272,
+      "height": 336,
       "format": "png",
       "transparent": true,
-      "frames": 272,
+      "frames": 336,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9190,7 +9190,7 @@
         0
       ],
       "filter": "nearest",
-      "purpose": "Сезонный тайлсет Эвервуда (spring): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет).",
+      "purpose": "Сезонный тайлсет Эвервуда (spring): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет). 272–335 = контакт с землёй (ГПТ Q50).",
       "priority": "P0",
       "stage": 19
     },
@@ -9199,10 +9199,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_summer.png",
       "width": 256,
-      "height": 272,
+      "height": 336,
       "format": "png",
       "transparent": true,
-      "frames": 272,
+      "frames": 336,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9210,7 +9210,7 @@
         0
       ],
       "filter": "nearest",
-      "purpose": "Сезонный тайлсет Эвервуда (summer): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет).",
+      "purpose": "Сезонный тайлсет Эвервуда (summer): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет). 272–335 = контакт с землёй (ГПТ Q50).",
       "priority": "P0",
       "stage": 19
     },
@@ -9219,10 +9219,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_autumn.png",
       "width": 256,
-      "height": 272,
+      "height": 336,
       "format": "png",
       "transparent": true,
-      "frames": 272,
+      "frames": 336,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9230,7 +9230,7 @@
         0
       ],
       "filter": "nearest",
-      "purpose": "Сезонный тайлсет Эвервуда (autumn): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет).",
+      "purpose": "Сезонный тайлсет Эвервуда (autumn): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет). 272–335 = контакт с землёй (ГПТ Q50).",
       "priority": "P0",
       "stage": 19
     },
@@ -9239,10 +9239,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_winter.png",
       "width": 256,
-      "height": 272,
+      "height": 336,
       "format": "png",
       "transparent": true,
-      "frames": 272,
+      "frames": 336,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9250,7 +9250,7 @@
         0
       ],
       "filter": "nearest",
-      "purpose": "Сезонный тайлсет Эвервуда (winter): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет).",
+      "purpose": "Сезонный тайлсет Эвервуда (winter): ферма этого сезона + летняя земля E1 (других сезонов E1 пока нет). 272–335 = контакт с землёй (ГПТ Q50).",
       "priority": "P0",
       "stage": 19
     },
@@ -9933,6 +9933,728 @@
       "purpose": "Интерфейсный набор ГПТ Q37 (r2): window_header. Вырезано из листа tools/art/build_ui_kit.py без изменения пикселей.",
       "priority": "P1",
       "stage": 20
+    },
+    {
+      "id": "decor.garden_bench.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/garden_bench.png",
+      "width": 192,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Садовая скамейка. Коллизия — ножки и сиденье. — 4 сезона: весна/лето/осень = исходный, зима = ГПТ Q57.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "decor.garden_lantern.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/garden_lantern.png",
+      "width": 64,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Садовый фонарь на столбе. Коллизия — основание. — 4 сезона: весна/лето/осень = исходный, зима = ГПТ Q57.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "decor.town_seed_crates.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/town_seed_crates.png",
+      "width": 192,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ящики семян у лавки. docs/EVERWOOD_CIVIC_CENTRE_ART.md — 4 сезона: весна/лето/осень = исходный, зима = ГПТ Q57.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "decor.garden_fountain.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/garden_fountain.png",
+      "width": 256,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Готовая графика ChatGPT (EVERWOOD_QUARTER_ART.md). Каменный фонтан площади. Коллизия — нижняя часть бассейна. — 4 сезона: весна/лето/осень = исходный, зима = ГПТ Q57.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "decor.easel.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/easel.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мольберт Селин на площади: деревянная тренога с холстом (пейзаж с мельницей), ящик красок у ножки. Вид 3/4 сверху. — 4 сезона: весна/лето/осень = исходный, зима = ГПТ Q57.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "decor.garden_flowerbed.seasonal",
+      "category": "decor",
+      "path": "assets/decor/garden_flowerbed_seasonal.png",
+      "width": 192,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Клумба площади, 4 сезона (ГПТ Q55): тюльпаны и нарциссы, летние цветы, астры, под снегом.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "decor.autumn_pumpkin_a.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/autumn_pumpkin_a.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Тыква у лавки (ГПТ Q56): кадр только осенью, остальные сезоны прозрачны.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "decor.autumn_pumpkin_b.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/autumn_pumpkin_b.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Тыква у лавки (ГПТ Q56): кадр только осенью, остальные сезоны прозрачны.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "decor.autumn_pumpkin_c.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/autumn_pumpkin_c.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Тыква у лавки (ГПТ Q56): кадр только осенью, остальные сезоны прозрачны.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "decor.autumn_apple_basket.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/autumn_apple_basket.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Корзина яблок у лавки (ГПТ Q56): кадр только осенью, остальные сезоны прозрачны.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "decor.autumn_sheaf.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/autumn_sheaf.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Сноп у лавки (ГПТ Q56): кадр только осенью, остальные сезоны прозрачны.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "decor.autumn_sack.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/autumn_sack.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Мешок урожая у лавки (ГПТ Q56): кадр только осенью, остальные сезоны прозрачны.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "veg.house_shrub_small",
+      "category": "vegetation",
+      "path": "assets/vegetation/house_shrub_small.png",
+      "width": 128,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Куст у дома (ГПТ Q51), 4 сезона: весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "veg.house_shrub_large",
+      "category": "vegetation",
+      "path": "assets/vegetation/house_shrub_large.png",
+      "width": 192,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Большой куст у дома (ГПТ Q51), 4 сезона: весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "veg.house_flower_pot",
+      "category": "vegetation",
+      "path": "assets/vegetation/house_flower_pot.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Горшок с цветами (ГПТ Q51), 4 сезона: весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "veg.house_ivy",
+      "category": "vegetation",
+      "path": "assets/vegetation/house_ivy.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Вьюнок на стене (ГПТ Q51), 4 сезона: весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "veg.house_window_box",
+      "category": "vegetation",
+      "path": "assets/vegetation/house_window_box.png",
+      "width": 128,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Ящик с цветами под окном (ГПТ Q51), 4 сезона: весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "building.house_thomas.seasonal.shadow",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/house_thomas_shadow.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Падающая тень здания (ГПТ Q52), кадры как у building.house_thomas.seasonal; рисуется со смещением света shadowOffset, прозрачность 0.36 днём.",
+      "priority": "P1",
+      "stage": 24,
+      "shadowOffset": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "building.shop.seasonal.shadow",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/shop_seeds_shadow.png",
+      "width": 512,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Падающая тень здания (ГПТ Q52), кадры как у building.shop.seasonal; рисуется со смещением света shadowOffset, прозрачность 0.36 днём.",
+      "priority": "P1",
+      "stage": 24,
+      "shadowOffset": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "building.townhall.seasonal.shadow",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/everwood_townhall_shadow.png",
+      "width": 576,
+      "height": 144,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 144,
+      "frameHeight": 144,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Падающая тень здания (ГПТ Q52), кадры как у building.townhall.seasonal; рисуется со смещением света shadowOffset, прозрачность 0.36 днём.",
+      "priority": "P1",
+      "stage": 24,
+      "shadowOffset": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "building.jeweler.seasonal.shadow",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/arden_jewelry_studio_shadow.png",
+      "width": 640,
+      "height": 144,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 160,
+      "frameHeight": 144,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Падающая тень здания (ГПТ Q52), кадры как у building.jeweler.seasonal; рисуется со смещением света shadowOffset, прозрачность 0.36 днём.",
+      "priority": "P1",
+      "stage": 24,
+      "shadowOffset": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "building.house_village_a.seasonal.shadow",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/house_village_a_shadow.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Падающая тень здания (ГПТ Q52), кадры как у building.house_village_a.seasonal; рисуется со смещением света shadowOffset, прозрачность 0.36 днём.",
+      "priority": "P1",
+      "stage": 24,
+      "shadowOffset": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "building.house_village_b.seasonal.shadow",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/house_village_b_shadow.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Падающая тень здания (ГПТ Q52), кадры как у building.house_village_b.seasonal; рисуется со смещением света shadowOffset, прозрачность 0.36 днём.",
+      "priority": "P1",
+      "stage": 24,
+      "shadowOffset": [
+        7,
+        5
+      ]
+    },
+    {
+      "id": "building.forge",
+      "category": "buildings",
+      "path": "assets/buildings/forge_summer.png",
+      "width": 112,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Кузня Дамиана — летний кандидат ГПТ (E1), примерка в игре 31.12; сезоны и тёмные окна после утверждения.",
+      "priority": "P1",
+      "stage": 24
+    },
+    {
+      "id": "building.cafe_sun",
+      "category": "buildings",
+      "path": "assets/buildings/cafe_sun_summer.png",
+      "width": 128,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Кофейня Сандры «Солнце» — летний кандидат ГПТ (E1), примерка в игре 31.12; сезоны и тёмные окна после утверждения.",
+      "priority": "P1",
+      "stage": 24
+    },
+    {
+      "id": "building.bar_bell",
+      "category": "buildings",
+      "path": "assets/buildings/bar_bell_summer.png",
+      "width": 128,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Бар «Колокольчик» — летний кандидат ГПТ (E1), примерка в игре 31.12; сезоны и тёмные окна после утверждения.",
+      "priority": "P1",
+      "stage": 24
+    },
+    {
+      "id": "building.house_olden",
+      "category": "buildings",
+      "path": "assets/buildings/house_olden_summer.png",
+      "width": 96,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Дом Ольдена — летний кандидат ГПТ (E1), примерка в игре 31.12; сезоны и тёмные окна после утверждения.",
+      "priority": "P1",
+      "stage": 24
+    },
+    {
+      "id": "building.salon",
+      "category": "buildings",
+      "path": "assets/buildings/salon_summer.png",
+      "width": 112,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Салон Тианы — летний кандидат ГПТ (E1), примерка в игре 31.12; сезоны и тёмные окна после утверждения.",
+      "priority": "P1",
+      "stage": 24
+    },
+    {
+      "id": "decor.bell_stage",
+      "category": "decor",
+      "path": "assets/decor/decor_bell_stage.png",
+      "width": 48,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Сцена у «Колокольчика» — кандидат ГПТ, примерка 31.12.",
+      "priority": "P1",
+      "stage": 24
+    },
+    {
+      "id": "decor.cafe_table",
+      "category": "decor",
+      "path": "assets/decor/decor_cafe_table.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Столик кофейни — кандидат ГПТ, примерка 31.12.",
+      "priority": "P1",
+      "stage": 24
+    },
+    {
+      "id": "building.forge_cold",
+      "category": "buildings",
+      "path": "assets/buildings/forge_summer_cold.png",
+      "width": 112,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Кузня Дамиана, горн холодный — кандидат ГПТ, примерка 31.12.",
+      "priority": "P1",
+      "stage": 24
+    },
+    {
+      "id": "fx.lantern_ground_light",
+      "category": "fx",
+      "path": "assets/fx/lantern_ground_light.png",
+      "width": 256,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 64,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "filter": "nearest",
+      "purpose": "Пятно света под фонарём (ГПТ Q54), 4 кадра мерцания, центр (32,16).",
+      "priority": "P1",
+      "stage": 24
+    },
+    {
+      "id": "fx.chimney_smoke",
+      "category": "fx",
+      "path": "assets/fx/chimney_smoke.png",
+      "width": 96,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 6,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        0.9375
+      ],
+      "filter": "nearest",
+      "purpose": "Клуб дыма из трубы (ГПТ Q58), 6 кадров, якорь (8,15).",
+      "priority": "P1",
+      "stage": 24
+    },
+    {
+      "id": "decor.farm_wildflowers.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/farm_wildflowers.png",
+      "width": 128,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Полевые цветы: весна/лето/осень — исходный рисунок, зимой нет.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
     }
   ]
 }
