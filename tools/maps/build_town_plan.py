@@ -254,7 +254,7 @@ ent('cafe_table_1', 'entity.cafe_table', 69.7, 30.8)
 ent('cafe_table_2', 'entity.cafe_table', 69.7, 32.8)
 ent('salon', 'entity.salon', 42.5, 50.0)
 ent('bar', 'entity.bar_bell', 67.0, 47.0)
-ent('bell_stage', 'entity.bell_stage', 71.4, 50.2)
+ent('bell_stage', 'entity.bell_stage', 72.0, 44.8)
 lot('lex_house', 'Дом Лекса', 'npc.lex', 66, 47, 72, 52,
     'у реки, в двух шагах от бара: домой он приходит, только чтобы не было тихо одному', 'ГПТ: здание 112×96')
 fill(65, 47, 65, 53, D)

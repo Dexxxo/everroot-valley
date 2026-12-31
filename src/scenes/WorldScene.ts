@@ -166,6 +166,8 @@ export class WorldScene implements Scene {
   private compass = new CompassView();
   /** 0.7.22: тени предметов и жителей. */
   private objShadows = new ObjectShadows();
+  /** Отладка снимков: не делать предметы полупрозрачными, когда герой «за» ними. */
+  debugNoOcclusion = false;
   /** 0.7.24: свет фонарей на земле и дым из труб. */
   private townFx = new TownFx();
   private compassMaps: Map<string, MapIndexEntry> | null = null;
@@ -3217,7 +3219,8 @@ export class WorldScene implements Scene {
       if (!e || !(e.def.tags ?? []).some((tg) => OCCLUDER_TAGS.includes(tg))) continue;
       const b = spriteBounds(view);
       const covers = e.y > p.y + 2 && p.x > b.x && p.x < b.x + b.w && p.y - 20 > b.y && p.y - 20 < e.y - 6;
-      const target = covers ? 0.5 : 1;
+      // Для снимков города без героя (tools/render: debugNoOcclusion) прозрачность не нужна.
+      const target = covers && !this.debugNoOcclusion ? 0.5 : 1;
       view.alpha += (target - view.alpha) * Math.min(1, frameDt * 10);
     }
 

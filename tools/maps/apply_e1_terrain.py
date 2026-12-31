@@ -229,7 +229,7 @@ for l in m['layers']:
         ent = next((p['value'] for p in o.get('properties', []) if p['name'] == 'entity'), o.get('type', ''))
         e = ENTS.get(ent, {})
         tr = (e.get('interaction') or {})
-        if not ('building' in e.get('tags', []) or any(w in ent for w in ('house', 'shop_seeds', 'townhall', 'jeweler'))):
+        if not ('building' in e.get('tags', []) or (any(w in ent for w in ('house', 'shop_seeds', 'townhall', 'jeweler')) and 'house_green' not in e.get('tags', []))):
             continue
         ox = (tr.get('offset') or [0, 0])[0]
         door_x = o['x'] + ox
@@ -291,7 +291,7 @@ for l in m['layers']:
             for dx in (-1, 0, 1):
                 for dy in (-1, 0):
                     SHADE.add((cx + dx, cy + dy))
-        elif any(k in ent for k in ('house', 'shop', 'townhall', 'jeweler', 'building')):
+        elif any(k in ent for k in ('house_thomas', 'house_village', 'house_olden', 'shop_seeds', 'townhall', 'jeweler', 'forge', 'cafe_sun', 'bar_bell', 'salon')):
             for dx in range(-3, 4):
                 SHADE.add((cx + dx, cy + 1))
 
@@ -316,7 +316,8 @@ for y in range(H):
         elif t == SAND:
             ground[i] = e1(6, int(hsh(x, y, 6) * 4))
         elif t in TILLED:
-            ground[i] = e1(6, 8 + (tilled_n % 2))
+            # Грядки Томаса — обычная вскопанная земля фермы (сезонная): клетка рассады E1 с рамкой
+            # в ряд выглядит как ячейки интерфейса (снимок 31.12).
             tilled_n += 1
 
 DECO = {
@@ -404,7 +405,7 @@ for l in m['layers']:
         a = SPR.get(e.get('sprite', ''), {})
         fw = a.get('frameWidth', 16)
         bx, by = o['x'], o['y']
-        if 'building' in e.get('tags', []) or any(w in ent for w in ('house', 'shop_seeds', 'townhall', 'jeweler')):
+        if 'building' in e.get('tags', []) or (any(w in ent for w in ('house', 'shop_seeds', 'townhall', 'jeweler')) and 'house_green' not in e.get('tags', [])):
             row = int((by - 6) // 16)
             x0, x1 = int((bx - fw / 2 + 8) // 16), int((bx + fw / 2 - 8) // 16)
             for cx in range(x0, x1 + 1):

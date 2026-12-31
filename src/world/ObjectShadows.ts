@@ -34,6 +34,7 @@ export function shadowKind(c: ShadowCaster): ShadowKind {
   const id = c.id;
   if (NONE.test(id) || c.w <= 0 || c.h <= 0) return 'none';
   if (c.tags.includes('tree') || /tree_|bush|shrub/.test(id)) return 'tree';
+  if (c.tags.includes('house_green') && !c.tags.includes('facade')) return c.tags.includes('bush') ? 'tree' : 'prop';
   if (/fountain|well|wheelbarrow|crates|bench|lantern|easel|notice_board|signpost|wayfinder|mailbox/.test(id)) return 'prop';
   if (c.tags.includes('building') || /house|shop_seeds|townhall|jeweler|workshop|station|cafe|salon|forge|bar_/.test(id) || (c.w >= 64 && c.h >= 80)) return 'building';
   if (c.tags.some((t) => FLAT.includes(t)) || /weeds|twig|flowerbed|fence_panel/.test(id)) return 'flat';
