@@ -475,7 +475,7 @@ export class WorldScene implements Scene {
     const crate = game.content.index.newGame.supplyCrate;
     const supply = crate && crate.map === mapId && this.session.world.getFlag(SUPPLY_PENDING) ? [{ id: SUPPLY_CRATE_ID, entity: 'entity.supply_crate', x: crate.x, y: crate.y }] : [];
     const objects = [...map.objects, ...supply, ...this.sys.events.decorationsFor(mapId, (id) => map.objects.find((o) => o.id === id)), ...(this.sys.lifecycle?.plantedTrees(mapId) ?? [])];
-    if (!map.indoor) for (const id of ['fx.lantern_ground_light', 'fx.chimney_smoke', 'building.forge_cold']) spriteIds.add(id);
+    if (!map.indoor) for (const id of ['fx.lantern_ground_light', 'fx.chimney_smoke', 'building.forge_cold.seasonal']) spriteIds.add(id);
     for (const o of objects) {
       const sp = this.entities.getDefinition(o.entity).sprite;
       spriteIds.add(sp);
@@ -3209,8 +3209,8 @@ export class WorldScene implements Scene {
     for (const e of this.entities.byMap(this.map.id)) {
       if (e.def.id !== 'entity.forge') continue;
       const v = this.entityViews.get(e.id);
-      const id = hot ? 'building.forge' : 'building.forge_cold';
-      if (v && !v.destroyed && this.game.assets.isFinal(id)) v.texture = this.game.assets.frames(id)[0];
+      const id = hot ? 'building.forge.seasonal' : 'building.forge_cold.seasonal';
+      if (v && !v.destroyed && this.game.assets.isFinal(id)) v.texture = this.game.assets.frames(id)[this.session.calendar.seasonIndex];
     }
 
     // Частичное скрытие крупных объектов, закрывающих героя.

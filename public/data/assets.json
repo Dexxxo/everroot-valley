@@ -10655,6 +10655,132 @@
       "priority": "P1",
       "stage": 24,
       "seasonal": true
+    },
+    {
+      "id": "building.forge.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/forge.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Кузня Дамиана — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "building.forge_cold.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/forge_cold.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Кузня Дамиана, горн холодный — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "building.cafe_sun.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/cafe_sun.png",
+      "width": 512,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Кофейня Сандры «Солнце» — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "building.salon.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/salon.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Салон Тианы — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "building.bar_bell.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/bar_bell.png",
+      "width": 512,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Бар «Колокольчик» — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
+    },
+    {
+      "id": "building.house_olden.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/house_olden.png",
+      "width": 384,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Дом Ольдена — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима.",
+      "priority": "P1",
+      "stage": 24,
+      "seasonal": true
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 > Файл сгенерирован скриптом `npm run manifest` из `public/data/assets.json`. Не правьте вручную — правьте JSON.
 
-**Готово файлов: 445 из 447.** Отсутствуют: P0 — 0, P1 — 0, P2 — 2, P3 — 0.
+**Готово файлов: 451 из 453.** Отсутствуют: P0 — 0, P1 — 0, P2 — 2, P3 — 0.
 Пока файла нет, игра показывает техническую заглушку (штриховка, пурпурная метка, подпись «ЗАГЛУШКА»).
 Чтобы заменить заглушку, положите PNG по пути из колонки «Путь» — код и данные менять не нужно.
 
@@ -287,6 +287,12 @@
 | `building.house_olden` | house_olden_summer.png | `public/assets/buildings/house_olden_summer.png` | 96×96 | PNG (nearest) | да | 1 | 96×96 | низ по центру (48, 96) | — | Дом Ольдена — летний кандидат ГПТ (E1), примерка в игре 31.12; сезоны и тёмные окна после утверждения. | P1 | 24 | готово |
 | `building.salon` | salon_summer.png | `public/assets/buildings/salon_summer.png` | 112×112 | PNG (nearest) | да | 1 | 112×112 | низ по центру (56, 112) | — | Салон Тианы — летний кандидат ГПТ (E1), примерка в игре 31.12; сезоны и тёмные окна после утверждения. | P1 | 24 | готово |
 | `building.forge_cold` | forge_summer_cold.png | `public/assets/buildings/forge_summer_cold.png` | 112×112 | PNG (nearest) | да | 1 | 112×112 | низ по центру (56, 112) | — | Кузня Дамиана, горн холодный — кандидат ГПТ, примерка 31.12. | P1 | 24 | готово |
+| `building.forge.seasonal` | forge.png | `public/assets/buildings/seasonal/forge.png` | 448×112 | PNG (nearest) | да | 4 | 112×112 | низ по центру (56, 112) | — | Кузня Дамиана — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима. | P1 | 24 | готово |
+| `building.forge_cold.seasonal` | forge_cold.png | `public/assets/buildings/seasonal/forge_cold.png` | 448×112 | PNG (nearest) | да | 4 | 112×112 | низ по центру (56, 112) | — | Кузня Дамиана, горн холодный — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима. | P1 | 24 | готово |
+| `building.cafe_sun.seasonal` | cafe_sun.png | `public/assets/buildings/seasonal/cafe_sun.png` | 512×112 | PNG (nearest) | да | 4 | 128×112 | низ по центру (64, 112) | — | Кофейня Сандры «Солнце» — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима. | P1 | 24 | готово |
+| `building.salon.seasonal` | salon.png | `public/assets/buildings/seasonal/salon.png` | 448×112 | PNG (nearest) | да | 4 | 112×112 | низ по центру (56, 112) | — | Салон Тианы — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима. | P1 | 24 | готово |
+| `building.bar_bell.seasonal` | bar_bell.png | `public/assets/buildings/seasonal/bar_bell.png` | 512×112 | PNG (nearest) | да | 4 | 128×112 | низ по центру (64, 112) | — | Бар «Колокольчик» — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима. | P1 | 24 | готово |
+| `building.house_olden.seasonal` | house_olden.png | `public/assets/buildings/seasonal/house_olden.png` | 384×96 | PNG (nearest) | да | 4 | 96×96 | низ по центру (48, 96) | — | Дом Ольдена — 4 сезона (ГПТ, 31.12): весна, лето, осень, зима. | P1 | 24 | готово |
 
 ## Растительность и природные объекты
 
