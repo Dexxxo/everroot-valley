@@ -305,10 +305,16 @@ for y in range(2, H - 2):
                     and k(x - fx, y - fy) == 'path' and k(mate[0] - fx, mate[1] - fy) == 'path'
                     and k(x - sx, y - sy) == 'grass' and k(mate[0] + sx, mate[1] + sy) == 'grass'
                     and all(abs(x - dx_) > 2 or abs(y - dy_) > 3 for dx_, dy_ in DOORS)):
-                # сужение: в последнем ряду остаётся одна клетка (какая — по координатам)
-                fade.append(mate if hsh(x, y, 97) < 0.5 else (x, y))
-for x, y in fade:
-    kind[y * W + x] = 'grass'
+                # 0.7.27: одиночная клетка-сужение читалась отдельной коричневой плиткой (ревью 0.7.26).
+                # Конец остаётся во всю ширину, а за ним трава гуще — тропа «зарастает» (до тайлов Q61).
+                fade.append(((x, y), mate, (fx, fy)))
+FADE_GRASS = set()
+for (x, y), (mx, my), (fx, fy) in fade:
+    for c in ((x, y), (mx, my)):
+        for d in (1, 2):
+            FADE_GRASS.add((c[0] + fx * d, c[1] + fy * d))
+    for c in ((x - (mx - x), y - (my - y)), (mx + (mx - x), my + (my - y))):
+        FADE_GRASS.add(c)
 
 
 def grass_tile(x, y, shadow=False):
@@ -424,6 +430,9 @@ for y in range(H):
     for x in range(W):
         i = y * W + x
         if kind[i] != 'grass' or deco[i] >= 0 or not (e1(0, 0) <= ground[i] <= e1(0, 7)):
+            continue
+        if (x, y) in FADE_GRASS:   # заросший конец тропы: пучки высокой травы и клевер
+            deco[i] = e1(1, (6, 7, 3, 4)[int(hsh(x, y, 47) * 4)])
             continue
         near_path = any(k(x + dx, y + dy) in ('path', 'plaza') for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)))
         bloom = noise(x, y, 5, 31)

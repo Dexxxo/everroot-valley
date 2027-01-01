@@ -73,6 +73,9 @@ export interface MapObjectData {
   y: number;
   /** 0.7.24: рисунок выше точки опоры на столько пикселей (вьюнок и ящики на фасаде): глубина — по точке опоры у земли. */
   lift?: number;
+  /** 0.7.27: предмет стадии — стоит на карте, только пока флаг поставлен (showIf) или не поставлен (hideIf). */
+  showIf?: string;
+  hideIf?: string;
 }
 
 export interface TileMapData {
@@ -164,7 +167,9 @@ export function parseTiledMap(json: any, tilesetJson: any): TileMapData {
         const entity = prop<string>(o.properties, 'entity') ?? o.type;
         if (!o.name) throw new Error(`Объект без постоянного id (поле name) на карте ${id}`);
         const lift = prop<number>(o.properties, 'lift');
-        objects.push({ id: o.name, entity, x: o.x, y: o.y, ...(lift ? { lift } : {}) });
+        const showIf = prop<string>(o.properties, 'showIf');
+        const hideIf = prop<string>(o.properties, 'hideIf');
+        objects.push({ id: o.name, entity, x: o.x, y: o.y, ...(lift ? { lift } : {}), ...(showIf ? { showIf } : {}), ...(hideIf ? { hideIf } : {}) });
       }
     } else if (layer.type === 'objectgroup' && lname === 'furniture') {
       for (const o of layer.objects) {

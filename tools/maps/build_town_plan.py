@@ -49,10 +49,16 @@ RENAME = {'ardens': 'jeweler', 'house_12a': 'house_a', 'house_12b': 'house_b', '
           'gate_mill': 'route_north', 'barrier_south_bridge': 'route_south'}
 
 
-def ent(name, entity, x, y):
+def ent(name, entity, x, y, show_if=None, hide_if=None):
+    """show_if / hide_if (0.7.27): предмет стадии — стоит, только пока флаг мира поставлен / не поставлен."""
     name = RENAME.get(name, name)
+    props = [{'name': 'entity', 'type': 'string', 'value': entity}]
+    if show_if:
+        props.append({'name': 'showIf', 'type': 'string', 'value': show_if})
+    if hide_if:
+        props.append({'name': 'hideIf', 'type': 'string', 'value': hide_if})
     objects.append({'name': f'settlement:{name}', 'type': entity, 'x': round(x * TS), 'y': round(y * TS), 'width': 0, 'height': 0, 'point': True,
-                    'properties': [{'name': 'entity', 'type': 'string', 'value': entity}]})
+                    'properties': props})
 
 
 def block(x0, y0, x1, y1):
@@ -130,9 +136,8 @@ fill(27, 36, 28, 46, D)           # переулок к домам «12»
 fill(20, 47, 37, 48, D)
 fill(52, 42, 53, 53, D)           # от площади к южному мосту
 fill(30, 51, 51, 52, D)           # набережная
-fill(66, 36, 67, 38, D)           # к двери бара
 fill(46, 40, 47, 52, D)           # 0.7.25: к салону и набережной — вдоль восточной стены (дверь салона смотрит на юг)
-fill(57, 12, 58, 27, D)           # вдоль ратуши к домику Виолы
+fill(57, 13, 58, 27, D)           # вдоль ратуши к домику Виолы (дом появится позже; тропа идёт мимо её грядок)
 fill(25, 21, 26, 33, D)           # к кладбищу
 for y in (34, 35):
     for x in range(74, 79):
@@ -207,7 +212,7 @@ ent('thomas_apple', 'entity.tree_apple', 24.0, 27.4)
 ent('thomas_mailbox', 'entity.mailbox', 26.6, 33.6)
 ent('ardens', 'entity.jeweler_workshop', 59.0, 51.4)     # мастерская Арденов у южного моста, окна на площадь
 block(53, 42, 65, 51)
-ent('selin_table', 'entity.yard_selin_artist_table', 63.8, 52.6)
+ent('selin_table', 'entity.yard_selin_artist_table', 63.6, 51.2)   # 0.7.27: на траве у дома, не на тропе
 # дома «12»: два пустых дома в переулке, забор у обоих — одна линия
 ent('house_12a', 'entity.house_village_a', 23.5, 46.4)
 ent('house_12b', 'entity.house_village_b', 32.5, 46.4)
@@ -241,13 +246,11 @@ lot('cemetery', 'Кладбище', 'world', 20, 11, 31, 19,
 # --- свои дома: никто не живёт на работе (решение автора 29.12)
 lot('damian_house', 'Дом Дамиана', 'npc.damian', 4, 24, 10, 30,
     'на опушке западного леса, ближе всех к ферме: из окна видно трубу дома героя; кровать всегда идеально заправлена', 'ГПТ: здание 112×112')
-fill(7, 31, 8, 33, D)
+# 0.7.27: тропы к домам, которых ещё нет (Дамиан, Лекс, Заречная улица), появятся вместе с домами — см. TOWN_GROWTH.
 lot('sandra_house', 'Дом Сандры', 'npc.sandra', 79, 45, 85, 51,
     'Заречная улица, тихо после шумной кофейни; соседка — Тиана, её «бро»', 'ГПТ: здание 112×112')
 lot('tiana_house', 'Дом Тианы', 'npc.tiana', 88, 45, 94, 51,
     'Заречная улица, рядом с Сандрой: за неё можно спрятаться', 'ГПТ: здание 112×112')
-fill(86, 36, 87, 53, D)          # Заречная улица от восточной дороги
-fill(79, 52, 95, 53, D)
 # 0.7.24: первые здания E1 от ГПТ (летние кандидаты, примерка в игре) — по центру низа участка.
 ent('forge', 'entity.forge', 19.5, 33.0)
 ent('house_olden', 'entity.house_olden', 7.5, 44.0)
@@ -270,19 +273,19 @@ ent('salon_flowers', 'entity.farm_wildflowers', 45.2, 49.6)
 ent('bar_crates', 'entity.supply_crate', 62.6, 46.8)              # Лекс: ящики у чёрного хода
 lot('lex_house', 'Дом Лекса', 'npc.lex', 66, 47, 72, 52,
     'у реки, в двух шагах от бара: домой он приходит, только чтобы не было тихо одному', 'ГПТ: здание 112×96')
-fill(65, 47, 65, 53, D)
 
-ent('renar_bunting', 'entity.festival_bunting', 91.0, 33.2)   # стадия 0: «Скоро здесь — всё!» — верёвка с флажками
-ent('renar_cart', 'entity.farm_wheelbarrow', 88.0, 33.4)
+ent('renar_bunting', 'entity.festival_bunting', 91.0, 33.2, hide_if='renar.yard.3')   # стадия 0: «Скоро здесь — всё!» — верёвка с флажками
+ent('renar_cart', 'entity.farm_wheelbarrow', 88.0, 33.4, hide_if='renar.yard.2')   # временно тачка — до тележки ГПТ (48×32)
 
 # --- места дел жителей (распорядки из docs/game_text/residents/*.md, см. TOWN_PLAN.md §6)
-ent('lex_box', 'entity.supply_crate', 46.2, 34.8)          # 0.7.26: на край площади, клетка воздуха от стола лавки          # Лекс в 9:00 объявляет день с ящика у фонтана
+ent('lex_box', 'entity.supply_crate', 42.5, 36.5)          # Лекс в 9:00 объявляет день с ящика; 0.7.27 — у западного фонаря, на кромке площади
 for y in (14, 15):                                          # Виола в 6:30 — грядки у своего домика
-    for x in range(44, 47):
+    for x in range(52, 56):                                 # 0.7.27: у тропы вдоль ратуши, а не посреди луга
         ground[y][x] = FT['tilled_soil']
-block(43, 13, 47, 16)
+block(51, 13, 56, 16)
 fill(55, 51, 56, 53, D)                                     # от двери Арденов к дороге южного моста
 fill(54, 52, 56, 53, D)
+fill(57, 52, 67, 53, D)                                     # 0.7.27: бар «Колокольчик» связан с тропой Арденов (тропинка от двери — автоматически)
 
 # --- закрытые пути (уже есть в игре): северная тропа к мельнице, южный мост, восточная дорога
 ent('gate_mill', 'entity.route_gate_forest', 14.9, 20.4)
