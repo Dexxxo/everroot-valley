@@ -4,10 +4,10 @@
  "tilewidth": 16,
  "tileheight": 16,
  "columns": 16,
- "tilecount": 352,
+ "tilecount": 384,
  "image": "../../assets/tiles/town_tileset.png",
  "imagewidth": 256,
- "imageheight": 352,
+ "imageheight": 384,
  "margin": 0,
  "spacing": 0,
  "properties": [
@@ -5115,6 +5115,422 @@
      "name": "stubColor",
      "type": "string",
      "value": "#5b4a33"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 352,
+   "type": "path_end_0_0",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_0_0"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 353,
+   "type": "path_end_0_1",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_0_1"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 354,
+   "type": "path_end_0_2",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_0_2"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 355,
+   "type": "path_end_0_3",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_0_3"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 356,
+   "type": "path_end_0_4",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_0_4"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 357,
+   "type": "path_end_0_5",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_0_5"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 358,
+   "type": "path_end_0_6",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_0_6"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 359,
+   "type": "path_end_0_7",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_0_7"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 368,
+   "type": "path_end_1_0",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_1_0"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 369,
+   "type": "path_end_1_1",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_1_1"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 370,
+   "type": "path_end_1_2",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_1_2"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 371,
+   "type": "path_end_1_3",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_1_3"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 372,
+   "type": "path_end_1_4",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_1_4"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 373,
+   "type": "path_end_1_5",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_1_5"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 374,
+   "type": "path_end_1_6",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_1_6"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 375,
+   "type": "path_end_1_7",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path_end_1_7"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#d6a66c"
     },
     {
      "name": "surface",

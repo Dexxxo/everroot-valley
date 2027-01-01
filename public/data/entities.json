@@ -718,8 +718,9 @@
         "h": 4
       },
       "tags": [
+        "decor",
         "festival",
-        "decor"
+        "flat"
       ]
     },
     {
@@ -1590,6 +1591,90 @@
       "tags": [
         "tree",
         "vegetation"
+      ]
+    },
+    {
+      "id": "entity.renar_sign",
+      "name": "Табличка Ренара",
+      "sprite": "decor.renar_sign.seasonal",
+      "tags": [
+        "decor",
+        "prop"
+      ],
+      "collider": {
+        "x": -4,
+        "y": -4,
+        "w": 8,
+        "h": 4
+      }
+    },
+    {
+      "id": "entity.renar_cart",
+      "name": "Грузовая тележка",
+      "sprite": "decor.renar_cart.seasonal",
+      "tags": [
+        "decor",
+        "prop"
+      ],
+      "collider": {
+        "x": -20,
+        "y": -10,
+        "w": 40,
+        "h": 10
+      }
+    },
+    {
+      "id": "entity.plank_stack",
+      "name": "Доски",
+      "sprite": "decor.plank_stack.seasonal",
+      "tags": [
+        "decor",
+        "prop"
+      ],
+      "collider": {
+        "x": -14,
+        "y": -6,
+        "w": 28,
+        "h": 6
+      }
+    },
+    {
+      "id": "entity.sawhorse",
+      "name": "Козлы",
+      "sprite": "decor.sawhorse.seasonal",
+      "tags": [
+        "decor",
+        "prop"
+      ],
+      "collider": {
+        "x": -12,
+        "y": -6,
+        "w": 24,
+        "h": 6
+      }
+    },
+    {
+      "id": "entity.barrel",
+      "name": "Бочка",
+      "sprite": "decor.barrel.seasonal",
+      "tags": [
+        "decor",
+        "prop"
+      ],
+      "collider": {
+        "x": -6,
+        "y": -5,
+        "w": 12,
+        "h": 5
+      }
+    },
+    {
+      "id": "entity.jeweler_sign",
+      "name": "Знак ювелирной",
+      "sprite": "decor.jeweler_sign.seasonal",
+      "tags": [
+        "decor",
+        "flat"
       ]
     }
   ]

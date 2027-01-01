@@ -49,7 +49,7 @@ RENAME = {'ardens': 'jeweler', 'house_12a': 'house_a', 'house_12b': 'house_b', '
           'gate_mill': 'route_north', 'barrier_south_bridge': 'route_south'}
 
 
-def ent(name, entity, x, y, show_if=None, hide_if=None):
+def ent(name, entity, x, y, show_if=None, hide_if=None, lift=None):
     """show_if / hide_if (0.7.27): предмет стадии — стоит, только пока флаг мира поставлен / не поставлен."""
     name = RENAME.get(name, name)
     props = [{'name': 'entity', 'type': 'string', 'value': entity}]
@@ -57,6 +57,8 @@ def ent(name, entity, x, y, show_if=None, hide_if=None):
         props.append({'name': 'showIf', 'type': 'string', 'value': show_if})
     if hide_if:
         props.append({'name': 'hideIf', 'type': 'string', 'value': hide_if})
+    if lift:
+        props.append({'name': 'lift', 'type': 'int', 'value': lift})
     objects.append({'name': f'settlement:{name}', 'type': entity, 'x': round(x * TS), 'y': round(y * TS), 'width': 0, 'height': 0, 'point': True,
                     'properties': props})
 
@@ -80,6 +82,12 @@ def lot(lid, name, owner, x0, y0, x1, y1, why, art, bare=False):
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1):
             if bare and hsh(x, y, 7) > 0.08:
+                # 0.7.28 (ревью ГПТ): край пустыря не по линейке — срезанные углы и две-три выемки по кромке.
+                edge = x in (x0, x1) or y in (y0, y1)
+                corner = (x in (x0, x1)) + (y in (y0, y1)) == 2
+                near_corner = (x in (x0, x0 + 1, x1 - 1, x1)) and (y in (y0, y0 + 1, y1 - 1, y1)) and not corner
+                if corner or (near_corner and hsh(x, y, 15) < 0.5) or (edge and noise(x, y, 3, 17) > 0.7):
+                    continue
                 ground[y][x] = FT['dirt']
     block(x0 - 1, y0 - 1, x1 + 1, y1 + 1)
     LOTS.append({'id': lid, 'name': name, 'owner': owner, 'rect': [x0, y0, x1, y1], 'why': why, 'art': art})
@@ -137,7 +145,7 @@ fill(20, 47, 37, 48, D)
 fill(52, 42, 53, 53, D)           # от площади к южному мосту
 fill(30, 51, 51, 52, D)           # набережная
 fill(46, 40, 47, 52, D)           # 0.7.25: к салону и набережной — вдоль восточной стены (дверь салона смотрит на юг)
-fill(57, 13, 58, 27, D)           # вдоль ратуши к домику Виолы (дом появится позже; тропа идёт мимо её грядок)
+fill(57, 13, 58, 29, D)           # вдоль ратуши к домику Виолы (дом появится позже; тропа идёт мимо её грядок)
 fill(25, 21, 26, 33, D)           # к кладбищу
 for y in (34, 35):
     for x in range(74, 79):
@@ -212,6 +220,7 @@ ent('thomas_apple', 'entity.tree_apple', 24.0, 27.4)
 ent('thomas_mailbox', 'entity.mailbox', 26.6, 33.6)
 ent('ardens', 'entity.jeweler_workshop', 59.0, 51.4)     # мастерская Арденов у южного моста, окна на площадь
 block(53, 42, 65, 51)
+ent('jeweler_sign', 'entity.jeweler_sign', 57.8, 51.6, lift=34)            # Q62: знак с камнем на стене справа от входа (lift)
 ent('selin_table', 'entity.yard_selin_artist_table', 63.6, 51.2)   # 0.7.27: на траве у дома, не на тропе
 # дома «12»: два пустых дома в переулке, забор у обоих — одна линия
 ent('house_12a', 'entity.house_village_a', 23.5, 46.4)
@@ -270,12 +279,17 @@ ent('forge_crate', 'entity.supply_crate', 15.8, 32.9)
 ent('cafe_pot', 'entity.house_flower_pot', 61.6, 33.2)            # Сандра: горшок с мятой у входа
 ent('salon_shrub', 'entity.house_shrub_small', 38.4, 49.8)         # Тиана: тихий угол — куст, без скамей
 ent('salon_flowers', 'entity.farm_wildflowers', 45.2, 49.6)
-ent('bar_crates', 'entity.supply_crate', 62.6, 46.8)              # Лекс: ящики у чёрного хода
+ent('bar_crates', 'entity.supply_crate', 62.6, 46.8)
+ent('bar_barrel', 'entity.barrel', 61.6, 46.4)                    # Q62: бочка у чёрного хода, в стороне от прохода              # Лекс: ящики у чёрного хода
 lot('lex_house', 'Дом Лекса', 'npc.lex', 66, 47, 72, 52,
     'у реки, в двух шагах от бара: домой он приходит, только чтобы не было тихо одному', 'ГПТ: здание 112×96')
 
 ent('renar_bunting', 'entity.festival_bunting', 91.0, 33.2, hide_if='renar.yard.3')   # стадия 0: «Скоро здесь — всё!» — верёвка с флажками
-ent('renar_cart', 'entity.farm_wheelbarrow', 88.0, 33.4, hide_if='renar.yard.2')   # временно тачка — до тележки ГПТ (48×32)
+ent('renar_cart', 'entity.renar_cart', 88.0, 33.4, hide_if='renar.yard.2')       # Q62: грузовая тележка у ворот
+ent('renar_sign', 'entity.renar_sign', 93.5, 33.4, hide_if='renar.yard.3')       # Q62: «Скоро здесь — всё!» (звезда)
+ent('renar_planks', 'entity.plank_stack', 89.6, 27.6, show_if='renar.yard.1')     # стадия 1: разметка, доски, козлы
+ent('renar_sawhorse', 'entity.sawhorse', 92.4, 27.8, show_if='renar.yard.1')
+fill(90, 32, 91, 33, D)                                                        # протоптанный подход от дороги под флажками
 
 # --- места дел жителей (распорядки из docs/game_text/residents/*.md, см. TOWN_PLAN.md §6)
 ent('lex_box', 'entity.supply_crate', 42.5, 36.5)          # Лекс в 9:00 объявляет день с ящика; 0.7.27 — у западного фонаря, на кромке площади
@@ -299,6 +313,8 @@ ent('sign_farm', 'entity.signpost_farm', 2.4, 33.4)
 # --- набережная: скамейки над водой смотрят на реку, между ними аллея для тени
 # 0.7.25 (ревью ГПТ): ряд лавок и деревьев перед салоном читался как барьер. Теперь группы с
 # неровным шагом, а у двери салона (x 40.5–45) — свободный вход к набережной.
+ent('emb_shrub', 'entity.house_shrub_small', 35.6, 51.6)             # 0.7.28: одна небольшая группа у скамьи, берег свободен
+ent('emb_flowers', 'entity.farm_wildflowers', 38.9, 51.7)
 for i, (bx, by) in enumerate(((32.4, 51.0), (37.2, 51.2))):
     ent(f'river_bench_{i}', 'entity.garden_bench', bx, by)
 for i, (tx, ty, kind_) in enumerate(((30.4, 50.4, 'tree_oak'), (34.6, 50.2, 'tree_birch'), (39.0, 50.6, 'tree_deciduous_small_a'), (49.0, 50.5, 'tree_oak'))):

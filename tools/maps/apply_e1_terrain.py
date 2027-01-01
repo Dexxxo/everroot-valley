@@ -101,6 +101,7 @@ GC = 272  # первый индекс накладок контакта (ряд�
 SEEDBEDS = P('public/assets/tiles/thomas_seedbeds.png')  # ГПТ Q44: грядки Томаса L/M/R × 4 сезона
 seedbeds_img = Image.open(SEEDBEDS).convert('RGBA')
 assert seedbeds_img.size == (48, 64), seedbeds_img.size
+PE = 352  # ряды 22–23: окончания троп Q61; столбцы 0–3 как у ГПТ, 4–7 — зеркальные (сверху / справа)
 SB = 336  # ряд 21: грядка Томаса — левый край, середина, правый край (в сезонном листе — свой сезон)
 WATER_DECOR_WINTER = P('public/assets/tiles/water_decor_winter.png')  # ГПТ Q6 winter: камни в снегу, сухой камыш
 
@@ -121,6 +122,24 @@ for c in range(4):
 
 for c, n in enumerate(['left', 'mid', 'right']):
     tile(SB + c, f'thomas_bed_{n}', 'dirt', color='#5b4a33')
+for r in range(2):
+    for c in range(8):
+        tile(PE + r * 16 + c, f'path_end_{r}_{c}', 'dirt', color='#d6a66c')
+
+
+def path_ends_sheet(season):
+    """Q61 + зеркала: ряд 0 — вертикальный (0–3 подход снизу, 4–7 подход сверху),
+    ряд 1 — горизонтальный (0–3 подход слева, 4–7 подход справа). Блок 2×2 зеркалится целиком."""
+    src = Image.open(P(f'public/assets/tiles/path_ends_{season}.png')).convert('RGBA')
+    out = Image.new('RGBA', (128, 32), (0, 0, 0, 0))
+    out.paste(src, (0, 0))
+    v = src.crop((0, 0, 64, 16))   # вертикальный: [ближ.Л, ближ.П, дальн.Л, дальн.П]
+    for c in range(4):
+        out.paste(v.crop((c * 16, 0, c * 16 + 16, 16)).transpose(Image.FLIP_TOP_BOTTOM), (64 + c * 16, 0))
+    h = src.crop((0, 16, 64, 32))  # горизонтальный: [ближ.В, ближ.Н, дальн.В, дальн.Н]
+    for c in range(4):
+        out.paste(h.crop((c * 16, 0, c * 16 + 16, 16)).transpose(Image.FLIP_LEFT_RIGHT), (64 + c * 16, 16))
+    return out
 
 
 def wd(row, col):
@@ -169,13 +188,14 @@ def seasonal_e1(farm_img, season):
 def combined(farm_png, out_png, season='summer'):
     f = Image.open(farm_png).convert('RGBA')
     assert f.size == (256, 128)
-    out = Image.new('RGBA', (256, 352), (0, 0, 0, 0))
+    out = Image.new('RGBA', (256, 384), (0, 0, 0, 0))
     out.paste(f, (0, 0))
     out.paste(seasonal_e1(f, season), (0, 128))
     # 0.7.25: зимой — зимний декор воды ГПТ (кувшинки прозрачны, камыш сухой); не оба сразу.
     out.paste(Image.open(WATER_DECOR_WINTER).convert('RGBA') if season == 'winter' and os.path.exists(WATER_DECOR_WINTER) else wdec, (0, 240))
     si = ['spring', 'summer', 'autumn', 'winter'].index(season)
     out.paste(seedbeds_img.crop((0, si * 16, 48, si * 16 + 16)), (0, 336))
+    out.paste(path_ends_sheet(season), (0, 352))
     gcs = contact_img.copy()
     if season == 'winter':
         # README Q50: летние пучки зимой не использовать — зелень контакта под снегом прячем.
@@ -196,7 +216,7 @@ for season in ['spring', 'summer', 'autumn', 'winter']:
 
 town = {k: v for k, v in farm.items() if k != 'tiles'}
 town.update({
-    'name': 'town_tileset', 'image': '../../assets/tiles/town_tileset.png', 'imageheight': 352, 'tilecount': 352,
+    'name': 'town_tileset', 'image': '../../assets/tiles/town_tileset.png', 'imageheight': 384, 'tilecount': 384,
     'properties': [{'name': 'assetId', 'type': 'string', 'value': 'tiles.town'}],
 })
 town['tiles'] = list(farm['tiles']) + [{'id': i, 'type': names[i], 'properties': props[i]} for i in sorted(names)]
@@ -305,16 +325,21 @@ for y in range(2, H - 2):
                     and k(x - fx, y - fy) == 'path' and k(mate[0] - fx, mate[1] - fy) == 'path'
                     and k(x - sx, y - sy) == 'grass' and k(mate[0] + sx, mate[1] + sy) == 'grass'
                     and all(abs(x - dx_) > 2 or abs(y - dy_) > 3 for dx_, dy_ in DOORS)):
-                # 0.7.27: одиночная клетка-сужение читалась отдельной коричневой плиткой (ревью 0.7.26).
-                # Конец остаётся во всю ширину, а за ним трава гуще — тропа «зарастает» (до тайлов Q61).
+                # 0.7.28: конец тропы — блок 2×2 ГПТ Q61: последний ряд дорожки (ближний) + клетка травы
+                # за ним (дальний), где песок сходит на нет.
                 fade.append(((x, y), mate, (fx, fy)))
-FADE_GRASS = set()
+END_TILES = {}
 for (x, y), (mx, my), (fx, fy) in fade:
-    for c in ((x, y), (mx, my)):
-        for d in (1, 2):
-            FADE_GRASS.add((c[0] + fx * d, c[1] + fy * d))
-    for c in ((x - (mx - x), y - (my - y)), (mx + (mx - x), my + (my - y))):
-        FADE_GRASS.add(c)
+    far = [(x + fx, y + fy), (mx + fx, my + fy)]
+    if fy:   # вертикальная тропа: x — левая клетка (mate справа)
+        base, col = PE, (0 if fy < 0 else 4)
+    else:    # горизонтальная: x — верхняя клетка (mate снизу)
+        base, col = PE + 16, (0 if fx > 0 else 4)
+    END_TILES[(x, y)] = base + col + 0
+    END_TILES[(mx, my)] = base + col + 1
+    END_TILES[far[0]] = base + col + 2
+    END_TILES[far[1]] = base + col + 3
+FADE_GRASS = set()
 
 
 def grass_tile(x, y, shadow=False):
@@ -387,6 +412,10 @@ for y in range(H):
             ground[i] = grass_tile(x, y)
             paths[i] = SB + (1 if left and right else 0 if not left else 2)
             tilled_n += 1
+for (x, y), t in END_TILES.items():
+    paths[y * W + x] = t
+    kind[y * W + x] = 'path'   # дальняя клетка окончания не получает цветов и пучков травы
+print(f'settlement: окончаний троп Q61: {len(END_TILES) // 4}')
 
 DECO = {
     FT.get('flowers_white'): e1(1, 0),

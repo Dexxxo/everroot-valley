@@ -36,6 +36,7 @@ export class TownFx {
   /** Затемняется вместе с миром: дым. */
   readonly smokeRoot = new Container();
   private pools: AnimatedSprite[] = [];
+  private clock = 0;
   private stacks: Stack[] = [];
   private puffs: Puff[] = [];
   private smokeFrames: Texture[] = [];
@@ -61,8 +62,10 @@ export class TownFx {
         const a = new AnimatedSprite(opts.lightFrames);
         a.anchor.set(0.5, 0.5);
         a.position.set(Math.round(l.x), Math.round(l.y - 2));
-        a.animationSpeed = 1 / 12.6; // ≈ 210 мс на кадр при 60 кадрах
-        a.gotoAndPlay(i % 4);
+        // 0.7.28 (ревью ГПТ): фонари не в такт — своя скорость (±20 %) и свой начальный кадр.
+        const h = ((Math.round(l.x) * 73856093) ^ (Math.round(l.y) * 19349663)) >>> 0;
+        a.animationSpeed = (1 / 12.6) * (0.8 + (h % 41) / 100);
+        a.gotoAndPlay((i + h) % 4);
         a.alpha = 0;
         this.glowRoot.addChild(a);
         this.pools.push(a);
@@ -74,7 +77,9 @@ export class TownFx {
 
   update(dt: number, darkness: number, smoking: boolean): void {
     const a = Math.min(1, Math.max(0, (darkness - 0.15) / 0.5)) * 0.9;
-    for (const p of this.pools) p.alpha = a;
+    this.clock += dt;
+    // Лёгкое дыхание света у каждого фонаря со своей фазой (±6 %), без общего мигания.
+    for (const [i, p] of this.pools.entries()) p.alpha = a * (0.94 + 0.06 * Math.sin(this.clock * (1.3 + (i % 5) * 0.17) + i * 2.1));
     if (!this.smokeFrames.length) return;
     if (smoking) {
       for (const s of this.stacks) {

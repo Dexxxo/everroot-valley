@@ -9159,10 +9159,10 @@
       "category": "tiles",
       "path": "assets/tiles/town_tileset.png",
       "width": 256,
-      "height": 352,
+      "height": 384,
       "format": "png",
       "transparent": true,
-      "frames": 352,
+      "frames": 384,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9179,10 +9179,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_spring.png",
       "width": 256,
-      "height": 352,
+      "height": 384,
       "format": "png",
       "transparent": true,
-      "frames": 352,
+      "frames": 384,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9199,10 +9199,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_summer.png",
       "width": 256,
-      "height": 352,
+      "height": 384,
       "format": "png",
       "transparent": true,
-      "frames": 352,
+      "frames": 384,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9219,10 +9219,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_autumn.png",
       "width": 256,
-      "height": 352,
+      "height": 384,
       "format": "png",
       "transparent": true,
-      "frames": 352,
+      "frames": 384,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9239,10 +9239,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_winter.png",
       "width": 256,
-      "height": 352,
+      "height": 384,
       "format": "png",
       "transparent": true,
-      "frames": 352,
+      "frames": 384,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -11291,6 +11291,132 @@
       "purpose": "Фонтан до ремонта (ГПТ Q59): без струй, стоячая низкая вода с листьями, зимой сухая чаша со снегом; 4 сезона. Показывается, пока нет флага town.fountain.fixed (Книга общины, проект «Фонтан»).",
       "priority": "P1",
       "stage": 25
+    },
+    {
+      "id": "decor.renar_sign.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/renar_sign.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Табличка двора Ренара со звездой (ГПТ Q62), 4 сезона.",
+      "priority": "P1",
+      "stage": 25,
+      "seasonal": true
+    },
+    {
+      "id": "decor.renar_cart.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/renar_cart.png",
+      "width": 192,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Грузовая тележка Ренара (ГПТ Q62), 4 сезона.",
+      "priority": "P1",
+      "stage": 25,
+      "seasonal": true
+    },
+    {
+      "id": "decor.plank_stack.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/plank_stack.png",
+      "width": 128,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Штабель досок (ГПТ Q62), 4 сезона.",
+      "priority": "P1",
+      "stage": 25,
+      "seasonal": true
+    },
+    {
+      "id": "decor.sawhorse.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/sawhorse.png",
+      "width": 128,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Строительные козлы (ГПТ Q62), 4 сезона.",
+      "priority": "P1",
+      "stage": 25,
+      "seasonal": true
+    },
+    {
+      "id": "decor.barrel.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/barrel.png",
+      "width": 64,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Бочка с крышкой (ГПТ Q62), 4 сезона.",
+      "priority": "P1",
+      "stage": 25,
+      "seasonal": true
+    },
+    {
+      "id": "decor.jeweler_sign.seasonal",
+      "category": "decor",
+      "path": "assets/decor/seasonal/jeweler_sign.png",
+      "width": 64,
+      "height": 16,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Знак ювелирной с камнем (ГПТ Q62), 4 сезона.",
+      "priority": "P1",
+      "stage": 25,
+      "seasonal": true
     }
   ]
 }
