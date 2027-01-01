@@ -234,6 +234,7 @@ for i, t in enumerate(ground):
 # Тропинка от двери к дороге — на эскизе E1 у каждого дома своя (иначе дом «стоит на траве»).
 ENTS = {e['id']: e for e in json.load(open(P('public/data/entities.json')))['entities']}
 yard_n = 0
+DOORS = []
 for l in m['layers']:
     if l['type'] != 'objectgroup' or l['name'].lower() != 'entities':
         continue
@@ -248,6 +249,7 @@ for l in m['layers']:
         cx0 = int((door_x - 8) // 16)
         y0 = int(o['y'] // 16)
         cols = (cx0, cx0 + 1)
+        DOORS.append((cx0, y0))
         run = []
         for yy in range(y0, min(H, y0 + 9)):
             if any(0 <= c < W and kind[yy * W + c] in ('path', 'plaza') for c in cols):
@@ -269,21 +271,44 @@ def k(x, y):
     return kind[y * W + x] if 0 <= x < W and 0 <= y < H else 'edge'
 
 
-# 0.7.25 (ревью ГПТ): край длинных дорог не по линейке — редкие короткие расширения (2–3 клетки)
-# там, где дорога идёт прямо. Маршрут и ширина прохода не меняются, середина не зарастает.
-bulge = []
+# 0.7.26 (ревью ГПТ 0.7.25): вместо одиночных «выпусков» по всей дороге — только осмысленные места.
+# 1) Площадки у мостов: дорога у берега шире на клетку с каждой стороны (место стоять и рыбачить).
+for bx0, bx1, by0, by1 in ((70, 73, 33, 36), (79, 82, 33, 36)):
+    for y in range(by0, by1 + 1):
+        for x in range(bx0, bx1 + 1):
+            near = abs(x - (73 if bx0 < 74 else 79)) <= (1 if y in (by0, by1) else 3)
+            if near and k(x, y) == 'grass':
+                kind[y * W + x] = 'path'
+# 2) Развилки: внутренний угол между двумя дорогами срезан одной клеткой — стык не «буквой Т из плиток».
+cham = []
 for y in range(1, H - 1):
     for x in range(1, W - 1):
         if k(x, y) != 'grass':
             continue
-        for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
-            ax, ay = x + dx, y + dy
-            straight = (k(ax - 1, ay) == 'path' and k(ax + 1, ay) == 'path') if dy else (k(ax, ay - 1) == 'path' and k(ax, ay + 1) == 'path')
-            if k(ax, ay) == 'path' and straight and noise(x, y, 3.5, 91) > 0.74:
-                bulge.append((x, y))
+        for (ax, ay), (bx, by) in (((0, -1), (1, 0)), ((1, 0), (0, 1)), ((0, 1), (-1, 0)), ((-1, 0), (0, -1))):
+            if k(x + ax, y + ay) == 'path' and k(x + bx, y + by) == 'path' and k(x + ax + bx, y + ay + by) == 'path':
+                cham.append((x, y))
                 break
-for x, y in bulge:
+for x, y in cham:
     kind[y * W + x] = 'path'
+# 3) Тупики: последняя пара клеток дороги, которая никуда не ведёт (будущий участок, заросшая тропа),
+#    становится протоптанной травой — дорожка сходит на нет, а не обрывается прямоугольником.
+#    У дверей, мостов и краёв карты дорога не укорачивается.
+fade = []
+for y in range(2, H - 2):
+    for x in range(2, W - 2):
+        if k(x, y) != 'path':
+            continue
+        for fx, fy, sx, sy in ((0, 1, 1, 0), (0, -1, 1, 0), (1, 0, 0, 1), (-1, 0, 0, 1)):
+            mate = (x + sx, y + sy)
+            if (k(*mate) == 'path' and k(x + fx, y + fy) == 'grass' and k(mate[0] + fx, mate[1] + fy) == 'grass'
+                    and k(x - fx, y - fy) == 'path' and k(mate[0] - fx, mate[1] - fy) == 'path'
+                    and k(x - sx, y - sy) == 'grass' and k(mate[0] + sx, mate[1] + sy) == 'grass'
+                    and all(abs(x - dx_) > 2 or abs(y - dy_) > 3 for dx_, dy_ in DOORS)):
+                # сужение: в последнем ряду остаётся одна клетка (какая — по координатам)
+                fade.append(mate if hsh(x, y, 97) < 0.5 else (x, y))
+for x, y in fade:
+    kind[y * W + x] = 'grass'
 
 
 def grass_tile(x, y, shadow=False):
@@ -460,6 +485,7 @@ for l in m['layers']:
                 put_contact(int(bx // 16) + dx, cy, gc(3, int(hsh(int(bx), dx, 74) * 4)))
         elif ent in ('entity.tree_oak_broad', 'entity.tree_apple') or 'lantern' in ent or 'well' in ent:
             put_contact(int(bx // 16), int((by - 2) // 16), gc(0, 4 + int(hsh(int(bx), int(by), 75) * 4)))
+
 
 # 0.7.25: камешки по краям дорог — неровными группами (шум), не цепочкой вдоль всей кромки.
 for y in range(H):

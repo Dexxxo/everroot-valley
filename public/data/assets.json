@@ -11271,6 +11271,26 @@
       "purpose": "Свечение окон ночью: разница листов ГПТ lit − unlit (Q52 R3), слой без ночного тона. Собрано tools/art/build_e1_glow.py.",
       "priority": "P1",
       "stage": 25
+    },
+    {
+      "id": "decor.garden_fountain.seasonal.dry",
+      "category": "decor",
+      "path": "assets/decor/seasonal/garden_fountain_dry.png",
+      "width": 256,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Фонтан до ремонта (ГПТ Q59): без струй, стоячая низкая вода с листьями, зимой сухая чаша со снегом; 4 сезона. Показывается, пока нет флага town.fountain.fixed (Книга общины, проект «Фонтан»).",
+      "priority": "P1",
+      "stage": 25
     }
   ]
 }

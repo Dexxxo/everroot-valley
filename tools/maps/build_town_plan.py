@@ -169,7 +169,7 @@ ent('townhall_bed_w', 'entity.yard_civic_flowerbed', 44.4, 27.2)  # общест
 ent('townhall_bed_e', 'entity.yard_civic_flowerbed', 59.6, 26.0)
 ent('shop', 'entity.shop_seeds', 38.5, 32.6)             # лавка Томаса у въезда на площадь
 block(34, 25, 43, 32)
-ent('shop_crates', 'entity.town_seed_crates', 33.2, 32.6)
+ent('shop_crates', 'entity.town_seed_crates', 32.9, 32.8)   # 0.7.26: отступ от куста лавки
 ent('shop_potting', 'entity.yard_thomas_potting_bench', 44.0, 31.6)
 ent('house_thomas', 'entity.house_thomas', 29.5, 32.6)   # дом Томаса рядом с лавкой
 block(25, 25, 33, 32)
@@ -177,6 +177,7 @@ block(25, 25, 33, 32)
 for y in (23, 25):
     for x in range(27, 33):
         ground[y][x] = FT['tilled_watered'] if (x + y) % 3 == 0 else FT['tilled_soil']
+fill(27, 24, 31, 24, D)            # 0.7.26 (ревью ГПТ): межа между грядками — подход с западной тропы к началу рядов
 block(26, 22, 33, 26)
 # 0.7.24 Visual Pass R2 (PR #45): первый квартал — дом Томаса, лавка, запад площади. Дом «сидит» на
 # своём месте: куст у стены, горшки у двери, вьюнок на углу; у лавки — осенний урожай; через дорогу —
@@ -184,7 +185,7 @@ block(26, 22, 33, 26)
 ent('thomas_shrub', 'entity.house_shrub_large', 25.3, 32.9)
 ent('thomas_pot_l', 'entity.house_flower_pot', 28.3, 33.1)
 ent('thomas_flowers', 'entity.farm_wildflowers', 32.4, 33.3)   # восточный угол крыльца — куртина, не второй горшок
-ent('shop_shrub', 'entity.house_shrub_small', 34.0, 32.4)
+ent('shop_shrub', 'entity.house_shrub_small', 34.6, 32.2)
 ent('shop_pot', 'entity.house_flower_pot', 37.4, 33.0)
 ent('harvest_pumpkin_a', 'entity.autumn_pumpkin_a', 36.1, 33.8)
 ent('harvest_pumpkin_b', 'entity.autumn_pumpkin_b', 36.8, 34.0)
@@ -275,7 +276,7 @@ ent('renar_bunting', 'entity.festival_bunting', 91.0, 33.2)   # стадия 0: 
 ent('renar_cart', 'entity.farm_wheelbarrow', 88.0, 33.4)
 
 # --- места дел жителей (распорядки из docs/game_text/residents/*.md, см. TOWN_PLAN.md §6)
-ent('lex_box', 'entity.supply_crate', 44.8, 33.2)          # Лекс в 9:00 объявляет день с ящика у фонтана
+ent('lex_box', 'entity.supply_crate', 46.2, 34.8)          # 0.7.26: на край площади, клетка воздуха от стола лавки          # Лекс в 9:00 объявляет день с ящика у фонтана
 for y in (14, 15):                                          # Виола в 6:30 — грядки у своего домика
     for x in range(44, 47):
         ground[y][x] = FT['tilled_soil']
