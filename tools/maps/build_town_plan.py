@@ -131,7 +131,7 @@ fill(20, 47, 37, 48, D)
 fill(52, 42, 53, 53, D)           # от площади к южному мосту
 fill(30, 51, 51, 52, D)           # набережная
 fill(66, 36, 67, 38, D)           # к двери бара
-fill(43, 36, 44, 42, D)           # к салону
+fill(46, 40, 47, 52, D)           # 0.7.25: к салону и набережной — вдоль восточной стены (дверь салона смотрит на юг)
 fill(57, 12, 58, 27, D)           # вдоль ратуши к домику Виолы
 fill(25, 21, 26, 33, D)           # к кладбищу
 for y in (34, 35):
@@ -150,10 +150,12 @@ for y in range(H):
             ground[y][x] = S if hsh(x, y, 61) > 0.3 else FT['stone_path_b']
             blocked.add((x, y))
 ent('fountain', 'entity.garden_fountain', PX, PY + 1.1)
-ent('bench_n_w', 'entity.garden_bench', 46.5, 31.0)      # скамейки на северной стороне смотрят на фонтан
-ent('bench_n_e', 'entity.garden_bench', 55.5, 31.0)
-ent('bed_s_w', 'entity.garden_flowerbed', 47.0, 40.6)    # клумбы — на южной стороне
-ent('bed_s_e', 'entity.garden_flowerbed', 55.0, 40.6)
+# 0.7.25 (ревью ГПТ): периметр без зеркальной симметрии, центр свободен для праздников и сцен.
+# Запад: скамья у небольшого дерева и клумбы. Восток: отдельная пара — скамья и фонарь.
+ent('plaza_tree_w', 'entity.tree_deciduous_small_b', 46.0, 30.4)
+ent('bench_n_w', 'entity.garden_bench', 47.9, 31.1)
+ent('plaza_lantern_ne', 'entity.garden_lantern', 60.9, 32.0)   # пара с «скамейкой Томаса» ниже (59.2, 32.4)
+ent('bed_s_w', 'entity.garden_flowerbed', 44.0, 40.6)    # одна клумба на юге — проход к салону и мосту открыт
 ent('easel', 'entity.easel', 48.6, 38.0)                 # мольберт Селин: рисует площадь
 ent('thomas_bench', 'entity.garden_bench', 59.2, 32.4)   # «скамейка у края площади»: Томас с 18 до 19 смотрит на дорогу к станции
 ent('notice', 'entity.town_notice_board', 41.4, 32.6)    # у въезда с запада
@@ -181,10 +183,9 @@ block(26, 22, 33, 26)
 # маленький сквер: дерево с крупной кроной, скамья в тени, куст и цветы, тропинка от улицы.
 ent('thomas_shrub', 'entity.house_shrub_large', 25.3, 32.9)
 ent('thomas_pot_l', 'entity.house_flower_pot', 28.3, 33.1)
-ent('thomas_pot_r', 'entity.house_flower_pot', 31.7, 33.1)
+ent('thomas_flowers', 'entity.farm_wildflowers', 32.4, 33.3)   # восточный угол крыльца — куртина, не второй горшок
 ent('shop_shrub', 'entity.house_shrub_small', 34.0, 32.4)
 ent('shop_pot', 'entity.house_flower_pot', 37.4, 33.0)
-ent('harvest_sack', 'entity.autumn_sack', 35.2, 33.6)
 ent('harvest_pumpkin_a', 'entity.autumn_pumpkin_a', 36.1, 33.8)
 ent('harvest_pumpkin_b', 'entity.autumn_pumpkin_b', 36.8, 34.0)
 ent('harvest_basket', 'entity.autumn_apple_basket', 41.4, 33.6)
@@ -255,6 +256,17 @@ ent('cafe_table_2', 'entity.cafe_table', 69.7, 32.8)
 ent('salon', 'entity.salon', 42.5, 50.0)
 ent('bar', 'entity.bar_bell', 67.0, 47.0)
 ent('bell_stage', 'entity.bell_stage', 72.0, 44.8)
+# 0.7.25: дворы по хозяину (ревью ГПТ) — у каждого своя примета, без одинаковых горшков.
+fill(7, 45, 12, 46, D)            # Ольден: от двери на восток и к западной дороге — дом не стоит на траве
+fill(11, 36, 12, 44, D)
+ent('olden_lantern', 'entity.garden_lantern', 10.0, 44.2)        # Ольден: фонарь у двери — он им не пользуется
+ent('olden_shrub', 'entity.house_shrub_small', 4.6, 44.0)
+ent('forge_block', 'entity.stump', 23.6, 33.2)                    # Дамиан: колода для колки у стены, ящик угля
+ent('forge_crate', 'entity.supply_crate', 15.8, 32.9)
+ent('cafe_pot', 'entity.house_flower_pot', 61.6, 33.2)            # Сандра: горшок с мятой у входа
+ent('salon_shrub', 'entity.house_shrub_small', 38.4, 49.8)         # Тиана: тихий угол — куст, без скамей
+ent('salon_flowers', 'entity.farm_wildflowers', 45.2, 49.6)
+ent('bar_crates', 'entity.supply_crate', 62.6, 46.8)              # Лекс: ящики у чёрного хода
 lot('lex_house', 'Дом Лекса', 'npc.lex', 66, 47, 72, 52,
     'у реки, в двух шагах от бара: домой он приходит, только чтобы не было тихо одному', 'ГПТ: здание 112×96')
 fill(65, 47, 65, 53, D)
@@ -281,10 +293,12 @@ ent('wayfinder', 'entity.town_wayfinder', 13.0, 37.0)        # указател�
 ent('sign_farm', 'entity.signpost_farm', 2.4, 33.4)
 
 # --- набережная: скамейки над водой смотрят на реку, между ними аллея для тени
-for i, bx in enumerate((33.0, 38.0, 43.0, 48.0)):
-    ent(f'river_bench_{i}', 'entity.garden_bench', bx, 51.0)
-for i, tx in enumerate((30.5, 35.5, 40.5, 45.5, 50.5)):
-    ent(f'alley_{i}', 'entity.tree_oak', tx, 50.4)
+# 0.7.25 (ревью ГПТ): ряд лавок и деревьев перед салоном читался как барьер. Теперь группы с
+# неровным шагом, а у двери салона (x 40.5–45) — свободный вход к набережной.
+for i, (bx, by) in enumerate(((32.4, 51.0), (37.2, 51.2))):
+    ent(f'river_bench_{i}', 'entity.garden_bench', bx, by)
+for i, (tx, ty, kind_) in enumerate(((30.4, 50.4, 'tree_oak'), (34.6, 50.2, 'tree_birch'), (39.0, 50.6, 'tree_deciduous_small_a'), (49.0, 50.5, 'tree_oak'))):
+    ent(f'alley_{i}', f'entity.{kind_}', tx, ty)
 for i, (lx, ly) in enumerate(((29.6, 50.6), (51.2, 50.6), (73.0, 33.4), (79.6, 33.4))):
     ent(f'lantern_r_{i}', 'entity.garden_lantern', lx, ly)
 block(29, 49, 52, 53)
@@ -298,25 +312,37 @@ ent('orchard_well', 'entity.farm_well', 8.2, 59.8)
 block(6, 58, 10, 60)
 
 # --- лесные массивы: границы деревни; каждый — будущая зона роста (лесники, расчистка, новые участки)
-def forest(x0, y0, x1, y1, kinds, salt, holes=()):
-    row, y = 0, y0
+def forest(x0, y0, x1, y1, kinds, salt, holes=(), dense=0.5):
+    """0.7.25 (ревью ГПТ): лес — группы по 2–5 деревьев и прогалины, а не ряды. Кандидаты на
+    мелкой сетке с разбросом; плотность задаёт крупный шум (рощи и поляны) и средний (группы);
+    между деревьями не меньше 1.6 клетки. Всё от координат и соли — каждый раз одинаково."""
+    placed = []
+    step = 1.15
+    y = y0
     while y <= y1:
-        x = x0 + (1.1 if row % 2 else 0)
+        x = x0
         while x <= x1:
-            px = x + (hsh(int(x * 10), int(y * 10), salt) - 0.5) * 0.8
-            py = y + (hsh(int(x * 10), int(y * 10), salt + 1) - 0.5) * 0.6
+            px = x + (hsh(int(x * 10), int(y * 10), salt) - 0.5) * 1.0
+            py = y + (hsh(int(x * 10), int(y * 10), salt + 1) - 0.5) * 1.0
+            grove = noise(px, py, 7, salt + 5)
+            group = noise(px, py, 2.6, salt + 7)
+            p = max(0.0, min(1.0, (grove - (0.5 - dense * 0.45)) * 2.6)) * (0.55 + group * 0.8)
+            x += step
+            if hsh(int(px * 13), int(py * 13), salt + 9) > p:
+                continue
+            if any((px - qx) ** 2 + (py - qy) ** 2 < 1.6 ** 2 for qx, qy in placed):
+                continue
             tx, ty = int(px), int(py)
             ok = 0 <= tx < W and 0 <= ty < H and not any(a <= px <= b and c <= py <= d for a, c, b, d in holes)
             if ok and all((tx + dx, ty + dy) not in blocked for dx in (-1, 0, 1) for dy in (-1, 0)) and ground[ty][tx] in GRASS:
+                placed.append((px, py))
                 ent(f'f{salt}_{tx}_{ty}', f'entity.{kinds[int(hsh(tx, ty, salt + 2) * len(kinds))]}', px, py + 1)
                 for yy in range(ty - 1, ty + 2):
                     for xx in range(tx - 1, tx + 2):
                         if 0 <= xx < W and 0 <= yy < H and ground[yy][xx] in GRASS:
                             ground[yy][xx] = FT['grass_shadow']
                 blocked.add((tx, ty))
-            x += 2.2
-        y += 1.7
-        row += 1
+        y += step
 
 
 EXPANSION = [
@@ -326,12 +352,13 @@ EXPANSION = [
     ('south_district', 'Заречье', (24, 59, 95, 71), 'за южным мостом («опоры подмыло»): ремонт моста — новый квартал, рыбак у воды'),
     ('south_west', 'Лес за садом', (0, 61, 18, 71), 'тихий лес за общинным садом'),
 ]
-forest(0.6, 0.6, 72.5, 8.0, ['tree_oak', 'tree_oak_broad', 'tree_pine', 'tree_spruce'], 301, holes=((12.5, 0, 17, 9),))
-forest(0.6, 9.5, 11.5, 31.0, ['tree_oak', 'tree_pine', 'tree_oak_broad'], 302, holes=((12.5, 0, 17, 40), (2.5, 22.0, 12.0, 34.0)))
-forest(16.5, 9.5, 19.0, 24.0, ['tree_pine', 'tree_spruce'], 303)
-forest(79.5, 0.6, 95.5, 19.5, ['tree_spruce', 'tree_pine'], 304)
-forest(24.5, 59.5, 95.5, 71.0, ['tree_oak', 'tree_oak_broad', 'tree_spruce', 'tree_pine'], 305, holes=((50, 58, 56, 64),))
-forest(0.6, 61.5, 17.5, 71.0, ['tree_oak', 'tree_blossom', 'tree_oak_broad'], 306)
+# Породы смешаны неравномерно: хвоя чаще на севере и востоке, у деревни — малые лиственные и берёзы.
+forest(0.6, 0.6, 72.5, 8.0, ['tree_oak', 'tree_oak_broad', 'tree_pine', 'tree_spruce', 'tree_spruce', 'tree_birch'], 301, holes=((12.5, 0, 17, 9),), dense=0.75)
+forest(0.6, 9.5, 11.5, 31.0, ['tree_oak', 'tree_pine', 'tree_oak_broad', 'tree_birch', 'tree_deciduous_small_a'], 302, holes=((12.5, 0, 17, 40), (2.5, 22.0, 12.0, 34.0)), dense=0.65)
+forest(16.5, 9.5, 19.0, 24.0, ['tree_pine', 'tree_spruce', 'tree_birch'], 303, dense=0.6)
+forest(79.5, 0.6, 95.5, 19.5, ['tree_spruce', 'tree_pine', 'tree_spruce', 'tree_oak'], 304, dense=0.75)
+forest(24.5, 59.5, 95.5, 71.0, ['tree_oak', 'tree_oak_broad', 'tree_spruce', 'tree_pine', 'tree_birch', 'tree_deciduous_small_a', 'tree_deciduous_small_b'], 305, holes=((50, 58, 56, 64),), dense=0.6)
+forest(0.6, 61.5, 17.5, 71.0, ['tree_oak', 'tree_blossom', 'tree_oak_broad', 'tree_deciduous_small_b', 'tree_birch'], 306, dense=0.6)
 for eid, name, (x0, y0, x1, y1), why in EXPANSION:
     zones.append({'name': f'expansion.{eid}', 'type': 'expansion', 'x': x0 * TS, 'y': y0 * TS, 'width': (x1 - x0 + 1) * TS, 'height': (y1 - y0 + 1) * TS,
                   'properties': [{'name': 'title', 'type': 'string', 'value': name}, {'name': 'stage', 'type': 'string', 'value': 'forest'},

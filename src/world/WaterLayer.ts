@@ -88,9 +88,10 @@ export function waterCell(cfg: WaterConfig, g: WaterGrid, x: number, y: number):
 export class WaterLayer {
   readonly root = new Container();
   private textures: RenderTexture[] = [];
-  private glints: { sprite: Sprite; set: Texture[]; phase: number }[] = [];
+  private glints: { sprite: Sprite; set: Texture[]; phase: number; speed: number; last: number }[] = [];
+  /** 0.7.25: сезон — зимой свой атлас (ГПТ Q6 winter), открытая вода анимируется так же. */
+  season = 'summer';
   private time = 0;
-  private frame = -1;
 
   constructor(
     private readonly renderer: Renderer,
@@ -103,11 +104,22 @@ export class WaterLayer {
     return !!this.cfg && this.assets.has(this.cfg.asset) && this.assets.isFinal(this.cfg.asset);
   }
 
+  private atlas(): string {
+    const id = `${this.cfg!.asset}.${this.season}`;
+    return this.assets.has(id) && this.assets.isFinal(id) ? id : this.cfg!.asset;
+  }
+
+  /** Ассеты воды для загрузки (летний и сезонные, если есть). */
+  assetIds(): string[] {
+    if (!this.cfg) return [];
+    return [this.cfg.asset, ...['spring', 'autumn', 'winter'].map((s) => `${this.cfg!.asset}.${s}`).filter((id) => this.assets.has(id))];
+  }
+
   build(g: WaterGrid): void {
     this.clear();
     if (!this.ready()) return;
     const cfg = this.cfg!;
-    const frames = this.assets.frames(cfg.asset);
+    const frames = this.assets.frames(this.atlas());
     const ts = g.tileSize;
     const pxW = g.width * ts;
     const pxH = g.height * ts;
@@ -130,11 +142,15 @@ export class WaterLayer {
               s.position.set(tx * ts - cx, ty * ts - cy);
               batch.addChild(s);
             }
+            // 0.7.25 (ревью ГПТ): блики не на каждой клетке и не в такт — решётка исчезает.
+            // ≈35 % глубины и ≈20 % мелководья, у каждого своя фаза и немного своя скорость.
             const set = cell.glint === 'deep' ? deepG : shallowG;
-            if (set.length) {
+            const share = cell.glint === 'deep' ? 35 : 20;
+            const hv = hash(tx * 7 + 3, ty * 13 + 5);
+            if (set.length && hv % 100 < share) {
               const sp = new Sprite(set[0]);
               sp.position.set(tx * ts, ty * ts);
-              this.glints.push({ sprite: sp, set, phase: hash(tx, ty) % set.length });
+              this.glints.push({ sprite: sp, set, phase: hash(tx, ty) % 97, speed: 0.7 + (hv % 7) * 0.1, last: -1 });
             }
             any = true;
           }
@@ -153,16 +169,17 @@ export class WaterLayer {
       }
     }
     for (const g2 of this.glints) this.root.addChild(g2.sprite);
-    this.frame = -1;
   }
 
   update(dt: number): void {
     if (!this.glints.length || !this.cfg) return;
     this.time += dt;
-    const f = Math.floor(this.time * this.cfg.fps);
-    if (f === this.frame) return;
-    this.frame = f;
-    for (const g of this.glints) g.sprite.texture = g.set[(f + g.phase) % g.set.length];
+    for (const g of this.glints) {
+      const f = Math.floor(this.time * this.cfg.fps * g.speed + g.phase);
+      if (f === g.last) continue;
+      g.last = f;
+      g.sprite.texture = g.set[f % g.set.length];
+    }
   }
 
   clear(): void {

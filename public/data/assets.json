@@ -9159,10 +9159,10 @@
       "category": "tiles",
       "path": "assets/tiles/town_tileset.png",
       "width": 256,
-      "height": 336,
+      "height": 352,
       "format": "png",
       "transparent": true,
-      "frames": 336,
+      "frames": 352,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9179,10 +9179,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_spring.png",
       "width": 256,
-      "height": 336,
+      "height": 352,
       "format": "png",
       "transparent": true,
-      "frames": 336,
+      "frames": 352,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9199,10 +9199,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_summer.png",
       "width": 256,
-      "height": 336,
+      "height": 352,
       "format": "png",
       "transparent": true,
-      "frames": 336,
+      "frames": 352,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9219,10 +9219,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_autumn.png",
       "width": 256,
-      "height": 336,
+      "height": 352,
       "format": "png",
       "transparent": true,
-      "frames": 336,
+      "frames": 352,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -9239,10 +9239,10 @@
       "category": "tiles",
       "path": "assets/tiles/seasons/town_winter.png",
       "width": 256,
-      "height": 336,
+      "height": 352,
       "format": "png",
       "transparent": true,
-      "frames": 336,
+      "frames": 352,
       "frameWidth": 16,
       "frameHeight": 16,
       "anchor": [
@@ -10781,6 +10781,496 @@
       "priority": "P1",
       "stage": 24,
       "seasonal": true
+    },
+    {
+      "id": "tiles.water_v2.winter",
+      "category": "tiles",
+      "path": "assets/tiles/water_v2_winter.png",
+      "width": 256,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 96,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "anchor": [
+        0,
+        0
+      ],
+      "filter": "nearest",
+      "purpose": "Вода зимой (ГПТ Q6 winter): та же раскладка, ряды 0–1 и 5 как летом, берега со льдом и снегом.",
+      "priority": "P0",
+      "stage": 25,
+      "placeholder": {
+        "color": "#2f6f7f"
+      }
+    },
+    {
+      "id": "building.mailbox.seasonal",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/mailbox.png",
+      "width": 128,
+      "height": 32,
+      "format": "png",
+      "transparent": true,
+      "frames": 8,
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Почтовый ящик, 8 кадров (ГПТ Q57): весна/лето/осень/зима × пусто/письмо; кадр = сезон*2 + письмо.",
+      "priority": "P0",
+      "stage": 25,
+      "placeholder": {
+        "kind": "icons",
+        "color": "#7a6a5a"
+      }
+    },
+    {
+      "id": "building.forge.seasonal.shadow",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/forge_shadow.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Падающая тень (ГПТ Q52 R3), 4 кадра, opacity 0.36.",
+      "priority": "P1",
+      "stage": 25,
+      "shadowOffset": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "building.forge.seasonal.unlit",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/forge_unlit.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Погашенные окна (ГПТ Q52 R3), 4 сезона; выбирается по графику и присутствию.",
+      "priority": "P1",
+      "stage": 25
+    },
+    {
+      "id": "building.cafe_sun.seasonal.shadow",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/cafe_sun_shadow.png",
+      "width": 512,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Падающая тень (ГПТ Q52 R3), 4 кадра, opacity 0.36.",
+      "priority": "P1",
+      "stage": 25,
+      "shadowOffset": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "building.cafe_sun.seasonal.unlit",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/cafe_sun_unlit.png",
+      "width": 512,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Погашенные окна (ГПТ Q52 R3), 4 сезона; выбирается по графику и присутствию.",
+      "priority": "P1",
+      "stage": 25
+    },
+    {
+      "id": "building.bar_bell.seasonal.shadow",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/bar_bell_shadow.png",
+      "width": 512,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Падающая тень (ГПТ Q52 R3), 4 кадра, opacity 0.36.",
+      "priority": "P1",
+      "stage": 25,
+      "shadowOffset": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "building.bar_bell.seasonal.unlit",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/bar_bell_unlit.png",
+      "width": 512,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Погашенные окна (ГПТ Q52 R3), 4 сезона; выбирается по графику и присутствию.",
+      "priority": "P1",
+      "stage": 25
+    },
+    {
+      "id": "building.house_olden.seasonal.shadow",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/house_olden_shadow.png",
+      "width": 384,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Падающая тень (ГПТ Q52 R3), 4 кадра, opacity 0.36.",
+      "priority": "P1",
+      "stage": 25,
+      "shadowOffset": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "building.house_olden.seasonal.unlit",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/house_olden_unlit.png",
+      "width": 384,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Погашенные окна (ГПТ Q52 R3), 4 сезона; выбирается по графику и присутствию.",
+      "priority": "P1",
+      "stage": 25
+    },
+    {
+      "id": "building.salon.seasonal.shadow",
+      "category": "buildings",
+      "path": "assets/buildings/seasonal/salon_shadow.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Падающая тень (ГПТ Q52 R3), 4 кадра, opacity 0.36.",
+      "priority": "P1",
+      "stage": 25,
+      "shadowOffset": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "building.salon.seasonal.unlit",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/salon_unlit.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Погашенные окна (ГПТ Q52 R3), 4 сезона; выбирается по графику и присутствию.",
+      "priority": "P1",
+      "stage": 25
+    },
+    {
+      "id": "veg.tree_birch",
+      "category": "vegetation",
+      "path": "assets/vegetation/tree_birch.png",
+      "width": 192,
+      "height": 64,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 48,
+      "frameHeight": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Берёза (ГПТ Q45), 4 сезона.",
+      "priority": "P1",
+      "stage": 25,
+      "seasonal": true
+    },
+    {
+      "id": "veg.tree_deciduous_small_a",
+      "category": "vegetation",
+      "path": "assets/vegetation/tree_deciduous_small_a.png",
+      "width": 128,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Малое лиственное дерево A (ГПТ Q45), 4 сезона.",
+      "priority": "P1",
+      "stage": 25,
+      "seasonal": true
+    },
+    {
+      "id": "veg.tree_deciduous_small_b",
+      "category": "vegetation",
+      "path": "assets/vegetation/tree_deciduous_small_b.png",
+      "width": 128,
+      "height": 48,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 32,
+      "frameHeight": 48,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Малое лиственное дерево B (цветёт весной) (ГПТ Q45), 4 сезона.",
+      "priority": "P1",
+      "stage": 25,
+      "seasonal": true
+    },
+    {
+      "id": "npc.sandra.portrait.default.neutral",
+      "category": "portraits",
+      "path": "assets/portraits/npc/sandra/sandra_default_neutral.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет Сандры: спокойное (ГПТ D8, утверждённый эталон 1024×1536). Других эмоций пока нет.",
+      "priority": "P0",
+      "stage": 25
+    },
+    {
+      "id": "npc.damian.portrait.default.neutral",
+      "category": "portraits",
+      "path": "assets/portraits/npc/damian/damian_default_neutral.png",
+      "width": 1024,
+      "height": 1536,
+      "format": "png",
+      "transparent": true,
+      "frames": 1,
+      "frameWidth": 1024,
+      "frameHeight": 1536,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "linear",
+      "purpose": "Портрет Дамиана: спокойное (ГПТ D8, утверждённый эталон 1024×1536). Других эмоций пока нет.",
+      "priority": "P0",
+      "stage": 25
+    },
+    {
+      "id": "building.forge.seasonal.glow",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/forge_glow.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Свечение окон ночью: разница листов ГПТ lit − unlit (Q52 R3), слой без ночного тона. Собрано tools/art/build_e1_glow.py.",
+      "priority": "P1",
+      "stage": 25
+    },
+    {
+      "id": "building.forge_cold.seasonal.glow",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/forge_cold_glow.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Свечение окон ночью: разница листов ГПТ lit − unlit (Q52 R3), слой без ночного тона. Собрано tools/art/build_e1_glow.py.",
+      "priority": "P1",
+      "stage": 25
+    },
+    {
+      "id": "building.cafe_sun.seasonal.glow",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/cafe_sun_glow.png",
+      "width": 512,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Свечение окон ночью: разница листов ГПТ lit − unlit (Q52 R3), слой без ночного тона. Собрано tools/art/build_e1_glow.py.",
+      "priority": "P1",
+      "stage": 25
+    },
+    {
+      "id": "building.bar_bell.seasonal.glow",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/bar_bell_glow.png",
+      "width": 512,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 128,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Свечение окон ночью: разница листов ГПТ lit − unlit (Q52 R3), слой без ночного тона. Собрано tools/art/build_e1_glow.py.",
+      "priority": "P1",
+      "stage": 25
+    },
+    {
+      "id": "building.house_olden.seasonal.glow",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/house_olden_glow.png",
+      "width": 384,
+      "height": 96,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Свечение окон ночью: разница листов ГПТ lit − unlit (Q52 R3), слой без ночного тона. Собрано tools/art/build_e1_glow.py.",
+      "priority": "P1",
+      "stage": 25
+    },
+    {
+      "id": "building.salon.seasonal.glow",
+      "category": "buildings",
+      "path": "assets/buildings/lighting/salon_glow.png",
+      "width": 448,
+      "height": 112,
+      "format": "png",
+      "transparent": true,
+      "frames": 4,
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "filter": "nearest",
+      "purpose": "Свечение окон ночью: разница листов ГПТ lit − unlit (Q52 R3), слой без ночного тона. Собрано tools/art/build_e1_glow.py.",
+      "priority": "P1",
+      "stage": 25
     }
   ]
 }

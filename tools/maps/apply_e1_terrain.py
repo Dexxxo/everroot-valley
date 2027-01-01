@@ -98,6 +98,11 @@ WD = 240  # первый индекс декора воды (ряды 15–16 т
 contact_img = Image.open(CONTACT).convert('RGBA')
 assert contact_img.size == (256, 64), contact_img.size
 GC = 272  # первый индекс накладок контакта (ряды 17–20)
+SEEDBEDS = P('public/assets/tiles/thomas_seedbeds.png')  # ГПТ Q44: грядки Томаса L/M/R × 4 сезона
+seedbeds_img = Image.open(SEEDBEDS).convert('RGBA')
+assert seedbeds_img.size == (48, 64), seedbeds_img.size
+SB = 336  # ряд 21: грядка Томаса — левый край, середина, правый край (в сезонном листе — свой сезон)
+WATER_DECOR_WINTER = P('public/assets/tiles/water_decor_winter.png')  # ГПТ Q6 winter: камни в снегу, сухой камыш
 
 
 def gc(row, col):
@@ -112,6 +117,10 @@ for c in range(4):
     tile(gc(2, c), f'gc_pebbles_{c}', 'grass')
     tile(gc(2, 4 + c), f'gc_litter_{c}', 'grass')
     tile(gc(3, c), f'gc_trodden_{c}', 'grass')
+
+
+for c, n in enumerate(['left', 'mid', 'right']):
+    tile(SB + c, f'thomas_bed_{n}', 'dirt', color='#5b4a33')
 
 
 def wd(row, col):
@@ -160,10 +169,13 @@ def seasonal_e1(farm_img, season):
 def combined(farm_png, out_png, season='summer'):
     f = Image.open(farm_png).convert('RGBA')
     assert f.size == (256, 128)
-    out = Image.new('RGBA', (256, 336), (0, 0, 0, 0))
+    out = Image.new('RGBA', (256, 352), (0, 0, 0, 0))
     out.paste(f, (0, 0))
     out.paste(seasonal_e1(f, season), (0, 128))
-    out.paste(wdec, (0, 240))
+    # 0.7.25: зимой — зимний декор воды ГПТ (кувшинки прозрачны, камыш сухой); не оба сразу.
+    out.paste(Image.open(WATER_DECOR_WINTER).convert('RGBA') if season == 'winter' and os.path.exists(WATER_DECOR_WINTER) else wdec, (0, 240))
+    si = ['spring', 'summer', 'autumn', 'winter'].index(season)
+    out.paste(seedbeds_img.crop((0, si * 16, 48, si * 16 + 16)), (0, 336))
     gcs = contact_img.copy()
     if season == 'winter':
         # README Q50: летние пучки зимой не использовать — зелень контакта под снегом прячем.
@@ -184,7 +196,7 @@ for season in ['spring', 'summer', 'autumn', 'winter']:
 
 town = {k: v for k, v in farm.items() if k != 'tiles'}
 town.update({
-    'name': 'town_tileset', 'image': '../../assets/tiles/town_tileset.png', 'imageheight': 336, 'tilecount': 336,
+    'name': 'town_tileset', 'image': '../../assets/tiles/town_tileset.png', 'imageheight': 352, 'tilecount': 352,
     'properties': [{'name': 'assetId', 'type': 'string', 'value': 'tiles.town'}],
 })
 town['tiles'] = list(farm['tiles']) + [{'id': i, 'type': names[i], 'properties': props[i]} for i in sorted(names)]
@@ -241,6 +253,11 @@ for l in m['layers']:
             if any(0 <= c < W and kind[yy * W + c] in ('path', 'plaza') for c in cols):
                 for (c, r) in run:
                     kind[r * W + c] = 'path'
+                # 0.7.25 (ревью ГПТ): у выхода на дорогу тропинка расширяется — вход без «горлышка».
+                if run:
+                    for c in (cols[0] - 1, cols[1] + 1):
+                        if 0 <= c < W and kind[(yy - 1) * W + c] == 'grass':
+                            kind[(yy - 1) * W + c] = 'path'
                 yard_n += 1
                 break
             if any(not (0 <= c < W) or kind[yy * W + c] == 'other' for c in cols):
@@ -250,6 +267,23 @@ for l in m['layers']:
 
 def k(x, y):
     return kind[y * W + x] if 0 <= x < W and 0 <= y < H else 'edge'
+
+
+# 0.7.25 (ревью ГПТ): край длинных дорог не по линейке — редкие короткие расширения (2–3 клетки)
+# там, где дорога идёт прямо. Маршрут и ширина прохода не меняются, середина не зарастает.
+bulge = []
+for y in range(1, H - 1):
+    for x in range(1, W - 1):
+        if k(x, y) != 'grass':
+            continue
+        for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+            ax, ay = x + dx, y + dy
+            straight = (k(ax - 1, ay) == 'path' and k(ax + 1, ay) == 'path') if dy else (k(ax, ay - 1) == 'path' and k(ax, ay + 1) == 'path')
+            if k(ax, ay) == 'path' and straight and noise(x, y, 3.5, 91) > 0.74:
+                bulge.append((x, y))
+                break
+for x, y in bulge:
+    kind[y * W + x] = 'path'
 
 
 def grass_tile(x, y, shadow=False):
@@ -316,8 +350,11 @@ for y in range(H):
         elif t == SAND:
             ground[i] = e1(6, int(hsh(x, y, 6) * 4))
         elif t in TILLED:
-            # Грядки Томаса — обычная вскопанная земля фермы (сезонная): клетка рассады E1 с рамкой
-            # в ряд выглядит как ячейки интерфейса (снимок 31.12).
+            # 0.7.25: грядки Томаса — непрерывная полоса ГПТ Q44: L + середины + R, без рамок в ряду.
+            left = layers['Ground']['data'][i - 1] - 1 in TILLED if x > 0 else False
+            right = layers['Ground']['data'][i + 1] - 1 in TILLED if x < W - 1 else False
+            ground[i] = grass_tile(x, y)
+            paths[i] = SB + (1 if left and right else 0 if not left else 2)
             tilled_n += 1
 
 DECO = {
@@ -423,6 +460,14 @@ for l in m['layers']:
                 put_contact(int(bx // 16) + dx, cy, gc(3, int(hsh(int(bx), dx, 74) * 4)))
         elif ent in ('entity.tree_oak_broad', 'entity.tree_apple') or 'lantern' in ent or 'well' in ent:
             put_contact(int(bx // 16), int((by - 2) // 16), gc(0, 4 + int(hsh(int(bx), int(by), 75) * 4)))
+
+# 0.7.25: камешки по краям дорог — неровными группами (шум), не цепочкой вдоль всей кромки.
+for y in range(H):
+    for x in range(W):
+        if k(x, y) != 'grass' or not any(k(x + dx, y + dy) == 'path' for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0))):
+            continue
+        if noise(x, y, 4, 93) > 0.7 and hsh(x, y, 94) < 0.55:
+            put_contact(x, y, gc(2, int(hsh(x, y, 95) * 4)))
 
 cl = {'name': 'Contact', 'type': 'tilelayer', 'x': 0, 'y': 0, 'width': W, 'height': H, 'opacity': 1, 'visible': True,
       'data': [t + 1 if t >= 0 else 0 for t in contact]}

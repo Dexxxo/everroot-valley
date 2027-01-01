@@ -270,7 +270,7 @@ export class WorldScene implements Scene {
     const layers = [hero.baseSprite, ...outfit.spriteLayers];
     const fxIds = game.assets.idsWhere((e) => e.id.startsWith('fx.') || e.id.startsWith('light.'));
     const toolOverlays = game.content.items.map((i) => i.use?.overlay).filter(Boolean) as string[];
-    await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...(this.forest?.assetIds() ?? []), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', 'ui.keys', 'ui.hearts', ...(game.content.water ? [game.content.water.asset] : []), ...game.assets.idsWhere((e) => e.id.startsWith('weather.')), `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
+    await game.assets.load([...layers, ...fxIds, ...toolOverlays, 'ui.icon.interact', ...game.content.items.map((i) => i.icon), ...this.furniture.assetIds(), ...this.farmLayer.assetIds(), ...(this.forest?.assetIds() ?? []), ...this.npcs.assetIds(), 'ui.quality', 'ui.icon.weather', 'ui.keys', 'ui.hearts', ...this.water.assetIds(), ...game.assets.idsWhere((e) => e.id.startsWith('weather.')), `${s.profile.hero}.portrait.hud`, hero.outfits[0].portraits.neutral!]);
 
     this.worldLayer.addChild(this.tinted, this.emissive, this.townFx.glowRoot, this.lights.root, this.overlayLayer);
     this.overlayLayer.addChild(this.debugLayer);
@@ -476,6 +476,13 @@ export class WorldScene implements Scene {
     const supply = crate && crate.map === mapId && this.session.world.getFlag(SUPPLY_PENDING) ? [{ id: SUPPLY_CRATE_ID, entity: 'entity.supply_crate', x: crate.x, y: crate.y }] : [];
     const objects = [...map.objects, ...supply, ...this.sys.events.decorationsFor(mapId, (id) => map.objects.find((o) => o.id === id)), ...(this.sys.lifecycle?.plantedTrees(mapId) ?? [])];
     if (!map.indoor) for (const id of ['fx.lantern_ground_light', 'fx.chimney_smoke', 'building.forge_cold.seasonal']) spriteIds.add(id);
+    for (const o of objects) {
+      const sp = this.entities.getDefinition(o.entity).sprite;
+      if (game.assets.has(`${sp}.unlit`)) spriteIds.add(`${sp}.unlit`);
+      if (game.assets.has(`${sp}.dry`)) spriteIds.add(`${sp}.dry`);
+      if (game.assets.has(`${sp}.glow`)) spriteIds.add(`${sp}.glow`);
+      if (sp === 'building.forge.seasonal') spriteIds.add('building.forge_cold.seasonal.glow');
+    }
     for (const o of objects) {
       const sp = this.entities.getDefinition(o.entity).sprite;
       spriteIds.add(sp);
@@ -987,7 +994,9 @@ export class WorldScene implements Scene {
       if (!e.def.tags?.includes('mail')) continue;
       const view = this.entityViews.get(e.id) as Sprite | undefined;
       const frames = this.game.assets.frames(e.def.sprite);
-      if (view && frames.length > 1) view.texture = frames[unread ? 1 : 0];
+      // 0.7.25: сезонный ящик (ГПТ Q57) — 8 кадров: сезон*2 + письмо.
+      const i = frames.length >= 8 ? this.session.calendar.seasonIndex * 2 + (unread ? 1 : 0) : unread ? 1 : 0;
+      if (view && frames.length > 1) view.texture = frames[i];
     }
   }
 
@@ -2052,6 +2061,7 @@ export class WorldScene implements Scene {
     const ts = map.tileSize;
     const ground = map.layers.find((l) => l.name.toLowerCase() === 'ground');
     const nameAt = (x: number, y: number) => (ground ? map.tileset.tiles.get(ground.data[y * map.width + x])?.name ?? '' : '');
+    this.water.season = map.indoor ? 'summer' : this.session.calendar.season;
     this.water.build({
       width: map.width,
       height: map.height,
@@ -3025,7 +3035,68 @@ export class WorldScene implements Scene {
     if (this.player && this.camera) this.camera.centerOn(this.player.motor.x, this.player.motor.y);
   }
 
+  /**
+   * 0.7.25: свет зданий E1 по графику и присутствию (ГПТ Q52 R3): горят окна — обычный лист,
+   * нет никого или закрыто — погашенные окна. Кузня: горн 8–19, потом холодный; окно жилья над
+   * кузней светится до 23:00 (холодная лента), ночью — погашенная (сделана из холодной).
+   */
+  private e1Glows = new Map<string, Sprite>();
+
+  private updateE1Lighting(minute: number, darkness = 0): void {
+    const season = this.session.calendar.seasonIndex;
+    const h = minute / 60;
+    const SCHEDULE: Record<string, (h: number) => 'lit' | 'unlit' | 'cold'> = {
+      'entity.forge': (t) => (t >= 8 && t < 19 ? 'lit' : t >= 19 && t < 23 ? 'cold' : 'unlit'),
+      'entity.cafe_sun': (t) => (t >= 7 && t < 21 ? 'lit' : 'unlit'),
+      'entity.bar_bell': (t) => (t >= 16 || t < 1 ? 'lit' : 'unlit'),
+      'entity.salon': (t) => (t >= 9 && t < 19 ? 'lit' : 'unlit'),
+      'entity.house_olden': (t) => (t >= 6 && t < 23 ? 'lit' : 'unlit'),
+    };
+    // Фонтан (ревью ГПТ): до сюжетного ремонта (town.fountain.fixed) — без струй, если есть
+    // рисунок «сухого» фонтана; после ремонта — обычный лист со струями.
+    const fixed = !!this.session.world.getFlag('town.fountain.fixed');
+    for (const e of this.entities.byMap(this.map.id)) {
+      if (e.def.id === 'entity.garden_fountain') {
+        const v = this.entityViews.get(e.id);
+        const dry = `${e.def.sprite}.dry`;
+        const id = !fixed && this.game.assets.has(dry) && this.game.assets.isFinal(dry) ? dry : e.def.sprite;
+        const tex = v && !v.destroyed ? this.game.assets.frames(id)[season] : undefined;
+        if (v && tex && v.texture !== tex) v.texture = tex;
+        continue;
+      }
+      const rule = SCHEDULE[e.def.id];
+      if (!rule) continue;
+      const v = this.entityViews.get(e.id);
+      if (!v || v.destroyed) continue;
+      const state = rule(h);
+      const base = e.def.sprite;
+      const id = state === 'lit' ? base : state === 'cold' ? 'building.forge_cold.seasonal' : `${base}.unlit`;
+      const pick = this.game.assets.has(id) && this.game.assets.isFinal(id) ? id : base;
+      const frames = this.game.assets.frames(pick);
+      const tex = frames[Math.min(season, frames.length - 1)];
+      if (v.texture !== tex) v.texture = tex;
+      // Горящие окна ночью светятся поверх ночного тона (пиксели стекла из того же листа).
+      const glowId = state === 'lit' ? `${base}.glow` : state === 'cold' ? 'building.forge_cold.seasonal.glow' : '';
+      let glow = this.e1Glows.get(e.id);
+      if (glowId && this.game.assets.isFinal(glowId) && darkness > 0.02) {
+        if (!glow || glow.destroyed) {
+          glow = new Sprite();
+          const entry = this.game.assets.entry(glowId);
+          glow.anchor.set(entry.anchor[0], entry.anchor[1]);
+          glow.position.set(Math.round(e.x), Math.round(e.y));
+          this.emissive.addChild(glow);
+          this.e1Glows.set(e.id, glow);
+        }
+        glow.texture = this.game.assets.frames(glowId)[season];
+        glow.alpha = Math.min(1, darkness * 0.9);
+        glow.visible = v.visible && v.alpha > 0.6;
+      } else if (glow && !glow.destroyed) glow.visible = false;
+    }
+  }
+
   private rebuildTownFx(): void {
+    for (const g of this.e1Glows.values()) g.destroy();
+    this.e1Glows.clear();
     const assets = this.game.assets;
     const ents = this.map.indoor ? [] : this.entities.byMap(this.map.id);
     const chimneys: { x: number; y: number }[] = [];
@@ -3204,14 +3275,7 @@ export class WorldScene implements Scene {
     const minute = s.clock.displayMinute;
     const smoking = !this.map.indoor && (s.calendar.seasonIndex === 3 || (minute >= 360 && minute < 600) || (minute >= 1020 && minute < 1380));
     this.townFx.update(frameDt, darkness, smoking);
-    // Кузня Дамиана: днём горн горит, вечером и ночью холодный (лор и PR #46).
-    const hot = minute >= 8 * 60 && minute < 19 * 60;
-    for (const e of this.entities.byMap(this.map.id)) {
-      if (e.def.id !== 'entity.forge') continue;
-      const v = this.entityViews.get(e.id);
-      const id = hot ? 'building.forge.seasonal' : 'building.forge_cold.seasonal';
-      if (v && !v.destroyed && this.game.assets.isFinal(id)) v.texture = this.game.assets.frames(id)[this.session.calendar.seasonIndex];
-    }
+    this.updateE1Lighting(minute, darkness);
 
     // Частичное скрытие крупных объектов, закрывающих героя.
     for (const [id, view] of this.entityViews) {

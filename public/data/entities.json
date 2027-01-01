@@ -51,7 +51,7 @@
     {
       "id": "entity.mailbox",
       "name": "Почтовый ящик",
-      "sprite": "building.mailbox",
+      "sprite": "building.mailbox.seasonal",
       "collider": {
         "x": -4,
         "y": -6,
@@ -1545,6 +1545,51 @@
       },
       "tags": [
         "decor"
+      ]
+    },
+    {
+      "id": "entity.tree_birch",
+      "name": "Берёза",
+      "sprite": "veg.tree_birch",
+      "collider": {
+        "x": -5,
+        "y": -6,
+        "w": 10,
+        "h": 5
+      },
+      "tags": [
+        "tree",
+        "vegetation"
+      ]
+    },
+    {
+      "id": "entity.tree_deciduous_small_a",
+      "name": "Малое дерево",
+      "sprite": "veg.tree_deciduous_small_a",
+      "collider": {
+        "x": -4,
+        "y": -5,
+        "w": 8,
+        "h": 4
+      },
+      "tags": [
+        "tree",
+        "vegetation"
+      ]
+    },
+    {
+      "id": "entity.tree_deciduous_small_b",
+      "name": "Малое цветущее дерево",
+      "sprite": "veg.tree_deciduous_small_b",
+      "collider": {
+        "x": -4,
+        "y": -5,
+        "w": 8,
+        "h": 4
+      },
+      "tags": [
+        "tree",
+        "vegetation"
       ]
     }
   ]

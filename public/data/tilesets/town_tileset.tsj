@@ -4,10 +4,10 @@
  "tilewidth": 16,
  "tileheight": 16,
  "columns": 16,
- "tilecount": 336,
+ "tilecount": 352,
  "image": "../../assets/tiles/town_tileset.png",
  "imagewidth": 256,
- "imageheight": 336,
+ "imageheight": 352,
  "margin": 0,
  "spacing": 0,
  "properties": [
@@ -5042,6 +5042,84 @@
      "name": "surface",
      "type": "string",
      "value": "grass"
+    }
+   ]
+  },
+  {
+   "id": 336,
+   "type": "thomas_bed_left",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "thomas_bed_left"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#5b4a33"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 337,
+   "type": "thomas_bed_mid",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "thomas_bed_mid"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#5b4a33"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
+    }
+   ]
+  },
+  {
+   "id": 338,
+   "type": "thomas_bed_right",
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "thomas_bed_right"
+    },
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "stubColor",
+     "type": "string",
+     "value": "#5b4a33"
+    },
+    {
+     "name": "surface",
+     "type": "string",
+     "value": "dirt"
     }
    ]
   }
