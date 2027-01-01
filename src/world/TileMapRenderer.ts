@@ -78,7 +78,7 @@ export class TileMapRenderer {
     for (const [li, layer] of map.layers.entries()) {
       const input: PolishInput | null =
         polish && li === groundIndex
-          ? { width: map.width, height: map.height, tileSize: ts, data: layer.data, frames, kindOf: (t) => kinds.get(t) ?? 'other', underlay, pathFamily, isShore: (t) => /^(shore_sand|e1_sand_\d)$/.test(names.get(t) ?? ''), isDeep: (t) => names.get(t) === 'water_deep' }
+          ? { width: map.width, height: map.height, tileSize: ts, data: layer.data, frames, kindOf: (t) => kinds.get(t) ?? 'other', tintAlways: (t) => (names.get(t) ?? '').startsWith('path_end_'), underlay, pathFamily, isShore: (t) => /^(shore_sand|e1_sand_\d)$/.test(names.get(t) ?? ''), isDeep: (t) => names.get(t) === 'water_deep' }
           : null;
       if (layer.pass === 'hidden' || !layer.data.some((t) => t >= 0)) continue;
       const target = layer.pass === 'above' ? this.above : layer.pass === 'aboveRoom' ? this.aboveRoom : this.below;

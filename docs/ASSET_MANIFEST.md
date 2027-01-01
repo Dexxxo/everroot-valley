@@ -323,7 +323,7 @@
 | `veg.tree_pine` | tree_pine.png | `public/assets/vegetation/tree_pine.png` | 128×64 | PNG (nearest) | да | 4 | 32×64 | низ по центру (16, 64) | — | Сосна: 4 кадра 32×64 по сезонам. | P0 | 1 | готово |
 | `veg.bush` | bush.png | `public/assets/vegetation/bush.png` | 128×32 | PNG (nearest) | да | 4 | 32×32 | низ по центру (16, 32) | — | Куст: 4 кадра 32×32 по сезонам. | P0 | 1 | готово |
 | `veg.weeds` | weeds.png | `public/assets/vegetation/weeds.png` | 64×16 | PNG (nearest) | да | 4 | 16×16 | низ по центру (8, 16) | — | Сорняки на заросшем участке: 4 кадра 16×16 по сезонам. | P0 | 1 | готово |
-| `veg.stump` | stump.png | `public/assets/vegetation/stump.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | низ по центру (16, 32) | — | Пень (1 кадр). | P0 | 1 | готово |
+| `veg.stump` | stump.png | `public/assets/vegetation/seasons/stump.png` | 128×32 | PNG (nearest) | да | 4 | 32×32 | низ по центру (16, 32) | — | Пень (1 кадр). 0.7.29: 4 сезона (ГПТ Q63), зимой снег на срезе. | P0 | 1 | готово |
 | `nature.rock_small` | rock_small.png | `public/assets/vegetation/rock_small.png` | 32×16 | PNG (nearest) | да | 2 | 16×16 | низ по центру (8, 16) | — | Небольшой камень: 2 варианта 16×16. | P0 | 1 | готово |
 | `nature.rock_large` | rock_large.png | `public/assets/vegetation/rock_large.png` | 32×32 | PNG (nearest) | да | 1 | 32×32 | низ по центру (16, 32) | — | Крупный валун 32×32. | P0 | 1 | готово |
 | `nature.twig` | twig.png | `public/assets/vegetation/twig.png` | 32×16 | PNG (nearest) | да | 2 | 16×16 | низ по центру (8, 16) | — | Ветки: 2 варианта 16×16. | P0 | 1 | готово |

@@ -2251,12 +2251,12 @@
     {
       "id": "veg.stump",
       "category": "vegetation",
-      "path": "assets/vegetation/stump.png",
-      "width": 32,
+      "path": "assets/vegetation/seasons/stump.png",
+      "width": 128,
       "height": 32,
       "format": "png",
       "transparent": true,
-      "frames": 1,
+      "frames": 4,
       "frameWidth": 32,
       "frameHeight": 32,
       "anchor": [
@@ -2264,13 +2264,14 @@
         1
       ],
       "filter": "nearest",
-      "purpose": "Пень (1 кадр).",
+      "purpose": "Пень (1 кадр). 0.7.29: 4 сезона (ГПТ Q63), зимой снег на срезе.",
       "priority": "P0",
       "stage": 1,
       "placeholder": {
         "kind": "box",
         "color": "#7a5a3a"
-      }
+      },
+      "seasonal": true
     },
     {
       "id": "nature.rock_small",

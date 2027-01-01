@@ -1,0 +1,1953 @@
+[
+ {
+  "file": "shots/char_female_idle_down.png",
+  "hero": "hero.female",
+  "dir": "down",
+  "pixelScale": 4
+ },
+ {
+  "file": "shots/char_female_idle_left.png",
+  "hero": "hero.female",
+  "dir": "left",
+  "pixelScale": 4
+ },
+ {
+  "file": "shots/char_female_idle_right.png",
+  "hero": "hero.female",
+  "dir": "right",
+  "pixelScale": 4
+ },
+ {
+  "file": "shots/char_female_idle_up.png",
+  "hero": "hero.female",
+  "dir": "up",
+  "pixelScale": 4
+ },
+ {
+  "file": "shots/char_female_walk_down.png",
+  "hero": "hero.female",
+  "dir": "down",
+  "pixelScale": 4,
+  "note": "кадр во время ходьбы"
+ },
+ {
+  "file": "shots/char_female_walk_left.png",
+  "hero": "hero.female",
+  "dir": "left",
+  "pixelScale": 4,
+  "note": "кадр во время ходьбы"
+ },
+ {
+  "file": "shots/char_female_walk_right.png",
+  "hero": "hero.female",
+  "dir": "right",
+  "pixelScale": 4,
+  "note": "кадр во время ходьбы"
+ },
+ {
+  "file": "shots/char_female_walk_up.png",
+  "hero": "hero.female",
+  "dir": "up",
+  "pixelScale": 4,
+  "note": "кадр во время ходьбы"
+ },
+ {
+  "file": "shots/char_male_idle_down.png",
+  "hero": "hero.male",
+  "dir": "down",
+  "pixelScale": 4
+ },
+ {
+  "file": "shots/char_male_idle_left.png",
+  "hero": "hero.male",
+  "dir": "left",
+  "pixelScale": 4
+ },
+ {
+  "file": "shots/char_male_idle_right.png",
+  "hero": "hero.male",
+  "dir": "right",
+  "pixelScale": 4
+ },
+ {
+  "file": "shots/char_male_idle_up.png",
+  "hero": "hero.male",
+  "dir": "up",
+  "pixelScale": 4
+ },
+ {
+  "file": "shots/char_male_walk_down.png",
+  "hero": "hero.male",
+  "dir": "down",
+  "pixelScale": 4,
+  "note": "кадр во время ходьбы"
+ },
+ {
+  "file": "shots/char_male_walk_left.png",
+  "hero": "hero.male",
+  "dir": "left",
+  "pixelScale": 4,
+  "note": "кадр во время ходьбы"
+ },
+ {
+  "file": "shots/char_male_walk_right.png",
+  "hero": "hero.male",
+  "dir": "right",
+  "pixelScale": 4,
+  "note": "кадр во время ходьбы"
+ },
+ {
+  "file": "shots/char_male_walk_up.png",
+  "hero": "hero.male",
+  "dir": "up",
+  "pixelScale": 4,
+  "note": "кадр во время ходьбы"
+ },
+ {
+  "file": "shots/dialogue_pc_faris_0.png",
+  "npc": "npc.faris",
+  "script": "dialogue.faris.talk",
+  "viewport": "1280x720",
+  "step": 0
+ },
+ {
+  "file": "shots/dialogue_pc_faris_1.png",
+  "npc": "npc.faris",
+  "script": "dialogue.faris.talk",
+  "viewport": "1280x720",
+  "step": 1
+ },
+ {
+  "file": "shots/dialogue_pc_irvin_0.png",
+  "npc": "npc.irvin",
+  "script": "dialogue.irvin.talk",
+  "viewport": "1280x720",
+  "step": 0
+ },
+ {
+  "file": "shots/dialogue_pc_irvin_1.png",
+  "npc": "npc.irvin",
+  "script": "dialogue.irvin.talk",
+  "viewport": "1280x720",
+  "step": 1
+ },
+ {
+  "file": "shots/dialogue_pc_sandra_0.png",
+  "npc": "npc.sandra",
+  "script": "dialogue.pilot.sandra_cafe",
+  "viewport": "1280x720",
+  "step": 0
+ },
+ {
+  "file": "shots/dialogue_pc_sandra_1.png",
+  "npc": "npc.sandra",
+  "script": "dialogue.pilot.sandra_cafe",
+  "viewport": "1280x720",
+  "step": 1
+ },
+ {
+  "file": "shots/dialogue_pc_selin_0.png",
+  "npc": "npc.selin",
+  "script": "dialogue.selin.talk",
+  "viewport": "1280x720",
+  "step": 0
+ },
+ {
+  "file": "shots/dialogue_pc_selin_1.png",
+  "npc": "npc.selin",
+  "script": "dialogue.selin.talk",
+  "viewport": "1280x720",
+  "step": 1
+ },
+ {
+  "file": "shots/dialogue_pc_thomas_0.png",
+  "npc": "npc.thomas",
+  "script": "dialogue.thomas.talk",
+  "viewport": "1280x720",
+  "step": 0,
+  "ok": 1
+ },
+ {
+  "file": "shots/dialogue_pc_thomas_1.png",
+  "npc": "npc.thomas",
+  "script": "dialogue.thomas.talk",
+  "viewport": "1280x720",
+  "step": 1,
+  "ok": 1
+ },
+ {
+  "file": "shots/dialogue_pc_thomas_2.png",
+  "npc": "npc.thomas",
+  "script": "dialogue.thomas.talk",
+  "viewport": "1280x720",
+  "step": 2,
+  "ok": 1
+ },
+ {
+  "file": "shots/dialogue_pc_village_head_0.png",
+  "npc": "npc.village_head",
+  "script": "dialogue.village_head.talk",
+  "viewport": "1280x720",
+  "step": 0
+ },
+ {
+  "file": "shots/dialogue_pc_village_head_1.png",
+  "npc": "npc.village_head",
+  "script": "dialogue.village_head.talk",
+  "viewport": "1280x720",
+  "step": 1
+ },
+ {
+  "file": "shots/dialogue_phone_faris_0.png",
+  "npc": "npc.faris",
+  "script": "dialogue.faris.talk",
+  "viewport": "844x390",
+  "step": 0
+ },
+ {
+  "file": "shots/dialogue_phone_faris_1.png",
+  "npc": "npc.faris",
+  "script": "dialogue.faris.talk",
+  "viewport": "844x390",
+  "step": 1
+ },
+ {
+  "file": "shots/dialogue_phone_irvin_0.png",
+  "npc": "npc.irvin",
+  "script": "dialogue.irvin.talk",
+  "viewport": "844x390",
+  "step": 0
+ },
+ {
+  "file": "shots/dialogue_phone_irvin_1.png",
+  "npc": "npc.irvin",
+  "script": "dialogue.irvin.talk",
+  "viewport": "844x390",
+  "step": 1
+ },
+ {
+  "file": "shots/dialogue_phone_sandra_0.png",
+  "npc": "npc.sandra",
+  "script": "dialogue.pilot.sandra_cafe",
+  "viewport": "844x390",
+  "step": 0
+ },
+ {
+  "file": "shots/dialogue_phone_sandra_1.png",
+  "npc": "npc.sandra",
+  "script": "dialogue.pilot.sandra_cafe",
+  "viewport": "844x390",
+  "step": 1
+ },
+ {
+  "file": "shots/dialogue_phone_selin_0.png",
+  "npc": "npc.selin",
+  "script": "dialogue.selin.talk",
+  "viewport": "844x390",
+  "step": 0
+ },
+ {
+  "file": "shots/dialogue_phone_selin_1.png",
+  "npc": "npc.selin",
+  "script": "dialogue.selin.talk",
+  "viewport": "844x390",
+  "step": 1
+ },
+ {
+  "file": "shots/dialogue_phone_thomas_0.png",
+  "npc": "npc.thomas",
+  "script": "dialogue.thomas.talk",
+  "viewport": "844x390",
+  "step": 0
+ },
+ {
+  "file": "shots/dialogue_phone_thomas_1.png",
+  "npc": "npc.thomas",
+  "script": "dialogue.thomas.talk",
+  "viewport": "844x390",
+  "step": 1
+ },
+ {
+  "file": "shots/dialogue_phone_village_head_0.png",
+  "npc": "npc.village_head",
+  "script": "dialogue.village_head.talk",
+  "viewport": "844x390",
+  "step": 0
+ },
+ {
+  "file": "shots/dialogue_phone_village_head_1.png",
+  "npc": "npc.village_head",
+  "script": "dialogue.village_head.talk",
+  "viewport": "844x390",
+  "step": 1
+ },
+ {
+  "file": "shots/farm_day0_tilled_watered_planted.png",
+  "map": "map.farm",
+  "season": "spring",
+  "planted": 24,
+  "rows": "вскопано / полито / репа / редис / горох"
+ },
+ {
+  "file": "shots/farm_growth_closeup_x4.png",
+  "map": "map.farm",
+  "pixelScale": 4
+ },
+ {
+  "file": "shots/farm_growth_plus2.png",
+  "map": "map.farm",
+  "season": "spring",
+  "grow_days_added": 2
+ },
+ {
+  "file": "shots/farm_growth_plus3.png",
+  "map": "map.farm",
+  "season": "spring",
+  "grow_days_added": 3
+ },
+ {
+  "file": "shots/farm_season_change_withered.png",
+  "map": "map.farm",
+  "season": "summer",
+  "note": "applySeason: весенние культуры увяли"
+ },
+ {
+  "file": "shots/map_arden_house_1200.png",
+  "map": "map.arden_house",
+  "panorama": true,
+  "size": [
+   256,
+   176
+  ],
+  "season": "summer",
+  "time": "12:00"
+ },
+ {
+  "file": "shots/map_arden_house_2200.png",
+  "map": "map.arden_house",
+  "panorama": true,
+  "size": [
+   256,
+   176
+  ],
+  "season": "summer",
+  "time": "22:00"
+ },
+ {
+  "file": "shots/map_farm_autumn_1200.png",
+  "map": "map.farm",
+  "panorama": true,
+  "size": [
+   960,
+   704
+  ],
+  "season": "autumn",
+  "time": "12:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_farm_spring_1200.png",
+  "map": "map.farm",
+  "panorama": true,
+  "size": [
+   960,
+   704
+  ],
+  "season": "spring",
+  "time": "12:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_farm_summer_1200.png",
+  "map": "map.farm",
+  "panorama": true,
+  "size": [
+   960,
+   704
+  ],
+  "season": "summer",
+  "time": "12:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_farm_summer_2200.png",
+  "map": "map.farm",
+  "panorama": true,
+  "size": [
+   960,
+   704
+  ],
+  "season": "summer",
+  "time": "22:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_farm_winter_1200.png",
+  "map": "map.farm",
+  "panorama": true,
+  "size": [
+   960,
+   704
+  ],
+  "season": "winter",
+  "time": "12:00",
+  "weather": "cloudy"
+ },
+ {
+  "file": "shots/map_farmhouse_1200.png",
+  "map": "map.farmhouse",
+  "panorama": true,
+  "size": [
+   256,
+   192
+  ],
+  "season": "summer",
+  "time": "12:00"
+ },
+ {
+  "file": "shots/map_farmhouse_2200.png",
+  "map": "map.farmhouse",
+  "panorama": true,
+  "size": [
+   256,
+   192
+  ],
+  "season": "summer",
+  "time": "22:00"
+ },
+ {
+  "file": "shots/map_shop_1200.png",
+  "map": "map.shop",
+  "panorama": true,
+  "size": [
+   224,
+   160
+  ],
+  "season": "summer",
+  "time": "12:00"
+ },
+ {
+  "file": "shots/map_shop_2200.png",
+  "map": "map.shop",
+  "panorama": true,
+  "size": [
+   224,
+   160
+  ],
+  "season": "summer",
+  "time": "22:00"
+ },
+ {
+  "file": "shots/map_south_forest_autumn_1200.png",
+  "map": "map.south_forest",
+  "panorama": true,
+  "size": [
+   768,
+   576
+  ],
+  "season": "autumn",
+  "time": "12:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_south_forest_spring_1200.png",
+  "map": "map.south_forest",
+  "panorama": true,
+  "size": [
+   768,
+   576
+  ],
+  "season": "spring",
+  "time": "12:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_south_forest_summer_1200.png",
+  "map": "map.south_forest",
+  "panorama": true,
+  "size": [
+   768,
+   576
+  ],
+  "season": "summer",
+  "time": "12:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_south_forest_summer_2200.png",
+  "map": "map.south_forest",
+  "panorama": true,
+  "size": [
+   768,
+   576
+  ],
+  "season": "summer",
+  "time": "22:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_south_forest_winter_1200.png",
+  "map": "map.south_forest",
+  "panorama": true,
+  "size": [
+   768,
+   576
+  ],
+  "season": "winter",
+  "time": "12:00",
+  "weather": "cloudy"
+ },
+ {
+  "file": "shots/map_town_autumn_1200.png",
+  "map": "map.settlement",
+  "panorama": true,
+  "size": [
+   1536,
+   1152
+  ],
+  "season": "autumn",
+  "time": "12:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_town_sample_1200.png",
+  "map": "map.town_sample",
+  "panorama": true,
+  "size": [
+   768,
+   576
+  ],
+  "season": "summer",
+  "time": "12:00"
+ },
+ {
+  "file": "shots/map_town_sample_2200.png",
+  "map": "map.town_sample",
+  "panorama": true,
+  "size": [
+   768,
+   576
+  ],
+  "season": "summer",
+  "time": "22:00"
+ },
+ {
+  "file": "shots/map_town_spring_1200.png",
+  "map": "map.settlement",
+  "panorama": true,
+  "size": [
+   1536,
+   1152
+  ],
+  "season": "spring",
+  "time": "12:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_town_summer_1200.png",
+  "map": "map.settlement",
+  "panorama": true,
+  "size": [
+   1536,
+   1152
+  ],
+  "season": "summer",
+  "time": "12:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_town_summer_2200.png",
+  "map": "map.settlement",
+  "panorama": true,
+  "size": [
+   1536,
+   1152
+  ],
+  "season": "summer",
+  "time": "22:00",
+  "weather": "sunny"
+ },
+ {
+  "file": "shots/map_town_winter_1200.png",
+  "map": "map.settlement",
+  "panorama": true,
+  "size": [
+   1536,
+   1152
+  ],
+  "season": "winter",
+  "time": "12:00",
+  "weather": "cloudy"
+ },
+ {
+  "file": "shots/menu_community_book.png",
+  "screen": "community_book"
+ },
+ {
+  "file": "shots/menu_community_book_choice.png",
+  "screen": "community_book"
+ },
+ {
+  "file": "shots/menu_notice_board.png",
+  "screen": "notice_board"
+ },
+ {
+  "file": "shots/spot_arden_inside_1200.png",
+  "map": "map.arden_house",
+  "camera": [
+   128,
+   90
+  ],
+  "what": "дом Арденов внутри",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_arden_inside_1200_hud.png",
+  "map": "map.arden_house",
+  "camera": [
+   128,
+   90
+  ],
+  "what": "дом Арденов внутри",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_arden_inside_2130_hud.png",
+  "map": "map.arden_house",
+  "camera": [
+   128,
+   90
+  ],
+  "what": "дом Арденов внутри",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_farm_exit_forest_1200.png",
+  "map": "map.farm",
+  "camera": [
+   480,
+   690
+  ],
+  "what": "выход в южный лес",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_farm_exit_forest_1200_hud.png",
+  "map": "map.farm",
+  "camera": [
+   480,
+   690
+  ],
+  "what": "выход в южный лес",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_farm_exit_forest_2130_hud.png",
+  "map": "map.farm",
+  "camera": [
+   480,
+   690
+  ],
+  "what": "выход в южный лес",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_farm_exit_forest_winter_1200.png",
+  "map": "map.farm",
+  "camera": [
+   480,
+   690
+  ],
+  "what": "выход в южный лес",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_farm_exit_town_1200.png",
+  "map": "map.farm",
+  "camera": [
+   930,
+   330
+  ],
+  "what": "выход в город",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_farm_exit_town_1200_hud.png",
+  "map": "map.farm",
+  "camera": [
+   930,
+   330
+  ],
+  "what": "выход в город",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_farm_exit_town_2130_hud.png",
+  "map": "map.farm",
+  "camera": [
+   930,
+   330
+  ],
+  "what": "выход в город",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_farm_exit_town_winter_1200.png",
+  "map": "map.farm",
+  "camera": [
+   930,
+   330
+  ],
+  "what": "выход в город",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_farm_fields_1200.png",
+  "map": "map.farm",
+  "camera": [
+   560,
+   420
+  ],
+  "what": "поле под грядки",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_farm_fields_1200_hud.png",
+  "map": "map.farm",
+  "camera": [
+   560,
+   420
+  ],
+  "what": "поле под грядки",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_farm_fields_2130_hud.png",
+  "map": "map.farm",
+  "camera": [
+   560,
+   420
+  ],
+  "what": "поле под грядки",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_farm_fields_winter_1200.png",
+  "map": "map.farm",
+  "camera": [
+   560,
+   420
+  ],
+  "what": "поле под грядки",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_farm_house_yard_1200.png",
+  "map": "map.farm",
+  "camera": [
+   300,
+   250
+  ],
+  "what": "дом героя, двор, ящик отгрузки",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_farm_house_yard_1200_hud.png",
+  "map": "map.farm",
+  "camera": [
+   300,
+   250
+  ],
+  "what": "дом героя, двор, ящик отгрузки",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_farm_house_yard_2130_hud.png",
+  "map": "map.farm",
+  "camera": [
+   300,
+   250
+  ],
+  "what": "дом героя, двор, ящик отгрузки",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_farm_house_yard_winter_1200.png",
+  "map": "map.farm",
+  "camera": [
+   300,
+   250
+  ],
+  "what": "дом героя, двор, ящик отгрузки",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_farmhouse_inside_1200.png",
+  "map": "map.farmhouse",
+  "camera": [
+   128,
+   100
+  ],
+  "what": "дом героя внутри",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_farmhouse_inside_1200_hud.png",
+  "map": "map.farmhouse",
+  "camera": [
+   128,
+   100
+  ],
+  "what": "дом героя внутри",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_farmhouse_inside_2130_hud.png",
+  "map": "map.farmhouse",
+  "camera": [
+   128,
+   100
+  ],
+  "what": "дом героя внутри",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_forest_entry_1200.png",
+  "map": "map.south_forest",
+  "camera": [
+   384,
+   80
+  ],
+  "what": "вход в южный лес",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_forest_entry_1200_hud.png",
+  "map": "map.south_forest",
+  "camera": [
+   384,
+   80
+  ],
+  "what": "вход в южный лес",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_forest_entry_2130_hud.png",
+  "map": "map.south_forest",
+  "camera": [
+   384,
+   80
+  ],
+  "what": "вход в южный лес",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_forest_entry_winter_1200.png",
+  "map": "map.south_forest",
+  "camera": [
+   384,
+   80
+  ],
+  "what": "вход в южный лес",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_forest_mid_1200.png",
+  "map": "map.south_forest",
+  "camera": [
+   384,
+   300
+  ],
+  "what": "середина леса",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_forest_mid_1200_hud.png",
+  "map": "map.south_forest",
+  "camera": [
+   384,
+   300
+  ],
+  "what": "середина леса",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_forest_mid_2130_hud.png",
+  "map": "map.south_forest",
+  "camera": [
+   384,
+   300
+  ],
+  "what": "середина леса",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_shop_inside_1200.png",
+  "map": "map.shop",
+  "camera": [
+   112,
+   90
+  ],
+  "what": "лавка Томаса внутри",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_shop_inside_1200_hud.png",
+  "map": "map.shop",
+  "camera": [
+   112,
+   90
+  ],
+  "what": "лавка Томаса внутри",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_shop_inside_2130_hud.png",
+  "map": "map.shop",
+  "camera": [
+   112,
+   90
+  ],
+  "what": "лавка Томаса внутри",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_cafe_bridge_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   1130,
+   560
+  ],
+  "what": "кофейня, главный мост",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_town_cafe_bridge_1200_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   1130,
+   560
+  ],
+  "what": "кофейня, главный мост",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_cafe_bridge_2130_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   1130,
+   560
+  ],
+  "what": "кофейня, главный мост",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_cafe_bridge_winter_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   1130,
+   560
+  ],
+  "what": "кофейня, главный мост",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_town_embankment_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   650,
+   820
+  ],
+  "what": "набережная, салон, южный мост",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_town_embankment_1200_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   650,
+   820
+  ],
+  "what": "набережная, салон, южный мост",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_embankment_2130_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   650,
+   820
+  ],
+  "what": "набережная, салон, южный мост",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_embankment_winter_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   650,
+   820
+  ],
+  "what": "набережная, салон, южный мост",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_town_entry_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   80,
+   560
+  ],
+  "what": "въезд с фермы, развилка, указатель",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_town_entry_1200_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   80,
+   560
+  ],
+  "what": "въезд с фермы, развилка, указатель",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_entry_2130_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   80,
+   560
+  ],
+  "what": "въезд с фермы, развилка, указатель",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_entry_winter_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   80,
+   560
+  ],
+  "what": "въезд с фермы, развилка, указатель",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_town_jeweler_bar_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   1000,
+   760
+  ],
+  "what": "ювелирная, бар",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_town_jeweler_bar_1200_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   1000,
+   760
+  ],
+  "what": "ювелирная, бар",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_jeweler_bar_2130_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   1000,
+   760
+  ],
+  "what": "ювелирная, бар",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_jeweler_bar_winter_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   1000,
+   760
+  ],
+  "what": "ювелирная, бар",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_town_north_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   700,
+   250
+  ],
+  "what": "северный луг, тропа к Виоле, мельничная тропа",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_town_north_1200_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   700,
+   250
+  ],
+  "what": "северный луг, тропа к Виоле, мельничная тропа",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_north_2130_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   700,
+   250
+  ],
+  "what": "северный луг, тропа к Виоле, мельничная тропа",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_north_winter_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   700,
+   250
+  ],
+  "what": "северный луг, тропа к Виоле, мельничная тропа",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_town_plaza_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   820,
+   580
+  ],
+  "what": "площадь, фонтан, ратуша, доска",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_town_plaza_1200_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   820,
+   580
+  ],
+  "what": "площадь, фонтан, ратуша, доска",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_plaza_2130_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   820,
+   580
+  ],
+  "what": "площадь, фонтан, ратуша, доска",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_plaza_winter_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   820,
+   580
+  ],
+  "what": "площадь, фонтан, ратуша, доска",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_town_quarter_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   540,
+   500
+  ],
+  "what": "квартал Томаса: дом, лавка, грядки",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_town_quarter_1200_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   540,
+   500
+  ],
+  "what": "квартал Томаса: дом, лавка, грядки",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_quarter_2130_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   540,
+   500
+  ],
+  "what": "квартал Томаса: дом, лавка, грядки",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_quarter_winter_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   540,
+   500
+  ],
+  "what": "квартал Томаса: дом, лавка, грядки",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_town_renar_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   1440,
+   480
+  ],
+  "what": "двор Ренара, стадия 0",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_town_renar_1200_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   1440,
+   480
+  ],
+  "what": "двор Ренара, стадия 0",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_renar_2130_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   1440,
+   480
+  ],
+  "what": "двор Ренара, стадия 0",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_renar_winter_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   1440,
+   480
+  ],
+  "what": "двор Ренара, стадия 0",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/spot_town_west_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   200,
+   660
+  ],
+  "what": "кузня, дом Ольдена, переулок A/B",
+  "season": "summer",
+  "time": "1200",
+  "hud": false,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/spot_town_west_1200_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   200,
+   660
+  ],
+  "what": "кузня, дом Ольдена, переулок A/B",
+  "season": "summer",
+  "time": "1200",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_west_2130_hud.png",
+  "map": "map.settlement",
+  "camera": [
+   200,
+   660
+  ],
+  "what": "кузня, дом Ольдена, переулок A/B",
+  "season": "summer",
+  "time": "2130",
+  "hud": true,
+  "viewport": "1280x720",
+  "pixelScale": "default"
+ },
+ {
+  "file": "shots/spot_town_west_winter_1200.png",
+  "map": "map.settlement",
+  "camera": [
+   200,
+   660
+  ],
+  "what": "кузня, дом Ольдена, переулок A/B",
+  "season": "winter",
+  "time": "12:00",
+  "hud": false
+ },
+ {
+  "file": "shots/ui_land844_build_mode.png",
+  "screen": "build",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_create_empty.png",
+  "screen": "character_creation",
+  "state": "пусто",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_create_error.png",
+  "screen": "character_creation",
+  "state": "ошибка: без имени",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_game_menu.png",
+  "screen": "game_menu",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_hud_farm.png",
+  "screen": "hud",
+  "map": "map.farm",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_intro_dialogue.png",
+  "screen": "intro_dialogue",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_inventory_full.png",
+  "screen": "inventory",
+  "state": "заполнен",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_inventory_start.png",
+  "screen": "inventory_start",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_journal.png",
+  "screen": "journal",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_main_menu.png",
+  "screen": "main_menu",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_map.png",
+  "screen": "map",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_morning.png",
+  "screen": "morning_summary_or_letter",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_land844_shop.png",
+  "screen": "shop",
+  "viewport": "844x390"
+ },
+ {
+  "file": "shots/ui_pc1080_build_mode.png",
+  "screen": "build",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_create_empty.png",
+  "screen": "character_creation",
+  "state": "пусто",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_create_error.png",
+  "screen": "character_creation",
+  "state": "ошибка: без имени",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_game_menu.png",
+  "screen": "game_menu",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_hud_farm.png",
+  "screen": "hud",
+  "map": "map.farm",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_intro_dialogue.png",
+  "screen": "intro_dialogue",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_inventory_full.png",
+  "screen": "inventory",
+  "state": "заполнен",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_inventory_start.png",
+  "screen": "inventory_start",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_journal.png",
+  "screen": "journal",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_main_menu.png",
+  "screen": "main_menu",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_map.png",
+  "screen": "map",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_morning.png",
+  "screen": "morning_summary_or_letter",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc1080_shop.png",
+  "screen": "shop",
+  "viewport": "1920x1080"
+ },
+ {
+  "file": "shots/ui_pc720_build_mode.png",
+  "screen": "build",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_create_empty.png",
+  "screen": "character_creation",
+  "state": "пусто",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_create_error.png",
+  "screen": "character_creation",
+  "state": "ошибка: без имени",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_game_menu.png",
+  "screen": "game_menu",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_hud_farm.png",
+  "screen": "hud",
+  "map": "map.farm",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_intro_dialogue.png",
+  "screen": "intro_dialogue",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_inventory_full.png",
+  "screen": "inventory",
+  "state": "заполнен",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_inventory_start.png",
+  "screen": "inventory_start",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_journal.png",
+  "screen": "journal",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_main_menu.png",
+  "screen": "main_menu",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_map.png",
+  "screen": "map",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_morning.png",
+  "screen": "morning_summary_or_letter",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_pc720_shop.png",
+  "screen": "shop",
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/ui_ph360_main_menu.png",
+  "screen": "main_menu",
+  "viewport": "360x800",
+  "note": "книжная ориентация: игра просит повернуть телефон, меню недоступно"
+ },
+ {
+  "file": "shots/ui_ph390_main_menu.png",
+  "screen": "main_menu",
+  "viewport": "390x844",
+  "note": "книжная ориентация: игра просит повернуть телефон, меню недоступно"
+ },
+ {
+  "file": "shots/weather_farm_blossom.png",
+  "map": "map.farm",
+  "season": "spring",
+  "time": "13:00",
+  "weather": "blossom",
+  "camera": [
+   480,
+   360
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_farm_cloudy.png",
+  "map": "map.farm",
+  "season": "autumn",
+  "time": "13:00",
+  "weather": "cloudy",
+  "camera": [
+   480,
+   360
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_farm_rain.png",
+  "map": "map.farm",
+  "season": "summer",
+  "time": "13:00",
+  "weather": "rain",
+  "camera": [
+   480,
+   360
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_farm_snow.png",
+  "map": "map.farm",
+  "season": "winter",
+  "time": "13:00",
+  "weather": "snow",
+  "camera": [
+   480,
+   360
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_farm_storm.png",
+  "map": "map.farm",
+  "season": "summer",
+  "time": "13:00",
+  "weather": "storm",
+  "camera": [
+   480,
+   360
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_farm_windy.png",
+  "map": "map.farm",
+  "season": "autumn",
+  "time": "13:00",
+  "weather": "windy",
+  "camera": [
+   480,
+   360
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_south_forest_blossom.png",
+  "map": "map.south_forest",
+  "season": "spring",
+  "time": "13:00",
+  "weather": "blossom",
+  "camera": [
+   384,
+   288
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_south_forest_cloudy.png",
+  "map": "map.south_forest",
+  "season": "autumn",
+  "time": "13:00",
+  "weather": "cloudy",
+  "camera": [
+   384,
+   288
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_south_forest_rain.png",
+  "map": "map.south_forest",
+  "season": "summer",
+  "time": "13:00",
+  "weather": "rain",
+  "camera": [
+   384,
+   288
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_south_forest_snow.png",
+  "map": "map.south_forest",
+  "season": "winter",
+  "time": "13:00",
+  "weather": "snow",
+  "camera": [
+   384,
+   288
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_south_forest_storm.png",
+  "map": "map.south_forest",
+  "season": "summer",
+  "time": "13:00",
+  "weather": "storm",
+  "camera": [
+   384,
+   288
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_south_forest_windy.png",
+  "map": "map.south_forest",
+  "season": "autumn",
+  "time": "13:00",
+  "weather": "windy",
+  "camera": [
+   384,
+   288
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_town_blossom.png",
+  "map": "map.settlement",
+  "season": "spring",
+  "time": "13:00",
+  "weather": "blossom",
+  "camera": [
+   800,
+   560
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_town_cloudy.png",
+  "map": "map.settlement",
+  "season": "autumn",
+  "time": "13:00",
+  "weather": "cloudy",
+  "camera": [
+   800,
+   560
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_town_rain.png",
+  "map": "map.settlement",
+  "season": "summer",
+  "time": "13:00",
+  "weather": "rain",
+  "camera": [
+   800,
+   560
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_town_snow.png",
+  "map": "map.settlement",
+  "season": "winter",
+  "time": "13:00",
+  "weather": "snow",
+  "camera": [
+   800,
+   560
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_town_storm.png",
+  "map": "map.settlement",
+  "season": "summer",
+  "time": "13:00",
+  "weather": "storm",
+  "camera": [
+   800,
+   560
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ },
+ {
+  "file": "shots/weather_town_windy.png",
+  "map": "map.settlement",
+  "season": "autumn",
+  "time": "13:00",
+  "weather": "windy",
+  "camera": [
+   800,
+   560
+  ],
+  "hud": true,
+  "viewport": "1280x720"
+ }
+]

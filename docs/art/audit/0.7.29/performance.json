@@ -1,0 +1,50 @@
+[
+ {
+  "viewport": "1280x720",
+  "map": "farm",
+  "time": "21:00",
+  "fps": 60,
+  "nodes": 218,
+  "visible": 217
+ },
+ {
+  "viewport": "1280x720",
+  "map": "town_plaza",
+  "time": "21:00",
+  "fps": 60,
+  "nodes": 689,
+  "visible": 688
+ },
+ {
+  "viewport": "1280x720",
+  "map": "town_bridge",
+  "time": "21:00",
+  "fps": 60,
+  "nodes": 687,
+  "visible": 686
+ },
+ {
+  "viewport": "844x390",
+  "map": "farm",
+  "time": "21:00",
+  "fps": 60,
+  "nodes": 216,
+  "visible": 215
+ },
+ {
+  "viewport": "844x390",
+  "map": "town_plaza",
+  "time": "21:00",
+  "fps": 60,
+  "nodes": 685,
+  "visible": 684
+ },
+ {
+  "viewport": "844x390",
+  "map": "town_bridge",
+  "time": "21:00",
+  "fps": 60,
+  "nodes": 689,
+  "visible": 688
+ }
+]

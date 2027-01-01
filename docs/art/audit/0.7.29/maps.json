@@ -1,0 +1,213 @@
+[
+ {
+  "id": "map.farm",
+  "name": "Ферма",
+  "file": "maps/farm.tmj",
+  "size_tiles": "60×44",
+  "size_px": "960×704",
+  "indoor": false,
+  "music": "",
+  "tilesets": [
+   "farm_tileset.tsj"
+  ],
+  "exits": [
+   {
+    "name": "exit.settlement",
+    "target": "map.settlement",
+    "spawn": "spawn.from_farm",
+    "requires": null
+   },
+   {
+    "name": "exit.south_forest",
+    "target": "map.south_forest",
+    "spawn": "spawn.from_farm",
+    "requires": "everwood.route.route.south_forest.open"
+   }
+  ],
+  "spawns": [
+   "spawn.house_door",
+   "spawn.from_settlement",
+   "spawn.from_south_forest"
+  ],
+  "doors": [],
+  "zones": 2,
+  "entities_total": 162,
+  "entity_kinds": 21,
+  "entities_without_art": []
+ },
+ {
+  "id": "map.farmhouse",
+  "name": "Старый дом",
+  "file": "maps/farmhouse.tmj",
+  "size_tiles": "16×12",
+  "size_px": "256×192",
+  "indoor": true,
+  "music": "",
+  "tilesets": [
+   "interior_tileset.tsj"
+  ],
+  "exits": [
+   {
+    "name": "exit.farm",
+    "target": "map.farm",
+    "spawn": "spawn.house_door",
+    "requires": null
+   }
+  ],
+  "spawns": [
+   "spawn.entry"
+  ],
+  "doors": [],
+  "zones": 4,
+  "entities_total": 0,
+  "entity_kinds": 0,
+  "entities_without_art": []
+ },
+ {
+  "id": "map.settlement",
+  "name": "Эвервуд",
+  "file": "maps/settlement.tmj",
+  "size_tiles": "96×72",
+  "size_px": "1536×1152",
+  "indoor": false,
+  "music": "",
+  "tilesets": [
+   "town_tileset.tsj"
+  ],
+  "exits": [
+   {
+    "name": "exit.farm",
+    "target": "map.farm",
+    "spawn": "spawn.from_settlement",
+    "requires": null
+   }
+  ],
+  "spawns": [
+   "spawn.from_farm",
+   "spawn.shop_door",
+   "spawn.arden_door"
+  ],
+  "doors": [],
+  "zones": 20,
+  "entities_total": 415,
+  "entity_kinds": 61,
+  "entities_without_art": []
+ },
+ {
+  "id": "map.shop",
+  "name": "Семенная лавка",
+  "file": "maps/shop.tmj",
+  "size_tiles": "14×10",
+  "size_px": "224×160",
+  "indoor": true,
+  "music": "",
+  "tilesets": [
+   "interior_tileset.tsj"
+  ],
+  "exits": [
+   {
+    "name": "exit.settlement",
+    "target": "map.settlement",
+    "spawn": "spawn.shop_door",
+    "requires": null
+   }
+  ],
+  "spawns": [
+   "spawn.entry"
+  ],
+  "doors": [],
+  "zones": 1,
+  "entities_total": 3,
+  "entity_kinds": 2,
+  "entities_without_art": []
+ },
+ {
+  "id": "map.arden_house",
+  "name": "Лавка и студия Арденов",
+  "file": "maps/arden_house.tmj",
+  "size_tiles": "16×11",
+  "size_px": "256×176",
+  "indoor": true,
+  "music": "",
+  "tilesets": [
+   "interior_tileset.tsj"
+  ],
+  "exits": [
+   {
+    "name": "exit.settlement",
+    "target": "map.settlement",
+    "spawn": "spawn.arden_door",
+    "requires": null
+   }
+  ],
+  "spawns": [
+   "spawn.entry"
+  ],
+  "doors": [
+   {
+    "name": "arden:inner_door"
+   }
+  ],
+  "zones": 1,
+  "entities_total": 5,
+  "entity_kinds": 5,
+  "entities_without_art": []
+ },
+ {
+  "id": "map.south_forest",
+  "name": "Южный лес",
+  "file": "maps/south_forest.tmj",
+  "size_tiles": "48×36",
+  "size_px": "768×576",
+  "indoor": false,
+  "music": "",
+  "tilesets": [
+   "farm_tileset.tsj"
+  ],
+  "exits": [
+   {
+    "name": "exit.farm",
+    "target": "map.farm",
+    "spawn": "spawn.from_south_forest",
+    "requires": null
+   }
+  ],
+  "spawns": [
+   "spawn.from_farm"
+  ],
+  "doors": [],
+  "zones": 2,
+  "entities_total": 98,
+  "entity_kinds": 13,
+  "entities_without_art": []
+ },
+ {
+  "id": "map.town_sample",
+  "name": "Эвервуд — образец квартала",
+  "file": "maps/town_sample.tmj",
+  "size_tiles": "48×36",
+  "size_px": "768×576",
+  "indoor": false,
+  "music": "",
+  "tilesets": [
+   "farm_tileset.tsj"
+  ],
+  "exits": [
+   {
+    "name": "exit.west",
+    "target": "map.settlement",
+    "spawn": "spawn.from_farm",
+    "requires": null
+   }
+  ],
+  "spawns": [
+   "spawn.entry",
+   "spawn.shop_door"
+  ],
+  "doors": [],
+  "zones": 0,
+  "entities_total": 140,
+  "entity_kinds": 26,
+  "entities_without_art": []
+ }
+]

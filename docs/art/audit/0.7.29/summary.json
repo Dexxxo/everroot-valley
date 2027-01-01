@@ -1,0 +1,27 @@
+{
+ "assets_by_status": {
+  "in_game": 442,
+  "registered_unused": 39,
+  "placeholder": 2
+ },
+ "unregistered_png": 61,
+ "duplicate_groups": {
+  "4625d8ebdb38": [
+   "menu.particle.petal",
+   "weather.petals_wind"
+  ],
+  "05446522351d": [
+   "menu.particle.leaf",
+   "fx.leaf_fall"
+  ],
+  "36d06f276203": [
+   "building.house_village_a.seasonal",
+   "building.house_village_a.unlit"
+  ],
+  "cc6bad87c87d": [
+   "building.house_village_b.seasonal",
+   "building.house_village_b.unlit"
+  ]
+ },
+ "assets_with_problems": 97
+}

@@ -1,0 +1,490 @@
+[
+ {
+  "path": "assets/ui/quest_check_detailed.png",
+  "w": 32,
+  "h": 16,
+  "sha12": "bf808370aaba",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/ui/hud_menu_buttons_detailed.png",
+  "w": 240,
+  "h": 48,
+  "sha12": "9ecf2c5af822",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/ui/icon_coin_detailed.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "ebcded1244f1",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/ui/icon_effects_detailed.png",
+  "w": 144,
+  "h": 16,
+  "sha12": "98b7f7da45e3",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/ui/icon_stat_detailed.png",
+  "w": 48,
+  "h": 16,
+  "sha12": "8d898dff9ed5",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/ui/build_toolbar_icons_detailed.png",
+  "w": 192,
+  "h": 32,
+  "sha12": "51b57e636ef1",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/ui/icon_season_detailed.png",
+  "w": 64,
+  "h": 16,
+  "sha12": "3c247c0e7504",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/ui/quality_marks_detailed.png",
+  "w": 32,
+  "h": 8,
+  "sha12": "d402c5b9436d",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/ui/icon_weather_detailed.png",
+  "w": 112,
+  "h": 16,
+  "sha12": "44d818b01d23",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/ui/icon_interact_detailed.png",
+  "w": 64,
+  "h": 16,
+  "sha12": "96a3f2a003c9",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/garden_bench_winter.png",
+  "w": 48,
+  "h": 32,
+  "sha12": "84cf0952070b",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/garden_barrel_winter.png",
+  "w": 16,
+  "h": 32,
+  "sha12": "5352265e5e69",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/garden_lantern_winter.png",
+  "w": 16,
+  "h": 48,
+  "sha12": "e7c3e122b761",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/garden_flowerbed_winter.png",
+  "w": 48,
+  "h": 32,
+  "sha12": "7f3202a0c968",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/autumn_apple_basket.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "b1492ca12de1",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/autumn_sheaf.png",
+  "w": 16,
+  "h": 32,
+  "sha12": "bac66a1f9284",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/garden_fountain_winter.png",
+  "w": 64,
+  "h": 64,
+  "sha12": "29e0a70611ca",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/autumn_pumpkin_a.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "3fee16074407",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/town_seed_crates_winter.png",
+  "w": 48,
+  "h": 32,
+  "sha12": "715fb0e81714",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/autumn_sack.png",
+  "w": 16,
+  "h": 32,
+  "sha12": "20398b713be4",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/autumn_pumpkin_c.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "c4e8fb18402e",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/decor/autumn_pumpkin_b.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "dd3cc264a41e",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/buildings/house_village_b_shadow.png",
+  "w": 96,
+  "h": 80,
+  "sha12": "92919e17065f",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/buildings/everwood_townhall.png",
+  "w": 112,
+  "h": 128,
+  "sha12": "727a51a4b6a9",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/buildings/shop_seeds_shadow.png",
+  "w": 96,
+  "h": 96,
+  "sha12": "3b66465d9178",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/buildings/everwood_townhall_shadow.png",
+  "w": 112,
+  "h": 128,
+  "sha12": "3613f8ca4152",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/buildings/cafe_table.png",
+  "w": 32,
+  "h": 32,
+  "sha12": "f47789f363a9",
+  "used_by_path": "",
+  "same_as": "decor.cafe_table"
+ },
+ {
+  "path": "assets/buildings/arden_jewelry_studio_shadow.png",
+  "w": 112,
+  "h": 112,
+  "sha12": "9524019f5dec",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/buildings/house_thomas_shadow.png",
+  "w": 80,
+  "h": 96,
+  "sha12": "5c8962e1a532",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/buildings/mailbox_winter.png",
+  "w": 32,
+  "h": 32,
+  "sha12": "715a344e8bf1",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/buildings/house_village_a_shadow.png",
+  "w": 80,
+  "h": 96,
+  "sha12": "ec08f5d2a8cc",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/buildings/cafe_sun_sign.png",
+  "w": 32,
+  "h": 16,
+  "sha12": "e2c04f00f7a2",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/buildings/bell_stage.png",
+  "w": 48,
+  "h": 32,
+  "sha12": "75d99089158d",
+  "used_by_path": "",
+  "same_as": "decor.bell_stage"
+ },
+ {
+  "path": "assets/emotions/emote_bubbles_detailed.png",
+  "w": 128,
+  "h": 16,
+  "sha12": "208dccc4dcd7",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/items/item_food_winter_broth.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "a8d193085e6a",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/items/item_food_roasted_pumpkin.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "51ac7013509b",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/items/item_food_radish_salad.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "f6869971d803",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/items/item_food_pea_mash.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "cbb8cb747eb1",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/items/item_food_braised_cabbage.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "d20c2cc6c214",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/items/item_food_root_soup.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "da87e8e4418e",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/items/item_food_grain_flatbread.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "2a292ed2dced",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/items/item_food_strawberry_compote.png",
+  "w": 16,
+  "h": 16,
+  "sha12": "baba6e8a9aaf",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/vegetation/stump.png",
+  "w": 32,
+  "h": 32,
+  "sha12": "0edfac808914",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/vegetation/seasons/tree_lifecycle.png",
+  "w": 256,
+  "h": 256,
+  "sha12": "09946ac807e1",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/furniture/easel_winter.png",
+  "w": 16,
+  "h": 32,
+  "sha12": "ec96388772a0",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tools/overlay/axe_2_overlay.png",
+  "w": 256,
+  "h": 1632,
+  "sha12": "7aad69d93863",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tools/overlay/watering_can_2_overlay.png",
+  "w": 256,
+  "h": 1632,
+  "sha12": "4fead2ebdd20",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tools/overlay/pickaxe_2_overlay.png",
+  "w": 256,
+  "h": 1632,
+  "sha12": "c658354793e9",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tools/overlay/hoe_2_overlay.png",
+  "w": 256,
+  "h": 1632,
+  "sha12": "1a3bbe3f5d5d",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/path_ends_summer.png",
+  "w": 64,
+  "h": 32,
+  "sha12": "1eb34200dd6e",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/water_decor.png",
+  "w": 128,
+  "h": 32,
+  "sha12": "ea1e39cab149",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/path_ends_winter.png",
+  "w": 64,
+  "h": 32,
+  "sha12": "72a870245c6b",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/terrain_e1_winter.png",
+  "w": 256,
+  "h": 112,
+  "sha12": "4c20191a3318",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/terrain_e1_summer.png",
+  "w": 256,
+  "h": 112,
+  "sha12": "d7225dd214df",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/thomas_seedbeds.png",
+  "w": 48,
+  "h": 64,
+  "sha12": "cd291a420068",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/path_ends_spring.png",
+  "w": 64,
+  "h": 32,
+  "sha12": "978fcf620351",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/terrain_e1_spring.png",
+  "w": 256,
+  "h": 112,
+  "sha12": "07eacc811c91",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/terrain_e1_autumn.png",
+  "w": 256,
+  "h": 112,
+  "sha12": "6b9120c44799",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/water_decor_winter.png",
+  "w": 128,
+  "h": 32,
+  "sha12": "1ff9ae80de05",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/ground_contact.png",
+  "w": 256,
+  "h": 64,
+  "sha12": "5cf6d05edc4d",
+  "used_by_path": "",
+  "same_as": ""
+ },
+ {
+  "path": "assets/tiles/path_ends_autumn.png",
+  "w": 64,
+  "h": 32,
+  "sha12": "fad6faad3046",
+  "used_by_path": "",
+  "same_as": ""
+ }
+]

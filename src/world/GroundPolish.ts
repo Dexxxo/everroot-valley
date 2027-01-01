@@ -140,6 +140,8 @@ export interface PolishInput {
   data: ArrayLike<number>;
   frames: Texture[];
   kindOf: (tile: number) => GroundKind;
+  /** 0.7.29 (Q63): непрозрачные тайлы «прочее», которые тонируются как трава вокруг (окончания троп Q61). */
+  tintAlways?: (tile: number) => boolean;
   /** Тайл травы, который подкладывается под прозрачные декоративные тайлы. */
   underlay: number;
   /**
@@ -192,7 +194,7 @@ export function polishedCell(p: PolishInput, fringes: FringeCache, tx: number, t
   }
   // Траву и землю можно отражать; камень и воду — тоже (рисунок симметричный), остальное как есть.
   const flippable = kind === 'grass' || kind === 'soft' || kind === 'water';
-  put(p.frames[tile], flippable && cellHash(tx, ty, 1) > 0.5, kind !== 'other');
+  put(p.frames[tile], flippable && cellHash(tx, ty, 1) > 0.5, kind !== 'other' || p.tintAlways?.(tile) === true);
   if (kind !== 'soft' && kind !== 'water') return true;
   // Кромки: соседняя трава заходит на эту клетку. На воду заходят и трава, и песок берега,
   // а мелководье — на глубину: берег и переход глубины получаются неровными и скруглёнными,
