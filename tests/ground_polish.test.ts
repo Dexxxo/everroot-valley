@@ -45,21 +45,24 @@ describe('Полировка земли', () => {
     }
   });
 
-  it('у травы есть вариации: на больших участках встречаются все три вида травы пятнами', () => {
-    const tileset = readJson('data/tilesets/farm_tileset.tsj');
+  it('у травы есть вариации: на ферме все 8 вариантов травы E1 пятнами (0.7.30)', () => {
+    const tileset = readJson('data/tilesets/town_tileset.tsj');
     const ids = Object.fromEntries(tileset.tiles.map((t: { id: number; type: string }) => [t.type, t.id + 1]));
     const m = readJson('data/maps/farm.tmj');
     const ground = m.layers.find((l: { name: string }) => l.name === 'Ground').data as number[];
-    const counts = ['grass_a', 'grass_b', 'grass_c'].map((n) => ground.filter((g) => g === ids[n]).length);
-    for (const c of counts) expect(c).toBeGreaterThan(100);
-    // Пятна, а не белый шум: соседи по горизонтали чаще совпадают, чем при случайном выборе.
+    const grass = Array.from({ length: 8 }, (_, i) => ids[`e1_grass_${i}`]);
+    for (const g of grass) expect(ground.filter((x) => x === g).length).toBeGreaterThan(10);
+    // Пятна, а не белый шум: светлые/средние/тёмные группы совпадают с соседом чаще случайного.
+    const tone = (g: number) => { const i = grass.indexOf(g); return i < 0 ? -1 : i < 4 ? 0 : i < 6 ? 1 : 2; };
     let same = 0;
     let total = 0;
     for (let i = 1; i < ground.length; i++) {
-      if (![ids.grass_a, ids.grass_b, ids.grass_c].includes(ground[i]) || ![ids.grass_a, ids.grass_b, ids.grass_c].includes(ground[i - 1])) continue;
+      const a = tone(ground[i]), b = tone(ground[i - 1]);
+      if (a < 0 || b < 0) continue;
       total++;
-      if (ground[i] === ground[i - 1]) same++;
+      if (a === b) same++;
     }
     expect(same / total).toBeGreaterThan(0.6);
   });
+
 });

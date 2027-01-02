@@ -8,7 +8,14 @@ import { CompassView } from '../ui/CompassView';
 import { ObjectShadows, type ShadowCaster } from '../world/ObjectShadows';
 import { CHIMNEYS, TownFx } from '../world/TownFx';
 import { mergeLayouts } from '../systems/AnimationSystem';
-import { Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js';
+import { ColorMatrixFilter, Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js';
+const DEBUG_UI = (() => {
+  try {
+    return new URLSearchParams(location.search).has('debug') || localStorage.getItem('everroot.debug') === '1';
+  } catch {
+    return false;
+  }
+})();
 import type { Game, Scene } from '../Game';
 import { EntityManager, worldCollider, type Entity } from '../core/EntityManager';
 import { t } from '../core/i18n';
@@ -2410,6 +2417,8 @@ export class WorldScene implements Scene {
   // ---------- Погода ----------
 
   private weatherSprite: TilingSprite | null = null;
+  private weatherNear: TilingSprite | null = null;
+  private rainBoost: ColorMatrixFilter | null = null;
   private weatherAsset = '';
   private weatherTime = 0;
   private lightning: Graphics | null = null;
@@ -2428,6 +2437,7 @@ export class WorldScene implements Scene {
     const storm = kind === 'storm' && !this.map.indoor;
     if (!asset || !this.game.assets.has(asset)) {
       if (this.weatherSprite) this.weatherSprite.visible = false;
+      if (this.weatherNear) this.weatherNear.visible = false;
       if (this.lightning) this.lightning.visible = false;
       if (this.weatherShade) this.weatherShade.visible = false;
       return;
@@ -2437,7 +2447,7 @@ export class WorldScene implements Scene {
       this.weatherShade = new Graphics();
       this.root.addChild(this.weatherShade);
     }
-    const shade = kind === 'snow' ? { c: 0xe6eef8, a: 0.1 } : storm ? { c: 0x1a2433, a: 0.26 } : { c: 0x22304a, a: 0.14 };
+    const shade = kind === 'snow' ? { c: 0xe6eef8, a: 0.1 } : storm ? { c: 0x1a2433, a: 0.3 } : { c: 0x22304a, a: 0.2 };
     this.weatherShade.visible = true;
     this.weatherShade.clear().rect(0, 0, this.game.deviceWidth, this.game.deviceHeight).fill({ color: shade.c, alpha: shade.a });
     if (!this.weatherSprite || this.weatherAsset !== asset) {
@@ -2463,6 +2473,36 @@ export class WorldScene implements Scene {
     const drift = kind === 'snow' ? Math.sin(this.weatherTime * 0.7) * 14 * this.weatherTime * 0.05 + this.weatherTime * 9 : storm ? this.weatherTime * 40 : 0;
     const tile = 64 * this.scale;
     ws.tilePosition.set(((-this.camera.renderX * this.scale + drift) % tile), (-this.camera.renderY * this.scale + this.weatherTime * fall) % tile);
+    // 0.7.30 (ISS-004): дождь — второй, ближний слой того же листа: крупнее, быстрее, со сдвигом фазы.
+    // Два слоя с разной скоростью дают глубину и делают струи заметными и на траве, и на камне.
+    if (kind === 'rain' || kind === 'storm') {
+      if (!this.weatherNear || this.weatherNear.destroyed) {
+        this.weatherNear = new TilingSprite({ texture: frames[0], width: 64, height: 64 });
+        this.root.addChildAt(this.weatherNear, this.root.getChildIndex(ws) + 1);
+      }
+      const wn = this.weatherNear;
+      wn.visible = true;
+      wn.width = ws.width;
+      wn.height = ws.height;
+      wn.alpha = 0.9;
+      wn.tileScale.set(this.scale * 1.5);
+      wn.texture = frames[(Math.floor(this.weatherTime * fps) + 2) % frames.length];
+      const tileN = 64 * this.scale * 1.5;
+      wn.tilePosition.set(((-this.camera.renderX * this.scale * 1.15 + drift * 1.3 + tileN * 0.37) % tileN), (-this.camera.renderY * this.scale * 1.15 + this.weatherTime * fall * 1.45 + tileN * 0.61) % tileN);
+      // Лист дождя ГПТ нарисован очень лёгкими каплями (альфа до ~90): фильтр поднимает альфу и
+      // осветляет струи, рисунок и раскладка кадров не меняются.
+      if (!this.rainBoost) {
+        this.rainBoost = new ColorMatrixFilter();
+        this.rainBoost.matrix = [1.35, 0, 0, 0, 0.12, 0, 1.35, 0, 0, 0.12, 0, 0, 1.3, 0, 0.12, 0, 0, 0, 2.6, 0];
+      }
+      ws.filters = [this.rainBoost];
+      wn.filters = [this.rainBoost];
+      ws.tint = 0xffffff;
+    } else {
+      ws.filters = [];
+      if (this.weatherNear) this.weatherNear.visible = false;
+      ws.tint = 0xffffff;
+    }
     // Молнии в грозу: короткая белая вспышка раз в 6–14 секунд.
     if (storm) {
       if (!this.lightning) {
@@ -2717,7 +2757,8 @@ export class WorldScene implements Scene {
                 text: t('pause.gallery'),
                 onclick: () => openModal(this.game, (cc) => galleryPanel(this.game, cc, (id) => void this.replayCutscene(id))),
               }),
-              h('button', { class: 'btn light', type: 'button', text: 'Режим отладки (F9)', onclick: () => (c(), setTimeout(() => this.openDebugMode(), 30)) }),
+              // 0.7.30 (ISS-009): отладка — только в тестовой сборке (?debug или everroot.debug=1); F9 работает как раньше.
+              DEBUG_UI ? h('button', { class: 'btn light', type: 'button', text: 'Режим отладки (F9)', onclick: () => (c(), setTimeout(() => this.openDebugMode(), 30)) }) : null,
               h('button', {
                 class: 'btn light',
                 type: 'button',
@@ -3269,10 +3310,14 @@ export class WorldScene implements Scene {
 
     // Освещение по времени суток (интерьер днём немного темнее улицы).
     const c = this.lighting.colorAt(s.clock.exactMinute);
-    const k = this.map.indoor ? 0.92 : 1;
-    this.tinted.tint = rgbToNumber({ r: c.r * k, g: c.g * k, b: c.b * k });
     // Свет из окон и фонарей заметен только в сумерках и ночью.
     const darkness = Math.max(0, Math.min(1, (1 - (c.r + c.g + c.b) / (3 * 255)) * 2 - 0.5));
+    if (this.map.indoor) {
+      // 0.7.30 (ISS-023): в доме ночью не уличная синева, а тёплый полумрак ламп и очага.
+      const f = darkness * 0.55;
+      const warm = { r: 176, g: 136, b: 100 };
+      this.tinted.tint = rgbToNumber({ r: (c.r * (1 - f) + warm.r * f) * 0.92, g: (c.g * (1 - f) + warm.g * f) * 0.92, b: (c.b * (1 - f) + warm.b * f) * 0.92 });
+    } else this.tinted.tint = rgbToNumber(c);
     this.lights.sync(this.lightSources(darkness), darkness);
     const minute = s.clock.displayMinute;
     const smoking = !this.map.indoor && (s.calendar.seasonIndex === 3 || (minute >= 360 && minute < 600) || (minute >= 1020 && minute < 1380));

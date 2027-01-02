@@ -40,10 +40,13 @@ function place(x: number, y: number): void {
   tip.style.top = `${Math.max(8, ny)}px`;
 }
 
+// Сенсорные экраны без наведения: подсказку не показываем вовсе (ISS-018).
+const NO_HOVER = typeof matchMedia === 'function' && matchMedia('(hover: none)').matches;
+
 export function installKitTooltip(): void {
   document.body.appendChild(tip);
   document.addEventListener('pointerover', (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || NO_HOVER) return;
     const el = (e.target as HTMLElement).closest<HTMLElement>('[title], [data-tip]');
     if (!el || el === current) return;
     current = el;

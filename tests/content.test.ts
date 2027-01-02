@@ -6,7 +6,8 @@ import { CollisionSystem } from '../src/systems/CollisionSystem';
 import { CharacterMotor } from '../src/world/CharacterMotor';
 import { ROOT, readJson } from './helpers';
 
-const map = parseTiledMap(readJson('data/maps/farm.tmj'), readJson('data/tilesets/farm_tileset.tsj'));
+// 0.7.30: ферма на земле E1 — тайлсет города (ферма 0–127 + E1, tools/maps/apply_e1_terrain.py farm)
+const map = parseTiledMap(readJson('data/maps/farm.tmj'), readJson('data/tilesets/town_tileset.tsj'));
 
 describe('Данные игры', () => {
   it('проходят полную проверку tools/validate-content.mjs', () => {
@@ -38,7 +39,9 @@ describe('Карта фермы', () => {
       expect(entities.has(e)).toBe(true);
     const tileNames = new Set<string>();
     for (const l of map.layers) for (const t of l.data) if (t >= 0) tileNames.add(map.tileset.tiles.get(t)!.name);
-    for (const n of ['water_deep', 'fence_h', 'stone_path_a', 'flowers_pink', 'tall_grass', 'grass_overgrown']) expect(tileNames.has(n)).toBe(true);
+    for (const n of ['water_deep', 'fence_h', 'e1_grass_0', 'e1_grass_6', 'e1_grass_tuft_a', 'wd_lily_pads']) expect(tileNames.has(n)).toBe(true);
+    expect([...tileNames].some((n) => n.startsWith('e1_path_'))).toBe(true);
+    expect(tileNames.has('lily_pads') || tileNames.has('dirt')).toBe(false); // старые непрозрачные кувшинки и голая земля не остались (ISS-001/002)
     expect(map.zones.some((z) => z.type === 'exit')).toBe(true);
     expect(map.tileSize).toBe(16);
   });
@@ -46,7 +49,7 @@ describe('Карта фермы', () => {
   it('постоянные уникальные id объектов', () => {
     const ids = map.objects.map((o) => o.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.every((id) => /^farm:[a-z_]+(_\d{3})?$/.test(id))).toBe(true);
+    expect(ids.every((id) => /^farm:([a-z_]+(_\d{3})?|edge_\d+_\d+)$/.test(id))).toBe(true);
   });
 
   it('точка появления свободна, а от дома можно дойти до выхода (связность)', () => {

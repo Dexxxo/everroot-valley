@@ -2596,3 +2596,11 @@ body.touch .arena-help, body.touch .arena-stats small { display: none; }
 }
 .has-kit .kit-tip { background: none; box-shadow: none; border-radius: 0; border: 0 solid transparent; border-image: var(--kit-tooltip) 16 fill / 12px / 0 stretch; image-rendering: pixelated; padding: 9px 13px 10px; }
 .kit-tip b { display: block; color: var(--gold); margin-bottom: 2px; }
+
+/* 0.7.30 (ISS-019): лавка на низком экране (телефон горизонтально) — плотнее, больше товаров видно. */
+@media (max-height: 440px) {
+  .shop-list { max-height: 60vh; gap: 3px; }
+  .shop-row { padding-top: 2px; padding-bottom: 2px; }
+  .shop-row small { display: none; }
+  .shop-upgrades-lead { display: none; }
+}

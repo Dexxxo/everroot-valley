@@ -16,7 +16,12 @@
 * Цветы и клевер в слое Decorations → накладки E1.
 
 Повторяемо: python3 tools/maps/build_town_plan.py && python3 tools/maps/apply_e1_terrain.py
+0.7.30: ферма и южный лес — python3 tools/maps/apply_e1_terrain.py farm | south_forest.
+Исходник этих карт (старый тайлсет) — tools/maps/src/<карта>.tmj: правки делать там, затем
+пересобирать этим скриптом. Полоса «лесной стены» (forest_dense/edge) → тёмная трава, группы
+деревьев и скрытый слой Collision по тем же клеткам, так что край карты остаётся закрытым.
 """
+import sys
 import json
 import math
 import os
@@ -24,7 +29,10 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 P = lambda *a: os.path.join(ROOT, *a)
-MAP = P('public/data/maps/settlement.tmj')
+MAPID = sys.argv[1] if len(sys.argv) > 1 else 'settlement'
+TOWN = MAPID == 'settlement'
+MAP = P(f'public/data/maps/{MAPID}.tmj')
+SRC_MAP = MAP if TOWN else P(f'tools/maps/src/{MAPID}.tmj')
 FARM_TSJ = P('public/data/tilesets/farm_tileset.tsj')
 TOWN_TSJ = P('public/data/tilesets/town_tileset.tsj')
 E1 = P('public/assets/tiles/terrain_e1_summer.png')
@@ -223,16 +231,23 @@ town['tiles'] = list(farm['tiles']) + [{'id': i, 'type': names[i], 'properties':
 json.dump(town, open(TOWN_TSJ, 'w'), ensure_ascii=False, indent=1)
 
 # ---------- карта ----------
-m = json.load(open(MAP))
+m = json.load(open(SRC_MAP))
 src = m['tilesets'][0]['source']
 if 'town_tileset' in src:
-    raise SystemExit('settlement.tmj уже на земле E1 — сначала пересоберите её build_town_plan.py')
+    raise SystemExit(f'{MAPID}: исходник уже на земле E1 — сначала пересоберите его')
 W, H = m['width'], m['height']
 FT = {t['type']: t['id'] for t in farm['tiles']}
 layers = {l['name']: l for l in m['layers'] if l['type'] == 'tilelayer'}
 ground = [g - 1 for g in layers['Ground']['data']]
 deco = [g - 1 for g in layers['Decorations']['data']]
 paths = [-1] * (W * H)
+if 'Paths' not in layers:   # ферма и лес: слоя дорожек не было — добавляем над землёй
+    gi = next(n for n, l in enumerate(m['layers']) if l['name'] == 'Ground')
+    pl = {'name': 'Paths', 'type': 'tilelayer', 'x': 0, 'y': 0, 'width': W, 'height': H, 'opacity': 1, 'visible': True, 'data': [0] * (W * H)}
+    m['layers'].insert(gi + 1, pl)
+    layers['Paths'] = pl
+FOREST = {FT['forest_dense'], FT['forest_edge']}
+forest_cells = set()
 
 GRASS = {FT['grass_a'], FT['grass_b'], FT['grass_c'], FT['grass_overgrown']}
 SHADOW = FT['grass_shadow']
@@ -243,19 +258,46 @@ TILLED = {FT['tilled_soil'], FT['tilled_watered']}
 
 kind = ['grass'] * (W * H)
 for i, t in enumerate(ground):
+    if not TOWN and (t in FOREST or deco[i] in FOREST):
+        forest_cells.add((i % W, i // W))
+        ground[i] = SHADOW
+        if deco[i] in FOREST:
+            deco[i] = -1
+        continue
+    if not TOWN and t in (FT['dirt'], FT['path_edge_grass']):
+        ground[i] = FT['grass_a']   # на ферме голая земля поля и кромки — трава E1 (вскапывается как раньше)
+        continue
     if t in PATH:
         kind[i] = 'path'
     elif t in PLAZA:
-        kind[i] = 'plaza'
+        kind[i] = 'path' if not TOWN else 'plaza'   # на ферме каменная лента в 1 клетку → дорожка E1
     elif t not in GRASS and t != SHADOW:
         kind[i] = 'other'
+
+
+# Лес: края широких дорог из генератора идут «лесенкой» — сглаживаем большинством 3×3
+# (одиночные выступы срезаются, выемки заполняются). Узкие тропы фермы этот фильтр не трогает.
+if MAPID == 'south_forest':
+    for _ in range(2):
+        nk = kind[:]
+        for y in range(1, H - 1):
+            for x in range(1, W - 1):
+                i = y * W + x
+                if kind[i] not in ('path', 'grass'):
+                    continue
+                n = sum(1 for dy in (-1, 0, 1) for dx in (-1, 0, 1) if kind[(y + dy) * W + x + dx] == 'path')
+                if kind[i] == 'grass' and n >= 6:
+                    nk[i] = 'path'
+                elif kind[i] == 'path' and n <= 3:
+                    nk[i] = 'grass'
+        kind = nk
 
 
 # Тропинка от двери к дороге — на эскизе E1 у каждого дома своя (иначе дом «стоит на траве»).
 ENTS = {e['id']: e for e in json.load(open(P('public/data/entities.json')))['entities']}
 yard_n = 0
 DOORS = []
-for l in m['layers']:
+for l in (m['layers'] if TOWN else []):
     if l['type'] != 'objectgroup' or l['name'].lower() != 'entities':
         continue
     for o in l['objects']:
@@ -293,7 +335,7 @@ def k(x, y):
 
 # 0.7.26 (ревью ГПТ 0.7.25): вместо одиночных «выпусков» по всей дороге — только осмысленные места.
 # 1) Площадки у мостов: дорога у берега шире на клетку с каждой стороны (место стоять и рыбачить).
-for bx0, bx1, by0, by1 in ((70, 73, 33, 36), (79, 82, 33, 36)):
+for bx0, bx1, by0, by1 in (((70, 73, 33, 36), (79, 82, 33, 36)) if TOWN else ()):
     for y in range(by0, by1 + 1):
         for x in range(bx0, bx1 + 1):
             near = abs(x - (73 if bx0 < 74 else 79)) <= (1 if y in (by0, by1) else 3)
@@ -405,7 +447,7 @@ for y in range(H):
             ground[i] = grass_tile(x, y, shadow=True)
         elif t == SAND:
             ground[i] = e1(6, int(hsh(x, y, 6) * 4))
-        elif t in TILLED:
+        elif t in TILLED and TOWN:
             # 0.7.25: грядки Томаса — непрерывная полоса ГПТ Q44: L + середины + R, без рамок в ряду.
             left = layers['Ground']['data'][i - 1] - 1 in TILLED if x > 0 else False
             right = layers['Ground']['data'][i + 1] - 1 in TILLED if x < W - 1 else False
@@ -415,7 +457,7 @@ for y in range(H):
 for (x, y), t in END_TILES.items():
     paths[y * W + x] = t
     kind[y * W + x] = 'path'   # дальняя клетка окончания не получает цветов и пучков травы
-print(f'settlement: окончаний троп Q61: {len(END_TILES) // 4}')
+print(f'{MAPID}: окончаний троп Q61: {len(END_TILES) // 4}')
 
 DECO = {
     FT.get('flowers_white'): e1(1, 0),
@@ -424,6 +466,7 @@ DECO = {
     FT.get('flowers_pink'): e1(1, 2),
     FT.get('clover'): e1(1, 4),
     FT.get('tall_grass'): e1(1, 6),
+    FT.get('pebbles'): e1(1, 5),
 }
 # Старые кувшинки и камыш фермы нарисованы на непрозрачной воде прошлой палитры — меняем на декор Q6.
 # Декор воды — свой слой над водой и под героем (pass aboveRoom), иначе вода его закрывает.
@@ -533,18 +576,56 @@ for y in range(H):
         if noise(x, y, 4, 93) > 0.7 and hsh(x, y, 94) < 0.55:
             put_contact(x, y, gc(2, int(hsh(x, y, 95) * 4)))
 
+# Мусор поля (ветки, сорняки, камешки) не лежит на дорожках — иначе тропа читается заваленной.
+if not TOWN:
+    DEBRIS = {'entity.twig', 'entity.weeds', 'entity.rock_small'}
+    for l in m['layers']:
+        if l['type'] == 'objectgroup' and l['name'].lower() == 'entities':
+            before = len(l['objects'])
+            l['objects'] = [o for o in l['objects'] if not (
+                next((p_['value'] for p_ in o.get('properties', []) if p_['name'] == 'entity'), o.get('type', '')) in DEBRIS
+                and k(int(o['x'] // 16), int((o['y'] - 1) // 16)) == 'path')]
+            if before != len(l['objects']):
+                print(f'{MAPID}: убрано с дорожек мусора: {before - len(l["objects"])}')
+
+# Лесная стена (ферма, лес): группы деревьев вместо плоской текстуры; Collision держит край закрытым.
+extra_layers = []
+if forest_cells:
+    ents_layer = next(l for l in m['layers'] if l['type'] == 'objectgroup' and l['name'].lower() == 'entities')
+    nid = max([o['id'] for l in m['layers'] if l['type'] == 'objectgroup' for o in l['objects']] + [0]) + 1
+    kinds = ['tree_pine', 'tree_spruce', 'tree_oak', 'tree_oak_broad', 'tree_spruce', 'tree_birch', 'tree_pine']
+    placed = []
+    for (cx, cy) in sorted(forest_cells, key=lambda c: (c[1], c[0])):
+        px = cx + 0.5 + (hsh(cx, cy, 61) - 0.5) * 0.8
+        py = cy + 0.9 + (hsh(cx, cy, 62) - 0.5) * 0.6
+        if any((px - qx) ** 2 + (py - qy) ** 2 < 1.45 ** 2 for qx, qy in placed):
+            continue
+        if hsh(cx, cy, 63) > 0.86:   # редкая прогалина, чтобы ряд не читался решёткой
+            continue
+        placed.append((px, py))
+        kindn = kinds[int(noise(cx, cy, 6, 64) * len(kinds)) % len(kinds)]
+        ents_layer['objects'].append({'id': nid, 'name': f'{MAPID}:edge_{cx}_{cy}', 'type': f'entity.{kindn}', 'x': round(px * 16), 'y': round(py * 16),
+                                      'width': 0, 'height': 0, 'point': True, 'rotation': 0, 'visible': True,
+                                      'properties': [{'name': 'entity', 'type': 'string', 'value': f'entity.{kindn}'}]})
+        nid += 1
+    coll = [1 if (i % W, i // W) in forest_cells else 0 for i in range(W * H)]
+    extra_layers.append({'name': 'Collision', 'type': 'tilelayer', 'x': 0, 'y': 0, 'width': W, 'height': H, 'opacity': 1, 'visible': False, 'data': coll})
+    print(f'{MAPID}: лесная стена {len(forest_cells)} клеток → {len(placed)} деревьев + Collision')
+
 cl = {'name': 'Contact', 'type': 'tilelayer', 'x': 0, 'y': 0, 'width': W, 'height': H, 'opacity': 1, 'visible': True,
       'data': [t + 1 if t >= 0 else 0 for t in contact]}
 wl = {'name': 'WaterDecor', 'type': 'tilelayer', 'x': 0, 'y': 0, 'width': W, 'height': H, 'opacity': 1, 'visible': True,
       'properties': [{'name': 'pass', 'type': 'string', 'value': 'aboveRoom'}], 'data': [t + 1 if t >= 0 else 0 for t in wdeco]}
 idx = next(n for n, l in enumerate(m['layers']) if l['name'] == 'Decorations')
-m['layers'] = [l for l in m['layers'] if l['name'] not in ('WaterDecor', 'Contact')]
+m['layers'] = [l for l in m['layers'] if l['name'] not in ('WaterDecor', 'Contact') and not (extra_layers and l['name'] == 'Collision')]
 m['layers'].insert(idx + 1, cl)
 m['layers'].insert(idx + 2, wl)
+for xl in extra_layers:
+    m['layers'].insert(idx + 3, xl)
 for n, l in enumerate(m['layers']):
     l['id'] = n + 1
 m['nextlayerid'] = len(m['layers']) + 1
 m['tilesets'][0]['source'] = '../tilesets/town_tileset.tsj'
 m['properties'] = [p for p in m['properties'] if p['name'] != 'terrain'] + [{'name': 'terrain', 'type': 'string', 'value': 'e1 (tools/maps/apply_e1_terrain.py)'}]
 json.dump(m, open(MAP, 'w'), ensure_ascii=False)
-print('settlement: E1', sum(1 for p in paths if p >= 0), 'клеток дорожек и площади;', tilled_n, 'грядок рассады;', yard_n, 'тропинок от дверей')
+print(f'{MAPID}: E1', sum(1 for p in paths if p >= 0), 'клеток дорожек и площади;', tilled_n, 'грядок рассады;', yard_n, 'тропинок от дверей')

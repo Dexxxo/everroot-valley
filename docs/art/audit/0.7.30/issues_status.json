@@ -1,0 +1,52 @@
+[
+ {
+  "id": "ISS-001",
+  "status": "fixed",
+  "note": "декор пруда фермы — слой WaterDecor (Q6)",
+  "evidence": "0.7.30/crop_farm_pond_summer.png"
+ },
+ {
+  "id": "ISS-002",
+  "status": "fixed",
+  "note": "ферма и лес на E1 (apply_e1_terrain.py farm|south_forest), исходники tools/maps/src",
+  "evidence": "0.7.30/compare_farm_summer.png, compare_forest_summer.png"
+ },
+ {
+  "id": "ISS-003",
+  "status": "fixed",
+  "note": "лесная стена → группы деревьев + скрытый Collision; атлас края не нужен",
+  "evidence": "0.7.30/farm_summer_1200.png"
+ },
+ {
+  "id": "ISS-004",
+  "status": "improved",
+  "note": "фильтр альфы ×2.6 и второй слой; новый rain.png не нужен; лужи и круги — Q41",
+  "evidence": "0.7.30/rain_rain_1300.png, video_rain_grass_plaza_water.mp4"
+ },
+ {
+  "id": "ISS-006",
+  "status": "reclassified",
+  "note": "6 предметов — жилой верхний этаж (по реестру); ждут карты верхнего этажа, если автор откроет её по сюжету"
+ },
+ {
+  "id": "ISS-009",
+  "status": "fixed",
+  "note": "кнопка отладки только при ?debug или everroot.debug=1"
+ },
+ {
+  "id": "ISS-018",
+  "status": "false_positive",
+  "note": "артефакт автомата (клик мышью); на экранах без наведения подсказки отключены"
+ },
+ {
+  "id": "ISS-019",
+  "status": "fixed",
+  "note": "лавка плотнее при высоте ≤440 px"
+ },
+ {
+  "id": "ISS-023",
+  "status": "fixed",
+  "note": "тёплый ночной тон помещений",
+  "evidence": "0.7.30/int_farmhouse_2200.png"
+ }
+]
